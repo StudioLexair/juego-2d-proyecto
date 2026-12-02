@@ -140,3 +140,10 @@ npx wrangler pages deploy dist --project-name aurelion-trece-estrellas --branch 
 - Animaciones: parpadeo, balanceo sutil de cabeza/brazos/arma, respiración de monstruos, aura viva y ataque con impulso + swing; soporte para `prefers-reduced-motion`.
 - Archivos de revisión: `review/batalla-antes-despues.png` (escena 1280×720 renderizada desde los mismos componentes SVG del juego) y `review/preview-batalla-animada.html` (demo autónoma; botón «Atacar» reproduce el lunge/hit). No es una captura tomada con navegador real: Chromium del entorno carece de librerías de sistema; la captura está compuesta con los assets y los componentes de combate reales.
 - QA local: TypeScript, build y render SSR correctos.
+
+### Prototipo solicitado — cuerpo base y rig de arma/mano
+- Se investigó el patrón de animación 2D por capas: separar pivotes y miembros articulados, y controlar explícitamente el orden de dibujo; el arma va adjunta al punto de agarre y el orden de capas puede cambiar según la pose. Referencias: [Godot: cutout animation](https://docs.godotengine.org/en/stable/tutorials/animation/cutout_animation.html), [Spine: slots y draw order](https://esotericsoftware.com/spine-slots).
+- Nueva ruta aislada `/?studio=personajes`: ocho maniquíes base (4 femeninos y 4 masculinos), por defecto sin pelo, sin ropa y sin arma; el cuerpo no tiene detalles anatómicos explícitos. Controles para cuerpo, color de piel, seis peinados + “Sin pelo”, ropa sí/no y arma.
+- Rig del prototipo: brazo cercano + mano + arma en un mismo pivote; se dibujan en primer plano y el agarre queda por encima del mango. Acciones seleccionables: reposo, atacar, usar objeto, defender y recibir golpe. “Ver puntos de anclaje” muestra hombro y mano.
+- Imagen de revisión SSR: `review/cuerpo-base-8-siluetas.png`; generada desde el mismo componente `CharacterRig`. La ruta de estudio no sustituye todavía el avatar de partida/combate: es una base para que StudioLexair revise proporciones antes de integrarla a toda la aventura.
+- Pendiente de revisión visual en navegador real: el entorno de desarrollo no incluye Chromium funcional; `tsc` y build son la prueba local disponible.
