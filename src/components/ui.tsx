@@ -1,0 +1,61 @@
+import { createContext, useContext, useId, type ReactNode } from "react";
+import { RANKS, type Biome } from "../game/core";
+import type { Fighter } from "../game/combat";
+import type { Game } from "../game/state";
+import titleImg from "../assets/title.jpg";
+import guildImg from "../assets/guild.jpg";
+import mapImg from "../assets/map.jpg";
+import dungeonImg from "../assets/dungeon.jpg";
+import forestImg from "../assets/forest.jpg";
+import townImg from "../assets/town.jpg";
+import ruinsImg from "../assets/ruins.jpg";
+import abyssImg from "../assets/abyss.jpg";
+import logoImg from "../assets/logo.webp";
+import partyImg from "../assets/party.webp";
+
+export const IMG = { title: titleImg, guild: guildImg, map: mapImg, dungeon: dungeonImg, forest: forestImg, town: townImg, ruins: ruinsImg, abyss: abyssImg, logo: logoImg, party: partyImg };
+export const BIOME_BG: Record<Biome, string> = { forest: forestImg, dungeon: dungeonImg, ruins: ruinsImg, abyss: abyssImg, town: townImg };
+
+export interface BattleCfg { title: string; biome: Biome; waves: Fighter[][]; mode: "auto" | "dungeon"; noFlee?: boolean; duel?: boolean; noMoney?: boolean }
+export interface BattleResult { won: boolean; fled: boolean; waves: number; exp: number; copper: number; items: string[]; levels: string[] }
+export interface Ctx {
+  g: Game; set: (fn: (g: Game) => void) => void; toast: (t: string) => void; tab: string; setTab: (t: string) => void;
+  fight: (cfg: BattleCfg, done: (r: BattleResult) => void) => void; modal: (n: ReactNode | null) => void; quit: () => void;
+}
+export const GameCtx = createContext<Ctx>(null as never);
+export const useG = () => useContext(GameCtx);
+
+export function RankBadge({ idx, size = 44 }: { idx: number; size?: number }) {
+  const r = RANKS[idx]; const id = useId().replace(/:/g, ""); const t = r.id;
+  return (
+    <svg width={size} height={size} viewBox="0 0 48 48" style={{ filter: `drop-shadow(0 0 ${idx > 7 ? 8 : 3}px ${r.glow})`, flexShrink: 0 }}>
+      <defs><linearGradient id={`rb${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={r.glow} /><stop offset=".5" stopColor={r.color} /><stop offset="1" stopColor="#1a1030" /></linearGradient></defs>
+      <path d="M24 2 L42 10 L42 28 Q42 40 24 46 Q6 40 6 28 L6 10Z" fill={`url(#rb${id})`} stroke="#1a1030" strokeWidth="2" />
+      <path d="M24 6 L38 12 L38 28 Q38 37 24 42 Q10 37 10 28 L10 12Z" fill="none" stroke="#fff" strokeOpacity=".5" strokeWidth="1" />
+      <text x="24" y="31" textAnchor="middle" fontSize={t.length > 2 ? 13 : t.length > 1 ? 16 : 22} fontWeight="900" fill="#fff" stroke="#1a1030" strokeWidth="2.5" paintOrder="stroke" fontFamily="Cinzel, serif">{t}</text>
+    </svg>
+  );
+}
+export function Bar({ v, max, color = "#4ade80", h = 8 }: { v: number; max: number; color?: string; h?: number }) {
+  return <div className="bar" style={{ height: h }}><i style={{ width: `${Math.max(0, Math.min(100, (v / Math.max(1, max)) * 100))}%`, background: `linear-gradient(180deg, ${color}, ${color}aa)` }} /></div>;
+}
+export function Modal({ children, onClose, wide = false }: { children: ReactNode; onClose?: () => void; wide?: boolean }) {
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3" style={{ background: "rgba(3,6,16,.72)", backdropFilter: "blur(3px)" }} onClick={onClose}>
+      <div className={`panel screen-in max-h-[92vh] overflow-y-auto p-4 w-full ${wide ? "max-w-4xl" : "max-w-lg"}`} onClick={(e) => e.stopPropagation()}>{children}</div>
+    </div>
+  );
+}
+export function Section({ title, icon, children, right }: { title: string; icon?: string; children: ReactNode; right?: ReactNode }) {
+  return (
+    <div className="panel p-3 sm:p-4">
+      <div className="flex items-center justify-between mb-2"><h3 className="font-title text-lg gold-text font-extrabold flex items-center gap-2">{icon && <span>{icon}</span>}{title}</h3>{right}</div>
+      {children}
+    </div>
+  );
+}
+export const Motes = ({ n = 18 }: { n?: number }) => (
+  <div className="absolute inset-0 overflow-hidden pointer-events-none">
+    {Array.from({ length: n }).map((_, i) => <span key={i} className="mote" style={{ left: `${(i * 53) % 100}%`, animationDuration: `${8 + (i * 7) % 10}s`, animationDelay: `${(i * 1.3) % 9}s`, transform: `scale(${0.6 + (i % 4) * 0.4})` }} />)}
+  </div>
+);
