@@ -5,7 +5,7 @@ import * as audio from "./game/audio";
 import BattleScreen from "./components/BattleScreen";
 import Hub from "./components/Hub";
 import { CreateScreen, TitleScreen } from "./components/Title";
-import { GameCtx, Modal, type BattleCfg, type BattleResult } from "./components/ui";
+import { GameCtx, IMG, Modal, type BattleCfg, type BattleResult } from "./components/ui";
 
 const SAVE = "aurelion_save_v1";
 type Screen = { name: "title" } | { name: "create" } | { name: "hub" } | { name: "battle"; id: number; cfg: BattleCfg; done: (r: BattleResult) => void };
@@ -45,7 +45,9 @@ export default function App() {
       {modalNode && <Modal onClose={() => setModal(null)}>{modalNode}</Modal>}
       {intro && screen.name === "hub" && (
         <Modal>
-          <div className="font-title text-2xl gold-text text-center mb-2">Bienvenido a Aurelion</div>
+          <div className="relative -m-4 mb-3 rounded-t-[14px] overflow-hidden" style={{ height: 132, backgroundImage: `linear-gradient(to top, rgba(12,17,38,.98), rgba(12,17,38,.25) 60%, rgba(12,17,38,.55)), url(${IMG.portal})`, backgroundSize: "cover", backgroundPosition: "center 38%" }}>
+            <div className="absolute inset-x-0 bottom-1 text-center font-title text-2xl gold-text" style={{ textShadow: "0 2px 10px #000" }}>Bienvenido a Aurelion</div>
+          </div>
           <p className="text-sm opacity-90 mb-2">Has sido arrastrado a un mundo de veinticuatro regiones, reinos que se disputan el poder y gremios con sus propios secretos. En su cúspide, doce héroes —del rango <b>G</b> al <b>EX</b>— forjan su destino. Tú eres el decimotercero.</p>
           <ul className="text-xs opacity-85 list-disc ml-5 space-y-1 mb-3"><li>Acepta contratos en el <b>Tablón</b>, combate por turnos y sube de rango.</li><li>El <b>mundo sigue sin ti</b>: guerras, impuestos, mazmorras que se expanden. Revisa la <b>Crónica</b>.</li><li>Las tierras desconocidas se revelan con rumores, exploración y mapas (5 niveles de conocimiento).</li><li>Los enemigos inteligentes <b>aprenden</b> de tu estilo de combate.</li></ul>
           <div className="text-center"><button className="btn btn-gold" onClick={() => setIntro(false)}>¡A la aventura!</button></div>

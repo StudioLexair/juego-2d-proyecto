@@ -7,7 +7,7 @@ import { Chibi, Monster } from "./Sprites";
 import { Icon } from "./Icons";
 import { itemIcon, skillIcon } from "./iconMap";
 import PORTRAITS from "../assets/portraits";
-import { BIOME_BG, Bar, useG, type BattleCfg, type BattleResult } from "./ui";
+import { BIOME_BG, IMG, Bar, useG, type BattleCfg, type BattleResult } from "./ui";
 
 type Menu = "main" | "skills" | "items" | "target";
 interface Float { key: number; target: string; text: string; color: string }
@@ -183,14 +183,14 @@ export default function BattleScreen({ cfg, onExit }: { cfg: BattleCfg; onExit: 
           </div></div>
         )}
         {phase === "win" && (
-          <div className="absolute inset-0 z-40 flex items-center justify-center bg-black/55 p-3"><div className="panel p-5 max-w-md w-full text-center screen-in">
+          <div className="absolute inset-0 z-40 flex items-center justify-center p-3" style={{ backgroundImage: `linear-gradient(rgba(8,10,24,.62), rgba(8,10,24,.78)), url(${IMG.victory})`, backgroundSize: "cover", backgroundPosition: "center" }}><div className="panel p-5 max-w-md w-full text-center screen-in">
             <div className="font-title text-4xl gold-text font-extrabold mb-1">¡VICTORIA!</div>
             <div className="text-sm space-y-1 mb-3"><div>EXP ganada: <b className="text-green-300">{res.current.exp}</b></div><div>Botín: <b className="text-yellow-300">{fmtMoney(res.current.copper)}</b></div>{res.current.items.length > 0 && <div className="opacity-90">Materiales: {Object.entries(res.current.items.reduce((a: Record<string, number>, n) => ((a[n] = (a[n] ?? 0) + 1), a), {})).map(([n, c]) => `${n} ×${c}`).join(", ")}</div>}{res.current.levels.map((l, i) => <div key={i} className="text-green-300 font-bold">⭐ {l}</div>)}</div>
             <button className="btn btn-gold" onClick={() => { audio.sfx("click"); onExit(res.current); }}>Continuar</button>
           </div></div>
         )}
         {phase === "lose" && (
-          <div className="absolute inset-0 z-40 flex items-center justify-center bg-black/70 p-3"><div className="panel p-5 max-w-md w-full text-center screen-in">
+          <div className="absolute inset-0 z-40 flex items-center justify-center p-3" style={{ backgroundImage: `linear-gradient(rgba(4,6,16,.55), rgba(4,6,16,.82)), url(${IMG.defeat})`, backgroundSize: "cover", backgroundPosition: "center" }}><div className="panel p-5 max-w-md w-full text-center screen-in">
             <div className="font-title text-4xl text-red-400 font-extrabold mb-1">DERROTA</div><div className="text-sm opacity-80 mb-3">Tu equipo cae… Te rescatan y despiertas en la posada, con menos dinero.</div>
             <button className="btn btn-red" onClick={() => onExit({ ...res.current, won: false })}>Despertar</button>
           </div></div>

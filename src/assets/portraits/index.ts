@@ -10,8 +10,10 @@ import isolde from "./isolde.webp";
 import zephyr from "./zephyr.webp";
 import aurelio from "./aurelio.webp";
 import yuzuki from "./yuzuki.webp";
+import orion from "./orion.webp";
+import aeon from "./aeon.webp";
 
 export const PORTRAITS: Record<string, string> = {
-  nina, tobias, mirelle, ragnar, selene, haruto, isolde, zephyr, aurelio, yuzuki,
+  nina, tobias, mirelle, ragnar, selene, haruto, isolde, zephyr, aurelio, yuzuki, orion, aeon,
 };
 export default PORTRAITS;

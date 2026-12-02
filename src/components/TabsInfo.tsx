@@ -8,6 +8,7 @@ import { Chibi } from "./Sprites";
 import { HeroPortrait, PortraitBust } from "./Portrait";
 import { Icon, type IconName } from "./Icons";
 import { guildIcon } from "./iconMap";
+import { masterLook, memberLook } from "../game/masters";
 import { Bar, Modal, RankBadge, Section, useG } from "./ui";
 
 export function HeroesTab() {
@@ -92,13 +93,13 @@ export function GuildsTab() {
       <Section title={gd.name} iconNode={<Icon name={guildIcon(gd.id)} size={20} />} right={joined ? <span className="chip text-green-300">Miembro · rep {g.joined[sel]}</span> : <button className="btn btn-gold btn-sm" onClick={join}>Unirse · {fmtMoney(gd.joinCost)} {gd.reqRank > 0 && `(rango ${RANKS[gd.reqRank].id}+)`}</button>}>
         <p className="text-sm opacity-90">{gd.desc}</p>
         <div className="grid sm:grid-cols-2 gap-2 mt-3 text-xs">
-          <div className="panel-soft p-2"><b>Sede principal:</b> {REGION_BY_ID[gd.hq].name}<br /><b>Maestro:</b> {gd.master}<br /><b>Miembros:</b> {st.members}<br /><b>Tesorería:</b> {fmtMoney(Math.max(0, st.treasury))}</div>
+          <div className="panel-soft p-2"><div className="flex items-center gap-2 mb-1"><Chibi look={masterLook(gd.id, gd.master)} size={44} className="sprite-idle shrink-0" /><div className="text-[11px]"><b className="block leading-tight">{gd.master}</b><span className="opacity-60">Maestro del gremio</span></div></div><b>Sede principal:</b> {REGION_BY_ID[gd.hq].name}<br /><b>Miembros:</b> {st.members}<br /><b>Tesorería:</b> {fmtMoney(Math.max(0, st.treasury))}</div>
           <div className="panel-soft p-2"><b>Ventaja de miembro:</b><div className="text-yellow-200">{gd.perk}</div><b>Misiones:</b> {gd.tasks}</div>
           <div className="panel-soft p-2"><b>Sucursales ({st.branches.length}):</b><div className="opacity-80">{st.branches.map((b) => (g.world.regions[b].knowledge >= 2 ? REGION_BY_ID[b].name : "???")).join(", ")}</div></div>
           <div className="panel-soft p-2"><b>Reglas internas:</b><ul className="list-disc ml-4 opacity-85">{gd.rules.map((x) => <li key={x}>{x}</li>)}</ul></div>
         </div>
         <div className="mt-2"><div className="flex justify-between text-xs"><span>Tensión interna</span><span>{Math.round(st.tension)}%</span></div><Bar v={st.tension} max={100} color={st.tension > 50 ? "#ef4444" : "#fbbf24"} /><div className="text-[11px] opacity-70 mt-1">⚡ {gd.tension}</div></div>
-        <div className="mt-3"><div className="font-title text-sm gold-text mb-1">Miembros destacados</div><div className="grid sm:grid-cols-2 gap-1">{gd.members.map((m) => <div key={m.name} className="panel-soft p-2 text-xs flex items-center gap-2"><span className="text-xl">🧑‍💼</span><div><b>{m.name}</b> — {m.role}<div className="opacity-60">{m.trait}</div></div></div>)}</div></div>
+        <div className="mt-3"><div className="font-title text-sm gold-text mb-1">Miembros destacados</div><div className="grid sm:grid-cols-2 gap-1">{gd.members.map((m) => <div key={m.name} className="panel-soft p-2 text-xs flex items-center gap-2"><Chibi look={memberLook(gd.id + "|" + m.name)} size={38} className="shrink-0" /><div><b>{m.name}</b> — {m.role}<div className="opacity-60">{m.trait}</div></div></div>)}</div></div>
         {sel === "aventureros" && <div className="mt-3 panel-soft p-2 text-xs">🕊️ <b>Neutralidad:</b> los gremios no están obligados a participar en las guerras entre países. El Gremio de Aventureros sigue aceptando contratos civiles cuando dos reinos combaten, salvo cuando una amenaza afecta directamente a sus miembros, sedes o a la supervivencia de la población.</div>}
       </Section>
     </div>

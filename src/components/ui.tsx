@@ -12,8 +12,20 @@ import ruinsImg from "../assets/ruins.jpg";
 import abyssImg from "../assets/abyss.jpg";
 import logoImg from "../assets/logo.webp";
 import partyImg from "../assets/party.webp";
+import boardImg from "../assets/board.webp";
+import marketImg from "../assets/market.webp";
+import smithyImg from "../assets/smithy.webp";
+import victoryImg from "../assets/victory.webp";
+import defeatImg from "../assets/defeat.webp";
+import worldmapImg from "../assets/worldmap.webp";
+import portalImg from "../assets/portal.webp";
 
-export const IMG = { title: titleImg, guild: guildImg, map: mapImg, dungeon: dungeonImg, forest: forestImg, town: townImg, ruins: ruinsImg, abyss: abyssImg, logo: logoImg, party: partyImg };
+export const IMG = {
+  title: titleImg, guild: guildImg, map: mapImg, dungeon: dungeonImg, forest: forestImg, town: townImg,
+  ruins: ruinsImg, abyss: abyssImg, logo: logoImg, party: partyImg,
+  board: boardImg, market: marketImg, smithy: smithyImg, victory: victoryImg, defeat: defeatImg,
+  worldmap: worldmapImg, portal: portalImg,
+};
 export const BIOME_BG: Record<Biome, string> = { forest: forestImg, dungeon: dungeonImg, ruins: ruinsImg, abyss: abyssImg, town: townImg };
 
 export interface BattleCfg { title: string; biome: Biome; waves: Fighter[][]; mode: "auto" | "dungeon"; noFlee?: boolean; duel?: boolean; noMoney?: boolean }
@@ -46,9 +58,15 @@ export function Modal({ children, onClose, wide = false }: { children: ReactNode
     </div>
   );
 }
-export function Section({ title, icon, iconNode, children, right }: { title: string; icon?: string; iconNode?: ReactNode; children: ReactNode; right?: ReactNode }) {
+export function Section({ title, icon, iconNode, children, right, bg, bgFade = 0.88 }: {
+  title: string; icon?: string; iconNode?: ReactNode; children: ReactNode; right?: ReactNode; bg?: string; bgFade?: number;
+}) {
+  const bgStyle = bg ? {
+    backgroundImage: `linear-gradient(180deg, rgba(14,20,44,${bgFade}) 0%, rgba(10,15,33,${bgFade}) 55%, rgba(10,15,33,${Math.min(1, bgFade + 0.08)}) 100%), url(${bg})`,
+    backgroundSize: "cover", backgroundPosition: "center",
+  } : undefined;
   return (
-    <div className="panel p-3 sm:p-4">
+    <div className="panel p-3 sm:p-4" style={bgStyle}>
       <div className="flex items-center justify-between mb-2"><h3 className="font-title text-lg gold-text font-extrabold flex items-center gap-2">{(iconNode || icon) && <span className="text-yellow-200/90 flex items-center">{iconNode ?? icon}</span>}{title}</h3>{right}</div>
       {children}
     </div>

@@ -61,7 +61,7 @@ export function CityTab() {
       <div className="flex gap-2 flex-wrap">{([["quests", "📜 Tablón de misiones"], ["shop", "🛒 Tienda"], ["inn", "🍺 Posada y taberna"], ["rank", "🎖️ Ascenso de rango"]] as const).map(([id, l]) => <button key={id} className={`tab ${sub === id ? "on" : ""}`} onClick={() => { audio.sfx("click"); setSub(id); }}>{l}</button>)}</div>
 
       {sub === "quests" && (
-        <Section title="Contratos disponibles" icon="📜" right={<button className="btn btn-sm" onClick={() => { set((gg) => refreshBoard(gg, gg.loc, true)); }}>🔄 Actualizar</button>}>
+        <Section title="Contratos disponibles" iconNode={<Icon name="flag" size={20} />} bg={IMG.board} bgFade={0.86} right={<button className="btn btn-sm" onClick={() => { set((gg) => refreshBoard(gg, gg.loc, true)); }}>🔄 Actualizar</button>}>
           <div className="grid gap-2 md:grid-cols-2">
             {board.map((q) => { const lv = enemyLevel(q.tier); const hard = playerLevel(g) < lv - 3; const gd = GUILD_BY_ID[q.guild]; return (
               <div key={q.id} className="panel-soft p-3 flex flex-col gap-1">
@@ -124,12 +124,12 @@ function Shop({ mod }: { mod: number }) {
   const matVal = Object.entries(g.mats).reduce((s, [n, c]) => s + (MAT_VALUE[n] ?? 5) * c, 0); const sellVal = Math.round(matVal * priceMod(g, g.loc, false) * 0.6);
   return (
     <div className="grid gap-3 lg:grid-cols-2">
-      <Section title="Suministros" icon="🧪" right={<span className="chip">Precios ×{mod.toFixed(2)}</span>}>
+      <Section title="Suministros" iconNode={<Icon name="potion" size={20} />} bg={IMG.market} bgFade={0.87} right={<span className="chip">Precios ×{mod.toFixed(2)}</span>}>
         <div className="grid grid-cols-2 gap-2">{Object.values(ITEMS).filter((i) => i.price <= 600 * Math.pow(2.2, r.tier) || i.price < 300).map((it) => { const p = Math.round(it.price * mod * (it.heal || it.mp ? potD : 1)); return (
           <button key={it.id} className="panel-soft p-2 text-left hover:bg-white/10" onClick={() => buy(p, (gg) => (gg.inv[it.id] = (gg.inv[it.id] ?? 0) + 1), it.name)}><div className="flex items-center gap-2"><span className="text-yellow-200/90 shrink-0"><Icon name={itemIcon(it.id)} size={19} /></span><div className="flex-1"><div className="text-sm font-bold leading-tight">{it.name} <span className="opacity-60">×{g.inv[it.id] ?? 0}</span></div><div className="text-[10px] opacity-70">{it.desc}</div></div></div><div className="text-yellow-200 text-xs font-bold mt-1">{fmtMoney(p)}</div></button>); })}</div>
         <div className="mt-3 flex items-center justify-between panel-soft p-2"><div className="text-xs">Materiales de monstruo: <b>{Object.values(g.mats).reduce((a, b) => a + b, 0)}</b> (≈ {fmtMoney(sellVal)})</div><button className="btn btn-sm btn-gold" disabled={!sellVal} onClick={() => { audio.sfx("coin"); set((gg) => { gg.money += sellVal; gg.mats = {}; }); toast(`Vendes materiales por ${fmtMoney(sellVal)}.`); }}>Vender todo</button></div>
       </Section>
-      <Section title="Armería" icon="⚔️">
+      <Section title="Armería" iconNode={<Icon name="sword" size={20} />} bg={IMG.smithy} bgFade={0.88}>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[28rem] scroll-y">{equips.map((e) => { const p = Math.round(e.price * mod * disc); return (
           <button key={e.id} className="panel-soft p-2 text-left hover:bg-white/10" onClick={() => buy(p, (gg) => gg.bag.push(e.id), e.name)}><div className="text-sm font-bold leading-tight">{e.slot === "weapon" ? (e.wtype === "staff" ? "🪄" : e.wtype === "bow" ? "🏹" : e.wtype === "dagger" ? "🗡️" : "⚔️") : e.slot === "armor" ? "🥋" : "📿"} {e.name}</div><div className="text-[10px] opacity-75">{eqStats(e)}</div><div className="text-yellow-200 text-xs font-bold">{fmtMoney(p)}</div></button>); })}</div>
         <div className="text-[10px] opacity-60 mt-2">Equipa lo comprado en la pestaña «Equipo».</div>

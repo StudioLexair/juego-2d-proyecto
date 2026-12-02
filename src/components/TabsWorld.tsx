@@ -43,7 +43,7 @@ export function MapTab() {
     <div className="grid gap-3 xl:grid-cols-[1fr_380px]">
       <div className="panel p-2">
         <div className="relative w-full rounded-xl overflow-hidden" style={{ aspectRatio: "16/11" }}>
-          <img src={IMG.map} className="absolute inset-0 w-full h-full object-cover" alt="Mapa" />
+          <img src={IMG.worldmap} className="absolute inset-0 w-full h-full object-cover" alt="Mapa del mundo de Aurelion" />
           <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at center, transparent 50%, rgba(10,6,0,.5))" }} />
           <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
             {wars.map((r) => { const o = REGION_BY_ID[g.world.kingdoms[r.id].atWar!]; return <line key={r.id} x1={r.x} y1={r.y} x2={o.x} y2={o.y} stroke="#ff4040" strokeWidth="0.5" strokeDasharray="1.5 1" opacity=".9" />; })}
