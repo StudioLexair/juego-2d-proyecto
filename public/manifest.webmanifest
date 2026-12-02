@@ -1,18 +1,20 @@
 {
   "name": "AURELION — Crónicas de las Trece Estrellas",
   "short_name": "AURELION",
-  "description": "RPG isekai chibi anime por turnos con un mundo simulado de 24 regiones, 12 gremios y 13 héroes.",
+  "description": "RPG isekai por turnos con un mundo vivo de 24 regiones, 12 gremios y 13 héroes.",
   "lang": "es",
-  "start_url": "./",
-  "scope": "./",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "orientation": "landscape",
+  "orientation": "any",
   "background_color": "#070b18",
   "theme_color": "#0a0f21",
   "categories": ["games", "roleplay"],
   "icons": [
-    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/favicon.png", "sizes": "64x64", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

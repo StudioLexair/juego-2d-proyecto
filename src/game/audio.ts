@@ -1,4 +1,4 @@
-// Música y SFX procedurales (WebAudio). Todo generado por código.
+// Música y SFX procedurales (WebAudio). Todo generado por código + preferencias persistentes.
 type TrackName = "title" | "town" | "map" | "dungeon" | "battle" | "boss" | "victory" | "none";
 interface Track { bpm: number; root: number; scale: number[]; prog: number[]; lead: OscillatorType; leadVol: number; pad: boolean; arp: boolean; drums: "none" | "soft" | "battle" | "boss"; dens: number; seed: number }
 const MAJ = [0, 2, 4, 5, 7, 9, 11], MIN = [0, 2, 3, 5, 7, 8, 10], DOR = [0, 2, 3, 5, 7, 9, 10], PHR = [0, 1, 3, 5, 7, 8, 10];
@@ -13,13 +13,37 @@ const TRACKS: Record<Exclude<TrackName, "none">, Track> = {
 };
 let ctx: AudioContext | null = null, master: GainNode, musicBus: GainNode, sfxBus: GainNode, delay: DelayNode, noiseBuf: AudioBuffer;
 let current: TrackName = "none", timer: number | null = null, step = 0, nextT = 0, wantTrack: TrackName = "none";
-export const settings = { music: localStorage.getItem("aur_music") !== "0", sfx: localStorage.getItem("aur_sfx") !== "0" };
+
+const readNum = (k: string, def: number) => {
+  const v = Number(localStorage.getItem(k));
+  return Number.isFinite(v) && localStorage.getItem(k) !== null ? Math.max(0, Math.min(1, v)) : def;
+};
+
+export const settings = {
+  music: localStorage.getItem("aur_music") !== "0",
+  sfx: localStorage.getItem("aur_sfx") !== "0",
+  musicVol: readNum("aur_music_vol", 0.75),
+  sfxVol: readNum("aur_sfx_vol", 0.8),
+  motion: localStorage.getItem("aur_motion") !== "0",
+};
+
+const cfgListeners = new Set<() => void>();
+export function subscribeSettings(fn: () => void): () => void {
+  cfgListeners.add(fn);
+  return () => cfgListeners.delete(fn);
+}
+function emitCfg() { cfgListeners.forEach((f) => f()); }
+
+function musicGainTarget() { return settings.music ? 0.8 * settings.musicVol : 0; }
+function sfxGainTarget() { return settings.sfx ? 0.88 * settings.sfxVol : 0; }
 
 function init() {
-  if (ctx) return; const AC = window.AudioContext || (window as never as { webkitAudioContext: typeof AudioContext }).webkitAudioContext; ctx = new AC();
+  if (ctx) return;
+  const AC = window.AudioContext || (window as never as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+  ctx = new AC();
   master = ctx.createGain(); master.gain.value = 0.8; master.connect(ctx.destination);
-  musicBus = ctx.createGain(); musicBus.gain.value = settings.music ? 0.6 : 0; musicBus.connect(master);
-  sfxBus = ctx.createGain(); sfxBus.gain.value = settings.sfx ? 0.7 : 0; sfxBus.connect(master);
+  musicBus = ctx.createGain(); musicBus.gain.value = musicGainTarget(); musicBus.connect(master);
+  sfxBus = ctx.createGain(); sfxBus.gain.value = sfxGainTarget(); sfxBus.connect(master);
   delay = ctx.createDelay(1); delay.delayTime.value = 0.28; const fb = ctx.createGain(); fb.gain.value = 0.3; const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2400;
   delay.connect(lp); lp.connect(fb); fb.connect(delay); lp.connect(musicBus);
   noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 1, ctx.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
@@ -46,19 +70,14 @@ function kick(t: number, vol = 0.5) { const o = ctx!.createOscillator(), g = ctx
 function degreeToMidi(tr: Track, deg: number) { const n = tr.scale.length; const oct = Math.floor(deg / n); const idx = ((deg % n) + n) % n; return tr.root + tr.scale[idx] + oct * 12; }
 function scheduleStep(tr: Track, s: number, t: number) {
   const spb = 60 / tr.bpm; const bar = Math.floor(s / 16) % tr.prog.length; const pos = s % 16; const chord = tr.prog[bar]; const r = rng(tr.seed * 131 + bar * 17 + Math.floor(s / (16 * tr.prog.length)) % 2 * 7);
-  // pad al inicio de compás
   if (pos === 0 && tr.pad) [0, 2, 4].forEach((o) => pad(t, degreeToMidi(tr, chord + o) - 12, spb * 4 * 0.98, 0.028));
-  // bajo
   if (pos % 4 === 0 && (tr.drums === "battle" || tr.drums === "boss" || pos % 8 === 0)) note(t, degreeToMidi(tr, chord) - 24, spb * (tr.drums === "battle" || tr.drums === "boss" ? 0.5 : 1.6), "triangle", 0.2, musicBus);
   if ((tr.drums === "battle" || tr.drums === "boss") && pos % 4 === 2) note(t, degreeToMidi(tr, chord + (pos % 8 === 2 ? 0 : 4)) - 12, spb * 0.25, "triangle", 0.12, musicBus);
-  // arpegio
   if (tr.arp && pos % 2 === 0) { const arpDeg = [0, 2, 4, 7, 4, 2, 0, 2][(pos / 2) % 8]; note(t, degreeToMidi(tr, chord + arpDeg) + 12, spb * 0.4, "sine", 0.05, musicBus, 0.25); }
-  // melodía (patrón determinado por compás)
   const eighth = pos % 2 === 0; if (eighth) { const probs = r(); void probs; }
   const seq: (number | null)[] = []; const rr = rng(tr.seed * 977 + bar * 31 + (Math.floor(s / (16 * tr.prog.length)) % 2) * 5);
   let cur = chord + 7; for (let i = 0; i < 8; i++) { if (rr() < tr.dens) { const mv = [-2, -1, 0, 1, 2, 2, -3, 4][Math.floor(rr() * 8)]; const chordTones = [0, 2, 4]; cur = (i % 4 === 0) ? chord + 7 + chordTones[Math.floor(rr() * 3)] : cur + mv; cur = Math.max(chord + 2, Math.min(chord + 14, cur)); seq.push(cur); } else seq.push(null); }
   if (eighth) { const d = seq[pos / 2]; if (d !== null) note(t, degreeToMidi(tr, d), spb * (tr.bpm > 120 ? 0.35 : 0.9), tr.lead, tr.leadVol, musicBus, 0.3, 0.015); }
-  // batería
   if (tr.drums !== "none") {
     const fast = tr.drums === "battle" || tr.drums === "boss";
     if (pos % 8 === 0 || (fast && pos % 8 === 6 && tr.drums === "boss")) kick(t, fast ? 0.55 : 0.3);
@@ -78,15 +97,44 @@ export function play(name: TrackName, after?: TrackName) {
   current = name; step = 0; nextT = ctx.currentTime + 0.08;
   if (timer) clearInterval(timer); if (name === "none") return; timer = window.setInterval(scheduler, 60);
 }
-export function setMusic(on: boolean) { settings.music = on; localStorage.setItem("aur_music", on ? "1" : "0"); if (ctx) musicBus.gain.setTargetAtTime(on ? 0.6 : 0, ctx.currentTime, 0.05); }
-export function setSfx(on: boolean) { settings.sfx = on; localStorage.setItem("aur_sfx", on ? "1" : "0"); if (ctx) sfxBus.gain.setTargetAtTime(on ? 0.7 : 0, ctx.currentTime, 0.05); }
+export function setMusic(on: boolean) {
+  settings.music = on;
+  localStorage.setItem("aur_music", on ? "1" : "0");
+  if (ctx) musicBus.gain.setTargetAtTime(musicGainTarget(), ctx.currentTime, 0.05);
+  emitCfg();
+}
+export function setSfx(on: boolean) {
+  settings.sfx = on;
+  localStorage.setItem("aur_sfx", on ? "1" : "0");
+  if (ctx) sfxBus.gain.setTargetAtTime(sfxGainTarget(), ctx.currentTime, 0.05);
+  emitCfg();
+}
+export function setMusicVol(v: number) {
+  settings.musicVol = Math.max(0, Math.min(1, v));
+  localStorage.setItem("aur_music_vol", String(settings.musicVol));
+  if (settings.musicVol > 0 && !settings.music) { settings.music = true; localStorage.setItem("aur_music", "1"); }
+  if (ctx) musicBus.gain.setTargetAtTime(musicGainTarget(), ctx.currentTime, 0.04);
+  emitCfg();
+}
+export function setSfxVol(v: number) {
+  settings.sfxVol = Math.max(0, Math.min(1, v));
+  localStorage.setItem("aur_sfx_vol", String(settings.sfxVol));
+  if (settings.sfxVol > 0 && !settings.sfx) { settings.sfx = true; localStorage.setItem("aur_sfx", "1"); }
+  if (ctx) sfxBus.gain.setTargetAtTime(sfxGainTarget(), ctx.currentTime, 0.04);
+  emitCfg();
+}
+export function setMotion(on: boolean) {
+  settings.motion = on;
+  localStorage.setItem("aur_motion", on ? "1" : "0");
+  emitCfg();
+}
 
 // ---------- SFX ----------
 function sweep(t: number, f0: number, f1: number, dur: number, type: OscillatorType, vol: number) {
   const o = ctx!.createOscillator(), g = ctx!.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(sfxBus); o.start(t); o.stop(t + dur + 0.03);
 }
 export function sfx(name: string) {
-  if (!ctx || !settings.sfx) return; const t = ctx.currentTime;
+  if (!ctx || !settings.sfx || settings.sfxVol <= 0) return; const t = ctx.currentTime;
   switch (name) {
     case "click": sweep(t, 700, 1000, 0.07, "square", 0.08); break;
     case "back": sweep(t, 500, 300, 0.08, "square", 0.07); break;

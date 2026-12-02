@@ -148,3 +148,11 @@ npx wrangler pages deploy dist --project-name aurelion-trece-estrellas --branch 
 - **Variedad total en bestiario (`Sprites.tsx` + `monsterContent.ts`):** 12 siluetas nuevas (`crab`, `bird`, `beetle`, `fish`, `serpent`, `treant`, `mimic`, `wraith`, `boar`, `hydra`, `scorpion`, `fox`) y 8 modificadores elementales (`+leaf`, `+gold`, `+aqua`, `+void`, `+ice`, `+fire`, `+storm`, `+horn`).
 - **Archivo (`Codex.tsx`) y progresión:** nueva pestaña con Bestiario consultable (criaturas y jefes) + 21 logros con recompensa, 12 habilidades nuevas de nivel alto (hasta Nv 30) y objetos de campo (*Antorcha* y *Ración de viaje*).
 - Limpieza de archivos `.zip` redundantes en raíz; `tsc --noEmit` y `vite build` limpios.
+
+### Versión 1.2 — Pantalla de carga, Menú Principal, Nuevo Emblema y PWA Offline-First
+- **Pantalla de carga (`LoadingScreen.tsx` + `src/assets/loading.webp`):** arte panorámico de los 13 héroes descansando sin armas frente al horizonte, precarga real de todos los assets + barra de progreso dorada con duración mínima garantizada (4,6 s o más si descarga recursos).
+- **Nuevo emblema oficial (`logo.webp` + iconos PWA + `favicon.svg`):** astrolabio celeste de las Trece Estrellas sin armas (eliminadas la espada y la vara cruzadas).
+- **Rediseño del Menú Principal (`Title.tsx`):** entrada cinemática de cámara y paralaje, nuevo diseño tipográfico del título con relieve dorado, entrada escalonada de botones (*Nueva partida*, *Continuar*, *Novedades*, *Configuración*), eliminación de la tarjeta *Héroes del Gremio* (`party.webp`) y de los chips inferiores.
+- **Limpieza de retratos (`src/assets/portraits/`):** eliminados todos los retratos `.webp` previos para dar paso a la siguiente etapa artística, manteniendo fallback limpio a sprites chibi.
+- **PWA Offline-First real (`vite.config.ts` + `sw.js` + `pwa.ts`):** activos individuales con hash + Service Worker `Cache-First` / `Stale-While-Revalidate` para no volver a descargar el juego en cada visita y funcionar sin conexión.
+- **Sistema de Versión (`version.ts`) + Novedades y Configuración (`Modals.tsx`):** resumen claro y breve por versión y panel completo de sonido, cámara, pantalla completa, modo sin conexión y datos.

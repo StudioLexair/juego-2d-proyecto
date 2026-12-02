@@ -189,8 +189,8 @@ export default function BattleScreen({ cfg, onExit }: { cfg: BattleCfg; onExit: 
 
   return (
     <div className="fixed inset-0 flex flex-col bg-black screen-in">
-      <div ref={field} className={`relative flex-1 min-h-0 overflow-hidden ${shake}`}>
-        <div className="absolute inset-0 bg-cover-img kb" style={{ backgroundImage: `url(${BIOME_BG[cfg.biome]})` }} />
+      <div ref={field} className={`relative flex-1 min-h-0 overflow-hidden ${audio.settings.motion ? shake : ""}`}>
+        <div className={`absolute inset-0 bg-cover-img ${audio.settings.motion ? "kb" : ""}`} style={{ backgroundImage: `url(${BIOME_BG[cfg.biome]})` }} />
         <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(0,0,0,.35), transparent 30%, transparent 60%, rgba(0,0,0,.5))" }} />
         <Ambient biome={cfg.biome} />
         <div className="absolute top-2 left-2 right-2 flex items-start justify-between gap-2 z-20">

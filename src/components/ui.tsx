@@ -3,16 +3,15 @@ import { RANKS, type Biome } from "../game/core";
 import type { Fighter } from "../game/combat";
 import type { Game } from "../game/state";
 import { GIcon } from "./GameIcons";
+import loadingImg from "../assets/loading.webp";
 import titleImg from "../assets/title.jpg";
 import guildImg from "../assets/guild.jpg";
-import mapImg from "../assets/map.jpg";
 import dungeonImg from "../assets/dungeon.jpg";
 import forestImg from "../assets/forest.jpg";
 import townImg from "../assets/town.jpg";
 import ruinsImg from "../assets/ruins.jpg";
 import abyssImg from "../assets/abyss.jpg";
 import logoImg from "../assets/logo.webp";
-import partyImg from "../assets/party.webp";
 import boardImg from "../assets/board.webp";
 import marketImg from "../assets/market.webp";
 import smithyImg from "../assets/smithy.webp";
@@ -22,8 +21,9 @@ import worldmapImg from "../assets/worldmap.webp";
 import portalImg from "../assets/portal.webp";
 
 export const IMG = {
-  title: titleImg, guild: guildImg, map: mapImg, dungeon: dungeonImg, forest: forestImg, town: townImg,
-  ruins: ruinsImg, abyss: abyssImg, logo: logoImg, party: partyImg,
+  loading: loadingImg,
+  title: titleImg, guild: guildImg, dungeon: dungeonImg, forest: forestImg, town: townImg,
+  ruins: ruinsImg, abyss: abyssImg, logo: logoImg,
   board: boardImg, market: marketImg, smithy: smithyImg, victory: victoryImg, defeat: defeatImg,
   worldmap: worldmapImg, portal: portalImg,
 };
@@ -55,7 +55,7 @@ export function Bar({ v, max, color = "#4ade80", h = 8 }: { v: number; max: numb
 }
 export function Modal({ children, onClose, wide = false }: { children: ReactNode; onClose?: () => void; wide?: boolean }) {
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3" style={{ background: "rgba(3,6,16,.72)", backdropFilter: "blur(3px)" }} onClick={onClose}>
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3" style={{ background: "rgba(3,6,16,.72)", backdropFilter: "blur(4px)" }} onClick={onClose}>
       <div className={`panel screen-in max-h-[92vh] overflow-y-auto p-4 w-full ${wide ? "max-w-4xl" : "max-w-lg"}`} onClick={(e) => e.stopPropagation()}>{children}</div>
     </div>
   );

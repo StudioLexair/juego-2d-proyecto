@@ -6,7 +6,7 @@ export type IconName =
   | "war" | "econ" | "monster" | "discovery" | "politic" | "player" | "gold" | "coin"
   | "sword" | "staff" | "bow" | "dagger" | "shield" | "potion" | "star" | "skull"
   | "location" | "book" | "flag" | "heart" | "flame" | "ice" | "bolt" | "leaf"
-  | "soundOn" | "soundOff" | "save" | "back" | "next" | "check" | "cross" | "search" | "warning" | "lock" | "down" | "run" | "door" | "refresh" | "sparkle" | "shop" | "bed" | "mug" | "up" | "close" | "bestiary" | "trophy" | "left" | "right";
+  | "soundOn" | "soundOff" | "save" | "back" | "next" | "check" | "cross" | "search" | "warning" | "lock" | "down" | "run" | "door" | "refresh" | "sparkle" | "shop" | "bed" | "mug" | "up" | "close" | "bestiary" | "trophy" | "left" | "right" | "gear" | "bell";
 
 const P: Record<IconName, string> = {
   city: "M3 21h18M5 21V9l4-2v14M19 21V9l-4-2v14M9 21v-4h6v4M9 12h1M14 12h1",
@@ -65,6 +65,8 @@ const P: Record<IconName, string> = {
   mug: "M5 6h11v9a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V6Zm11 2h2a2 2 0 0 1 0 5h-2M8 3v1m4-1v1",
   bestiary: "M5 4h14v16H5V4Zm4 4h6m-6 4h6m-6 4h3",
   trophy: "M8 4h8v6a4 4 0 0 1-8 0V4Zm0 2H4v2a3 3 0 0 0 4 3m8-5h4v2a3 3 0 0 1-4 3M12 14v4m-4 2h8",
+  gear: "M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm7.4 2.5.9-1.6-1.8-1.8-1.6.9a6.8 6.8 0 0 0-1.9-.8L14.5 5h-2.5l-.5 2.7a6.8 6.8 0 0 0-1.9.8l-1.6-.9-1.8 1.8.9 1.6a6.8 6.8 0 0 0-.8 1.9L3.6 13.4v2.5l2.7.5c.2.7.5 1.3.8 1.9l-.9 1.6 1.8 1.8 1.6-.9c.6.3 1.2.6 1.9.8l.5 2.4h2.5l.5-2.4c.7-.2 1.3-.5 1.9-.8l1.6.9 1.8-1.8-.9-1.6c.3-.6.6-1.2.8-1.9l2.7-.5v-2.5l-2.7-.5a6.8 6.8 0 0 0-.8-1.9Z",
+  bell: "M18 16v-5a6 6 0 1 0-12 0v5l-2 2h16l-2-2Zm-8 3a2 2 0 0 0 4 0",
 };
 
 export function Icon({ name, size = 20, className = "", style, strokeWidth = 1.7, fill = false }: {
