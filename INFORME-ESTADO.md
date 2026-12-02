@@ -133,3 +133,10 @@ npx wrangler pages deploy dist --project-name aurelion-trece-estrellas --branch 
 - Los monstruos conservan los sprites chibi vectoriales existentes; las nuevas variantes aprovechan siluetas y paletas diferenciadas, sin pixel art.
 - QA local: 24 regiones, 65 monstruos; 51 nombres únicos de jefes, todos resueltos; 0 referencias de habilidades inválidas; `tsc --noEmit` y build correctos.
 - Siguiente: añadir catálogo consultable en juego / ajustar combates de jefe, luego mazmorra por celdas y retratos ilustrados de maestros (por tandas según límite de imágenes).
+
+### Mejora visual de combate — sprites (en revisión)
+- Se mantuvieron intactos retratos de héroes, iconos, paletas y datos de personajes; el trabajo se limita al render del sprite chibi que se muestra en el campo de batalla.
+- Refiné volumen del cabello (seis siluetas de flequillo), iris y brillos anime, contorno del rostro, costuras/luces de ropa, manos con dedos y puntos de agarre alineados con armas. Rehice el lobo a proporciones más chibi y sumé brillos y marcas por familia a las criaturas.
+- Animaciones: parpadeo, balanceo sutil de cabeza/brazos/arma, respiración de monstruos, aura viva y ataque con impulso + swing; soporte para `prefers-reduced-motion`.
+- Archivos de revisión: `review/batalla-antes-despues.png` (escena 1280×720 renderizada desde los mismos componentes SVG del juego) y `review/preview-batalla-animada.html` (demo autónoma; botón «Atacar» reproduce el lunge/hit). No es una captura tomada con navegador real: Chromium del entorno carece de librerías de sistema; la captura está compuesta con los assets y los componentes de combate reales.
+- QA local: TypeScript, build y render SSR correctos.
