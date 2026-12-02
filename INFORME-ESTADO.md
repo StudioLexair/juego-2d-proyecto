@@ -91,3 +91,22 @@ npm run build                                 # build único dist/index.html
 git push origin main                          # dispara CI → Cloudflare Pages
 npx wrangler pages deploy dist --project-name aurelion-trece-estrellas --branch main
 ```
+
+---
+
+## 6. Registro de progreso
+
+### Hito 1 — Identidad visual (en curso)
+**Tanda 1 — completada y desplegada**
+- 10 retratos chibi ilustrados 1024² (Nina, Tobias, Mirelle, Ragnar, Selene, Haruto, Isolde, Zephyr, Aurelio, Yuzuki), optimizados a WebP 420×420 (≈396 KB en total).
+- Componente `Portrait.tsx`: `HeroPortrait` (tarjeta con marco de color de rango) y `PortraitBust` (ficha y batalla), con **fallback automático** al sprite vectorial si un héroe aún no tiene arte.
+- Retratos integrados en: pestaña **Héroes** (rejilla y ficha), **duelos** en batalla (retrato ilustrado del rival) y cola de turnos.
+- Set propio de **32 iconos vectoriales** (`Icons.tsx`) + `iconMap.ts`: sustituyen a los emoji en pestañas, habilidades, objetos, clases, gremios y tipos de mazmorra.
+- QA: `tsc --noEmit` limpio, build correcto, render SSR verificado (12/12 héroes, 32/32 iconos, 0 errores).
+- Desplegado: commit `c62b554` → CI success → https://aurelion-trece-estrellas.pages.dev
+
+**Tanda 2 — pendiente**
+- Retratos de **Orión** y **Aeón** (límite de 10 imágenes generadas por turno).
+- Fondos nuevos: tablón de misiones, mercado, herrería, victoria, derrota, mapa del mundo ilustrado y variantes regionales (nieve, desierto, pantano).
+- Logo/icono de app definitivo + `manifest.json` PWA e iconos 192/512.
+- Retratos de los 12 maestros de gremio.
