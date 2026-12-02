@@ -1,6 +1,6 @@
 import type { Biome, MonsterTpl } from "./core";
 
-// 54 criaturas nuevas: fichas de combate compactas, ilustradas por el renderer chibi vectorial.
+// 55 criaturas nuevas: fichas de combate compactas, ilustradas por el renderer chibi vectorial.
 type Row = [id: string, name: string, art: string, color: string, hp: number, atk: number, def: number, mag: number, spd: number, skills: string[], drop: string, value: number, intel: number, biomes: Biome[]];
 const rows: Row[] = [
   ["mossling","Brote Musgoso","slime","#7cc66a",.8,.8,1,.7,.8,["bite","acid"],"Musgo luminiscente",8,.12,["forest"]],
