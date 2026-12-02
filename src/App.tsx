@@ -3,7 +3,6 @@ import type { ClassId, Look } from "./game/core";
 import { newGame, type Game } from "./game/state";
 import * as audio from "./game/audio";
 import BattleScreen from "./components/BattleScreen";
-import CharacterStudio from "./components/CharacterStudio";
 import Hub from "./components/Hub";
 import { CreateScreen, TitleScreen } from "./components/Title";
 import { GameCtx, IMG, Modal, type BattleCfg, type BattleResult } from "./components/ui";
@@ -17,7 +16,6 @@ export default function App() {
   const [tab, setTab] = useState("city"); const [toasts, setToasts] = useState<{ id: number; t: string }[]>([]); const [modalNode, setModal] = useState<ReactNode>(null);
   const [intro, setIntro] = useState(false); const saveT = useRef<number | null>(null);
   const hasSave = !!localStorage.getItem(SAVE);
-  const studioMode = new URLSearchParams(window.location.search).get("studio") === "personajes";
 
   useEffect(() => { const u = () => audio.unlock(); window.addEventListener("pointerdown", u); window.addEventListener("keydown", u); return () => { window.removeEventListener("pointerdown", u); window.removeEventListener("keydown", u); }; }, []);
   useEffect(() => {
@@ -34,7 +32,6 @@ export default function App() {
   const cont = () => { const s = loadSave(); if (!s) return; gRef.current = s; setG(s); setTab("city"); setScreen({ name: "hub" }); };
   const quit = () => { if (gRef.current) localStorage.setItem(SAVE, JSON.stringify(gRef.current)); setScreen({ name: "title" }); };
 
-  if (studioMode) return <CharacterStudio />;
   if (screen.name === "title") return <TitleScreen hasSave={hasSave} onNew={() => setScreen({ name: "create" })} onContinue={cont} />;
   if (screen.name === "create") return <CreateScreen onStart={start} onBack={() => setScreen({ name: "title" })} />;
   if (!g) return null;
