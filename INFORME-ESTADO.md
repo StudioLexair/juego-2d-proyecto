@@ -126,3 +126,10 @@ npx wrangler pages deploy dist --project-name aurelion-trece-estrellas --branch 
 2. **Hito 2 — contenido de combate:** 60+ monstruos y 24 jefes de mazmorra con familias y biomas.
 3. Retratos de los **maestros de gremio** (12 ilustraciones) sustituyendo el chibi vectorial.
 4. **Mazmorra jugable** por celdas con niebla, trampas y cofres.
+
+### Hito 2 — Bestiario y jefes (Tanda 1 — completada)
+- El catálogo de combate creció de **10 a 65 monstruos** (55 criaturas añadidas), distribuidos por bosque, mazmorra, ruinas y abismo, con estadísticas, habilidades, botín, inteligencia y colores propios.
+- Añadidos **24 perfiles de jefe** con atributos, paletas y repertorios propios. Los **51 nombres de jefes de mazmorra** definidos en las 24 regiones ahora resuelven a un perfil de jefe, en lugar de elegir al azar una criatura normal.
+- Los monstruos conservan los sprites chibi vectoriales existentes; las nuevas variantes aprovechan siluetas y paletas diferenciadas, sin pixel art.
+- QA local: 24 regiones, 65 monstruos; 51 nombres únicos de jefes, todos resueltos; 0 referencias de habilidades inválidas; `tsc --noEmit` y build correctos.
+- Siguiente: añadir catálogo consultable en juego / ajustar combates de jefe, luego mazmorra por celdas y retratos ilustrados de maestros (por tandas según límite de imágenes).

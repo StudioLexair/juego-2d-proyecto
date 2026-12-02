@@ -2,6 +2,7 @@ import { CLASSES, ITEMS, MONSTERS, SKILLS, skillsFor, statsFor, type Look, type 
 import type { Game, HState, Patterns } from "./state";
 import { memberStats, pick, rnd, clamp } from "./state";
 import type { HeroDef } from "./data";
+import { bossTemplate } from "./monsterContent";
 
 export interface Status { guard: boolean; stun: number; poison: number; atkUp: number; barrier: number; slow: number; dodge: boolean; taunt: number; ward: number }
 export interface Fighter {
@@ -37,7 +38,7 @@ export function heroFighter(def: HeroDef, h: HState, level: number): Fighter {
 }
 export function makeEnemies(biome: string, level: number, count: number, boss?: { name: string }): Fighter[] {
   const pool = MONSTERS.filter((m) => m.biomes.includes(biome as never)); const pool2 = pool.length ? pool : MONSTERS;
-  if (boss) { const t = pick(pool2.filter((m) => m.hp >= 1.0)); return [monsterFighter(t, level + 1, 0, true, boss.name)]; }
+  if (boss) { const t = bossTemplate(boss.name); return [monsterFighter(t, level + 1, 0, true, boss.name)]; }
   const out: Fighter[] = []; for (let i = 0; i < count; i++) out.push(monsterFighter(pick(pool2), Math.max(1, level + Math.round(rnd(-1, 1))), i));
   return out;
 }

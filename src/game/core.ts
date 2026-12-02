@@ -1,3 +1,5 @@
+import { EXTRA_MONSTERS } from "./monsterContent";
+
 // ============ AURELION — Núcleo: tipos, rangos, clases, habilidades, objetos, monstruos ============
 export const GAME_NAME = "AURELION";
 export const GAME_SUB = "Crónicas de las Trece Estrellas";
@@ -181,5 +183,6 @@ export const MONSTERS: MonsterTpl[] = [
   M("wisp", "Fuego Fatuo", "wisp", "#6fd0ff", 0.7, 0.6, 0.6, 1.5, 1.3, ["flame", "ward", "drainM"], ["Esencia espectral", 18], 0.5, ["ruins", "abyss", "forest"], 0.4),
   M("drake", "Wyvern Rapaz", "drake", "#d0553f", 1.4, 1.3, 1.2, 1.0, 1.1, ["claw", "flame", "roar"], ["Escama de wyvern", 40], 0.55, ["ruins", "abyss", "forest"], 0.4),
   M("demon", "Demonio Menor", "demon", "#b03a5a", 1.3, 1.3, 1.0, 1.4, 1.0, ["claw", "flame", "curse", "drainM"], ["Cuerno infernal", 50], 0.65, ["abyss", "ruins"], 0.5),
+  ...EXTRA_MONSTERS,
 ];
 export const MAT_VALUE: Record<string, number> = Object.fromEntries(MONSTERS.map((m) => [m.drop.name, m.drop.value]));
