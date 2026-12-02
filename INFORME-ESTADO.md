@@ -110,3 +110,19 @@ npx wrangler pages deploy dist --project-name aurelion-trece-estrellas --branch 
 - Fondos nuevos: tablón de misiones, mercado, herrería, victoria, derrota, mapa del mundo ilustrado y variantes regionales (nieve, desierto, pantano).
 - Logo/icono de app definitivo + `manifest.json` PWA e iconos 192/512.
 - Retratos de los 12 maestros de gremio.
+
+**Tanda 2 — completada y desplegada** (commit `6445d11`)
+- Retratos de **Orión** (Héroe Supremo, SS) y **Aeón** (EX) → **12/12 héroes con arte ilustrado**.
+- 7 fondos nuevos: **tablón de misiones**, **mercado**, **herrería**, **victoria**, **derrota**, **portal de invocación** y **mapa del mundo ilustrado** (estilo cartografía antigua, sin texto).
+- Integrados: `Section` acepta fondo ilustrado (tablón, suministros, armería), overlays de victoria/derrota en batalla, mapa del mundo en la pestaña Mapa y portal en el modal de bienvenida.
+- **Logo/icono de app** nuevo + `manifest.webmanifest` PWA (iconos 192/512/maskable, apple-touch, theme-color, Open Graph).
+- **Maestros de gremio** y sus miembros con retrato chibi determinista (`masters.ts`), con aura del color de cada gremio. Ya no hay emojis en la ficha de gremio.
+
+**Estado del arte:** 12 retratos + 17 fondos + set de iconos propios.
+**Peso:** `dist/index.html` 3,56 MB (2,50 MB gzip) — todo inline por el plugin singlefile.
+
+**Tanda 3 — propuestas**
+1. **Rendimiento:** sacar los fondos del bundle único (carga diferida por pestaña) para bajar el primer render a ~1,2 MB.
+2. **Hito 2 — contenido de combate:** 60+ monstruos y 24 jefes de mazmorra con familias y biomas.
+3. Retratos de los **maestros de gremio** (12 ilustraciones) sustituyendo el chibi vectorial.
+4. **Mazmorra jugable** por celdas con niebla, trampas y cofres.
