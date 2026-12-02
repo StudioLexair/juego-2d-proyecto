@@ -4,6 +4,9 @@ import { aiChoose, fighterFromMember, nextActor, newBattle, perform, type Action
 import { addExp, lootMult, memberStats, pick, rnd } from "../game/state";
 import * as audio from "../game/audio";
 import { Chibi, Monster } from "./Sprites";
+import { Icon } from "./Icons";
+import { itemIcon, skillIcon } from "./iconMap";
+import PORTRAITS from "../assets/portraits";
 import { BIOME_BG, Bar, useG, type BattleCfg, type BattleResult } from "./ui";
 
 type Menu = "main" | "skills" | "items" | "target";
@@ -132,7 +135,14 @@ export default function BattleScreen({ cfg, onExit }: { cfg: BattleCfg; onExit: 
         {mine.map((x) => <div key={x.key} className="float-num" style={{ left: "50%", top: 0, color: x.color }}>{x.text}</div>)}
         {my.map((x) => <div key={x.key} className="fx-pop" style={{ left: "50%", top: "50%", color: x.color }}>{x.icon}</div>)}
         <div className={`${dead ? "dead" : "sprite-idle"} ${anim[f.id] ?? ""}`} style={{ animationDelay: `${i * 0.3}s`, filter: f.auraColor && !dead ? `drop-shadow(0 0 14px ${f.auraColor})` : undefined }}>
-          {f.look ? <Chibi look={f.look} size={sz} flip={!isA} /> : <Monster art={f.art!} color={f.color} size={sz} />}
+          {f.hero && f.memberId && PORTRAITS[f.memberId] ? (
+            <div className="relative" style={{ width: sz, height: sz }}>
+              <img src={PORTRAITS[f.memberId]} alt={f.name} draggable={false}
+                className="w-full h-full object-cover object-top rounded-2xl border-2"
+                style={{ borderColor: f.auraColor ?? "#f3c969", boxShadow: `0 8px 24px rgba(0,0,0,.55)${f.auraColor ? `, 0 0 26px ${f.auraColor}` : ""}` }} />
+              <div className="absolute inset-x-0 bottom-0 h-1/3 rounded-b-2xl" style={{ background: "linear-gradient(to top, rgba(5,8,22,.85), transparent)" }} />
+            </div>
+          ) : f.look ? <Chibi look={f.look} size={sz} flip={!isA} /> : <Monster art={f.art!} color={f.color} size={sz} />}
         </div>
         <div className="w-full -mt-1 px-1" style={{ opacity: dead ? 0.4 : 1 }}>
           <div className="text-[11px] font-black text-center truncate" style={{ textShadow: "0 1px 3px #000, 0 0 6px #000" }}>{f.boss && "👑 "}{f.name} <span className="opacity-70">Nv{f.level}</span></div>
@@ -155,7 +165,7 @@ export default function BattleScreen({ cfg, onExit }: { cfg: BattleCfg; onExit: 
         <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(0,0,0,.35), transparent 30%, transparent 60%, rgba(0,0,0,.5))" }} />
         <div className="absolute top-2 left-2 right-2 flex items-start justify-between gap-2 z-20">
           <div className="panel px-3 py-1 text-sm font-extrabold">⚔️ {cfg.title}{cfg.mode === "dungeon" ? ` · Piso ${wave + 1}/${cfg.waves.length}` : ""}</div>
-          <div className="panel px-2 py-1 flex items-center gap-1 text-xs"><span className="opacity-70 mr-1">Turnos</span>{order.slice(0, 7).map((f, i) => <div key={f.id + i} className="w-7 h-7 rounded-full overflow-hidden border-2 flex items-center justify-center bg-slate-800 text-sm" style={{ borderColor: f.team === "ally" ? "#6fff9a" : "#ff7a7a" }}>{f.look ? <Chibi look={f.look} size={44} style={{ marginTop: 2 }} /> : <Monster art={f.art!} color={f.color} size={34} />}</div>)}</div>
+          <div className="panel px-2 py-1 flex items-center gap-1 text-xs"><span className="opacity-70 mr-1">Turnos</span>{order.slice(0, 7).map((f, i) => <div key={f.id + i} className="w-7 h-7 rounded-full overflow-hidden border-2 flex items-center justify-center bg-slate-800 text-sm" style={{ borderColor: f.team === "ally" ? "#6fff9a" : "#ff7a7a" }}>{f.hero && f.memberId && PORTRAITS[f.memberId] ? <img src={PORTRAITS[f.memberId]} alt="" className="w-full h-full object-cover object-top" /> : f.look ? <Chibi look={f.look} size={44} style={{ marginTop: 2 }} /> : <Monster art={f.art!} color={f.color} size={34} />}</div>)}</div>
         </div>
         {banner && <div className="absolute inset-0 flex items-center justify-center z-30 pointer-events-none"><div className="font-title text-4xl sm:text-6xl font-extrabold gold-text screen-in" style={{ textShadow: "0 0 30px #000", filter: "drop-shadow(0 4px 0 #000)" }}>{banner}</div></div>}
         {note && <div className="absolute top-14 left-1/2 -translate-x-1/2 z-30 panel px-4 py-2 text-sm font-bold text-yellow-200 screen-in max-w-[90%] text-center">🧠 {note}</div>}
@@ -168,7 +178,7 @@ export default function BattleScreen({ cfg, onExit }: { cfg: BattleCfg; onExit: 
             <div className="text-sm opacity-80 mb-3">Botín acumulado: {fmtMoney(res.current.copper)} · EXP {res.current.exp}{res.current.items.length ? ` · ${res.current.items.length} materiales` : ""}</div>
             {res.current.levels.slice(-3).map((l, i) => <div key={i} className="text-green-300 text-sm font-bold">⭐ {l}</div>)}
             <div className="grid grid-cols-3 gap-1 my-3">{g.party.map((m) => { const s = memberStats(g, m); return (<div key={m.id} className="panel-soft p-1 text-[11px]"><div className="font-bold truncate">{m.name}</div><Bar v={m.hp} max={s.hp} h={6} /><Bar v={m.mp} max={s.mp} color="#60a5fa" h={4} /></div>); })}</div>
-            <div className="flex flex-wrap gap-2 justify-center mb-3">{inv.filter(([id]) => ITEMS[id].heal || ITEMS[id].mp).map(([id, n]) => (<button key={id} className="btn btn-sm" onClick={() => { const it = ITEMS[id]; set((gg) => { gg.inv[id]--; const m = [...gg.party].filter((x) => x.hp > 0).sort((a, c) => a.hp / memberStats(gg, a).hp - c.hp / memberStats(gg, c).hp)[0]; if (m) { const s = memberStats(gg, m); if (it.heal) m.hp = Math.min(s.hp, m.hp + it.heal); if (it.mp) m.mp = Math.min(s.mp, m.mp + it.mp); } }); audio.sfx("heal"); }}>{ITEMS[id].icon} {ITEMS[id].name} ×{n}</button>))}</div>
+            <div className="flex flex-wrap gap-2 justify-center mb-3">{inv.filter(([id]) => ITEMS[id].heal || ITEMS[id].mp).map(([id, n]) => (<button key={id} className="btn btn-sm" onClick={() => { const it = ITEMS[id]; set((gg) => { gg.inv[id]--; const m = [...gg.party].filter((x) => x.hp > 0).sort((a, c) => a.hp / memberStats(gg, a).hp - c.hp / memberStats(gg, c).hp)[0]; if (m) { const s = memberStats(gg, m); if (it.heal) m.hp = Math.min(s.hp, m.hp + it.heal); if (it.mp) m.mp = Math.min(s.mp, m.mp + it.mp); } }); audio.sfx("heal"); }}><Icon name={itemIcon(id)} size={15} className="inline mr-1 -mt-0.5" />{ITEMS[id].name} ×{n}</button>))}</div>
             <div className="flex gap-2 justify-center"><button className="btn btn-gold" onClick={() => { audio.sfx("click"); startWave(wave + 1); }}>⬇ Descender al piso {wave + 2}</button><button className="btn" onClick={() => { audio.sfx("back"); onExit({ ...res.current, won: false, fled: true }); }}>🚪 Salir</button></div>
           </div></div>
         )}
@@ -208,9 +218,9 @@ export default function BattleScreen({ cfg, onExit }: { cfg: BattleCfg; onExit: 
                   <button className="btn btn-red" disabled={b?.noFlee} onClick={() => pickAction({ kind: "flee" })}>🏃 Huir</button>
                 </div>
               ) : menu === "skills" ? (
-                <div><div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-36 scroll-y">{actor.skills.filter((s) => s !== "atk").map((id) => { const s = SKILLS[id]; const ok = actor.mp >= s.mp; return (<button key={id} disabled={!ok} className="btn text-left justify-start !py-1.5" onClick={() => { audio.sfx("click"); chooseSkill(s); }}><span className="text-lg">{s.icon}</span><span className="flex-1 min-w-0"><div className="leading-tight">{s.name}</div><div className="text-[10px] opacity-70 font-semibold leading-tight truncate">{s.desc}</div></span><span className="chip">{s.mp} PM</span></button>); })}</div><button className="btn btn-sm mt-1.5" onClick={() => setMenu("main")}>← Volver</button></div>
+                <div><div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-36 scroll-y">{actor.skills.filter((s) => s !== "atk").map((id) => { const s = SKILLS[id]; const ok = actor.mp >= s.mp; return (<button key={id} disabled={!ok} className="btn text-left justify-start !py-1.5" onClick={() => { audio.sfx("click"); chooseSkill(s); }}><span className="text-yellow-200/90 shrink-0"><Icon name={skillIcon(s)} size={20} /></span><span className="flex-1 min-w-0"><div className="leading-tight">{s.name}</div><div className="text-[10px] opacity-70 font-semibold leading-tight truncate">{s.desc}</div></span><span className="chip">{s.mp} PM</span></button>); })}</div><button className="btn btn-sm mt-1.5" onClick={() => setMenu("main")}>← Volver</button></div>
               ) : menu === "items" ? (
-                <div><div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-36 scroll-y">{inv.length === 0 && <div className="opacity-70 text-sm">No tienes objetos.</div>}{inv.filter(([id]) => ITEMS[id]).map(([id, n]) => (<button key={id} className="btn text-left justify-start !py-1.5" onClick={() => { audio.sfx("click"); useItem(id); }}><span className="text-lg">{ITEMS[id].icon}</span><span className="flex-1"><div className="leading-tight text-xs">{ITEMS[id].name}</div><div className="text-[10px] opacity-70">{ITEMS[id].desc}</div></span><span className="chip">×{n}</span></button>))}</div><button className="btn btn-sm mt-1.5" onClick={() => setMenu("main")}>← Volver</button></div>
+                <div><div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-36 scroll-y">{inv.length === 0 && <div className="opacity-70 text-sm">No tienes objetos.</div>}{inv.filter(([id]) => ITEMS[id]).map(([id, n]) => (<button key={id} className="btn text-left justify-start !py-1.5" onClick={() => { audio.sfx("click"); useItem(id); }}><span className="text-yellow-200/90 shrink-0"><Icon name={itemIcon(id)} size={19} /></span><span className="flex-1"><div className="leading-tight text-xs">{ITEMS[id].name}</div><div className="text-[10px] opacity-70">{ITEMS[id].desc}</div></span><span className="chip">×{n}</span></button>))}</div><button className="btn btn-sm mt-1.5" onClick={() => setMenu("main")}>← Volver</button></div>
               ) : (
                 <div className="flex items-center gap-3"><div className="text-sm font-bold text-yellow-200">🎯 Elige un objetivo (haz clic en el sprite)</div><button className="btn btn-sm" onClick={() => { setMenu("main"); setPending(null); }}>Cancelar</button></div>
               )

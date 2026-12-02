@@ -5,6 +5,9 @@ import { clamp, healAll, playerLevel, priceMod, pushEv, type Ev, type HState } f
 import { heroFighter } from "../game/combat";
 import * as audio from "../game/audio";
 import { Chibi } from "./Sprites";
+import { HeroPortrait, PortraitBust } from "./Portrait";
+import { Icon, type IconName } from "./Icons";
+import { guildIcon } from "./iconMap";
 import { Bar, Modal, RankBadge, Section, useG } from "./ui";
 
 export function HeroesTab() {
@@ -21,7 +24,7 @@ export function HeroesTab() {
   const detail = (h: HState) => { const def = HERO_BY_ID[h.id]; const p = def.personality; return (
     <Modal onClose={() => setOpen(null)} wide>
       <div className="flex gap-4 flex-col sm:flex-row">
-        <div className="sm:w-56 shrink-0 text-center"><div style={{ background: "radial-gradient(ellipse at center, rgba(243,201,105,.25), transparent 65%)" }}><Chibi look={def.look} size={200} className={h.status === "muerto" ? "dead" : "sprite-idle"} /></div><div className="font-title text-xl gold-text">{def.name}</div><div className="text-xs opacity-80">{def.title}</div><div className="flex justify-center mt-2"><RankBadge idx={h.rank} size={56} /></div><div className="text-xs mt-1">Rango {RANKS[h.rank].id} · Nv {h.level}</div></div>
+        <div className="sm:w-56 shrink-0 text-center"><PortraitBust id={h.id} size={216} rank={h.rank} status={h.status} /><div className="font-title text-xl gold-text">{def.name}</div><div className="text-xs opacity-80">{def.title}</div><div className="flex justify-center mt-2"><RankBadge idx={h.rank} size={56} /></div><div className="text-xs mt-1">Rango {RANKS[h.rank].id} · Nv {h.level}</div></div>
         <div className="flex-1 space-y-2 text-sm min-w-0">
           <div className="opacity-85 italic">{def.bio}</div>
           <div className="grid grid-cols-2 gap-1 text-xs"><div className="panel-soft p-2">📍 {placeOf(h)}<div className="opacity-60">{h.status} · {h.lastAct}</div></div><div className="panel-soft p-2">💰 {fmtMoney(h.gold)}{h.debt > 0 && <span className="text-red-300"> · deuda {fmtMoney(h.debt)}</span>}<div className="opacity-60">Negocios nv {h.business}</div></div></div>
@@ -41,7 +44,7 @@ export function HeroesTab() {
         <div className="panel p-3 text-center ring-2 ring-yellow-300/70"><Chibi look={g.party[0].look} size={130} className="sprite-idle mx-auto" /><div className="font-title gold-text font-extrabold">{g.name}</div><div className="text-xs opacity-80">Tú · Nv {playerLevel(g)}</div><div className="flex justify-center mt-1"><RankBadge idx={g.rankIdx} size={40} /></div></div>
         {[...g.world.heroes].sort((a, b) => b.rank - a.rank).map((h) => { const def = HERO_BY_ID[h.id]; return (
           <button key={h.id} className="panel p-3 text-center hover:brightness-125 transition" onClick={() => { audio.sfx("click"); setOpen(h.id); }}>
-            <div className="relative"><Chibi look={def.look} size={130} className={`mx-auto ${h.status === "muerto" ? "dead" : "sprite-idle"}`} /><div className="absolute top-0 right-0"><RankBadge idx={h.rank} size={40} /></div></div>
+            <div className="relative mx-auto w-fit"><HeroPortrait id={h.id} size={132} rank={h.rank} status={h.status} /><div className="absolute -top-2 -right-2"><RankBadge idx={h.rank} size={40} /></div></div>
             <div className="font-title font-extrabold leading-tight">{def.name}</div><div className="text-[11px] opacity-70">{def.title}</div>
             <div className="text-[11px] mt-1 flex justify-center gap-1 flex-wrap"><span className="chip">Nv {h.level}</span><span className="chip" style={{ color: h.status === "muerto" ? "#ff8a8a" : h.status === "herido" ? "#ffd27a" : "#9affb0" }}>{h.status}</span></div>
             <div className="text-[11px] opacity-70 mt-1">📍 {placeOf(h)}</div></button>); })}
@@ -85,8 +88,8 @@ export function GuildsTab() {
   const join = () => { if (g.rankIdx < gd.reqRank) return toast(`Requiere rango ${RANKS[gd.reqRank].id}.`); if (g.money < gd.joinCost) return toast("No tienes dinero para la cuota."); audio.sfx("levelup"); set((gg) => { gg.money -= gd.joinCost; gg.joined[sel] = 0; pushEv(gg, `Te unes al ${gd.name}.`, "guild", gd.hq, true); }); toast(`Ahora eres miembro del ${gd.name}.`); };
   return (
     <div className="grid gap-3 lg:grid-cols-[280px_1fr]">
-      <div className="panel p-2 max-h-[75vh] scroll-y">{GUILDS.map((x) => <button key={x.id} className={`w-full text-left tab ${sel === x.id ? "on" : ""}`} onClick={() => setSel(x.id)}><span className="text-lg">{x.icon}</span><span className="flex-1 truncate">{x.name.replace("Gremio de ", "")}</span>{g.joined[x.id] !== undefined && <span className="text-green-300">✔</span>}</button>)}</div>
-      <Section title={gd.name} icon={gd.icon} right={joined ? <span className="chip text-green-300">Miembro · rep {g.joined[sel]}</span> : <button className="btn btn-gold btn-sm" onClick={join}>Unirse · {fmtMoney(gd.joinCost)} {gd.reqRank > 0 && `(rango ${RANKS[gd.reqRank].id}+)`}</button>}>
+      <div className="panel p-2 max-h-[75vh] scroll-y">{GUILDS.map((x) => <button key={x.id} className={`w-full text-left tab ${sel === x.id ? "on" : ""}`} onClick={() => setSel(x.id)}><span className="text-yellow-200 shrink-0"><Icon name={guildIcon(x.id)} size={19} /></span><span className="flex-1 truncate">{x.name.replace("Gremio de ", "")}</span>{g.joined[x.id] !== undefined && <span className="text-green-300">✔</span>}</button>)}</div>
+      <Section title={gd.name} iconNode={<Icon name={guildIcon(gd.id)} size={20} />} right={joined ? <span className="chip text-green-300">Miembro · rep {g.joined[sel]}</span> : <button className="btn btn-gold btn-sm" onClick={join}>Unirse · {fmtMoney(gd.joinCost)} {gd.reqRank > 0 && `(rango ${RANKS[gd.reqRank].id}+)`}</button>}>
         <p className="text-sm opacity-90">{gd.desc}</p>
         <div className="grid sm:grid-cols-2 gap-2 mt-3 text-xs">
           <div className="panel-soft p-2"><b>Sede principal:</b> {REGION_BY_ID[gd.hq].name}<br /><b>Maestro:</b> {gd.master}<br /><b>Miembros:</b> {st.members}<br /><b>Tesorería:</b> {fmtMoney(Math.max(0, st.treasury))}</div>
@@ -102,7 +105,7 @@ export function GuildsTab() {
   );
 }
 
-const KIND_ICON: Record<Ev["kind"], string> = { war: "⚔️", econ: "💰", dungeon: "👹", hero: "🌟", guild: "🏢", discovery: "🧭", politic: "👑", player: "🎖️" };
+const KIND_ICON: Record<Ev["kind"], IconName> = { war: "war", econ: "econ", dungeon: "monster", hero: "heroes", guild: "guilds", discovery: "discovery", politic: "kingdoms", player: "player" };
 export function ChronicleTab() {
   const { g, set } = useG(); const [f, setF] = useState<string>("all");
   useEffect(() => { if (g.unread) set((gg) => { gg.unread = 0; }); /* eslint-disable-next-line */ }, []);
@@ -111,8 +114,8 @@ export function ChronicleTab() {
     <div className="space-y-3">
       <Section title="Crónica del Mundo" icon="📖" right={<span className="chip">Día {g.day}</span>}>
         <p className="text-xs opacity-75 mb-2">El mundo funciona sin ti: guerras, caravanas, gremios, héroes y monstruos siguen su camino mientras exploras.</p>
-        <div className="flex gap-1 flex-wrap mb-2">{["all", "war", "econ", "dungeon", "hero", "guild", "discovery", "politic", "player"].map((k) => <button key={k} className={`tab ${f === k ? "on" : ""}`} onClick={() => setF(k)}>{k === "all" ? "Todo" : KIND_ICON[k as Ev["kind"]]}</button>)}</div>
-        <div className="space-y-1.5 max-h-[60vh] scroll-y">{list.map((e, i) => <div key={i} className={`panel-soft p-2 text-sm flex gap-2 ${e.big ? "ring-1 ring-yellow-400/50" : ""}`}><span className="text-lg">{KIND_ICON[e.kind]}</span><div className="flex-1">{e.text}<div className="text-[10px] opacity-50">Día {e.day}{e.region && g.world.regions[e.region].knowledge >= 2 ? ` · ${REGION_BY_ID[e.region].name}` : ""}</div></div></div>)}{!list.length && <div className="opacity-60 text-sm">Sin registros.</div>}</div>
+        <div className="flex gap-1 flex-wrap mb-2">{["all", "war", "econ", "dungeon", "hero", "guild", "discovery", "politic", "player"].map((k) => <button key={k} className={`tab ${f === k ? "on" : ""}`} onClick={() => setF(k)} title={k}>{k === "all" ? "Todo" : <Icon name={KIND_ICON[k as Ev["kind"]]} size={17} />}</button>)}</div>
+        <div className="space-y-1.5 max-h-[60vh] scroll-y">{list.map((e, i) => <div key={i} className={`panel-soft p-2 text-sm flex gap-2 ${e.big ? "ring-1 ring-yellow-400/50" : ""}`}><span className="text-yellow-200/90 mt-0.5"><Icon name={KIND_ICON[e.kind]} size={19} /></span><div className="flex-1">{e.text}<div className="text-[10px] opacity-50">Día {e.day}{e.region && g.world.regions[e.region].knowledge >= 2 ? ` · ${REGION_BY_ID[e.region].name}` : ""}</div></div></div>)}{!list.length && <div className="opacity-60 text-sm">Sin registros.</div>}</div>
       </Section>
     </div>
   );

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { CLASSES, GAME_NAME, GAME_SUB, type ClassId, type Look } from "../game/core";
 import * as audio from "../game/audio";
 import { Chibi } from "./Sprites";
+import { CLASS_ICON, Icon } from "./Icons";
 import { IMG, Motes } from "./ui";
 
 export function TitleScreen({ hasSave, onNew, onContinue }: { hasSave: boolean; onNew: () => void; onContinue: () => void }) {
@@ -41,10 +42,10 @@ export function CreateScreen({ onStart, onBack }: { onStart: (name: string, cls:
   return (
     <div className="fixed inset-0 overflow-y-auto screen-in" style={{ background: `linear-gradient(rgba(5,8,25,.8), rgba(5,8,25,.92)), url(${IMG.guild}) center/cover` }}>
       <div className="max-w-5xl mx-auto p-4 grid gap-4 md:grid-cols-[320px_1fr]">
-        <div className="panel p-4 text-center md:sticky md:top-4 self-start"><div className="font-title text-xl gold-text mb-1">Tu héroe</div><div style={{ background: "radial-gradient(ellipse at center, rgba(243,201,105,.3), transparent 65%)" }}><Chibi look={look} size={260} className="sprite-idle mx-auto" /></div><div className="font-title text-2xl mt-1">{name || "Sin nombre"}</div><div className="text-xs opacity-75">{CLASSES[cls].icon} {CLASSES[cls].name} · Rango G</div></div>
+        <div className="panel p-4 text-center md:sticky md:top-4 self-start"><div className="font-title text-xl gold-text mb-1">Tu héroe</div><div style={{ background: "radial-gradient(ellipse at center, rgba(243,201,105,.3), transparent 65%)" }}><Chibi look={look} size={260} className="sprite-idle mx-auto" /></div><div className="font-title text-2xl mt-1">{name || "Sin nombre"}</div><div className="text-xs opacity-75"><Icon name={CLASS_ICON[cls]} size={14} className="inline -mt-0.5 mr-1" />{CLASSES[cls].name} · Rango G</div></div>
         <div className="panel p-4 space-y-4">
           <div><div className="font-title gold-text mb-1">Nombre</div><input value={name} maxLength={14} onChange={(e) => setName(e.target.value)} className="w-full rounded-lg px-3 py-2 bg-black/40 border border-yellow-400/40 outline-none font-bold" /></div>
-          <div><div className="font-title gold-text mb-1">Clase</div><div className="grid grid-cols-2 sm:grid-cols-4 gap-2">{(["blade", "mage", "archer", "rogue"] as ClassId[]).map((c) => <button key={c} onClick={() => { audio.sfx("click"); setCls(c); }} className={`panel-soft p-2 text-left ${cls === c ? "ring-2 ring-yellow-300 bg-yellow-300/10" : ""}`}><div className="text-2xl">{CLASSES[c].icon}</div><div className="font-bold text-sm">{CLASSES[c].name}</div><div className="text-[10px] opacity-70 leading-tight">{CLASSES[c].desc}</div></button>)}</div></div>
+          <div><div className="font-title gold-text mb-1">Clase</div><div className="grid grid-cols-2 sm:grid-cols-4 gap-2">{(["blade", "mage", "archer", "rogue"] as ClassId[]).map((c) => <button key={c} onClick={() => { audio.sfx("click"); setCls(c); }} className={`panel-soft p-2 text-left ${cls === c ? "ring-2 ring-yellow-300 bg-yellow-300/10" : ""}`}><Icon name={CLASS_ICON[c]} size={26} className="text-yellow-200" /><div className="font-bold text-sm">{CLASSES[c].name}</div><div className="text-[10px] opacity-70 leading-tight">{CLASSES[c].desc}</div></button>)}</div></div>
           <div className="grid sm:grid-cols-2 gap-3"><div><div className="font-title gold-text mb-1">Cabello</div><Sw cols={HAIR} v={hair} set={setHair} /><div className="flex gap-1.5 mt-2">{[0, 1, 2, 3, 4, 5].map((s) => <button key={s} className={`btn btn-sm ${hs === s ? "btn-gold" : ""}`} onClick={() => { audio.sfx("click"); setHs(s); }}>{s + 1}</button>)}</div></div>
             <div><div className="font-title gold-text mb-1">Ojos</div><Sw cols={EYES} v={eyes} set={setEyes} /><div className="font-title gold-text mb-1 mt-2">Atuendo</div><Sw cols={COLS} v={c1} set={setC1} /><div className="font-title gold-text mb-1 mt-2">Piel</div><Sw cols={["#ffe8d8", "#ffe0c8", "#f4d2b0", "#e6b890", "#c58c5e"]} v={skin} set={setSkin} /></div></div>
           <div className="text-xs opacity-75 panel-soft p-2">Te acompañarán <b>Lyra</b> (sanadora) y <b>Bram</b> (guardián). Todos crecen contigo.</div>

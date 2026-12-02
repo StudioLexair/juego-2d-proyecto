@@ -5,6 +5,8 @@ import { advance, clamp, discoverSecrets, dunId, hasGuild, priceMod, pushEv, ran
 import { buildWaves, defeatPenalty, enemyLevel, tripDays } from "../game/actions";
 import * as audio from "../game/audio";
 import { Bar, IMG, Section, useG } from "./ui";
+import { Icon } from "./Icons";
+import { dungeonIcon } from "./iconMap";
 
 const biomeOf = (r: RegionDef): Biome => (r.biome === "town" ? "forest" : r.biome);
 
@@ -107,7 +109,7 @@ export function DungeonTab() {
         <div className="grid gap-3 md:grid-cols-2">
           {r.dungeons.map((d, i) => { const st = g.world.dungeons[dunId(g.loc, i)]; if (!st.discovered) return (<div key={i} className="panel-soft p-3 opacity-60 text-sm flex items-center gap-2"><span className="text-2xl">❓</span><div><b>Mazmorra desconocida</b><div className="text-xs">Quizá existan más lugares ocultos. Busca rumores o documenta la región.</div></div></div>); const lk = locked(i); const kd = DKIND[d.kind]; return (
             <div key={i} className="panel-soft p-3 flex flex-col gap-2" style={{ borderColor: st.threat > 75 ? "#ff5a5a" : undefined }}>
-              <div className="flex items-start gap-2"><span className="text-3xl">{kd.icon}</span><div className="flex-1"><div className="font-title font-extrabold leading-tight">{d.name}</div><div className="text-[11px] opacity-70">{kd.name} · {kd.desc}</div></div></div>
+              <div className="flex items-start gap-2"><span className="text-yellow-200 shrink-0"><Icon name={dungeonIcon(d.kind)} size={30} /></span><div className="flex-1"><div className="font-title font-extrabold leading-tight">{d.name}</div><div className="text-[11px] opacity-70">{kd.name} · {kd.desc}</div></div></div>
               <div className="flex gap-2 text-[11px] flex-wrap"><span className="chip">🏢 {d.floors} pisos</span><span className="chip">👑 {d.boss}</span><span className="chip">✔ {st.cleared} veces</span>{st.maxFloor > 0 && <span className="chip">Mejor: piso {st.maxFloor}</span>}</div>
               <div><div className="flex justify-between text-[11px]"><span>Amenaza</span><span className={st.threat > 75 ? "text-red-300 font-bold" : ""}>{Math.round(st.threat)}%{st.threat > 75 ? " ¡Se expande!" : ""}</span></div><Bar v={st.threat} max={100} color={st.threat > 75 ? "#ef4444" : st.threat > 45 ? "#f59e0b" : "#4ade80"} /></div>
               <div className="text-[10px] opacity-60">Si nadie la controla, los monstruos se expanden y afectan a la región.</div>
@@ -117,7 +119,7 @@ export function DungeonTab() {
         <div className="text-[11px] opacity-60 mt-2">Cada piso consume un día. La salud y el maná persisten entre pisos. Usa objetos o sal antes de caer.</div>
       </Section>
       <button className="btn btn-sm" onClick={() => setShowAll(!showAll)}>{showAll ? "Ocultar" : "Ver"} registro mundial de mazmorras ({all.length})</button>
-      {showAll && <Section title="Mazmorras conocidas en el mundo" icon="📚"><div className="grid gap-1 md:grid-cols-2">{all.map((x) => <div key={x.rg.id + x.i} className="panel-soft p-2 text-xs flex items-center gap-2"><span className="text-xl">{DKIND[x.d.kind].icon}</span><div className="flex-1"><div className="font-bold">{x.d.name}</div><div className="opacity-60">{x.rg.name} · {RANKS[x.rg.tier].id}</div></div><div className="w-20"><Bar v={x.st.threat} max={100} color={x.st.threat > 75 ? "#ef4444" : "#f59e0b"} h={6} /></div></div>)}</div></Section>}
+      {showAll && <Section title="Mazmorras conocidas en el mundo" icon="📚"><div className="grid gap-1 md:grid-cols-2">{all.map((x) => <div key={x.rg.id + x.i} className="panel-soft p-2 text-xs flex items-center gap-2"><span className="text-yellow-200 shrink-0"><Icon name={dungeonIcon(x.d.kind)} size={20} /></span><div className="flex-1"><div className="font-bold">{x.d.name}</div><div className="opacity-60">{x.rg.name} · {RANKS[x.rg.tier].id}</div></div><div className="w-20"><Bar v={x.st.threat} max={100} color={x.st.threat > 75 ? "#ef4444" : "#f59e0b"} h={6} /></div></div>)}</div></Section>}
     </div>
   );
 }

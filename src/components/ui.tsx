@@ -46,10 +46,10 @@ export function Modal({ children, onClose, wide = false }: { children: ReactNode
     </div>
   );
 }
-export function Section({ title, icon, children, right }: { title: string; icon?: string; children: ReactNode; right?: ReactNode }) {
+export function Section({ title, icon, iconNode, children, right }: { title: string; icon?: string; iconNode?: ReactNode; children: ReactNode; right?: ReactNode }) {
   return (
     <div className="panel p-3 sm:p-4">
-      <div className="flex items-center justify-between mb-2"><h3 className="font-title text-lg gold-text font-extrabold flex items-center gap-2">{icon && <span>{icon}</span>}{title}</h3>{right}</div>
+      <div className="flex items-center justify-between mb-2"><h3 className="font-title text-lg gold-text font-extrabold flex items-center gap-2">{(iconNode || icon) && <span className="text-yellow-200/90 flex items-center">{iconNode ?? icon}</span>}{title}</h3>{right}</div>
       {children}
     </div>
   );

@@ -7,8 +7,9 @@ import { CityTab, PartyTab } from "./TabsCity";
 import { DungeonTab, MapTab } from "./TabsWorld";
 import { ChronicleTab, GuildsTab, HeroesTab, KingdomsTab } from "./TabsInfo";
 import { IMG, RankBadge, useG } from "./ui";
+import { Icon, type IconName } from "./Icons";
 
-const TABS: [string, string, string][] = [["city", "🏰", "Ciudad"], ["map", "🗺️", "Mapa"], ["dungeons", "🕳️", "Mazmorras"], ["party", "🛡️", "Equipo"], ["heroes", "🌟", "Héroes"], ["kingdoms", "👑", "Reinos"], ["guilds", "🏢", "Gremios"], ["chronicle", "📖", "Crónica"]];
+const TABS: [string, IconName, string][] = [["city", "city", "Ciudad"], ["map", "map", "Mapa"], ["dungeons", "dungeon", "Mazmorras"], ["party", "party", "Equipo"], ["heroes", "heroes", "Héroes"], ["kingdoms", "kingdoms", "Reinos"], ["guilds", "guilds", "Gremios"], ["chronicle", "chronicle", "Crónica"]];
 
 export default function Hub({ onQuit }: { onQuit: () => void }) {
   const { g, tab, setTab } = useG(); const [snd, setSnd] = useState(audio.settings.music);
@@ -19,12 +20,12 @@ export default function Hub({ onQuit }: { onQuit: () => void }) {
         <div className="leading-tight"><div className="font-title text-lg gold-text font-extrabold">{GAME_NAME}</div><div className="text-[10px] opacity-60 -mt-0.5">Día {g.day}</div></div>
         <div className="flex items-center gap-2 ml-2"><RankBadge idx={g.rankIdx} size={38} /><div className="leading-tight"><div className="font-bold text-sm">{g.name} <span className="opacity-60 text-xs">Nv {playerLevel(g)}</span></div><div className="text-[10px] opacity-70">{RANKS[g.rankIdx].name}</div></div></div>
         <div className="flex-1" />
-        <div className="chip !text-sm !py-1">📍 {REGION_BY_ID[g.loc].name}</div>
-        <div className="chip !text-sm !py-1 text-yellow-200">🪙 {fmtMoney(g.money)}</div>
+        <div className="chip !text-sm !py-1"><Icon name="location" size={13} /> {REGION_BY_ID[g.loc].name}</div>
+        <div className="chip !text-sm !py-1 text-yellow-200"><Icon name="coin" size={14} /> {fmtMoney(g.money)}</div>
         <button className="btn btn-sm" onClick={() => { audio.unlock(); audio.setMusic(!snd); audio.setSfx(!snd); setSnd(!snd); }}>{snd ? "🔊" : "🔇"}</button>
         <button className="btn btn-sm" onClick={onQuit}>💾 Salir</button>
       </header>
-      <nav className="flex gap-1 p-2 overflow-x-auto panel rounded-none border-x-0 border-t-0">{TABS.map(([id, ic, l]) => <button key={id} className={`tab ${tab === id ? "on" : ""}`} onClick={() => { audio.sfx("click"); setTab(id); }}><span className="text-base">{ic}</span>{l}{id === "chronicle" && g.unread > 0 && <span className="rounded-full bg-red-500 text-white text-[10px] px-1.5 font-black">{g.unread > 99 ? "99+" : g.unread}</span>}</button>)}</nav>
+      <nav className="flex gap-1 p-2 overflow-x-auto panel rounded-none border-x-0 border-t-0">{TABS.map(([id, ic, l]) => <button key={id} className={`tab ${tab === id ? "on" : ""}`} onClick={() => { audio.sfx("click"); setTab(id); }}><Icon name={ic} size={18} className={tab === id ? "text-yellow-200" : "opacity-70"} />{l}{id === "chronicle" && g.unread > 0 && <span className="rounded-full bg-red-500 text-white text-[10px] px-1.5 font-black">{g.unread > 99 ? "99+" : g.unread}</span>}</button>)}</nav>
       <main className="flex-1 overflow-y-auto p-2 sm:p-4"><div className="max-w-7xl mx-auto screen-in" key={tab}>
         {tab === "city" && <CityTab />}{tab === "map" && <MapTab />}{tab === "dungeons" && <DungeonTab />}{tab === "party" && <PartyTab />}{tab === "heroes" && <HeroesTab />}{tab === "kingdoms" && <KingdomsTab />}{tab === "guilds" && <GuildsTab />}{tab === "chronicle" && <ChronicleTab />}
       </div></main>
