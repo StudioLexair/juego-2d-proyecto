@@ -8,10 +8,10 @@ export interface Status { guard: boolean; stun: number; poison: number; atkUp: n
 export interface Fighter {
   id: string; name: string; team: "ally" | "enemy"; art?: string; color?: string; look?: Look; cls?: string; memberId?: string; level: number;
   maxHp: number; hp: number; maxMp: number; mp: number; atk: number; def: number; mag: number; spd: number; skills: string[]; st: Status;
-  boss?: boolean; hero?: boolean; intel: number; caution: number; learn: number; drop?: { name: string; value: number }; scale: number; auraColor?: string;
+  boss?: boolean; hero?: boolean; tpl?: string; intel: number; caution: number; learn: number; drop?: { name: string; value: number }; scale: number; auraColor?: string;
 }
 export type Action = { kind: "skill"; skill: string; target?: string } | { kind: "item"; item: string; target?: string } | { kind: "defend" } | { kind: "flee" };
-export interface FxEv { kind: "dmg" | "heal" | "miss" | "text" | "fx"; target: string; actor?: string; value?: number; crit?: boolean; fx?: string; text?: string }
+export interface FxEv { kind: "dmg" | "heal" | "miss" | "text" | "fx"; target: string; actor?: string; value?: number; crit?: boolean; fx?: string; text?: string; status?: string }
 export interface Battle { fighters: Fighter[]; queue: string[]; round: number; log: string[]; over: null | "win" | "lose" | "fled"; patterns: Patterns; noFlee?: boolean }
 
 const blank = (): Status => ({ guard: false, stun: 0, poison: 0, atkUp: 0, barrier: 0, slow: 0, dodge: false, taunt: 0, ward: 0 });
@@ -24,7 +24,7 @@ export function monsterFighter(tpl: MonsterTpl, level: number, idx: number, boss
   const hp = Math.round((22 + level * 13) * tpl.hp * (boss ? 3 : 1)); const mp = 40 + level * 4;
   const skills = [...tpl.skills]; if (boss) { skills.push("slam"); if (level >= 10) skills.push("apoc"); }
   return {
-    id: `e${idx}`, name: name ?? tpl.name, team: "enemy", art: tpl.art, color: tpl.color, level, maxHp: hp, hp, maxMp: mp, mp,
+    id: `e${idx}`, tpl: tpl.id, name: name ?? tpl.name, team: "enemy", art: tpl.art, color: tpl.color, level, maxHp: hp, hp, maxMp: mp, mp,
     atk: Math.round((7 + level * 2.7) * tpl.atk * (boss ? 1.12 : 1)), def: Math.round((4 + level * 1.8) * tpl.def * (boss ? 1.15 : 1)), mag: Math.round((6 + level * 2.6) * tpl.mag * (boss ? 1.2 : 1)), spd: Math.round((7 + level * 0.55) * tpl.spd),
     skills: [...new Set(skills)], st: blank(), boss, intel: boss ? Math.max(tpl.intel, 0.6) : tpl.intel, caution: boss ? 0.1 : tpl.caution, learn: boss ? Math.max(tpl.learn, 0.5) : tpl.learn, drop: tpl.drop, scale: boss ? 1.55 : 1,
   };
@@ -118,16 +118,16 @@ export function perform(b: Battle, actor: Fighter, act: Action, inv?: Record<str
 function applyEffect(_b: Battle, s: Skill, _a: Fighter, t: Fighter, ev: FxEv[]) {
   if (!s.effect || s.effect === "pierce" || s.effect === "drain") return;
   if (s.chance !== undefined && Math.random() > s.chance) return;
-  const txt = (x: string) => ev.push({ kind: "text", target: t.id, text: x });
+  const txt = (x: string, status?: string) => ev.push({ kind: "text", target: t.id, text: x, status });
   switch (s.effect) {
-    case "poison": t.st.poison = 3; txt("☠ Veneno"); break;
-    case "stun": if (!(t.boss && Math.random() < 0.5)) { t.st.stun = 1; txt("💫 Aturdido"); } break;
-    case "slow": t.st.slow = 2; txt("🐌 Lento"); break;
-    case "atkUp": t.st.atkUp = 3; txt("⬆ Ataque"); break;
-    case "barrier": case "shield": case "guard": t.st.barrier = 3; txt("🛡 Protegido"); break;
-    case "taunt": t.st.taunt = 2; txt("😤 Provoca"); break;
-    case "dodge": t.st.dodge = true; txt("🌬 Evasión"); break;
-    case "ward": t.st.ward = 2; txt("🔮 Contramagia"); break;
+    case "poison": t.st.poison = 3; txt("Veneno", "poison"); break;
+    case "stun": if (!(t.boss && Math.random() < 0.5)) { t.st.stun = 1; txt("Aturdido", "stun"); } break;
+    case "slow": t.st.slow = 2; txt("Lento", "slow"); break;
+    case "atkUp": t.st.atkUp = 3; txt("Ataque", "atkup"); break;
+    case "barrier": case "shield": case "guard": t.st.barrier = 3; txt("Protegido", "barrier"); break;
+    case "taunt": t.st.taunt = 2; txt("Provoca", "taunt"); break;
+    case "dodge": t.st.dodge = true; txt("Evasión", "dodge"); break;
+    case "ward": t.st.ward = 2; txt("Contramagia", "ward"); break;
   }
 }
 function bump(b: Battle, cat: string) {

@@ -6,6 +6,14 @@ mazmorras que evolucionan, mapa con 5 niveles de conocimiento y enemigos que apr
 
 **Juego en vivo:** https://aurelion-trece-estrellas.pages.dev
 
+## Novedades de esta versión
+- **Iconografía propia**: más de 110 glifos ilustrados (`GameIcons.tsx`) para habilidades, objetos, clases, gremios, mazmorras, estados y eventos. Sustituyen a *todos* los emoji; los iconos de interfaz (flechas, sonido…) son trazos SVG propios.
+- **Combate animado**: poses de ataque y conjuro, proyectiles con estela, ráfagas por elemento (tajo, impacto, fuego, rayo, flecha, curación, luz, oscuridad, veneno, hielo), temblor de cámara, destellos, barras de vida con estela, entrada y muerte animadas, ambiente por bioma y confeti de victoria.
+- **12 criaturas nuevas** (cangrejo, ave, escarabajo, pez, serpiente, ent, mímico, espectro, jabalí, hidra, escorpión, zorro) y **8 modificadores elementales** (hielo, fuego, tormenta, hoja, agua, vacío, oro, cuernos): las 65 criaturas y 23 jefes ya no repiten silueta.
+- **Mazmorras explorables**: laberinto por pisos con niebla de guerra, cofres, trampas, fuentes, altares, élites, antorchas, raciones y jefe final. Caminar con clic, flechas/WASD o cruceta táctil.
+- **Archivo**: bestiario con ficha por criatura y jefe, y 21 logros con recompensa.
+- **12 habilidades nuevas** de nivel alto (hasta nivel 30) y objetos de campo (antorcha, ración).
+
 ## Arte
 - Personajes chibi anime vectoriales con base de rejilla **64×64** (render suave, *no* pixel art).
 - Fondos de pantalla ilustrados (título, gremio, ciudad, bosque, ruinas, mazmorra, abismo, mapa).

@@ -5,7 +5,8 @@ export type IconName =
   | "city" | "map" | "dungeon" | "party" | "heroes" | "kingdoms" | "guilds" | "chronicle"
   | "war" | "econ" | "monster" | "discovery" | "politic" | "player" | "gold" | "coin"
   | "sword" | "staff" | "bow" | "dagger" | "shield" | "potion" | "star" | "skull"
-  | "location" | "book" | "flag" | "heart" | "flame" | "ice" | "bolt" | "leaf";
+  | "location" | "book" | "flag" | "heart" | "flame" | "ice" | "bolt" | "leaf"
+  | "soundOn" | "soundOff" | "save" | "back" | "next" | "check" | "cross" | "search" | "warning" | "lock" | "down" | "run" | "door" | "refresh" | "sparkle" | "shop" | "bed" | "mug" | "up" | "close" | "bestiary" | "trophy" | "left" | "right";
 
 const P: Record<IconName, string> = {
   city: "M3 21h18M5 21V9l4-2v14M19 21V9l-4-2v14M9 21v-4h6v4M9 12h1M14 12h1",
@@ -40,6 +41,30 @@ const P: Record<IconName, string> = {
   ice: "M12 2v20M4 7l16 10M20 7L4 17M9 4l3 3 3-3M9 20l3-3 3 3",
   bolt: "M13 2 4 14h6l-1 8 9-12h-6l1-8Z",
   leaf: "M4 20c0-9 6-16 16-16 0 10-6 16-16 16Zm0 0C6 14 10 10 16 8",
+  soundOn: "M4 9v6h4l5 4V5L8 9H4Zm12 0a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12",
+  soundOff: "M4 9v6h4l5 4V5L8 9H4Zm13 0 5 6m0-6-5 6",
+  save: "M5 3h11l3 3v15H5V3Zm3 0v5h7V3M8 21v-7h8v7",
+  back: "M19 12H5m6-6-6 6 6 6",
+  next: "M5 12h14m-6-6 6 6-6 6",
+  check: "M4 12.5l5 5L20 6.5",
+  cross: "M6 6l12 12M18 6 6 18",
+  close: "M6 6l12 12M18 6 6 18",
+  search: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm5 12 5 5",
+  warning: "M12 3 2.5 20h19L12 3Zm0 6v5m0 3v.5",
+  lock: "M6 11h12v10H6V11Zm3 0V8a3 3 0 0 1 6 0v3",
+  down: "M12 4v14m-6-6 6 6 6-6",
+  up: "M12 20V6m-6 6 6-6 6 6",
+  left: "M15 5l-7 7 7 7",
+  right: "M9 5l7 7-7 7",
+  run: "M14 4.2a1.4 1.4 0 1 0 0 .1M9 21l3-6-3-3 2-5 4 2 3 2M12 15l4 2v4M8 9l-3 3",
+  door: "M5 21V4h10v17M3 21h18M12 12.5v.5",
+  refresh: "M20 11a8 8 0 0 0-14-4M4 4v4h4M4 13a8 8 0 0 0 14 4m2 3v-4h-4",
+  sparkle: "M12 3l2 6 6 3-6 3-2 6-2-6-6-3 6-3 2-6Z",
+  shop: "M3 4h2l2 11h11l2-8H6M9 20a1 1 0 1 0 0 .1M17 20a1 1 0 1 0 0 .1",
+  bed: "M3 19V6M3 15h18v4M3 11h8a3 3 0 0 1 3 3v1M7 8.5a1.5 1.5 0 1 0 0 .1",
+  mug: "M5 6h11v9a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V6Zm11 2h2a2 2 0 0 1 0 5h-2M8 3v1m4-1v1",
+  bestiary: "M5 4h14v16H5V4Zm4 4h6m-6 4h6m-6 4h3",
+  trophy: "M8 4h8v6a4 4 0 0 1-8 0V4Zm0 2H4v2a3 3 0 0 0 4 3m8-5h4v2a3 3 0 0 1-4 3M12 14v4m-4 2h8",
 };
 
 export function Icon({ name, size = 20, className = "", style, strokeWidth = 1.7, fill = false }: {

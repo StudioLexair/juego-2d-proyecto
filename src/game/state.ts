@@ -21,7 +21,8 @@ export interface Patterns { heavy: number; magic: number; ranged: number; light:
 export interface Game {
   v: 1; name: string; day: number; money: number; rankIdx: number; rep: number; party: Member[]; inv: Record<string, number>; mats: Record<string, number>; bag: string[];
   loc: string; patterns: Patterns; fame: Record<string, number>; joined: Record<string, number>; active: Quest[]; boards: Record<string, { day: number; quests: Quest[] }>;
-  world: World; log: Ev[]; unread: number; stats: { kills: number; dungeons: number; quests: number; duels: number; days: number };
+  world: World; log: Ev[]; unread: number; stats: { kills: number; dungeons: number; quests: number; duels: number; days: number; chests?: number; crawls?: number; steps?: number; crits?: number };
+  bestiary?: Record<string, number>; claimed?: string[]; crawl?: import("./crawl").Crawl | null;
 }
 
 export const dunId = (rid: string, i: number) => `${rid}_${i}`;
@@ -159,7 +160,7 @@ function dayTick(g: Game) {
     d.threat = clamp(d.threat + rnd(0.1, 0.8), 0, 100);
     if (d.threat >= 95) {
       const { region, def } = dunDef(id); const k = w.kingdoms[region.id]; d.threat = 45; k.stability = clamp(k.stability - 8, 0, 100); w.market[region.id] += 0.15;
-      pushEv(g, `👹 ¡Los monstruos de «${def.name}» desbordan y atacan los alrededores de ${region.name}! El Gremio de Aventureros rompe su neutralidad para proteger a la población.`, "dungeon", region.id, true);
+      pushEv(g, `¡Los monstruos de «${def.name}» desbordan y atacan los alrededores de ${region.name}! El Gremio de Aventureros rompe su neutralidad para proteger a la población.`, "dungeon", region.id, true);
       w.hooks.push({ region: region.id, text: `Contener la oleada de «${def.name}»`, day: g.day });
     } else if (d.threat > 75 && Math.random() < 0.03) { const { region, def } = dunDef(id); if (d.discovered) pushEv(g, `Los monstruos de «${def.name}» se expanden hacia los caminos de ${region.name}.`, "dungeon", region.id); }
   }
@@ -179,39 +180,39 @@ function randomEvent(g: Game) {
   if (roll < 0.12) { // guerra
     const near = REGIONS.filter((o) => o.id !== rg.id && distance(o.id, rg.id) < 38 && !w.kingdoms[o.id].atWar && !k.atWar && o.kind !== "oculto" && rg.kind !== "oculto" && o.kind !== "sin gobierno" && rg.kind !== "sin gobierno");
     if (near.length && (k.relations[near[0].id] ?? 0) < 25) { const o = pick(near); k.atWar = o.id; w.kingdoms[o.id].atWar = rg.id; k.warDays = 0; w.kingdoms[o.id].warDays = 0; k.stability -= 6; w.kingdoms[o.id].stability -= 6; k.relations[o.id] = -60; w.kingdoms[o.id].relations[rg.id] = -60;
-      pushEv(g, `⚔️ ${rg.realm} declara la guerra a ${o.realm}. El Gremio de Aventureros mantiene su neutralidad y sigue aceptando contratos civiles.`, "war", rg.id, true); }
+      pushEv(g, `${rg.realm} declara la guerra a ${o.realm}. El Gremio de Aventureros mantiene su neutralidad y sigue aceptando contratos civiles.`, "war", rg.id, true); }
   } else if (roll < 0.2) { // paz
     const wars = REGIONS.filter((r) => w.kingdoms[r.id].atWar && w.kingdoms[r.id].warDays > 12);
     if (wars.length) { const a = pick(wars); const kb = w.kingdoms[w.kingdoms[a.id].atWar!]; const ka = w.kingdoms[a.id]; const b = w.kingdoms[a.id].atWar!; const tr = Math.min(300, Math.max(0, kb.treasury * 0.1)); ka.treasury += tr; kb.treasury -= tr; ka.atWar = null; kb.atWar = null; ka.relations[b] = 10; kb.relations[a.id] = 10; ka.stability += 4; kb.stability += 4;
-      pushEv(g, `🕊️ ${a.realm} y ${REGION_BY_ID[b].realm} firman la paz tras ${ka.warDays} días de guerra.`, "war", a.id, true); }
+      pushEv(g, `${a.realm} y ${REGION_BY_ID[b].realm} firman la paz tras ${ka.warDays} días de guerra.`, "war", a.id, true); }
   } else if (roll < 0.28) { // caravana
-    if (rg.kind !== "oculto") { w.market[rg.id] += 0.2; k.stability -= 2; w.hooks.push({ region: rg.id, text: "Investigar la desaparición de una caravana comercial", day: g.day }); pushEv(g, `📦 Una caravana comercial desaparece en las rutas de ${rg.name}. Los precios suben.`, "econ", rg.id); }
+    if (rg.kind !== "oculto") { w.market[rg.id] += 0.2; k.stability -= 2; w.hooks.push({ region: rg.id, text: "Investigar la desaparición de una caravana comercial", day: g.day }); pushEv(g, `Una caravana comercial desaparece en las rutas de ${rg.name}. Los precios suben.`, "econ", rg.id); }
   } else if (roll < 0.34) { // sucursal
     const gl = pick(GUILDS); const free = REGIONS.filter((r) => !w.guilds[gl.id].branches.includes(r.id) && known(r.id) && r.kind !== "oculto");
-    if (free.length) { const r = pick(free); w.guilds[gl.id].branches.push(r.id); w.guilds[gl.id].treasury -= 80000; pushEv(g, `🏢 El ${gName(gl.id)} abre una nueva sucursal en ${r.name}.`, "guild", r.id); }
+    if (free.length) { const r = pick(free); w.guilds[gl.id].branches.push(r.id); w.guilds[gl.id].treasury -= 80000; pushEv(g, `El ${gName(gl.id)} abre una nueva sucursal en ${r.name}.`, "guild", r.id); }
   } else if (roll < 0.4) { // mazmorra descubierta
-    const cand = Object.entries(w.dungeons).filter(([, d]) => !d.discovered); if (cand.length) { const [id, d] = pick(cand); const dd = dunDef(id); if (dd.def.kind !== "sel" || Math.random() < 0.3) { d.discovered = true; if (w.regions[dd.rid].knowledge === 0) w.regions[dd.rid].knowledge = 1; pushEv(g, `🗺️ Un aventurero descubre una mazmorra desconocida: «${dd.def.name}» en ${dd.region.name}.`, "discovery", dd.rid, true); } }
+    const cand = Object.entries(w.dungeons).filter(([, d]) => !d.discovered); if (cand.length) { const [id, d] = pick(cand); const dd = dunDef(id); if (dd.def.kind !== "sel" || Math.random() < 0.3) { d.discovered = true; if (w.regions[dd.rid].knowledge === 0) w.regions[dd.rid].knowledge = 1; pushEv(g, `Un aventurero descubre una mazmorra desconocida: «${dd.def.name}» en ${dd.region.name}.`, "discovery", dd.rid, true); } }
   } else if (roll < 0.46) { // impuestos
-    if (rg.kind !== "oculto" && rg.kind !== "sin gobierno") { const up = Math.random() < 0.65; k.tax = clamp(k.tax + (up ? ri(3, 6) : -ri(2, 4)), 5, 45); k.stability = clamp(k.stability + (up ? -6 : 5), 0, 100); pushEv(g, up ? `💸 ${k.ruler} de ${rg.realm} aumenta los impuestos al ${k.tax}%. Crece el descontento.` : `🎉 ${k.ruler} de ${rg.realm} reduce los impuestos al ${k.tax}%.`, "politic", rg.id); }
+    if (rg.kind !== "oculto" && rg.kind !== "sin gobierno") { const up = Math.random() < 0.65; k.tax = clamp(k.tax + (up ? ri(3, 6) : -ri(2, 4)), 5, 45); k.stability = clamp(k.stability + (up ? -6 : 5), 0, 100); pushEv(g, up ? `${k.ruler} de ${rg.realm} aumenta los impuestos al ${k.tax}%. Crece el descontento.` : `${k.ruler} de ${rg.realm} reduce los impuestos al ${k.tax}%.`, "politic", rg.id); }
   } else if (roll < 0.52) { // ladrones
     const r = pick(REGIONS.filter((x) => x.kind !== "oculto" && x.kind !== "sin gobierno")); const kk = w.kingdoms[r.id]; kk.stability -= 3; kk.relations["_thieves"] = -20;
-    pushEv(g, `🗝️ El Gremio de Ladrones roba un artefacto de la cámara real de ${r.realm}.`, "guild", r.id, true); w.hooks.push({ region: r.id, text: "Recuperar el artefacto robado", day: g.day });
+    pushEv(g, `El Gremio de Ladrones roba un artefacto de la cámara real de ${r.realm}.`, "guild", r.id, true); w.hooks.push({ region: r.id, text: "Recuperar el artefacto robado", day: g.day });
   } else if (roll < 0.58) { // héroe misión peligrosa
-    const h = pick(w.heroes.filter((x) => x.status !== "muerto")); if (h) { const d = Object.entries(w.dungeons).filter(([, dd]) => dd.discovered); if (d.length) { const [id] = pick(d); const dd = dunDef(id); h.plan.unshift({ type: "dungeon", region: dd.rid, label: `Misión peligrosa: ${dd.def.name}` }); h.plan.unshift({ type: "travel", region: dd.rid, label: `Viajar a ${dd.region.name}` }); pushEv(g, `🌟 ${HERO_BY_ID[h.id].name} (${RANKS[h.rank].id}) acepta una misión peligrosa en «${dd.def.name}».`, "hero", dd.rid, true); } }
+    const h = pick(w.heroes.filter((x) => x.status !== "muerto")); if (h) { const d = Object.entries(w.dungeons).filter(([, dd]) => dd.discovered); if (d.length) { const [id] = pick(d); const dd = dunDef(id); h.plan.unshift({ type: "dungeon", region: dd.rid, label: `Misión peligrosa: ${dd.def.name}` }); h.plan.unshift({ type: "travel", region: dd.rid, label: `Viajar a ${dd.region.name}` }); pushEv(g, `${HERO_BY_ID[h.id].name} (${RANKS[h.rank].id}) acepta una misión peligrosa en «${dd.def.name}».`, "hero", dd.rid, true); } }
   } else if (roll < 0.64) { // mapa
-    const cand = REGIONS.filter((r) => w.regions[r.id].knowledge === 1); if (cand.length) { const r = pick(cand); w.regions[r.id].knowledge = 2; pushEv(g, `🧭 Los Exploradores cartografían parcialmente ${r.name}.`, "discovery", r.id); }
+    const cand = REGIONS.filter((r) => w.regions[r.id].knowledge === 1); if (cand.length) { const r = pick(cand); w.regions[r.id].knowledge = 2; pushEv(g, `Los Exploradores cartografían parcialmente ${r.name}.`, "discovery", r.id); }
   } else if (roll < 0.69) { // división de gremio
-    const gl = pick(GUILDS); const s = w.guilds[gl.id]; if (s.tension > 40) { s.members = Math.round(s.members * 0.85); s.treasury = Math.round(s.treasury * 0.8); s.tension = 15; pushEv(g, `🔥 Conflicto interno: ${gName(gl.id)} se divide. ${gl.tension}`, "guild", gl.hq, true); }
+    const gl = pick(GUILDS); const s = w.guilds[gl.id]; if (s.tension > 40) { s.members = Math.round(s.members * 0.85); s.treasury = Math.round(s.treasury * 0.8); s.tension = 15; pushEv(g, `Conflicto interno: ${gName(gl.id)} se divide. ${gl.tension}`, "guild", gl.hq, true); }
   } else if (roll < 0.74) { // gobernante
-    if (rg.kind !== "oculto") { const old = k.ruler; k.ruler = newRuler(rg.kind); k.stability = clamp(k.stability - 12, 0, 100); pushEv(g, `👑 ${old} cae en ${rg.realm}. ${k.ruler} toma el poder.`, "politic", rg.id, true); }
+    if (rg.kind !== "oculto") { const old = k.ruler; k.ruler = newRuler(rg.kind); k.stability = clamp(k.stability - 12, 0, 100); pushEv(g, `${old} cae en ${rg.realm}. ${k.ruler} toma el poder.`, "politic", rg.id, true); }
   } else if (roll < 0.8) { // economía
-    if (rg.kind !== "oculto") { if (Math.random() < 0.5) { k.prosperity = clamp(k.prosperity + 0.2, 0.4, 2); k.treasury += 200; pushEv(g, `🌾 Cosecha excelente en ${rg.name}. La economía florece.`, "econ", rg.id); } else { k.treasury = Math.round(k.treasury * 0.6); k.stability -= 4; pushEv(g, `📉 Crisis económica en ${rg.realm}: el tesoro se desploma.`, "econ", rg.id); } }
+    if (rg.kind !== "oculto") { if (Math.random() < 0.5) { k.prosperity = clamp(k.prosperity + 0.2, 0.4, 2); k.treasury += 200; pushEv(g, `Cosecha excelente en ${rg.name}. La economía florece.`, "econ", rg.id); } else { k.treasury = Math.round(k.treasury * 0.6); k.stability -= 4; pushEv(g, `Crisis económica en ${rg.realm}: el tesoro se desploma.`, "econ", rg.id); } }
   } else if (roll < 0.85) { // invasión directa
-    const d = Object.entries(w.dungeons).filter(([, dd]) => dd.threat > 72); if (d.length) { const [id, dd] = pick(d); const x = dunDef(id); dd.threat -= 20; w.kingdoms[x.rid].stability -= 5; pushEv(g, `🏰 Una ciudad de ${x.region.name} sufre una invasión de monstruos desde «${x.def.name}».`, "dungeon", x.rid, true); }
+    const d = Object.entries(w.dungeons).filter(([, dd]) => dd.threat > 72); if (d.length) { const [id, dd] = pick(d); const x = dunDef(id); dd.threat -= 20; w.kingdoms[x.rid].stability -= 5; pushEv(g, `Una ciudad de ${x.region.name} sufre una invasión de monstruos desde «${x.def.name}».`, "dungeon", x.rid, true); }
   } else if (roll < 0.9) { // pacto
-    const a = rg; const near = REGIONS.filter((o) => o.id !== a.id && distance(o.id, a.id) < 35); if (near.length) { const o = pick(near); k.relations[o.id] = clamp((k.relations[o.id] ?? 0) + 15, -100, 100); pushEv(g, `🤝 ${a.realm} y ${o.realm} refuerzan su alianza comercial.`, "politic", a.id); }
+    const a = rg; const near = REGIONS.filter((o) => o.id !== a.id && distance(o.id, a.id) < 35); if (near.length) { const o = pick(near); k.relations[o.id] = clamp((k.relations[o.id] ?? 0) + 15, -100, 100); pushEv(g, `${a.realm} y ${o.realm} refuerzan su alianza comercial.`, "politic", a.id); }
   } else if (roll < 0.94) { // tierra desconocida
-    const cand = REGIONS.filter((r) => w.regions[r.id].knowledge === 0); if (cand.length) { const r = pick(cand); spawnRumor(g, r.id); pushEv(g, `❓ Exploradores regresan con noticias inquietantes de tierras sin cartografiar.`, "discovery"); }
+    const cand = REGIONS.filter((r) => w.regions[r.id].knowledge === 0); if (cand.length) { const r = pick(cand); spawnRumor(g, r.id); pushEv(g, `Exploradores regresan con noticias inquietantes de tierras sin cartografiar.`, "discovery"); }
   }
 }
 
@@ -257,20 +258,20 @@ function heroTick(g: Game, h: HState) {
     case "train": h.exp += Math.round(h.level * (6 + Math.random() * 6)); h.busy = 2; h.lastAct = "Entrenando"; break;
     case "rest": h.hp = 100; h.busy = 1; h.lastAct = "Descansando"; break;
     case "trade": { const m = g.world.market[h.loc]; const gain = Math.round(rewardBase(h.rank) * (m - 0.9) * 2.5 * ri(2, 6)); h.gold += gain - Math.round(rewardBase(h.rank)); h.busy = 2; h.lastAct = "Comerciando"; if (gain > rewardBase(h.rank) * 3) h.mem.unshift(`Día ${g.day}: gran negocio en ${reg.name}.`); break; }
-    case "invest": { const cost = rewardBase(h.rank) * 20; if (h.gold > cost) { h.gold -= cost; h.business++; pushEv(g, `💼 ${def.name} invierte en un negocio en ${reg.name}.`, "hero", h.loc); h.mem.unshift(`Día ${g.day}: fundó un negocio (nivel ${h.business}).`); } h.busy = 1; h.lastAct = "Gestionando negocios"; break; }
+    case "invest": { const cost = rewardBase(h.rank) * 20; if (h.gold > cost) { h.gold -= cost; h.business++; pushEv(g, `${def.name} invierte en un negocio en ${reg.name}.`, "hero", h.loc); h.mem.unshift(`Día ${g.day}: fundó un negocio (nivel ${h.business}).`); } h.busy = 1; h.lastAct = "Gestionando negocios"; break; }
     case "protect": { Object.entries(g.world.dungeons).forEach(([id, d]) => { if (dunDef(id).rid === h.loc) d.threat = clamp(d.threat - 15, 0, 100); }); kin.stability = clamp(kin.stability + 2, 0, 100); h.busy = 2; h.lastAct = "Protegiendo la región"; h.exp += Math.round(h.level * 4); break; }
-    case "explore": { const hid = REGIONS.filter((r) => g.world.regions[r.id].knowledge <= 1); if (hid.length && Math.random() < 0.6) { const t = pick(hid); const rm = makeRumor(g, t.id); rm.truth = true; rm.source = "un aventurero"; rm.text = `${def.name} regresa con noticias: ${rm.text}`; g.world.rumors.unshift(rm); if (g.world.regions[t.id].knowledge === 0) g.world.regions[t.id].knowledge = 1; else g.world.regions[t.id].knowledge = 2; pushEv(g, `🧭 ${def.name} ofrece información nueva sobre ${g.world.regions[t.id].knowledge >= 2 ? t.name : "tierras desconocidas"}.`, "discovery", t.id); } h.busy = 3; h.lastAct = "Investigando"; h.exp += Math.round(h.level * 5); break; }
+    case "explore": { const hid = REGIONS.filter((r) => g.world.regions[r.id].knowledge <= 1); if (hid.length && Math.random() < 0.6) { const t = pick(hid); const rm = makeRumor(g, t.id); rm.truth = true; rm.source = "un aventurero"; rm.text = `${def.name} regresa con noticias: ${rm.text}`; g.world.rumors.unshift(rm); if (g.world.regions[t.id].knowledge === 0) g.world.regions[t.id].knowledge = 1; else g.world.regions[t.id].knowledge = 2; pushEv(g, `${def.name} ofrece información nueva sobre ${g.world.regions[t.id].knowledge >= 2 ? t.name : "tierras desconocidas"}.`, "discovery", t.id); } h.busy = 3; h.lastAct = "Investigando"; h.exp += Math.round(h.level * 5); break; }
     case "dungeon": {
       const ds = Object.entries(g.world.dungeons).filter(([id, d]) => dunDef(id).rid === h.loc && d.discovered); h.busy = 3; h.lastAct = "En mazmorra";
       if (!ds.length) break; const [id, d] = pick(ds); const dd = dunDef(id);
       const diff = h.level - tierLevel(dd.region.tier); const win = clamp(0.62 + diff * 0.045 + def.intel * 0.12, 0.08, 0.98);
-      if (Math.random() < win) { h.exp += Math.round(h.level * 12); h.gold += Math.round(rewardBase(dd.region.tier) * ri(2, 6)); h.kills += ri(3, 9); d.threat = clamp(d.threat - 22, 0, 100); h.rankRep += 4 + dd.region.tier * 2; if (Math.random() < 0.18) { d.cleared++; d.lastBoss = g.day; pushEv(g, `🏆 ${def.name} derrota a ${dd.def.boss} en «${dd.def.name}».`, "hero", dd.rid, h.rank > 5); h.mem.unshift(`Día ${g.day}: derrotó a ${dd.def.boss}.`); } }
-      else { h.hp -= ri(35, 70); h.mem.unshift(`Día ${g.day}: fracasó en «${dd.def.name}».`); if (h.hp <= 0) { if (Math.random() < clamp(0.12 * (1 - win) * 3 - h.rank * 0.01, 0, 0.35)) { h.status = "muerto"; h.hp = 0; pushEv(g, `💀 ${def.name}, «${def.title}», muere en «${dd.def.name}». El mundo queda en silencio.`, "hero", dd.rid, true); return; } h.status = "herido"; h.hp = 5; pushEv(g, `🩹 ${def.name} resulta gravemente herido en «${dd.def.name}».`, "hero", dd.rid); } }
+      if (Math.random() < win) { h.exp += Math.round(h.level * 12); h.gold += Math.round(rewardBase(dd.region.tier) * ri(2, 6)); h.kills += ri(3, 9); d.threat = clamp(d.threat - 22, 0, 100); h.rankRep += 4 + dd.region.tier * 2; if (Math.random() < 0.18) { d.cleared++; d.lastBoss = g.day; pushEv(g, `${def.name} derrota a ${dd.def.boss} en «${dd.def.name}».`, "hero", dd.rid, h.rank > 5); h.mem.unshift(`Día ${g.day}: derrotó a ${dd.def.boss}.`); } }
+      else { h.hp -= ri(35, 70); h.mem.unshift(`Día ${g.day}: fracasó en «${dd.def.name}».`); if (h.hp <= 0) { if (Math.random() < clamp(0.12 * (1 - win) * 3 - h.rank * 0.01, 0, 0.35)) { h.status = "muerto"; h.hp = 0; pushEv(g, `${def.name}, «${def.title}», muere en «${dd.def.name}». El mundo queda en silencio.`, "hero", dd.rid, true); return; } h.status = "herido"; h.hp = 5; pushEv(g, `${def.name} resulta gravemente herido en «${dd.def.name}».`, "hero", dd.rid); } }
       break;
     }
   }
   while (h.exp >= expNeed(h.level) * 2.2 && h.level < 99) { h.exp -= Math.round(expNeed(h.level) * 2.2); h.level++; }
-  if (h.rank < 11 && h.rankRep >= rankNeedRep(h.rank) && h.level >= rankNeedLevel(h.rank)) { h.rank++; h.rankRep = 0; pushEv(g, `📜 ${def.name} asciende al rango ${RANKS[h.rank].id} del Gremio de Aventureros.`, "hero", h.loc, h.rank >= 6); h.mem.unshift(`Día ${g.day}: ascendió a ${RANKS[h.rank].id}.`); }
+  if (h.rank < 11 && h.rankRep >= rankNeedRep(h.rank) && h.level >= rankNeedLevel(h.rank)) { h.rank++; h.rankRep = 0; pushEv(g, `${def.name} asciende al rango ${RANKS[h.rank].id} del Gremio de Aventureros.`, "hero", h.loc, h.rank >= 6); h.mem.unshift(`Día ${g.day}: ascendió a ${RANKS[h.rank].id}.`); }
   if (h.mem.length > 12) h.mem.length = 12;
 }
 

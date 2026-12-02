@@ -8,8 +8,9 @@ import { DungeonTab, MapTab } from "./TabsWorld";
 import { ChronicleTab, GuildsTab, HeroesTab, KingdomsTab } from "./TabsInfo";
 import { IMG, RankBadge, useG } from "./ui";
 import { Icon, type IconName } from "./Icons";
+import { CodexTab, claimable } from "./Codex";
 
-const TABS: [string, IconName, string][] = [["city", "city", "Ciudad"], ["map", "map", "Mapa"], ["dungeons", "dungeon", "Mazmorras"], ["party", "party", "Equipo"], ["heroes", "heroes", "Héroes"], ["kingdoms", "kingdoms", "Reinos"], ["guilds", "guilds", "Gremios"], ["chronicle", "chronicle", "Crónica"]];
+const TABS: [string, IconName, string][] = [["city", "city", "Ciudad"], ["map", "map", "Mapa"], ["dungeons", "dungeon", "Mazmorras"], ["party", "party", "Equipo"], ["heroes", "heroes", "Héroes"], ["kingdoms", "kingdoms", "Reinos"], ["guilds", "guilds", "Gremios"], ["codex", "bestiary", "Archivo"], ["chronicle", "chronicle", "Crónica"]];
 
 export default function Hub({ onQuit }: { onQuit: () => void }) {
   const { g, tab, setTab } = useG(); const [snd, setSnd] = useState(audio.settings.music);
@@ -22,12 +23,12 @@ export default function Hub({ onQuit }: { onQuit: () => void }) {
         <div className="flex-1" />
         <div className="chip !text-sm !py-1"><Icon name="location" size={13} /> {REGION_BY_ID[g.loc].name}</div>
         <div className="chip !text-sm !py-1 text-yellow-200"><Icon name="coin" size={14} /> {fmtMoney(g.money)}</div>
-        <button className="btn btn-sm" onClick={() => { audio.unlock(); audio.setMusic(!snd); audio.setSfx(!snd); setSnd(!snd); }}>{snd ? "🔊" : "🔇"}</button>
-        <button className="btn btn-sm" onClick={onQuit}>💾 Salir</button>
+        <button className="btn btn-sm" onClick={() => { audio.unlock(); audio.setMusic(!snd); audio.setSfx(!snd); setSnd(!snd); }}><Icon name={snd ? "soundOn" : "soundOff"} size={16} /></button>
+        <button className="btn btn-sm" onClick={onQuit}><Icon name="save" size={15} /> Salir</button>
       </header>
-      <nav className="flex gap-1 p-2 overflow-x-auto panel rounded-none border-x-0 border-t-0">{TABS.map(([id, ic, l]) => <button key={id} className={`tab ${tab === id ? "on" : ""}`} onClick={() => { audio.sfx("click"); setTab(id); }}><Icon name={ic} size={18} className={tab === id ? "text-yellow-200" : "opacity-70"} />{l}{id === "chronicle" && g.unread > 0 && <span className="rounded-full bg-red-500 text-white text-[10px] px-1.5 font-black">{g.unread > 99 ? "99+" : g.unread}</span>}</button>)}</nav>
+      <nav className="flex gap-1 p-2 overflow-x-auto panel rounded-none border-x-0 border-t-0">{TABS.map(([id, ic, l]) => <button key={id} className={`tab ${tab === id ? "on" : ""}`} onClick={() => { audio.sfx("click"); setTab(id); }}><Icon name={ic} size={18} className={tab === id ? "text-yellow-200" : "opacity-70"} />{l}{id === "codex" && claimable(g) > 0 && <span className="rounded-full bg-yellow-400 text-black text-[10px] px-1.5 font-black">{claimable(g)}</span>}{id === "chronicle" && g.unread > 0 && <span className="rounded-full bg-red-500 text-white text-[10px] px-1.5 font-black">{g.unread > 99 ? "99+" : g.unread}</span>}</button>)}</nav>
       <main className="flex-1 overflow-y-auto p-2 sm:p-4"><div className="max-w-7xl mx-auto screen-in" key={tab}>
-        {tab === "city" && <CityTab />}{tab === "map" && <MapTab />}{tab === "dungeons" && <DungeonTab />}{tab === "party" && <PartyTab />}{tab === "heroes" && <HeroesTab />}{tab === "kingdoms" && <KingdomsTab />}{tab === "guilds" && <GuildsTab />}{tab === "chronicle" && <ChronicleTab />}
+        {tab === "city" && <CityTab />}{tab === "map" && <MapTab />}{tab === "dungeons" && <DungeonTab />}{tab === "party" && <PartyTab />}{tab === "heroes" && <HeroesTab />}{tab === "kingdoms" && <KingdomsTab />}{tab === "guilds" && <GuildsTab />}{tab === "codex" && <CodexTab />}{tab === "chronicle" && <ChronicleTab />}
       </div></main>
     </div>
   );

@@ -2,6 +2,7 @@ import { createContext, useContext, useId, type ReactNode } from "react";
 import { RANKS, type Biome } from "../game/core";
 import type { Fighter } from "../game/combat";
 import type { Game } from "../game/state";
+import { GIcon } from "./GameIcons";
 import titleImg from "../assets/title.jpg";
 import guildImg from "../assets/guild.jpg";
 import mapImg from "../assets/map.jpg";
@@ -49,7 +50,8 @@ export function RankBadge({ idx, size = 44 }: { idx: number; size?: number }) {
   );
 }
 export function Bar({ v, max, color = "#4ade80", h = 8 }: { v: number; max: number; color?: string; h?: number }) {
-  return <div className="bar" style={{ height: h }}><i style={{ width: `${Math.max(0, Math.min(100, (v / Math.max(1, max)) * 100))}%`, background: `linear-gradient(180deg, ${color}, ${color}aa)` }} /></div>;
+  const pct = `${Math.max(0, Math.min(100, (v / Math.max(1, max)) * 100))}%`;
+  return <div className="bar" style={{ height: h }}><i className="ghost" style={{ width: pct }} /><i style={{ width: pct, background: `linear-gradient(180deg, ${color}, ${color}aa)` }} /></div>;
 }
 export function Modal({ children, onClose, wide = false }: { children: ReactNode; onClose?: () => void; wide?: boolean }) {
   return (
@@ -67,7 +69,7 @@ export function Section({ title, icon, iconNode, children, right, bg, bgFade = 0
   } : undefined;
   return (
     <div className="panel p-3 sm:p-4" style={bgStyle}>
-      <div className="flex items-center justify-between mb-2"><h3 className="font-title text-lg gold-text font-extrabold flex items-center gap-2">{(iconNode || icon) && <span className="text-yellow-200/90 flex items-center">{iconNode ?? icon}</span>}{title}</h3>{right}</div>
+      <div className="flex items-center justify-between mb-2"><h3 className="font-title text-lg gold-text font-extrabold flex items-center gap-2">{(iconNode || icon) && <span className="text-yellow-200/90 flex items-center">{iconNode ?? <GIcon name={icon!} size={24} />}</span>}{title}</h3>{right}</div>
       {children}
     </div>
   );

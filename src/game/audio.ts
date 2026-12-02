@@ -105,6 +105,12 @@ export function sfx(name: string) {
     case "coin": sweep(t, 988, 1319, 0.12, "square", 0.08); setTimeout(() => ctx && sweep(ctx.currentTime, 1319, 1319, 0.2, "square", 0.08), 80); break;
     case "levelup": [60, 64, 67, 72, 76, 79].forEach((m, i) => { const o = ctx!.createOscillator(), g = ctx!.createGain(); o.type = "square"; o.frequency.value = mtof(m); const tt = t + i * 0.09; g.gain.setValueAtTime(0.0001, tt); g.gain.linearRampToValueAtTime(0.1, tt + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, tt + 0.3); o.connect(g); g.connect(sfxBus); o.start(tt); o.stop(tt + 0.35); }); break;
     case "lose": [64, 62, 60, 55].forEach((m, i) => { const o = ctx!.createOscillator(), g = ctx!.createGain(); o.type = "triangle"; o.frequency.value = mtof(m - 12); const tt = t + i * 0.25; g.gain.setValueAtTime(0.0001, tt); g.gain.linearRampToValueAtTime(0.2, tt + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, tt + 0.6); o.connect(g); g.connect(sfxBus); o.start(tt); o.stop(tt + 0.65); }); break;
+    case "ice": [88, 93, 98].forEach((m, i) => sweep(t + i * 0.04, mtof(m), mtof(m) * 0.8, 0.22, "triangle", 0.09)); noise(t, 0.18, 0.2, 5500, sfxBus); break;
+    case "step": noise(t, 0.05, 0.12, 0, sfxBus, 700); sweep(t, 140, 90, 0.06, "sine", 0.1); break;
+    case "chest": sweep(t, 300, 500, 0.12, "square", 0.08); setTimeout(() => { if (!ctx) return; const n = ctx.currentTime; [84, 88, 91, 96].forEach((m, i) => sweep(n + i * 0.06, mtof(m), mtof(m), 0.14, "triangle", 0.09)); }, 120); break;
+    case "trap": noise(t, 0.2, 0.5, 2000, sfxBus); sweep(t, 600, 120, 0.2, "sawtooth", 0.14); break;
+    case "stairs": [67, 62, 57, 52].forEach((m, i) => sweep(t + i * 0.1, mtof(m), mtof(m), 0.14, "triangle", 0.1)); break;
+    case "alert": sweep(t, 500, 800, 0.1, "square", 0.1); sweep(t + 0.12, 500, 800, 0.1, "square", 0.1); break;
     case "hit": default: noise(t, 0.12, 0.35, 0, sfxBus, 1500); sweep(t, 300, 80, 0.12, "square", 0.15);
   }
 }

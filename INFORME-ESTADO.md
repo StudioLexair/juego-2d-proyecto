@@ -140,3 +140,11 @@ npx wrangler pages deploy dist --project-name aurelion-trece-estrellas --branch 
 - Animaciones: parpadeo, balanceo sutil de cabeza/brazos/arma, respiración de monstruos, aura viva y ataque con impulso + swing; soporte para `prefers-reduced-motion`.
 - Archivos de revisión: `review/batalla-antes-despues.png` (escena 1280×720 renderizada desde los mismos componentes SVG del juego) y `review/preview-batalla-animada.html` (demo autónoma; botón «Atacar» reproduce el lunge/hit). No es una captura tomada con navegador real: Chromium del entorno carece de librerías de sistema; la captura está compuesta con los assets y los componentes de combate reales.
 - QA local: TypeScript, build y render SSR correctos.
+
+### Expansión integrada (`enhance-and-expand-2d-game`)
+- **Iconografía propia completa:** `GameIcons.tsx` (+110 glifos ilustrados `32×32`) sustituyendo todos los emoji restantes en habilidades, objetos, gremios, mazmorras, estados y eventos, más `public/favicon.svg`.
+- **Mazmorras explorables (`crawl.ts` + `DungeonCrawl.tsx`):** laberintos `11×11` por pisos con niebla de guerra, antorchas, cofres, trampas, fuentes, altares, élites, escaleras y jefe final (control por clic, teclado WASD/flechas y cruceta táctil).
+- **Combate animado (`BattleFx.tsx` + `BattleScreen.tsx` + `index.css`):** poses de ataque/conjuro, proyectiles con estela, ráfagas elementales, temblor de cámara, destellos, ambiente por bioma y confeti de victoria.
+- **Variedad total en bestiario (`Sprites.tsx` + `monsterContent.ts`):** 12 siluetas nuevas (`crab`, `bird`, `beetle`, `fish`, `serpent`, `treant`, `mimic`, `wraith`, `boar`, `hydra`, `scorpion`, `fox`) y 8 modificadores elementales (`+leaf`, `+gold`, `+aqua`, `+void`, `+ice`, `+fire`, `+storm`, `+horn`).
+- **Archivo (`Codex.tsx`) y progresión:** nueva pestaña con Bestiario consultable (criaturas y jefes) + 21 logros con recompensa, 12 habilidades nuevas de nivel alto (hasta Nv 30) y objetos de campo (*Antorcha* y *Ración de viaje*).
+- Limpieza de archivos `.zip` redundantes en raíz; `tsc --noEmit` y `vite build` limpios.
