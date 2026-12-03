@@ -98,7 +98,10 @@ export function DungeonTab() {
         set((gg) => {
           const d = gg.world.dungeons[id]; d.cleared++; d.lastBoss = gg.day; d.threat = 0; d.maxFloor = Math.max(d.maxFloor, def.floors); gg.stats.dungeons++;
           const rep = 8 + r.tier * 8 + def.floors * 2; gg.rep += rep; gg.joined.aventureros = (gg.joined.aventureros ?? 0) + rep; gg.fame[r.id] = (gg.fame[r.id] ?? 0) + 8; gg.world.kingdoms[r.id].stability = clamp(gg.world.kingdoms[r.id].stability + 4, 0, 100);
-          const t = clamp(r.tier + (Math.random() < 0.3 ? 1 : 0), 0, 11); const mem = gg.party[Math.floor(Math.random() * 3)]; const pool = [`w_${CLASSES[mem.cls].weapon}_${t}`, `a_${t}`, `c_${t}`]; const drop = pool[Math.floor(Math.random() * pool.length)]; gg.bag.push(drop);
+          const t = clamp(r.tier + (Math.random() < 0.3 ? 1 : 0), 0, 11);
+          const compPool = gg.party.filter((x) => !x.divineWeaponId);
+          const mem = compPool[Math.floor(Math.random() * compPool.length)] ?? gg.party[0];
+          const pool = [`w_${CLASSES[mem.cls].weapon}_${t}`, `a_${t}`, `c_${t}`]; const drop = pool[Math.floor(Math.random() * pool.length)]; gg.bag.push(drop);
           pushEv(gg, `Derrotas a ${def.boss} en «${def.name}» y obtienes ${EQUIP[drop].name}.`, "player", r.id, true); advance(gg, def.floors); toast(`¡${def.boss} derrotado! Botín: ${EQUIP[drop].name} · +${rep} reputación`);
         });
       } else if (res.fled) { set((gg) => { const d = gg.world.dungeons[id]; d.threat = clamp(d.threat - 6 * res.waves, 0, 100); d.maxFloor = Math.max(d.maxFloor, res.waves); advance(gg, Math.max(1, res.waves)); }); }

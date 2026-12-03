@@ -3,6 +3,7 @@ import type { Game, HState, Patterns } from "./state";
 import { memberStats, pick, rnd, clamp } from "./state";
 import type { HeroDef } from "./data";
 import { bossTemplate } from "./monsterContent";
+import { divineWeaponBonus, EARTH_HERO_BY_ID } from "./heroes13";
 
 export interface Status { guard: boolean; stun: number; poison: number; atkUp: number; barrier: number; slow: number; dodge: boolean; taunt: number; ward: number }
 export interface Fighter {
@@ -16,25 +17,50 @@ export interface Battle { fighters: Fighter[]; queue: string[]; round: number; l
 
 const blank = (): Status => ({ guard: false, stun: 0, poison: 0, atkUp: 0, barrier: 0, slow: 0, dodge: false, taunt: 0, ward: 0 });
 
-export function fighterFromMember(g: Game, m: { id: string; name: string; cls: any; level: number; hp: number; mp: number; look: Look; equip: any; exp: number; isPlayer?: boolean }): Fighter {
+export function fighterFromMember(g: Game, m: { id: string; name: string; cls: any; level: number; hp: number; mp: number; look: Look; equip: any; exp: number; isPlayer?: boolean; divineWeaponId?: string }): Fighter {
   const s = memberStats(g, m as never);
-  return { id: m.id, memberId: m.id, name: m.name, team: "ally", look: m.look, cls: m.cls, level: m.level, maxHp: s.hp, hp: Math.min(m.hp, s.hp), maxMp: s.mp, mp: Math.min(m.mp, s.mp), atk: s.atk, def: s.def, mag: s.mag, spd: s.spd, skills: skillsFor(m.cls, m.level), st: blank(), intel: 1, caution: 0, learn: 0, scale: 1 };
+  const baseSkills = skillsFor(m.cls, m.level);
+  const hd = m.divineWeaponId ? (EARTH_HERO_BY_ID[g.heroId] ?? EARTH_HERO_BY_ID[m.id]) : undefined;
+  const sk = hd ? [baseSkills[0], hd.divineWeapon.skillId, ...baseSkills.slice(1)] : baseSkills;
+  return {
+    id: m.id, memberId: m.id, name: m.name, team: "ally", look: m.look, cls: m.cls, level: m.level,
+    maxHp: s.hp, hp: Math.min(m.hp, s.hp), maxMp: s.mp, mp: Math.min(m.mp, s.mp),
+    atk: s.atk, def: s.def, mag: s.mag, spd: s.spd, skills: [...new Set(sk)],
+    st: blank(), intel: 1, caution: 0, learn: 0, scale: 1, auraColor: m.look.aura,
+  };
 }
 export function monsterFighter(tpl: MonsterTpl, level: number, idx: number, boss = false, name?: string): Fighter {
-  const hp = Math.round((22 + level * 13) * tpl.hp * (boss ? 3 : 1)); const mp = 40 + level * 4;
+  const hp = Math.round((26 + level * 15) * tpl.hp * (boss ? 4.2 : 1.15)); const mp = 40 + level * 4;
   const skills = [...tpl.skills]; if (boss) { skills.push("slam"); if (level >= 10) skills.push("apoc"); }
   return {
     id: `e${idx}`, tpl: tpl.id, name: name ?? tpl.name, team: "enemy", art: tpl.art, color: tpl.color, level, maxHp: hp, hp, maxMp: mp, mp,
-    atk: Math.round((7 + level * 2.7) * tpl.atk * (boss ? 1.12 : 1)), def: Math.round((4 + level * 1.8) * tpl.def * (boss ? 1.15 : 1)), mag: Math.round((6 + level * 2.6) * tpl.mag * (boss ? 1.2 : 1)), spd: Math.round((7 + level * 0.55) * tpl.spd),
+    atk: Math.round((7 + level * 2.7) * tpl.atk * (boss ? 1.18 : 1)), def: Math.round((4 + level * 1.8) * tpl.def * (boss ? 1.15 : 1)), mag: Math.round((6 + level * 2.6) * tpl.mag * (boss ? 1.2 : 1)), spd: Math.round((7 + level * 0.55) * tpl.spd),
     skills: [...new Set(skills)], st: blank(), boss, intel: boss ? Math.max(tpl.intel, 0.6) : tpl.intel, caution: boss ? 0.1 : tpl.caution, learn: boss ? Math.max(tpl.learn, 0.5) : tpl.learn, drop: tpl.drop, scale: boss ? 1.55 : 1,
   };
 }
 export function heroFighter(def: HeroDef, h: HState, level: number): Fighter {
-  const s = statsFor(def.cls, level); const t = def.rank;
-  const eq = { atk: def.cls === "mage" || def.cls === "healer" ? 0 : 4 + t * 7, mag: def.cls === "mage" || def.cls === "healer" ? 5 + t * 8 : t * 2, def: 3 + t * 5, hp: t * 12 };
-  const sk = [...skillsFor(def.cls, level)]; if (def.intel > 0.5) sk.push("dodge", "ward"); if (def.cls === "blade" || def.cls === "rogue") sk.push("pierce");
-  const hp = Math.round((s.hp + eq.hp) * 2.4);
-  return { id: "e0", name: def.name, team: "enemy", look: def.look, cls: def.cls, level, maxHp: hp, hp, maxMp: s.mp + 60, mp: s.mp + 60, atk: s.atk + eq.atk, def: s.def + eq.def, mag: s.mag + eq.mag, spd: s.spd + 4, skills: [...new Set(sk)], st: blank(), boss: true, hero: true, intel: def.intel, caution: def.personality.caution, learn: clamp(def.intel * 0.95, 0.2, 1), scale: 1.25, auraColor: def.look.aura, memberId: h.id };
+  const s = statsFor(def.cls, level); const t = h.rank;
+  const dw = divineWeaponBonus(def.divineWeapon, level);
+  const eq = { atk: dw.atk, mag: dw.mag, def: dw.def + 3 + t * 5, hp: dw.hp + t * 12, spd: dw.spd };
+  const sk = [def.divineWeapon.skillId, ...skillsFor(def.cls, level)];
+  if (def.intel > 0.5) sk.push("dodge", "ward");
+  if (def.cls === "blade" || def.cls === "rogue") sk.push("pierce");
+  const hp = Math.round((s.hp + eq.hp) * 2.6);
+  return { id: "e0", name: def.name, team: "enemy", look: def.look, cls: def.cls, level, maxHp: hp, hp, maxMp: s.mp + 70, mp: s.mp + 70, atk: s.atk + eq.atk, def: s.def + eq.def, mag: s.mag + eq.mag, spd: s.spd + eq.spd + 3, skills: [...new Set(sk)], st: blank(), boss: true, hero: true, intel: def.intel, caution: def.personality.caution, learn: clamp(def.intel * 0.95, 0.2, 1), scale: 1.2, auraColor: def.look.aura, memberId: h.id };
+}
+export function heroSquadFighters(def: HeroDef, h: HState, level: number): Fighter[] {
+  const leader = heroFighter(def, h, level);
+  const guards = def.companions.slice(0, 2).map((c, idx) => {
+    const lv = Math.max(1, level - 1);
+    const s = statsFor(c.cls, lv);
+    const hp = Math.round(s.hp * 1.45);
+    return {
+      id: `e${idx + 1}`, name: c.name, team: "enemy" as const, look: c.look, cls: c.cls, level: lv,
+      maxHp: hp, hp, maxMp: s.mp + 20, mp: s.mp + 20, atk: s.atk + 3 + h.rank * 4, def: s.def + 3 + h.rank * 3, mag: s.mag + 3 + h.rank * 4, spd: s.spd + 1,
+      skills: skillsFor(c.cls, lv), st: blank(), hero: true, intel: 0.65, caution: 0.4, learn: 0.3, scale: 0.98,
+    };
+  });
+  return [leader, ...guards];
 }
 export function makeEnemies(biome: string, level: number, count: number, boss?: { name: string }): Fighter[] {
   const pool = MONSTERS.filter((m) => m.biomes.includes(biome as never)); const pool2 = pool.length ? pool : MONSTERS;

@@ -5,18 +5,27 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.2";
+export const GAME_VERSION = "1.3";
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "1.3",
+    title: "La Convocatoria del Reino Central",
+    badge: "Más reciente",
+    items: [
+      "Nuevo prólogo narrado con diálogos sobre el viaje de los trece amigos y su llegada a Aurelion.",
+      "Los 13 amigos ya son elegibles desde el inicio, cada uno con su propia Arma Divina evolutiva.",
+      "Combate de escuadrón completo: tus 3 a 6 compañeros asignados luchan todos juntos contigo.",
+      "Tus otros 12 amigos recorren reinos y gremios por su cuenta en el mundo vivo.",
+    ],
+  },
+  {
     version: "1.2",
     title: "El Horizonte del Descanso",
-    badge: "Más reciente",
     items: [
       "Nueva pantalla de carga ilustrada con los trece héroes mirando al horizonte.",
       "Nuevo emblema oficial y menú principal renovado con entrada animada.",
-      "Modo sin conexión: el juego queda guardado para entrar rápido sin descargarlo otra vez.",
-      "Nuevos paneles de Configuración y Novedades.",
+      "Modo sin conexión y paneles de Configuración y Novedades.",
     ],
   },
   {
@@ -25,7 +34,6 @@ export const RELEASES: ReleaseNote[] = [
     items: [
       "Mazmorras explorables paso a paso con antorchas, cofres, trampas y altares.",
       "Nuevo Archivo con registro de criaturas y logros con recompensas.",
-      "Mejoras visuales en los combates, nuevas criaturas y más habilidades.",
     ],
   },
   {
@@ -51,6 +59,6 @@ export function markNewsSeen(): void {
   try {
     localStorage.setItem(SEEN_KEY, GAME_VERSION);
   } catch {
-    /* almacenamiento restringido */
+    /* ignorar */
   }
 }

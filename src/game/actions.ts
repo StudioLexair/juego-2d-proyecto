@@ -9,7 +9,7 @@ export function buildWaves(biome: Biome, tier: number, floors: number, bossName?
   const waves: Fighter[][] = [];
   for (let i = 0; i < floors; i++) {
     const last = bossName && i === floors - 1; const lvl = enemyLevel(tier, i);
-    waves.push(last ? makeEnemies(biome, lvl, 1, { name: bossName! }) : makeEnemies(biome, lvl, clamp(2 + (i > 0 ? 1 : 0), 2, 3)));
+    waves.push(last ? makeEnemies(biome, lvl, 1, { name: bossName! }) : makeEnemies(biome, lvl, clamp(3 + (i > 0 ? 1 : 0), 3, 4)));
   }
   return waves;
 }

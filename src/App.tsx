@@ -1,26 +1,31 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import type { ClassId, Look } from "./game/core";
 import { newGame, type Game } from "./game/state";
 import * as audio from "./game/audio";
 import { initPwa } from "./game/pwa";
+import { EARTH_HERO_BY_ID } from "./game/heroes13";
 import BattleScreen from "./components/BattleScreen";
+import HeroSelectScreen from "./components/HeroSelectScreen";
 import Hub from "./components/Hub";
 import LoadingScreen from "./components/LoadingScreen";
-import { CreateScreen, TitleScreen, type SaveSummary } from "./components/Title";
+import PrologueScreen from "./components/PrologueScreen";
+import { TitleScreen, type SaveSummary } from "./components/Title";
 import { GameCtx, IMG, Modal, type BattleCfg, type BattleResult } from "./components/ui";
 
-const SAVE = "aurelion_save_v1";
+const SAVE = "aurelion_save_v2";
 type Screen =
   | { name: "loading" }
   | { name: "title" }
-  | { name: "create" }
+  | { name: "prologue" }
+  | { name: "select" }
   | { name: "hub" }
   | { name: "battle"; id: number; cfg: BattleCfg; done: (r: BattleResult) => void };
 
 const loadSave = (): Game | null => {
   try {
     const s = localStorage.getItem(SAVE);
-    return s ? (JSON.parse(s) as Game) : null;
+    if (!s) return null;
+    const parsed = JSON.parse(s) as Game;
+    return parsed && parsed.v === 2 && EARTH_HERO_BY_ID[parsed.heroId] ? parsed : null;
   } catch {
     return null;
   }
@@ -54,8 +59,8 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (screen.name === "loading") return;
-    if (screen.name === "title" || screen.name === "create") audio.play("title");
+    if (screen.name === "loading" || screen.name === "prologue") return;
+    if (screen.name === "title" || screen.name === "select") audio.play("title");
     else if (screen.name === "hub") audio.play(tab === "dungeons" ? "dungeon" : tab === "map" ? "map" : "town");
   }, [screen.name, tab]);
 
@@ -89,8 +94,8 @@ export default function App() {
     setScreen({ name: "battle", id: Math.random(), cfg, done });
   }, []);
 
-  const start = (name: string, cls: ClassId, look: Look) => {
-    const ng = newGame(name, cls, look);
+  const start = (heroId: string) => {
+    const ng = newGame(heroId);
     gRef.current = ng;
     setG(ng);
     save(ng);
@@ -137,15 +142,34 @@ export default function App() {
       <TitleScreen
         hasSave={saveInfo !== null}
         saveInfo={saveInfo}
-        onNew={() => setScreen({ name: "create" })}
+        onNew={() => setScreen({ name: "prologue" })}
         onContinue={cont}
         onClearSave={clearSave}
       />
     );
   }
 
-  if (screen.name === "create") return <CreateScreen onStart={start} onBack={() => setScreen({ name: "title" })} />;
+  if (screen.name === "prologue") {
+    return (
+      <PrologueScreen
+        onFinish={() => setScreen({ name: "select" })}
+        onBack={() => setScreen({ name: "title" })}
+      />
+    );
+  }
+
+  if (screen.name === "select") {
+    return (
+      <HeroSelectScreen
+        onSelectHero={start}
+        onReplayPrologue={() => setScreen({ name: "prologue" })}
+        onBackMenu={() => setScreen({ name: "title" })}
+      />
+    );
+  }
+
   if (!g) return null;
+  const chosenHero = EARTH_HERO_BY_ID[g.heroId] ?? EARTH_HERO_BY_ID.ren;
 
   const ctx = { g, set, toast, tab, setTab, fight, modal: setModal, quit };
   return (
@@ -158,11 +182,18 @@ export default function App() {
       {intro && screen.name === "hub" && (
         <Modal>
           <div className="relative -m-4 mb-3 rounded-t-[14px] overflow-hidden" style={{ height: 132, backgroundImage: `linear-gradient(to top, rgba(12,17,38,.98), rgba(12,17,38,.25) 60%, rgba(12,17,38,.55)), url(${IMG.portal})`, backgroundSize: "cover", backgroundPosition: "center 38%" }}>
-            <div className="absolute inset-x-0 bottom-1 text-center font-title text-2xl gold-text" style={{ textShadow: "0 2px 10px #000" }}>Bienvenido a Aurelion</div>
+            <div className="absolute inset-x-0 bottom-1 text-center font-title text-2xl gold-text" style={{ textShadow: "0 2px 10px #000" }}>La Marcha desde el Reino Central</div>
           </div>
-          <p className="text-sm opacity-90 mb-2">Has sido arrastrado a un mundo de veinticuatro regiones, reinos que se disputan el poder y gremios con sus propios secretos. En su cúspide, doce héroes —del rango <b>G</b> al <b>EX</b>— forjan su destino. Tú eres el decimotercero.</p>
-          <ul className="text-xs opacity-85 list-disc ml-5 space-y-1 mb-3"><li>Acepta contratos en el <b>Tablón</b>, combate por turnos y sube de rango.</li><li>El <b>mundo sigue sin ti</b>: guerras, impuestos, mazmorras que se expanden. Revisa la <b>Crónica</b>.</li><li>Las tierras desconocidas se revelan con rumores, exploración y mapas (5 niveles de conocimiento).</li><li>Los enemigos inteligentes <b>aprenden</b> de tu estilo de combate.</li><li>En <b>Mazmorras</b> puedes <b>explorar</b> el mapa con niebla: cofres, trampas, fuentes, élites y jefe de piso.</li><li>El <b>Archivo</b> registra el bestiario y tus logros, con recompensas.</li></ul>
-          <div className="text-center"><button className="btn btn-gold" onClick={() => setIntro(false)}>¡A la aventura!</button></div>
+          <p className="text-sm opacity-90 mb-2">
+            Como <b>{chosenHero.name}</b>, portas el Arma Divina <b>«{chosenHero.divineWeapon.name}»</b> y lideras a los <b>{chosenHero.companions.length} compañeros</b> juramentados que te asignó <b>{chosenHero.sponsorRuler}</b> en Aurelia.
+          </p>
+          <ul className="text-xs opacity-85 list-disc ml-5 space-y-1 mb-3">
+            <li><b>Escuadrón completo:</b> tus {g.party.length} integrantes combaten juntos en pantalla al mismo tiempo.</li>
+            <li><b>Arma Divina evolutiva:</b> tu arma bendita crece automáticamente de etapa al ganar experiencia.</li>
+            <li><b>Tus otros 12 amigos:</b> avanzan por reinos y gremios propios; sigue sus pasos o reencuéntrate con ellos en la pestaña <b>13 Héroes</b>.</li>
+            <li><b>Mundo vivo:</b> acepta contratos en el <b>Tablón</b>, explora <b>Mazmorras</b> y asciende del rango <b>G</b> al <b>EX</b>.</li>
+          </ul>
+          <div className="text-center"><button className="btn btn-gold" onClick={() => setIntro(false)}>¡Comenzar nuestra historia!</button></div>
         </Modal>
       )}
     </GameCtx.Provider>

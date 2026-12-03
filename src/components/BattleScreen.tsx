@@ -150,15 +150,42 @@ export default function BattleScreen({ cfg, onExit }: { cfg: BattleCfg; onExit: 
     const it = ITEMS[pending.id]; return f.team === "ally" && (it.revive ? f.hp <= 0 : f.hp > 0);
   };
 
-  const unit = typeof window !== "undefined" ? Math.min(1.15, Math.max(0.62, window.innerWidth / 900)) : 1;
+  const unit = typeof window !== "undefined" ? Math.min(1.12, Math.max(0.58, window.innerWidth / 920)) : 1;
   const renderF = (f: Fighter, i: number, n: number) => {
-    const isA = f.team === "ally"; const dead = f.hp <= 0; const sz = (isA ? 118 : 118 * f.scale) * unit;
-    const style: React.CSSProperties = isA ? { left: `${6 + i * 11}%`, bottom: `${8 + (i % 2) * 11}%` } : { right: `${8 + i * (f.boss ? 0 : 12)}%`, bottom: `${10 + (i % 2) * 12}%` };
-    void n;
+    const isA = f.team === "ally"; const dead = f.hp <= 0;
+    const allyBase = n >= 6 ? 92 : n >= 5 ? 100 : 110;
+    const sz = (isA ? (i === 0 ? allyBase * 1.08 : allyBase) : 114 * f.scale) * unit;
+    let style: React.CSSProperties;
+    if (isA) {
+      // Formación táctica de escuadrón completo (4 a 7 aliados): Héroe al frente + Vanguardia y Retaguardia
+      if (i === 0) {
+        style = { left: "24%", bottom: "22%" };
+      } else {
+        const idx = i - 1;
+        const m = Math.max(1, n - 1);
+        const frontCount = Math.ceil(m / 2);
+        const isFront = idx < frontCount;
+        const colIdx = isFront ? idx : idx - frontCount;
+        const colTotal = isFront ? frontCount : Math.max(1, m - frontCount);
+        const span = colTotal === 1 ? 0 : 34 / (colTotal - 1);
+        const baseBottom = colTotal === 1 ? 22 : 6 + colIdx * span;
+        style = {
+          left: isFront ? "13.5%" : "3%",
+          bottom: `${Math.round(baseBottom)}%`,
+        };
+      }
+    } else {
+      const foeLeft = n === 1 && f.boss ? 12 : 5 + (i % 2) * 13;
+      const foeRow = Math.floor(i / 2);
+      const foeRows = Math.max(1, Math.ceil(n / 2));
+      const foeBottom = n === 1 ? 18 : 8 + foeRow * (foeRows > 1 ? 30 / (foeRows - 1) : 0) + (i % 2) * 5;
+      style = { right: `${foeLeft}%`, bottom: `${Math.round(foeBottom)}%` };
+    }
     const mine = floats.filter((x) => x.target === f.id); const my = pops.filter((x) => x.target === f.id);
     const sts: [boolean, string, string][] = [[f.st.poison > 0, "poison", "Veneno"], [f.st.stun > 0, "stun", "Aturdido"], [f.st.atkUp > 0, "atkup", "Ataque+"], [f.st.barrier > 0, "hexshield", "Barrera"], [f.st.slow > 0, "hourglass", "Lento"], [f.st.taunt > 0, "angry", "Provoca"], [!!f.st.dodge, "wind", "Evasión"], [f.st.ward > 0, "ward", "Contramagia"], [!!f.st.guard, "wall", "Guardia"]];
+    const zOrder = dead ? 1 : 20 - Math.round(Number(String(style.bottom).replace("%", "")) / 4);
     return (
-      <div key={`${wave}-${f.id}`} className={`absolute flex flex-col items-center ${isA ? "enter-ally" : "enter-foe"} ${targetable(f) ? "cursor-pointer" : ""}`} style={{ ...style, width: sz, animationDelay: `${i * 0.12}s`, zIndex: dead ? 1 : 5 + (i % 2) }} onClick={() => clickTarget(f)}>
+      <div key={`${wave}-${f.id}`} className={`absolute flex flex-col items-center ${isA ? "enter-ally" : "enter-foe"} ${targetable(f) ? "cursor-pointer" : ""}`} style={{ ...style, width: sz, animationDelay: `${i * 0.09}s`, zIndex: zOrder }} onClick={() => clickTarget(f)}>
         {active === f.id && !dead && <div className="turn-gem"><svg width="24" height="20" viewBox="0 0 24 20"><path d="M3 3 H21 L12 18Z" fill="#ffd23a" stroke="#1b1230" strokeWidth="2.2" strokeLinejoin="round" /><path d="M7 5.5 H13" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" /></svg></div>}
         {active === f.id && !dead && <div className="turn-ring" style={{ width: sz * 0.9 }} />}
         {casting[f.id] && <div className="cast-ring" style={{ color: casting[f.id], width: sz * 0.9, height: sz * 0.9 }} />}
@@ -209,7 +236,7 @@ export default function BattleScreen({ cfg, onExit }: { cfg: BattleCfg; onExit: 
             <div className="font-title text-2xl gold-text font-extrabold mb-1">¡Piso {wave + 1} superado!</div>
             <div className="text-sm opacity-80 mb-3">Botín acumulado: {fmtMoney(res.current.copper)} · EXP {res.current.exp}{res.current.items.length ? ` · ${res.current.items.length} materiales` : ""}</div>
             {res.current.levels.slice(-3).map((l, i) => <div key={i} className="text-green-300 text-sm font-bold flex items-center justify-center gap-1"><GIcon name="star" size={16} />{l}</div>)}
-            <div className="grid grid-cols-3 gap-1 my-3">{g.party.map((m) => { const s = memberStats(g, m); return (<div key={m.id} className="panel-soft p-1 text-[11px]"><div className="font-bold truncate">{m.name}</div><Bar v={m.hp} max={s.hp} h={6} /><Bar v={m.mp} max={s.mp} color="#60a5fa" h={4} /></div>); })}</div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 my-3">{g.party.map((m) => { const s = memberStats(g, m); return (<div key={m.id} className="panel-soft p-1 text-[11px]"><div className="font-bold truncate">{m.name}</div><Bar v={m.hp} max={s.hp} h={6} /><Bar v={m.mp} max={s.mp} color="#60a5fa" h={4} /></div>); })}</div>
             <div className="flex flex-wrap gap-2 justify-center mb-3">{inv.filter(([id]) => ITEMS[id].heal || ITEMS[id].mp).map(([id, n]) => (<button key={id} className="btn btn-sm" onClick={() => { const it = ITEMS[id]; set((gg) => { gg.inv[id]--; const m = [...gg.party].filter((x) => x.hp > 0).sort((a, c) => a.hp / memberStats(gg, a).hp - c.hp / memberStats(gg, c).hp)[0]; if (m) { const s = memberStats(gg, m); if (it.heal) m.hp = Math.min(s.hp, m.hp + it.heal); if (it.mp) m.mp = Math.min(s.mp, m.mp + it.mp); } }); audio.sfx("heal"); }}><GIcon name={itemIcon(id)} size={20} />{ITEMS[id].name} ×{n}</button>))}</div>
             <div className="flex gap-2 justify-center"><button className="btn btn-gold" onClick={() => { audio.sfx("stairs"); startWave(wave + 1); }}><Icon name="down" size={16} /> Descender al piso {wave + 2}</button><button className="btn" onClick={() => { audio.sfx("back"); onExit({ ...res.current, won: false, fled: true }); }}><Icon name="door" size={16} /> Salir</button></div>
           </div></div>
@@ -254,7 +281,22 @@ export default function BattleScreen({ cfg, onExit }: { cfg: BattleCfg; onExit: 
               ) : menu === "items" ? (
                 <div><div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-36 scroll-y">{inv.length === 0 && <div className="opacity-70 text-sm">No tienes objetos.</div>}{inv.map(([id, n]) => (<button key={id} className="btn text-left justify-start !py-1.5" onClick={() => { audio.sfx("click"); useItem(id); }}><IconTile name={itemIcon(id)} size={30} tone={itemTone(id)} /><span className="flex-1"><div className="leading-tight text-xs">{ITEMS[id].name}</div><div className="text-[10px] opacity-70">{ITEMS[id].desc}</div></span><span className="chip">×{n}</span></button>))}</div><button className="btn btn-sm mt-1.5" onClick={() => setMenu("main")}><Icon name="back" size={14} /> Volver</button></div>
               ) : (
-                <div className="flex items-center gap-3"><div className="text-sm font-bold text-yellow-200 flex items-center gap-2"><GIcon name="target" size={22} /> Elige un objetivo (haz clic en el sprite)</div><button className="btn btn-sm" onClick={() => { setMenu("main"); setPending(null); }}>Cancelar</button></div>
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="text-xs sm:text-sm font-bold text-yellow-200 flex items-center gap-1.5">
+                      <GIcon name="target" size={18} /> Elige un objetivo (toca en pantalla o aquí abajo):
+                    </div>
+                    <button className="btn btn-sm" onClick={() => { setMenu("main"); setPending(null); }}>Cancelar</button>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5 max-h-24 scroll-y">
+                    {(b?.fighters ?? []).filter(targetable).map((f) => (
+                      <button key={f.id} className="btn btn-sm !py-1 !px-2.5" onClick={() => clickTarget(f)}>
+                        <span className={f.team === "ally" ? "text-emerald-300" : "text-rose-300"}>{f.name}</span>
+                        <span className="text-[10px] opacity-75">PS {f.hp}/{f.maxHp}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
               )
             ) : <div className="text-sm opacity-60 pt-3">{phase === "fight" ? "Observa el combate…" : ""}</div>}
           </div>

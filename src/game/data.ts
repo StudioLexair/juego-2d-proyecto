@@ -1,4 +1,5 @@
 import type { Biome, ClassId, Look } from "./core";
+import { EARTH_HEROES, type CompanionTpl, type DivineWeaponDef } from "./heroes13";
 
 // ============ REGIONES ============
 export type DKind = "nat" | "ant" | "mag" | "sub" | "mon" | "sel" | "inf";
@@ -108,46 +109,53 @@ export const GUILDS: GuildDef[] = [
 ];
 export const GUILD_BY_ID = Object.fromEntries(GUILDS.map((g) => [g.id, g]));
 
-// ============ LOS 12 HÉROES ============
+// ============ LOS 13 HÉROES DE LA TIERRA ============
 export type Goal = "rank" | "wealth" | "explore" | "hunt" | "protect" | "knowledge";
-export interface HeroDef { id: string; name: string; title: string; rank: number; cls: ClassId; level: number; start: string; look: Look; personality: { ambition: number; caution: number; greed: number; honor: number; curiosity: number }; goal: Goal; goalText: string; intel: number; bio: string }
-export const HEROES: HeroDef[] = [
-  { id: "nina", name: "Nina Brightroot", title: "Aprendiz Optimista", rank: 0, cls: "mage", level: 4, start: "valtheris", intel: 0.35,
-    look: { skin: "#ffe0c8", hair: "#ff7fb0", hairStyle: 2, eyes: "#ff5a9a", c1: "#ff9ec4", c2: "#fff0f6", outfit: "robe", weapon: "staff", acc: "ribbon" },
-    personality: { ambition: 0.7, caution: 0.3, greed: 0.2, honor: 0.8, curiosity: 0.8 }, goal: "rank", goalText: "Convertirse en la maga más grande del gremio.", bio: "Llegó de una aldea con una vara prestada y mucha esperanza." },
-  { id: "tobias", name: "Tobias Vale", title: "Mensajero Incansable", rank: 1, cls: "rogue", level: 9, start: "lumen", intel: 0.4,
-    look: { skin: "#f2c9a0", hair: "#7a4a2a", hairStyle: 0, eyes: "#3a8a5a", c1: "#5a8f4a", c2: "#e8d9a0", outfit: "leather", weapon: "dagger", acc: "headband" },
-    personality: { ambition: 0.5, caution: 0.5, greed: 0.5, honor: 0.6, curiosity: 0.6 }, goal: "wealth", goalText: "Ahorrar para abrir una compañía de mensajería.", bio: "Corre más rápido que las noticias... o eso dice." },
-  { id: "mirelle", name: "Mirelle Dawn", title: "Arquera del Alba", rank: 2, cls: "archer", level: 14, start: "sylvaris", intel: 0.5,
-    look: { skin: "#ffe6d0", hair: "#8fe07a", hairStyle: 3, eyes: "#2fa84f", c1: "#4fbf6f", c2: "#f4f0c0", outfit: "leather", weapon: "bow", acc: "elf" },
-    personality: { ambition: 0.5, caution: 0.6, greed: 0.2, honor: 0.9, curiosity: 0.7 }, goal: "protect", goalText: "Proteger Sylvaris de la corrupción creciente.", bio: "Elfa joven que juró defender el Árbol Madre." },
-  { id: "ragnar", name: "Ragnar Voss", title: "Cazador de Bestias", rank: 3, cls: "tank", level: 20, start: "nordheim", intel: 0.55,
-    look: { skin: "#e6b890", hair: "#b8402a", hairStyle: 5, eyes: "#7a3a1a", c1: "#8a5a3a", c2: "#d8d0c0", outfit: "armor", weapon: "greatsword", acc: "none" },
-    personality: { ambition: 0.6, caution: 0.3, greed: 0.4, honor: 0.7, curiosity: 0.3 }, goal: "hunt", goalText: "Derrotar al Gigante de Hielo de Nórdheim.", bio: "Lleva los colmillos de cada bestia que ha derrotado." },
-  { id: "selene", name: "Selene Ashford", title: "Hechicera Estudiosa", rank: 4, cls: "mage", level: 26, start: "arcanum", intel: 0.7,
-    look: { skin: "#ffe8d8", hair: "#6a4fd0", hairStyle: 1, eyes: "#b04fff", c1: "#5a3fb0", c2: "#e8c8ff", outfit: "robe", weapon: "book", acc: "hat" },
-    personality: { ambition: 0.6, caution: 0.7, greed: 0.2, honor: 0.5, curiosity: 0.95 }, goal: "knowledge", goalText: "Descifrar la Biblioteca Prohibida de Arcanum.", bio: "Colecciona conocimientos prohibidos. Cuidado con sus preguntas." },
-  { id: "haruto", name: "Haruto Kagemaru", title: "Filo Errante", rank: 5, cls: "blade", level: 33, start: "qadresh", intel: 0.75,
-    look: { skin: "#f4d2b0", hair: "#22273a", hairStyle: 3, eyes: "#e03a3a", c1: "#2a3f6a", c2: "#c8d4ff", outfit: "coat", weapon: "sword", acc: "headband" },
-    personality: { ambition: 0.7, caution: 0.5, greed: 0.2, honor: 0.95, curiosity: 0.5 }, goal: "rank", goalText: "Alcanzar el rango S duelando a rivales dignos.", bio: "Viaja sin patria, buscando adversarios dignos de su espada." },
-  { id: "isolde", name: "Isolde Frostmane", title: "Valquiria del Norte", rank: 6, cls: "tank", level: 40, start: "nordheim", intel: 0.7,
-    look: { skin: "#fff0e6", hair: "#dfefff", hairStyle: 2, eyes: "#5ac8ff", c1: "#8fb4e8", c2: "#ffffff", outfit: "armor", weapon: "spear", acc: "horns" },
-    personality: { ambition: 0.6, caution: 0.5, greed: 0.3, honor: 0.85, curiosity: 0.4 }, goal: "protect", goalText: "Unificar a los clanes de Nórdheim.", bio: "Dicen que su lanza detiene aludes." },
-  { id: "zephyr", name: "Zephyr Quillon", title: "Sombra de Tres Reinos", rank: 7, cls: "rogue", level: 47, start: "marisma", intel: 0.9,
-    look: { skin: "#e8c2a0", hair: "#2a2a2a", hairStyle: 0, eyes: "#ffd23a", c1: "#2a2438", c2: "#b04fff", outfit: "coat", weapon: "dagger", acc: "cape" },
-    personality: { ambition: 0.8, caution: 0.8, greed: 0.8, honor: 0.2, curiosity: 0.7 }, goal: "wealth", goalText: "Robar el artefacto más valioso de cada reino.", bio: "Se rumorea que fue miembro del Gremio de Ladrones... o su maestro." },
-  { id: "aurelio", name: "Aurelio Dragomir", title: "Escudo del Reino", rank: 8, cls: "tank", level: 54, start: "valtheris", intel: 0.8,
-    look: { skin: "#f6d6b8", hair: "#f0c040", hairStyle: 4, eyes: "#3a7ae0", c1: "#d8a820", c2: "#ffffff", outfit: "armor", weapon: "shield", acc: "crown" },
-    personality: { ambition: 0.4, caution: 0.7, greed: 0.1, honor: 1.0, curiosity: 0.3 }, goal: "protect", goalText: "Proteger Valtheris de cualquier amenaza.", bio: "El caballero favorito del pueblo. Nunca ha retrocedido." },
-  { id: "yuzuki", name: "Yuzuki Amano", title: "Archimaga del Velo", rank: 9, cls: "mage", level: 62, start: "celeste", intel: 0.92,
-    look: { skin: "#fff0e8", hair: "#ffffff", hairStyle: 1, eyes: "#ff8ad8", c1: "#c8a0ff", c2: "#fff4ff", outfit: "noble", weapon: "staff", acc: "halo" },
-    personality: { ambition: 0.7, caution: 0.8, greed: 0.2, honor: 0.7, curiosity: 0.9 }, goal: "knowledge", goalText: "Comprender el origen de los Trece Sellos.", bio: "Sus hechizos reescriben el clima. Pocos la han visto sonreír." },
-  { id: "orion", name: "Orion Vael", title: "El Héroe Supremo", rank: 10, cls: "blade", level: 70, start: "dracovar", intel: 0.95,
-    look: { skin: "#f4d0ae", hair: "#38c8f0", hairStyle: 0, eyes: "#ffe45a", c1: "#2a6ad0", c2: "#ffe6a0", outfit: "noble", weapon: "greatsword", acc: "cape", aura: "#7af0e0" },
-    personality: { ambition: 0.8, caution: 0.6, greed: 0.1, honor: 0.95, curiosity: 0.6 }, goal: "hunt", goalText: "Derrotar al Dragón Tempestad.", bio: "Hay solo un puñado de seres como él en todas las eras." },
-  { id: "aeon", name: "Aeon Veyr", title: "El Que Supera el Límite", rank: 11, cls: "blade", level: 80, start: "eclipsia", intel: 1,
-    look: { skin: "#f0e6f4", hair: "#f6f2ff", hairStyle: 5, eyes: "#ff5ad0", c1: "#1a1030", c2: "#ff5ad0", outfit: "noble", weapon: "sword", acc: "halo", aura: "#ff5ad0" },
-    personality: { ambition: 0.9, caution: 0.9, greed: 0.0, honor: 0.5, curiosity: 1.0 }, goal: "knowledge", goalText: "Encontrar el límite de la existencia. Nadie sabe por qué.", bio: "Una existencia que escapa a toda clasificación. Quizá esté de tu lado... o no." },
-];
+export interface HeroDef {
+  id: string;
+  name: string;
+  gender: "M" | "F";
+  age: number;
+  title: string;
+  earthRole: string;
+  rank: number;
+  cls: ClassId;
+  level: number;
+  start: string;
+  sponsorRealm: string;
+  sponsorRuler: string;
+  sponsorGuild: string;
+  divineWeapon: DivineWeaponDef;
+  companions: CompanionTpl[];
+  look: Look;
+  personality: { ambition: number; caution: number; greed: number; honor: number; curiosity: number };
+  goal: Goal;
+  goalText: string;
+  intel: number;
+  bio: string;
+}
+export const HEROES: HeroDef[] = EARTH_HEROES.map((h) => ({
+  id: h.id,
+  name: h.name,
+  gender: h.gender,
+  age: h.age,
+  title: h.title,
+  earthRole: h.earthRole,
+  rank: 0,
+  cls: h.cls,
+  level: 2,
+  start: h.homeRegion,
+  sponsorRealm: h.sponsorRealm,
+  sponsorRuler: h.sponsorRuler,
+  sponsorGuild: h.sponsorGuild,
+  divineWeapon: h.divineWeapon,
+  companions: h.companions,
+  look: h.look,
+  personality: h.personality,
+  goal: h.goal,
+  goalText: h.goalText,
+  intel: h.intel,
+  bio: h.earthBio,
+}));
 export const HERO_BY_ID = Object.fromEntries(HEROES.map((h) => [h.id, h]));
 export const NAMES_F = ["Aldric", "Brenna", "Cael", "Dara", "Eryk", "Fenna", "Garrick", "Helga", "Ivo", "Jora", "Kael", "Lysa", "Marek", "Nessa", "Orin", "Petra", "Quin", "Rowan", "Sela", "Torin"];

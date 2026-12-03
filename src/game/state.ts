@@ -1,5 +1,6 @@
 import { CLASSES, EQUIP, MONSTERS, expNeed, rankNeedLevel, rankNeedRep, RANKS, rewardBase, statsFor, weaponIdFor, type ClassId, type Look, type Member, type Stats } from "./core";
 import { GUILDS, GUILD_BY_ID, HEROES, HERO_BY_ID, REGIONS, REGION_BY_ID, distance, travelDays, type Goal } from "./data";
+import { divineWeaponBonus, EARTH_HERO_BY_ID } from "./heroes13";
 
 export const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 export const ri = (a: number, b: number) => Math.floor(rnd(a, b + 1));
@@ -19,7 +20,7 @@ export interface World { regions: Record<string, RState>; kingdoms: Record<strin
 export interface Quest { id: string; guild: string; title: string; desc: string; kind: string; region: string; tier: number; battles: number; copper: number; rep: number; exp: number; expires: number; effect?: "knowledge" | "rumor" | "steal" }
 export interface Patterns { heavy: number; magic: number; ranged: number; light: number; defend: number; item: number; total: number }
 export interface Game {
-  v: 1; name: string; day: number; money: number; rankIdx: number; rep: number; party: Member[]; inv: Record<string, number>; mats: Record<string, number>; bag: string[];
+  v: 2; heroId: string; name: string; day: number; money: number; rankIdx: number; rep: number; party: Member[]; inv: Record<string, number>; mats: Record<string, number>; bag: string[];
   loc: string; patterns: Patterns; fame: Record<string, number>; joined: Record<string, number>; active: Quest[]; boards: Record<string, { day: number; quests: Quest[] }>;
   world: World; log: Ev[]; unread: number; stats: { kills: number; dungeons: number; quests: number; duels: number; days: number; chests?: number; crawls?: number; steps?: number; crits?: number };
   bestiary?: Record<string, number>; claimed?: string[]; crawl?: import("./crawl").Crawl | null;
@@ -33,35 +34,72 @@ const ORD = ["I", "II", "III", "IV", "V"];
 const newRuler = (kind: string) => `${kind === "imperio" ? "Emperador" : kind === "orden" ? "Alto Consejero" : kind === "sin gobierno" ? "Caudillo" : kind === "ciudades libres" ? "Consejero" : "Rey"} ${pick(RULERS)} ${pick(ORD)}`;
 
 // ============ NUEVA PARTIDA ============
-export function mkMember(id: string, name: string, cls: ClassId, level: number, look: Look, isPlayer = false): Member {
+export function mkMember(id: string, name: string, cls: ClassId, level: number, look: Look, isPlayer = false, roleTitle?: string, divineWeaponId?: string): Member {
   const wt = CLASSES[cls].weapon; const s = statsFor(cls, level);
-  return { id, name, cls, level, exp: 0, hp: s.hp, mp: s.mp, look, isPlayer, equip: { weapon: weaponIdFor(wt, 0), armor: "a_0" } };
+  return {
+    id, name, cls, level, exp: 0, hp: s.hp, mp: s.mp, look, isPlayer, roleTitle, divineWeaponId,
+    equip: divineWeaponId ? { armor: "a_0", charm: "c_0" } : { weapon: weaponIdFor(wt, 0), armor: "a_0" },
+  };
 }
-export function newGame(name: string, cls: ClassId, look: Look): Game {
+export function newGame(heroId: string): Game {
+  const chosen = EARTH_HERO_BY_ID[heroId] ?? EARTH_HERO_BY_ID.ren;
   const regions: Record<string, RState> = {}; const kingdoms: Record<string, KState> = {}; const dungeons: Record<string, DState> = {}; const market: Record<string, number> = {};
   for (const r of REGIONS) {
-    regions[r.id] = { knowledge: r.k0, visited: r.id === "valtheris" };
+    regions[r.id] = { knowledge: r.id === chosen.homeRegion ? Math.max(r.k0, 3) : r.k0, visited: r.id === "valtheris" };
     market[r.id] = rnd(0.9, 1.2);
     const rel: Record<string, number> = {}; REGIONS.forEach((o) => { if (o.id !== r.id && distance(o.id, r.id) < 40) rel[o.id] = ri(-10, 40); });
-    kingdoms[r.id] = { ruler: newRuler(r.kind), treasury: Math.round(rnd(0.8, 1.3) * (400 + r.tier * 300)), income: 0, expenses: 0, trade: 0, tax: ri(10, 25), army: ri(30, 70), infra: ri(30, 70), stability: ri(55, 90), prosperity: rnd(0.8, 1.3), atWar: null, warDays: 0, relations: rel };
+    kingdoms[r.id] = { ruler: r.id === "valtheris" ? "Rey Aldric IV" : newRuler(r.kind), treasury: Math.round(rnd(0.8, 1.3) * (400 + r.tier * 300)), income: 0, expenses: 0, trade: 0, tax: ri(10, 25), army: ri(30, 70), infra: ri(30, 70), stability: ri(55, 90), prosperity: rnd(0.8, 1.3), atWar: null, warDays: 0, relations: rel };
     r.dungeons.forEach((d, i) => { dungeons[dunId(r.id, i)] = { threat: ri(5, 45), discovered: !d.secret, cleared: 0, maxFloor: 0, lastBoss: -99 }; });
   }
   const guilds: Record<string, GState> = {}; GUILDS.forEach((g) => (guilds[g.id] = { treasury: ri(8000, 40000) * 100, members: ri(40, 400), stability: ri(55, 90), branches: [...g.branches], tension: ri(5, 30) }));
-  const heroes: HState[] = HEROES.map((h) => ({ id: h.id, level: h.level, exp: 0, hp: 100, gold: Math.round(rewardBase(h.rank) * ri(10, 40)), debt: 0, business: 0, loc: h.start, status: "activo", plan: [], mem: [], rel: 0, rankRep: 0, rank: h.rank, busy: 0, kills: 0, goalText: h.goalText, goal: h.goal, lastAct: "Descansando" }));
+
+  // Los otros 12 amigos parten desde la Convocatoria Central hacia sus reinos patrocinadores con sus propios escuadrones
+  const heroes: HState[] = HEROES.filter((h) => h.id !== chosen.id).map((h) => ({
+    id: h.id,
+    level: ri(1, 2),
+    exp: 0,
+    hp: 100,
+    gold: Math.round(rewardBase(0) * ri(8, 16)),
+    debt: 0,
+    business: 0,
+    loc: h.start,
+    status: "activo",
+    plan: [],
+    mem: [`Día 1: convocado junto a ti en Aurelia; recibió «${h.divineWeapon.name}» y partió con ${h.companions.length} compañeros de ${h.sponsorRealm}.`],
+    rel: 55,
+    rankRep: 0,
+    rank: 0,
+    busy: 0,
+    kills: 0,
+    goalText: h.goalText,
+    goal: h.goal,
+    lastAct: `Junto a su escuadrón (${h.companions.length} compañeros)`,
+  }));
+
+  const joinedGuilds: Record<string, number> = { aventureros: 0 };
+  joinedGuilds[chosen.sponsorGuild] = 0;
+
+  const party: Member[] = [
+    mkMember(chosen.id, chosen.name, chosen.cls, 1, chosen.look, true, chosen.title, chosen.divineWeapon.id),
+    ...chosen.companions.map((c) => mkMember(c.id, c.name, c.cls, 1, c.look, false, c.roleTitle)),
+  ];
+
   const g: Game = {
-    v: 1, name, day: 1, money: 500, rankIdx: 0, rep: 0, loc: "valtheris", inv: { pot_s: 3, eth_s: 1 }, mats: {}, bag: [], fame: {}, joined: { aventureros: 0 }, active: [], boards: {},
+    v: 2, heroId: chosen.id, name: chosen.name, day: 1, money: 750, rankIdx: 0, rep: 0, loc: "valtheris",
+    inv: { pot_s: 5, eth_s: 2, torch: 2, ration: 2 }, mats: {}, bag: [], fame: { valtheris: 5 }, joined: joinedGuilds, active: [], boards: {},
     patterns: { heavy: 0, magic: 0, ranged: 0, light: 0, defend: 0, item: 0, total: 0 },
-    party: [
-      mkMember("player", name, cls, 1, look, true),
-      mkMember("lyra", "Lyra", "healer", 1, { skin: "#ffe6d0", hair: "#ffd27a", hairStyle: 4, eyes: "#58b0ff", c1: "#ffffff", c2: "#58b0ff", outfit: "cleric", weapon: "staff", acc: "ribbon" }),
-      mkMember("bram", "Bram", "tank", 1, { skin: "#e6b890", hair: "#6a3a1a", hairStyle: 0, eyes: "#4a3a2a", c1: "#7a8aa0", c2: "#e04a3a", outfit: "armor", weapon: "shield", acc: "none" }),
-    ],
+    party,
     world: { regions, kingdoms, dungeons, guilds, heroes, rumors: [], market, hooks: [] }, log: [], unread: 0, stats: { kills: 0, dungeons: 0, quests: 0, duels: 0, days: 0 },
   };
   g.party.forEach((m) => { const s = memberStats(g, m); m.hp = s.hp; m.mp = s.mp; });
-  pushEv(g, "Te registras en el Gremio de Aventureros de Aurelia con el rango G. Los Trece Sellos comienzan a despertar…", "player", "valtheris", true);
-  // Mundo previo: unos días ya simulados
-  for (let i = 0; i < 6; i++) dayTick(g);
+  pushEv(
+    g,
+    `En la Gran Convocatoria del Reino Central, ${chosen.sponsorRuler} te asigna ${chosen.companions.length} compañeros juramentados. Portas «${chosen.divineWeapon.name}» mientras tus doce amigos parten por caminos propios para poder fortalecer sus Armas Divinas.`,
+    "player",
+    "valtheris",
+    true
+  );
+  for (let i = 0; i < 3; i++) dayTick(g);
   g.unread = 0;
   return g;
 }
@@ -73,7 +111,18 @@ export const rankTier = (g: Game) => g.rankIdx;
 
 export function memberStats(g: Game, m: Member): Stats {
   const b = statsFor(m.cls, m.level); const s = { ...b };
-  (["weapon", "armor", "charm"] as const).forEach((sl) => { const e = m.equip[sl] && EQUIP[m.equip[sl]!]; if (e) { s.atk += e.atk; s.def += e.def; s.mag += e.mag; s.spd += e.spd; s.hp += e.hp; } });
+  if (m.divineWeaponId) {
+    const hd = EARTH_HERO_BY_ID[g.heroId] ?? EARTH_HERO_BY_ID[m.id];
+    if (hd) {
+      const dw = divineWeaponBonus(hd.divineWeapon, m.level);
+      s.atk += dw.atk; s.mag += dw.mag; s.def += dw.def; s.spd += dw.spd; s.hp += dw.hp;
+    }
+  }
+  (["weapon", "armor", "charm"] as const).forEach((sl) => {
+    if (sl === "weapon" && m.divineWeaponId) return;
+    const e = m.equip[sl] && EQUIP[m.equip[sl]!];
+    if (e) { s.atk += e.atk; s.def += e.def; s.mag += e.mag; s.spd += e.spd; s.hp += e.hp; }
+  });
   if (hasGuild(g, "magos")) s.mp = Math.round(s.mp * 1.15);
   if (hasGuild(g, "mercenarios")) s.atk = Math.round(s.atk * 1.08);
   if (hasGuild(g, "artesanos")) { s.def = Math.round(s.def * 1.1); s.hp = Math.round(s.hp * 1.1); }
@@ -89,11 +138,22 @@ export function priceMod(g: Game, rid: string, buying = true): number {
 export function lootMult(g: Game) { return hasGuild(g, "cazadores") ? 1.15 : 1; }
 export function addExp(g: Game, amount: number): string[] {
   const msgs: string[] = [];
+  // El Arma Divina consume gran esencia para evolucionar pero recompensa a todo el escuadrón asignado
   g.party.forEach((m) => {
+    const needFn = (lv: number) => Math.round(expNeed(lv) * (m.divineWeaponId ? 1.25 : 1));
     m.exp += amount;
-    while (m.exp >= expNeed(m.level) && m.level < 99) {
-      m.exp -= expNeed(m.level); m.level++; const s = memberStats(g, m);
-      m.hp = Math.min(s.hp, m.hp + Math.round(s.hp * 0.3)); msgs.push(`${m.name} sube al nivel ${m.level}`);
+    while (m.exp >= needFn(m.level) && m.level < 99) {
+      const prevStage = m.divineWeaponId ? Math.min(12, 1 + Math.floor(m.level / 4)) : 0;
+      m.exp -= needFn(m.level); m.level++; const s = memberStats(g, m);
+      m.hp = Math.min(s.hp, m.hp + Math.round(s.hp * 0.35));
+      msgs.push(`${m.name} sube al nivel ${m.level}`);
+      if (m.divineWeaponId) {
+        const nextStage = Math.min(12, 1 + Math.floor(m.level / 4));
+        if (nextStage > prevStage) {
+          const hd = EARTH_HERO_BY_ID[g.heroId];
+          if (hd) msgs.push(`✦ ¡${hd.divineWeapon.name} evoluciona a Despertar ${nextStage}!`);
+        }
+      }
     }
   });
   return msgs;
@@ -266,7 +326,7 @@ function heroTick(g: Game, h: HState) {
       if (!ds.length) break; const [id, d] = pick(ds); const dd = dunDef(id);
       const diff = h.level - tierLevel(dd.region.tier); const win = clamp(0.62 + diff * 0.045 + def.intel * 0.12, 0.08, 0.98);
       if (Math.random() < win) { h.exp += Math.round(h.level * 12); h.gold += Math.round(rewardBase(dd.region.tier) * ri(2, 6)); h.kills += ri(3, 9); d.threat = clamp(d.threat - 22, 0, 100); h.rankRep += 4 + dd.region.tier * 2; if (Math.random() < 0.18) { d.cleared++; d.lastBoss = g.day; pushEv(g, `${def.name} derrota a ${dd.def.boss} en «${dd.def.name}».`, "hero", dd.rid, h.rank > 5); h.mem.unshift(`Día ${g.day}: derrotó a ${dd.def.boss}.`); } }
-      else { h.hp -= ri(35, 70); h.mem.unshift(`Día ${g.day}: fracasó en «${dd.def.name}».`); if (h.hp <= 0) { if (Math.random() < clamp(0.12 * (1 - win) * 3 - h.rank * 0.01, 0, 0.35)) { h.status = "muerto"; h.hp = 0; pushEv(g, `${def.name}, «${def.title}», muere en «${dd.def.name}». El mundo queda en silencio.`, "hero", dd.rid, true); return; } h.status = "herido"; h.hp = 5; pushEv(g, `${def.name} resulta gravemente herido en «${dd.def.name}».`, "hero", dd.rid); } }
+      else { h.hp -= ri(30, 60); h.mem.unshift(`Día ${g.day}: se retiró herido de «${dd.def.name}».`); if (h.hp <= 0) { if (dd.region.tier >= 7 && Math.random() < 0.08) { h.status = "muerto"; h.hp = 0; pushEv(g, `${def.name}, «${def.title}», cae protegiendo a su escuadrón en «${dd.def.name}».`, "hero", dd.rid, true); return; } h.status = "herido"; h.hp = 15; pushEv(g, `El escuadrón de ${def.name} logra evacuarlo tras caer herido en «${dd.def.name}».`, "hero", dd.rid); } }
       break;
     }
   }

@@ -156,3 +156,11 @@ npx wrangler pages deploy dist --project-name aurelion-trece-estrellas --branch 
 - **Limpieza de retratos (`src/assets/portraits/`):** eliminados todos los retratos `.webp` previos para dar paso a la siguiente etapa artística, manteniendo fallback limpio a sprites chibi.
 - **PWA Offline-First real (`vite.config.ts` + `sw.js` + `pwa.ts`):** activos individuales con hash + Service Worker `Cache-First` / `Stale-While-Revalidate` para no volver a descargar el juego en cada visita y funcionar sin conexión.
 - **Sistema de Versión (`version.ts`) + Novedades y Configuración (`Modals.tsx`):** resumen claro y breve por versión y panel completo de sonido, cámara, pantalla completa, modo sin conexión y datos.
+
+### Versión 1.3 — Prólogo Narrado, 13 Amigos Jugables, Armas Divinas y Escuadrón Completo
+- **Prólogo interactivo en 4 actos (`PrologueScreen.tsx` + `heroes13.ts`):** narrador literario + diálogos entre los personajes sobre el viaje en la guagua hacia la casa de campo, el estallido del neumático delantero derecho en el paso montañoso con barrancos sin sobrevivientes, la compasión del Dios de Aurelion, y la Gran Convocatoria de Reyes, Reinas y Maestros de Gremio en el Reino Central.
+- **13 Amigos Jugables desde el inicio (`HeroSelectScreen.tsx` + `heroes13.ts`):** reemplaza la antigua creación genérica («Kaito») por la elección libre entre los **13 amigos de la Tierra** (7 chicos y 6 chicas, 18–22 años), sin bloqueos. Los otros 12 amigos quedan activos en el mundo vivo progresando de forma autónoma con sus propios escuadrones.
+- **13 Armas Benditas / Divinas evolutivas (`DIVINE_SKILLS` + `divineWeaponBonus`):** cada héroe porta un Arma Divina única ligada a su alma que despierta en 12 etapas al ganar experiencia, otorga una técnica divina exclusiva desde nivel 1 y justifica en la historia la **Ley de Resonancia** (por la cual los 13 amigos deben luchar por separado).
+- **Combate de Escuadrón Completo (4 a 7 aliados simultáneos en pantalla):** cada amigo cuenta con **3 a 6 compañeros asignados** por su Reino/Gremio patrocinador en el Reino Central (`BattleScreen.tsx`, `TabsCity.tsx`, `TabsInfo.tsx`), con formación táctica en vanguardia/retaguardia y selectores rápidos de objetivo.
+- **Siguiente etapa:** creación de los retratos/ilustraciones definitivos de los 13 protagonistas.
+

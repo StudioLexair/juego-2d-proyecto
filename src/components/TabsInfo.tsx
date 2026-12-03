@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { RANKS, fmtMoney } from "../game/core";
 import { GUILDS, GUILD_BY_ID, HERO_BY_ID, REGIONS, REGION_BY_ID } from "../game/data";
 import { clamp, healAll, playerLevel, priceMod, pushEv, type Ev, type HState } from "../game/state";
-import { heroFighter } from "../game/combat";
+import { heroSquadFighters } from "../game/combat";
+import { divineWeaponBonus, EARTH_HERO_BY_ID } from "../game/heroes13";
 import * as audio from "../game/audio";
 import { Chibi } from "./Sprites";
 import { HeroPortrait, PortraitBust } from "./Portrait";
@@ -14,42 +15,118 @@ import { Bar, Modal, RankBadge, Section, useG } from "./ui";
 
 export function HeroesTab() {
   const { g, set, toast, fight } = useG(); const [open, setOpen] = useState<string | null>(null);
+  const myHero = EARTH_HERO_BY_ID[g.heroId] ?? EARTH_HERO_BY_ID[g.party[0].id];
+  const myStage = myHero ? divineWeaponBonus(myHero.divineWeapon, playerLevel(g)).stage : 1;
   const placeOf = (h: HState) => (g.world.regions[h.loc].knowledge >= 2 ? REGION_BY_ID[h.loc].name : "Paradero desconocido");
   const duel = (h: HState) => {
     const def = HERO_BY_ID[h.id]; const lvl = clamp(h.level, 1, playerLevel(g) + 4 + g.rankIdx);
     setOpen(null); audio.sfx("click");
-    fight({ title: `Duelo amistoso: ${def.name}`, biome: "town", mode: "auto", noFlee: true, noMoney: true, duel: true, waves: [[heroFighter(def, h, lvl)]] }, (res) => {
-      if (res.won) { set((gg) => { const hh = gg.world.heroes.find((x) => x.id === h.id)!; hh.rel = clamp(hh.rel + 15, -100, 100); hh.mem.unshift(`Día ${gg.day}: perdió un duelo contra ${gg.name}.`); const rp = 10 + def.rank * 6; gg.rep += rp; gg.stats.duels++; pushEv(gg, `${gg.name} vence en duelo amistoso a ${def.name} (${RANKS[def.rank].id}). La noticia corre por el gremio.`, "hero", gg.loc, true); }); toast(`¡Victoria! ${def.name} te respeta más.`); }
-      else set((gg) => { healAll(gg); const hh = gg.world.heroes.find((x) => x.id === h.id)!; hh.mem.unshift(`Día ${gg.day}: derrotó a ${gg.name} en un duelo.`); toast(`${def.name} te ayuda a levantarte. «Aún te falta, pero aprendes rápido».`); });
+    fight({ title: `Duelo amistoso: Escuadrón de ${def.name}`, biome: "town", mode: "auto", noFlee: false, noMoney: true, duel: true, waves: [heroSquadFighters(def, h, lvl)] }, (res) => {
+      if (res.won) { set((gg) => { const hh = gg.world.heroes.find((x) => x.id === h.id)!; hh.rel = clamp(hh.rel + 12, -100, 100); hh.mem.unshift(`Día ${gg.day}: entrenó junto a tu escuadrón y celebró tu fuerza.`); const rp = 10 + h.rank * 6; gg.rep += rp; gg.stats.duels++; pushEv(gg, `Tu escuadrón vence en un duelo amistoso al escuadrón de ${def.name} (${RANKS[h.rank].id}). El reencuentro inspira a todo el gremio.`, "hero", gg.loc, true); }); toast(`¡Gran entrenamiento! ${def.name} sonríe y choca el puño contigo.`); }
+      else if (!res.fled) set((gg) => { healAll(gg); const hh = gg.world.heroes.find((x) => x.id === h.id)!; hh.mem.unshift(`Día ${gg.day}: su escuadrón se impuso en un entrenamiento amistoso contra ti.`); toast(`${def.name} te tiende la mano para levantarte: «¡Seguimos vivos, sigamos haciéndonos más fuertes!».`); });
     });
   };
-  const detail = (h: HState) => { const def = HERO_BY_ID[h.id]; const p = def.personality; return (
-    <Modal onClose={() => setOpen(null)} wide>
-      <div className="flex gap-4 flex-col sm:flex-row">
-        <div className="sm:w-56 shrink-0 text-center"><PortraitBust id={h.id} size={216} rank={h.rank} status={h.status} /><div className="font-title text-xl gold-text">{def.name}</div><div className="text-xs opacity-80">{def.title}</div><div className="flex justify-center mt-2"><RankBadge idx={h.rank} size={56} /></div><div className="text-xs mt-1">Rango {RANKS[h.rank].id} · Nv {h.level}</div></div>
-        <div className="flex-1 space-y-2 text-sm min-w-0">
-          <div className="opacity-85 italic">{def.bio}</div>
-          <div className="grid grid-cols-2 gap-1 text-xs"><div className="panel-soft p-2"><Icon name="location" size={14} className="inline -mt-0.5 mr-1" />{placeOf(h)}<div className="opacity-60">{h.status} · {h.lastAct}</div></div><div className="panel-soft p-2"><GIcon name="coin" size={16} className="inline -mt-0.5 mr-1" />{fmtMoney(h.gold)}{h.debt > 0 && <span className="text-red-300"> · deuda {fmtMoney(h.debt)}</span>}<div className="opacity-60">Negocios nv {h.business}</div></div></div>
-          <div className="panel-soft p-2 text-xs"><b><GIcon name="target" size={16} className="inline -mt-0.5 mr-1" />Objetivo principal:</b> {h.goalText}<div className="mt-1"><b>Plan actual:</b> {h.plan.length ? h.plan.map((s) => s.label).join(" → ") : "Replanificando…"}</div></div>
-          <div className="grid grid-cols-5 gap-1 text-[10px]">{([["Ambición", p.ambition], ["Cautela", p.caution], ["Codicia", p.greed], ["Honor", p.honor], ["Curiosidad", p.curiosity]] as const).map(([n, v]) => <div key={n}><div className="opacity-70">{n}</div><Bar v={v} max={1} color="#f3c969" h={6} /></div>)}</div>
-          <div className="text-xs"><b>Relación contigo:</b> {h.rel > 20 ? "Respeto" : h.rel < -20 ? "Hostil" : "Neutral"} ({h.rel})</div>
-          <div className="panel-soft p-2 text-xs max-h-28 scroll-y"><b><GIcon name="brain" size={16} className="inline -mt-0.5 mr-1" />Memoria:</b>{h.mem.length ? h.mem.map((x, i) => <div key={i} className="opacity-80">· {x}</div>) : <div className="opacity-60">Sin acontecimientos relevantes.</div>}</div>
-          <div className="flex gap-2 justify-end"><button className="btn" onClick={() => setOpen(null)}>Cerrar</button>{h.status !== "muerto" && h.loc === g.loc && <button className="btn btn-gold" onClick={() => duel(h)}><GIcon name="war" size={18} className="mr-1" /> Duelo amistoso</button>}{h.status !== "muerto" && h.loc !== g.loc && <span className="chip">Solo puedes retarle si estáis en la misma región</span>}</div>
+  const reunion = (h: HState) => {
+    const def = HERO_BY_ID[h.id];
+    const cost = 120 * (1 + h.rank);
+    if (g.money < cost) return toast("No tienes suficiente dinero para invitar a comer a ambos escuadrones.");
+    audio.sfx("coin");
+    set((gg) => {
+      gg.money -= cost;
+      healAll(gg);
+      const hh = gg.world.heroes.find((x) => x.id === h.id)!;
+      hh.hp = 100;
+      hh.rel = clamp(hh.rel + 10, -100, 100);
+      hh.mem.unshift(`Día ${gg.day}: compartió una cena y recuerdos de la Tierra contigo en ${REGION_BY_ID[gg.loc].name}.`);
+    });
+    toast(`Compartes una comida con ${def.name} y sus ${def.companions.length} compañeros. Todo tu escuadrón recupera fuerzas.`);
+  };
+  const detail = (h: HState) => {
+    const def = HERO_BY_ID[h.id]; const p = def.personality;
+    const dwStage = divineWeaponBonus(def.divineWeapon, h.level).stage;
+    return (
+      <Modal onClose={() => setOpen(null)} wide>
+        <div className="flex gap-4 flex-col sm:flex-row">
+          <div className="sm:w-56 shrink-0 text-center">
+            <PortraitBust id={h.id} size={210} rank={h.rank} status={h.status} />
+            <div className="font-title text-xl gold-text">{def.name}</div>
+            <div className="text-xs text-amber-200/90 font-semibold">{def.age} años · {def.earthRole}</div>
+            <div className="text-xs opacity-80">{def.title}</div>
+            <div className="flex justify-center mt-2"><RankBadge idx={h.rank} size={52} /></div>
+            <div className="text-xs mt-1">Rango {RANKS[h.rank].id} · Nv {h.level}</div>
+          </div>
+          <div className="flex-1 space-y-2 text-sm min-w-0">
+            <div className="opacity-90 italic text-xs leading-relaxed">{def.bio}</div>
+            <div className="panel-soft p-2.5 text-xs border border-yellow-300/40">
+              <div className="font-bold text-amber-200 flex items-center justify-between">
+                <span>✦ {def.divineWeapon.name} ({def.divineWeapon.typeLabel})</span>
+                <span className="chip !py-0.5">Despertar {dwStage}/12</span>
+              </div>
+              <div className="opacity-80 mt-0.5 text-[11px]">{def.divineWeapon.desc}</div>
+            </div>
+            <div className="grid grid-cols-2 gap-1 text-xs">
+              <div className="panel-soft p-2"><Icon name="location" size={14} className="inline -mt-0.5 mr-1" />{placeOf(h)}<div className="opacity-60">{h.status} · {h.lastAct}</div></div>
+              <div className="panel-soft p-2"><GIcon name="crown" size={16} className="inline -mt-0.5 mr-1" />{def.sponsorRealm}<div className="opacity-70">Escuadrón: +{def.companions.length} compañeros</div></div>
+            </div>
+            <div className="panel-soft p-2 text-xs">
+              <b>Compañeros asignados en el Reino Central:</b>{" "}
+              <span className="opacity-85">{def.companions.map((c) => `${c.name} (${c.roleTitle})`).join(", ")}.</span>
+            </div>
+            <div className="panel-soft p-2 text-xs"><b><GIcon name="target" size={16} className="inline -mt-0.5 mr-1" />Propósito en Aurelion:</b> {h.goalText}<div className="mt-1"><b>Plan actual:</b> {h.plan.length ? h.plan.map((s) => s.label).join(" → ") : "Replanificando…"}</div></div>
+            <div className="grid grid-cols-5 gap-1 text-[10px]">{([["Ambición", p.ambition], ["Cautela", p.caution], ["Codicia", p.greed], ["Honor", p.honor], ["Curiosidad", p.curiosity]] as const).map(([n, v]) => <div key={n}><div className="opacity-70">{n}</div><Bar v={v} max={1} color="#f3c969" h={6} /></div>)}</div>
+            <div className="text-xs"><b>Vínculo contigo:</b> {h.rel > 55 ? "Inseparables desde la Tierra" : h.rel > 25 ? "Amigo cercano" : "Compañero del viaje"} ({h.rel})</div>
+            <div className="panel-soft p-2 text-xs max-h-28 scroll-y"><b><GIcon name="brain" size={16} className="inline -mt-0.5 mr-1" />Crónica desde la Convocatoria:</b>{h.mem.length ? h.mem.map((x, i) => <div key={i} className="opacity-80">· {x}</div>) : <div className="opacity-60">Acaba de iniciar su marcha.</div>}</div>
+            <div className="flex flex-wrap gap-2 justify-end">
+              <button className="btn" onClick={() => setOpen(null)}>Cerrar</button>
+              {h.status !== "muerto" && h.loc === g.loc && (
+                <>
+                  <button className="btn" onClick={() => reunion(h)}>
+                    <GIcon name="mug" size={16} className="mr-1" /> Reencuentro ({fmtMoney(120 * (1 + h.rank))})
+                  </button>
+                  <button className="btn btn-gold" onClick={() => duel(h)}>
+                    <GIcon name="war" size={18} className="mr-1" /> Duelo amistoso de escuadrones
+                  </button>
+                </>
+              )}
+              {h.status !== "muerto" && h.loc !== g.loc && <span className="chip">Coincide en su misma región para reencontrarte</span>}
+            </div>
+          </div>
         </div>
-      </div>
-    </Modal>); };
+      </Modal>
+    );
+  };
   const cur = g.world.heroes.find((h) => h.id === open);
   return (
     <div className="space-y-3">
-      <Section title="Los Trece Héroes" icon="hero"><p className="text-sm opacity-80">Doce héroes, uno por rango, viven sus propios destinos aunque tú no estés mirando. Tú eres el decimotercero.</p></Section>
+      <Section title="Los Trece Amigos · Héroes de las Armas Divinas" icon="hero">
+        <p className="text-xs sm:text-sm opacity-85 leading-relaxed">
+          Convocados juntos en el Reino Central tras la tragedia en las montañas, los trece amigos tuvieron que separarse por la <b>Ley de Resonancia</b>: las Armas Divinas exigen inmensa experiencia para evolucionar y bloquean su crecimiento si combaten juntas. Tus otros doce amigos recorren el mundo vivo liderando sus propios escuadrones de 3 a 6 compañeros.
+        </p>
+      </Section>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        <div className="panel p-3 text-center ring-2 ring-yellow-300/70"><Chibi look={g.party[0].look} size={130} className="sprite-idle mx-auto" /><div className="font-title gold-text font-extrabold">{g.name}</div><div className="text-xs opacity-80">Tú · Nv {playerLevel(g)}</div><div className="flex justify-center mt-1"><RankBadge idx={g.rankIdx} size={40} /></div></div>
-        {[...g.world.heroes].sort((a, b) => b.rank - a.rank).map((h) => { const def = HERO_BY_ID[h.id]; return (
-          <button key={h.id} className="panel p-3 text-center hover:brightness-125 transition" onClick={() => { audio.sfx("click"); setOpen(h.id); }}>
-            <div className="relative mx-auto w-fit"><HeroPortrait id={h.id} size={132} rank={h.rank} status={h.status} /><div className="absolute -top-2 -right-2"><RankBadge idx={h.rank} size={40} /></div></div>
-            <div className="font-title font-extrabold leading-tight">{def.name}</div><div className="text-[11px] opacity-70">{def.title}</div>
-            <div className="text-[11px] mt-1 flex justify-center gap-1 flex-wrap"><span className="chip">Nv {h.level}</span><span className="chip" style={{ color: h.status === "muerto" ? "#ff8a8a" : h.status === "herido" ? "#ffd27a" : "#9affb0" }}>{h.status}</span></div>
-            <div className="text-[11px] opacity-70 mt-1"><Icon name="location" size={12} className="inline -mt-0.5 mr-1" />{placeOf(h)}</div></button>); })}
+        <div className="panel p-3 text-center ring-2 ring-yellow-300/70">
+          <Chibi look={g.party[0].look} size={130} className="sprite-idle mx-auto" />
+          <div className="font-title gold-text font-extrabold">{g.name}</div>
+          <div className="text-xs text-amber-200/90 font-semibold">
+            {myHero ? `✦ ${myHero.divineWeapon.name} (Desp. ${myStage})` : "Portador Divino"}
+          </div>
+          <div className="text-xs opacity-80">Tú · Nv {playerLevel(g)} · Escuadrón de {g.party.length}</div>
+          <div className="flex justify-center mt-1"><RankBadge idx={g.rankIdx} size={40} /></div>
+        </div>
+        {[...g.world.heroes].sort((a, b) => b.level - a.level).map((h) => {
+          const def = HERO_BY_ID[h.id];
+          const dwStage = divineWeaponBonus(def.divineWeapon, h.level).stage;
+          return (
+            <button key={h.id} className="panel p-3 text-center hover:brightness-125 transition" onClick={() => { audio.sfx("click"); setOpen(h.id); }}>
+              <div className="relative mx-auto w-fit"><HeroPortrait id={h.id} size={132} rank={h.rank} status={h.status} /><div className="absolute -top-2 -right-2"><RankBadge idx={h.rank} size={40} /></div></div>
+              <div className="font-title font-extrabold leading-tight">{def.name}</div>
+              <div className="text-[11px] text-amber-200/85 truncate">✦ {def.divineWeapon.name} (D.{dwStage})</div>
+              <div className="text-[11px] opacity-75">+{def.companions.length} compañeros · {def.sponsorRealm}</div>
+              <div className="text-[11px] mt-1 flex justify-center gap-1 flex-wrap"><span className="chip">Nv {h.level}</span><span className="chip" style={{ color: h.status === "muerto" ? "#ff8a8a" : h.status === "herido" ? "#ffd27a" : "#9affb0" }}>{h.status}</span>{h.loc === g.loc && h.status !== "muerto" && <span className="chip !bg-emerald-400/20 !border-emerald-300/60 text-emerald-200">¡Aquí!</span>}</div>
+              <div className="text-[11px] opacity-70 mt-1"><Icon name="location" size={12} className="inline -mt-0.5 mr-1" />{placeOf(h)}</div>
+            </button>
+          );
+        })}
       </div>
       {cur && detail(cur)}
     </div>

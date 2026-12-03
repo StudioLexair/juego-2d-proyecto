@@ -1,4 +1,5 @@
 import { EXTRA_MONSTERS } from "./monsterContent";
+import { DIVINE_SKILLS } from "./heroes13";
 
 // ============ AURELION — Núcleo: tipos, rangos, clases, habilidades, objetos, monstruos ============
 export const GAME_NAME = "AURELION";
@@ -18,6 +19,7 @@ export interface Stats { hp: number; mp: number; atk: number; def: number; mag: 
 export interface Member {
   id: string; name: string; cls: ClassId; level: number; exp: number; hp: number; mp: number;
   look: Look; equip: { weapon?: string; armor?: string; charm?: string }; isPlayer?: boolean;
+  divineWeaponId?: string; roleTitle?: string;
 }
 
 // ---------- RANGOS ----------
@@ -146,6 +148,7 @@ export const SKILLS: Record<string, Skill> = Object.fromEntries([
   S("ward", "Contramagia", "ward", 5, "self", "buff", 0, "support", "buff", "Reduce el daño mágico recibido.", "ward"),
   S("pierce", "Estocada Perforante", "trident", 8, "enemy", "phys", 1.6, "heavy", "arrow", "—", "pierce"),
   S("apoc", "Apocalipsis", "blacksun", 20, "allEnemies", "mag", 1.9, "magic", "dark", "—"),
+  ...DIVINE_SKILLS,
 ].map((s) => [s.id, s]));
 export const skillsFor = (cls: ClassId, level: number): string[] => CLASSES[cls].kit.filter(([l]) => level >= l).map(([, id]) => id);
 

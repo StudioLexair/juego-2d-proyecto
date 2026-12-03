@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CLASSES, EQUIP, ITEMS, MAT_VALUE, RANKS, SKILLS, expNeed, fmtMoney, rankNeedLevel, rankNeedRep, skillsFor, type Equip, type Slot } from "../game/core";
 import { GUILD_BY_ID, KNOW, REGION_BY_ID } from "../game/data";
+import { divineWeaponBonus, EARTH_HERO_BY_ID } from "../game/heroes13";
 import { advance, canRankUp, clamp, discoverSecrets, hasGuild, healAll, memberStats, playerLevel, priceMod, pushEv, refreshBoard, spawnRumor, verifyRumor, type Quest } from "../game/state";
 import { buildWaves, defeatPenalty, enemyLevel, examinerFighter } from "../game/actions";
 import { makeEnemies } from "../game/combat";
@@ -119,7 +120,7 @@ function Tavern() {
 function Shop({ mod }: { mod: number }) {
   const { g, set, toast } = useG(); const r = REGION_BY_ID[g.loc]; const maxT = clamp(Math.max(r.tier, 0) + 1, 1, 11);
   const disc = hasGuild(g, "artesanos") ? 0.85 : 1; const potD = hasGuild(g, "alquimistas") ? 0.8 : 1;
-  const wtypes = [...new Set(g.party.map((m) => CLASSES[m.cls].weapon))];
+  const wtypes = [...new Set(g.party.filter((m) => !m.divineWeaponId).map((m) => CLASSES[m.cls].weapon))];
   const buy = (price: number, apply: (gg: typeof g) => void, name: string) => { if (g.money < price) return toast("No tienes suficiente dinero."); audio.sfx("coin"); set((gg) => { gg.money -= price; apply(gg); }); toast(`Compras ${name}.`); };
   const equips: Equip[] = []; for (let t = Math.max(0, maxT - 2); t <= maxT; t++) { wtypes.forEach((w) => equips.push(EQUIP[`w_${w}_${t}`])); equips.push(EQUIP[`a_${t}`], EQUIP[`c_${t}`]); }
   const matVal = Object.entries(g.mats).reduce((s, [n, c]) => s + (MAT_VALUE[n] ?? 5) * c, 0); const sellVal = Math.round(matVal * priceMod(g, g.loc, false) * 0.6);
@@ -141,34 +142,82 @@ function Shop({ mod }: { mod: number }) {
 export const eqStats = (e: Equip) => [e.atk && `ATQ+${e.atk}`, e.mag && `MAG+${e.mag}`, e.def && `DEF+${e.def}`, e.spd && `VEL+${e.spd}`, e.hp && `PS+${e.hp}`].filter(Boolean).join(" ");
 
 export function PartyTab() {
-  const { g, set, toast } = useG(); const [sel, setSel] = useState(0); const m = g.party[sel]; const s = memberStats(g, m); const cd = CLASSES[m.cls];
+  const { g, set, toast } = useG(); const [sel, setSel] = useState(0); const m = g.party[sel] ?? g.party[0]; const s = memberStats(g, m); const cd = CLASSES[m.cls];
+  const heroDef = m.divineWeaponId ? (EARTH_HERO_BY_ID[g.heroId] ?? EARTH_HERO_BY_ID[m.id]) : undefined;
+  const dw = heroDef?.divineWeapon;
+  const dwBonus = dw ? divineWeaponBonus(dw, m.level) : null;
+  const expReq = Math.round(expNeed(m.level) * (m.divineWeaponId ? 1.25 : 1));
+  const learnedSkills = dw ? [...new Set([skillsFor(m.cls, m.level)[0], dw.skillId, ...skillsFor(m.cls, m.level).slice(1)])] : skillsFor(m.cls, m.level);
+
   const slots: [Slot, string][] = [["weapon", "Arma"], ["armor", "Armadura"], ["charm", "Amuleto"]];
-  const equip = (slot: Slot, id: string | null) => set((gg) => { const mm = gg.party[sel]; const old = mm.equip[slot]; if (old) gg.bag.push(old); if (id) { gg.bag.splice(gg.bag.indexOf(id), 1); mm.equip[slot] = id; } else mm.equip[slot] = undefined; });
+  const equip = (slot: Slot, id: string | null) => set((gg) => { const mm = gg.party[sel] ?? gg.party[0]; const old = mm.equip[slot]; if (old) gg.bag.push(old); if (id) { gg.bag.splice(gg.bag.indexOf(id), 1); mm.equip[slot] = id; } else mm.equip[slot] = undefined; });
   const p = g.patterns; const tot = Math.max(1, p.heavy + p.magic + p.ranged + p.light + p.defend + p.item);
-  const useItem = (id: string) => { const it = ITEMS[id]; if (it.field === "ration") { set((gg) => { gg.inv[id]--; gg.party.forEach((x) => { if (x.hp <= 0) return; const st = memberStats(gg, x); x.hp = Math.min(st.hp, x.hp + Math.round(st.hp * 0.3)); }); }); audio.sfx("heal"); return; } set((gg) => { const mm = gg.party[sel]; const st = memberStats(gg, mm); if (it.heal && mm.hp > 0) { mm.hp = Math.min(st.hp, mm.hp + it.heal); gg.inv[id]--; } else if (it.mp) { mm.mp = Math.min(st.mp, mm.mp + it.mp); gg.inv[id]--; } else if (it.revive && mm.hp <= 0) { mm.hp = Math.round(st.hp / 2); gg.inv[id]--; } }); audio.sfx("heal"); };
+  const useItem = (id: string) => { const it = ITEMS[id]; if (it.field === "ration") { set((gg) => { gg.inv[id]--; gg.party.forEach((x) => { if (x.hp <= 0) return; const st = memberStats(gg, x); x.hp = Math.min(st.hp, x.hp + Math.round(st.hp * 0.3)); }); }); audio.sfx("heal"); return; } set((gg) => { const mm = gg.party[sel] ?? gg.party[0]; const st = memberStats(gg, mm); if (it.heal && mm.hp > 0) { mm.hp = Math.min(st.hp, mm.hp + it.heal); gg.inv[id]--; } else if (it.mp) { mm.mp = Math.min(st.mp, mm.mp + it.mp); gg.inv[id]--; } else if (it.revive && mm.hp <= 0) { mm.hp = Math.round(st.hp / 2); gg.inv[id]--; } }); audio.sfx("heal"); };
   return (
-    <div className="grid gap-3 lg:grid-cols-[320px_1fr]">
+    <div className="grid gap-3 lg:grid-cols-[340px_1fr]">
       <div className="space-y-3">
         <div className="panel p-3">
-          <div className="flex gap-1 mb-2">{g.party.map((x, i) => <button key={x.id} className={`tab flex-1 justify-center ${i === sel ? "on" : ""}`} onClick={() => setSel(i)}>{x.name}</button>)}</div>
-          <div className="flex justify-center -mb-2" style={{ background: "radial-gradient(ellipse at center, rgba(243,201,105,.25), transparent 65%)" }}><Chibi look={m.look} size={210} className="sprite-idle" /></div>
-          <div className="text-center"><div className="font-title text-xl gold-text">{m.name}</div><div className="text-xs opacity-80"><GIcon name={cd.icon} size={16} className="inline -mt-0.5 mr-1" />{cd.name} · Nv {m.level}</div></div>
-          <div className="mt-2 text-xs space-y-1"><div className="flex justify-between"><span>PS {m.hp}/{s.hp}</span><span className="text-blue-300">PM {m.mp}/{s.mp}</span></div><Bar v={m.hp} max={s.hp} /><Bar v={m.mp} max={s.mp} color="#60a5fa" h={6} /><div>EXP {m.exp}/{expNeed(m.level)}</div><Bar v={m.exp} max={expNeed(m.level)} color="#f3c969" h={5} /></div>
+          <div className="text-[11px] text-amber-200/85 font-bold mb-1.5 flex items-center justify-between">
+            <span>Escuadrón completo ({g.party.length} en combate)</span>
+            {heroDef && <span className="opacity-75">{heroDef.sponsorRealm}</span>}
+          </div>
+          <div className="flex flex-wrap gap-1 mb-2">
+            {g.party.map((x, i) => (
+              <button key={x.id} className={`tab !py-1 !px-2.5 text-xs ${i === sel ? "on" : ""}`} onClick={() => setSel(i)}>
+                {x.divineWeaponId ? "★ " : ""}{x.name.split(" ")[0]}
+              </button>
+            ))}
+          </div>
+          <div className="flex justify-center -mb-2" style={{ background: `radial-gradient(ellipse at center, ${m.look.aura ?? "#f3c969"}40, transparent 65%)` }}><Chibi look={m.look} size={205} className="sprite-idle" /></div>
+          <div className="text-center">
+            <div className="font-title text-xl gold-text">{m.name}</div>
+            {m.roleTitle && <div className="text-[11px] text-amber-200/90 font-bold">{m.roleTitle}</div>}
+            <div className="text-xs opacity-80"><GIcon name={cd.icon} size={16} className="inline -mt-0.5 mr-1" />{cd.name} · Nv {m.level}</div>
+          </div>
+          <div className="mt-2 text-xs space-y-1"><div className="flex justify-between"><span>PS {m.hp}/{s.hp}</span><span className="text-blue-300">PM {m.mp}/{s.mp}</span></div><Bar v={m.hp} max={s.hp} /><Bar v={m.mp} max={s.mp} color="#60a5fa" h={6} /><div>EXP {m.divineWeaponId ? "(Arma Divina) " : ""}{m.exp}/{expReq}</div><Bar v={m.exp} max={expReq} color="#f3c969" h={5} /></div>
           <div className="grid grid-cols-5 gap-1 mt-2 text-center text-[11px]">{([["ATQ", s.atk], ["DEF", s.def], ["MAG", s.mag], ["VEL", s.spd], ["Nv", m.level]] as const).map(([k, v]) => <div key={k} className="panel-soft py-1"><div className="opacity-60">{k}</div><div className="font-black">{v}</div></div>)}</div>
         </div>
         <div className="panel p-3"><div className="font-title text-sm gold-text mb-1"><GIcon name="brain" size={18} className="" /> El mundo te estudia</div><div className="text-[11px] opacity-70 mb-2">Los enemigos inteligentes aprenden de tu estilo y lo contrarrestan.</div>{([["Ataques pesados", p.heavy, "#f87171"], ["Magia", p.magic, "#a78bfa"], ["A distancia", p.ranged, "#4ade80"], ["Ligeros", p.light, "#fbbf24"], ["Defensa", p.defend, "#60a5fa"], ["Objetos", p.item, "#f472b6"]] as const).map(([n, v, c]) => <div key={n} className="flex items-center gap-2 text-[11px] mb-1"><span className="w-24">{n}</span><div className="flex-1"><Bar v={v} max={tot} color={c} h={6} /></div><span className="w-8 text-right">{Math.round((v / tot) * 100)}%</span></div>)}</div>
       </div>
       <div className="space-y-3">
+        {dw && dwBonus && (
+          <Section title="Arma Bendita / Divina" icon={dw.icon} right={<span className="chip !bg-yellow-400/20 !border-yellow-300/60 text-yellow-200">Despertar {dwBonus.stage}/12</span>}>
+            <div className="flex items-start gap-3">
+              <IconTile name={dw.icon} size={46} tone="gold" />
+              <div className="flex-1">
+                <div className="font-title text-lg gold-text font-extrabold">{dw.name} <span className="text-xs text-amber-200/80 font-normal">· {dw.typeLabel}</span></div>
+                <p className="text-xs opacity-85 mt-0.5">{dw.desc}</p>
+                <div className="flex flex-wrap gap-1.5 mt-2 text-xs">
+                  {dwBonus.atk > 0 && <span className="chip">ATQ +{dwBonus.atk}</span>}
+                  {dwBonus.mag > 0 && <span className="chip">MAG +{dwBonus.mag}</span>}
+                  {dwBonus.def > 0 && <span className="chip">DEF +{dwBonus.def}</span>}
+                  {dwBonus.spd > 0 && <span className="chip">VEL +{dwBonus.spd}</span>}
+                  {dwBonus.hp > 0 && <span className="chip">PS +{dwBonus.hp}</span>}
+                </div>
+              </div>
+            </div>
+          </Section>
+        )}
         <Section title="Equipo" icon="armor">
-          <div className="grid gap-2 sm:grid-cols-3">{slots.map(([sl, label]) => { const cur = m.equip[sl] ? EQUIP[m.equip[sl]!] : null; const opts = g.bag.map((id) => EQUIP[id]).filter((e) => e.slot === sl && (sl !== "weapon" || e.wtype === cd.weapon)); return (
+          <div className="grid gap-2 sm:grid-cols-3">{slots.map(([sl, label]) => {
+            if (sl === "weapon" && dw) {
+              return (
+                <div key={sl} className="panel-soft p-2.5 border border-yellow-300/40">
+                  <div className="text-[11px] text-amber-200/85">Arma Divina ligada al alma</div>
+                  <div className="text-sm font-bold text-amber-100 mt-0.5">{dw.name}</div>
+                  <div className="text-[10px] opacity-75 mt-1">No se reemplaza: evoluciona automáticamente al subir de nivel.</div>
+                </div>
+              );
+            }
+            const cur = m.equip[sl] ? EQUIP[m.equip[sl]!] : null; const opts = g.bag.map((id) => EQUIP[id]).filter((e) => e && e.slot === sl && (sl !== "weapon" || e.wtype === cd.weapon)); return (
             <div key={sl} className="panel-soft p-2"><div className="text-[11px] opacity-60">{label}</div><div className="text-sm font-bold">{cur ? cur.name : "— vacío —"}</div>{cur && <div className="text-[10px] opacity-70">{eqStats(cur)}</div>}{cur && <button className="btn btn-sm mt-1" onClick={() => equip(sl, null)}>Quitar</button>}
               <div className="mt-2 space-y-1 max-h-28 scroll-y">{opts.map((e, i) => <button key={e.id + i} className="btn btn-sm w-full justify-between" onClick={() => equip(sl, e.id)}><span className="truncate">{e.name}</span><span className="text-[10px] opacity-80">{eqStats(e)}</span></button>)}</div></div>); })}</div>
         </Section>
         <div className="grid gap-3 md:grid-cols-2">
-          <Section title="Habilidades" icon="star"><div className="space-y-1 max-h-72 scroll-y">{skillsFor(m.cls, m.level).map((id) => { const sk = SKILLS[id]; return <div key={id} className="panel-soft p-2 flex items-center gap-2 text-xs"><IconTile name={skillIcon(sk)} size={32} tone={fxTone(sk.fx)} /><div className="flex-1"><div className="font-bold">{sk.name}</div><div className="opacity-70">{sk.desc}</div></div><span className="chip">{sk.mp} PM</span></div>; })}{cd.kit.filter(([l]) => l > m.level).map(([l, id]) => <div key={id} className="panel-soft p-2 text-xs opacity-50"><Icon name="lock" size={13} className="" /> {SKILLS[id].name} — Nivel {l}</div>)}</div></Section>
-          <Section title="Mochila" icon="bag"><div className="space-y-1 max-h-72 scroll-y">{Object.entries(g.inv).filter(([, n]) => n > 0).map(([id, n]) => <div key={id} className="panel-soft p-2 flex items-center gap-2 text-xs"><IconTile name={itemIcon(id)} size={32} tone={itemTone(id)} /><div className="flex-1"><div className="font-bold">{ITEMS[id].name} ×{n}</div><div className="opacity-70">{ITEMS[id].desc}</div></div>{(ITEMS[id].heal || ITEMS[id].mp || ITEMS[id].revive) && <button className="btn btn-sm" onClick={() => useItem(id)}>Usar en {m.name}</button>}{ITEMS[id].field === "ration" && <button className="btn btn-sm" onClick={() => useItem(id)}>Usar (equipo)</button>}</div>)}
+          <Section title="Habilidades" icon="star"><div className="space-y-1 max-h-72 scroll-y">{learnedSkills.map((id) => { const sk = SKILLS[id]; if (!sk) return null; const isDivine = dw?.skillId === id; return <div key={id} className={`panel-soft p-2 flex items-center gap-2 text-xs ${isDivine ? "border border-yellow-300/45" : ""}`}><IconTile name={skillIcon(sk)} size={32} tone={fxTone(sk.fx)} /><div className="flex-1"><div className="font-bold">{sk.name} {isDivine && <span className="text-[10px] text-amber-300">✦ Arma Divina</span>}</div><div className="opacity-70">{sk.desc}</div></div><span className="chip">{sk.mp} PM</span></div>; })}{cd.kit.filter(([l]) => l > m.level).map(([l, id]) => <div key={id} className="panel-soft p-2 text-xs opacity-50"><Icon name="lock" size={13} className="" /> {SKILLS[id].name} — Nivel {l}</div>)}</div></Section>
+          <Section title="Mochila" icon="bag"><div className="space-y-1 max-h-72 scroll-y">{Object.entries(g.inv).filter(([, n]) => n > 0).map(([id, n]) => <div key={id} className="panel-soft p-2 flex items-center gap-2 text-xs"><IconTile name={itemIcon(id)} size={32} tone={itemTone(id)} /><div className="flex-1"><div className="font-bold">{ITEMS[id].name} ×{n}</div><div className="opacity-70">{ITEMS[id].desc}</div></div>{(ITEMS[id].heal || ITEMS[id].mp || ITEMS[id].revive) && <button className="btn btn-sm" onClick={() => useItem(id)}>Usar en {m.name.split(" ")[0]}</button>}{ITEMS[id].field === "ration" && <button className="btn btn-sm" onClick={() => useItem(id)}>Usar (escuadrón)</button>}</div>)}
             {Object.entries(g.mats).map(([n, c]) => <div key={n} className="panel-soft p-2 text-xs flex justify-between"><span><GIcon name="gem" size={16} className="inline -mt-0.5 mr-1" />{n}</span><span>×{c}</span></div>)}
-            {g.bag.length > 0 && <div className="text-[11px] opacity-70 pt-1">Equipo sin usar: {g.bag.length} (vender en tienda no disponible; equípalo).</div>}
+            {g.bag.length > 0 && <div className="text-[11px] opacity-70 pt-1">Equipo sin usar: {g.bag.length} (equípalo a tus compañeros).</div>}
             <button className="btn btn-sm" onClick={() => { const bad = g.bag.length; if (!bad) return toast("No hay equipo que vender."); const v = Math.round(g.bag.reduce((a, id) => a + EQUIP[id].price * 0.35, 0)); set((gg) => { gg.money += v; gg.bag = []; }); toast(`Vendes el equipo sobrante por ${fmtMoney(v)}.`); audio.sfx("coin"); }}>Vender equipo sobrante</button></div></Section>
         </div>
       </div>

@@ -12,7 +12,7 @@ import { Icon, type IconName } from "./Icons";
 import { CodexTab, claimable } from "./Codex";
 import { NewsModal, SettingsModal } from "./Modals";
 
-const TABS: [string, IconName, string][] = [["city", "city", "Ciudad"], ["map", "map", "Mapa"], ["dungeons", "dungeon", "Mazmorras"], ["party", "party", "Equipo"], ["heroes", "heroes", "Héroes"], ["kingdoms", "kingdoms", "Reinos"], ["guilds", "guilds", "Gremios"], ["codex", "bestiary", "Archivo"], ["chronicle", "chronicle", "Crónica"]];
+const TABS: [string, IconName, string][] = [["city", "city", "Ciudad"], ["map", "map", "Mapa"], ["dungeons", "dungeon", "Mazmorras"], ["party", "party", "Escuadrón"], ["heroes", "heroes", "13 Héroes"], ["kingdoms", "kingdoms", "Reinos"], ["guilds", "guilds", "Gremios"], ["codex", "bestiary", "Archivo"], ["chronicle", "chronicle", "Crónica"]];
 
 export default function Hub({ onQuit }: { onQuit: () => void }) {
   const { g, tab, setTab } = useG();

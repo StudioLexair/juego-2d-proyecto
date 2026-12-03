@@ -143,7 +143,10 @@ export function crawlVictory(g: Game, cr: Crawl): { drop: string; rep: number } 
   d.cleared++; d.lastBoss = g.day; d.threat = 0; d.maxFloor = Math.max(d.maxFloor, cr.floors); g.stats.dungeons++; g.stats.crawls = (g.stats.crawls ?? 0) + 1;
   const rep = Math.round((8 + r.tier * 8 + cr.floors * 2) * 1.5); g.rep += rep; g.joined.aventureros = (g.joined.aventureros ?? 0) + rep; g.fame[r.id] = (g.fame[r.id] ?? 0) + 10;
   g.world.kingdoms[r.id].stability = clamp(g.world.kingdoms[r.id].stability + 4, 0, 100);
-  const t = clamp(r.tier + (Math.random() < 0.4 ? 1 : 0), 0, 11); const mem = g.party[Math.floor(Math.random() * 3)]; const drop = pick([`w_${CLASSES[mem.cls].weapon}_${t}`, `a_${t}`, `c_${t}`]); g.bag.push(drop);
+  const t = clamp(r.tier + (Math.random() < 0.4 ? 1 : 0), 0, 11);
+  const compPool = g.party.filter((x) => !x.divineWeaponId);
+  const mem = pick(compPool.length ? compPool : g.party);
+  const drop = pick([`w_${CLASSES[mem.cls].weapon}_${t}`, `a_${t}`, `c_${t}`]); g.bag.push(drop);
   pushEv(g, `Exploras «${cr.name}» y derrotas a ${cr.boss}. Obtienes ${EQUIP[drop].name}.`, "player", r.id, true); advance(g, Math.max(1, cr.floors));
   return { drop, rep };
 }
