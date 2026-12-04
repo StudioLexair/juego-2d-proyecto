@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+@font-face { font-family: "Cinzel"; src: url("./assets/fonts/cinzel-latin.woff2") format("woff2"); font-style: normal; font-weight: 600 900; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("./assets/fonts/nunito-latin.woff2") format("woff2"); font-style: normal; font-weight: 400 900; font-display: swap; }
+
 :root {
   --gold: #f3c969;
   --gold2: #b8862b;

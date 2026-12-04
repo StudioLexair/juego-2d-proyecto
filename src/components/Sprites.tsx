@@ -1,7 +1,23 @@
 import type React from "react";
-import { useId } from "react";
+import { useEffect, useId, useState } from "react";
 import type { Look } from "../game/core";
-import { getCharacterSpriteSet, MONSTER_SPRITES } from "../assets/sprites";
+import { getCharacterSpriteSet, MONSTER_SPRITES, type HeroSpriteSet } from "../assets/sprites";
+
+// Mantener todas las posturas montadas evita cambios de imagen durante un ataque o caída.
+function SpriteLayers({ sprites, pose, onUnavailable }: { sprites: HeroSpriteSet; pose: "idle" | "attack" | "ko"; onUnavailable: () => void }) {
+  const [failed, setFailed] = useState<Set<string>>(() => new Set());
+  const sources = [...new Set([sprites.idle, sprites.attack, sprites.ko].filter((url): url is string => !!url))];
+  const wanted = pose === "attack" ? sprites.attack : pose === "ko" ? sprites.ko : sprites.idle;
+  const chosen = wanted && !failed.has(wanted) ? wanted : !failed.has(sprites.idle) ? sprites.idle : sources.find((url) => !failed.has(url));
+  useEffect(() => { if (!chosen) onUnavailable(); }, [chosen, onUnavailable]);
+  return <>{sources.map((src) => (
+    <img key={src} src={src} alt="" draggable={false} loading="eager" decoding="async"
+      data-sprite-active={src === chosen ? pose : undefined}
+      onError={() => setFailed((old) => new Set(old).add(src))}
+      className="absolute inset-0 z-10 w-full h-full object-contain pointer-events-none"
+      style={{ opacity: src === chosen && !failed.has(src) ? 1 : 0 }} />
+  ))}</>;
+}
 
 // Sprites chibi anime vectoriales. Cuadrícula base 64x64, renderizado suave (no pixel art).
 function shade(hex: string, amt: number) {
@@ -56,9 +72,9 @@ export function Chibi({
   pose?: "idle" | "attack" | "ko";
 }) {
   const uid = useId().replace(/[:]/g, ""); const { skin, hair, hairStyle, eyes, c1, c2, outfit, weapon, acc, aura, spriteId } = look;
+  const [spriteUnavailable, setSpriteUnavailable] = useState(false);
   const heroSpr = getCharacterSpriteSet(spriteId);
-  if (heroSpr) {
-    const src = pose === "attack" ? (heroSpr.attack ?? heroSpr.idle) : pose === "ko" ? (heroSpr.ko ?? heroSpr.idle) : heroSpr.idle;
+  if (heroSpr && !spriteUnavailable) {
     return (
       <div
         className={`relative inline-flex items-end justify-center select-none ${className}`}
@@ -77,12 +93,7 @@ export function Chibi({
             background: "radial-gradient(ellipse at center, rgba(0,0,0,.48) 0%, rgba(0,0,0,0) 72%)",
           }}
         />
-        <img
-          src={src}
-          alt=""
-          draggable={false}
-          className="relative z-10 w-full h-full object-contain pointer-events-none"
-        />
+        <SpriteLayers sprites={heroSpr} pose={pose} onUnavailable={() => setSpriteUnavailable(true)} />
       </div>
     );
   }
@@ -183,9 +194,9 @@ export function Monster({
   const uid = useId().replace(/[:]/g, ""); const L = shade(color, 0.3), D = shade(color, -0.3);
   const eye = (x: number, y: number, r = 3) => (<g className="monster-eye"><circle cx={x} cy={y} r={r+0.45} fill="#fff" stroke={OUT} strokeWidth=".8"/><circle cx={x} cy={y+.15} r={r*.72} fill={shade(color,.48)}/><circle cx={x-.25} cy={y+.35} r={r*.48} fill="#171426"/><circle cx={x-r*.32} cy={y-r*.32} r={r*.25} fill="#fff"/><circle cx={x+r*.24} cy={y+r*.22} r={r*.12} fill="#fff" opacity=".9"/></g>);
   const [base, ...mods] = art.split("+");
+  const [spriteUnavailable, setSpriteUnavailable] = useState(false);
   const monSpr = MONSTER_SPRITES[base];
-  if (monSpr) {
-    const src = pose === "ko" ? (monSpr.ko ?? monSpr.idle) : monSpr.idle;
+  if (monSpr && !spriteUnavailable) {
     const elemFilter = mods.includes("ice")
       ? "hue-rotate(155deg) brightness(1.14)"
       : mods.includes("fire")
@@ -216,13 +227,9 @@ export function Monster({
             background: "radial-gradient(ellipse at center, rgba(0,0,0,.52) 0%, rgba(0,0,0,0) 74%)",
           }}
         />
-        <img
-          src={src}
-          alt=""
-          draggable={false}
-          className="relative z-10 w-full h-full object-contain pointer-events-none"
-          style={{ filter: elemFilter }}
-        />
+        <div className="absolute inset-0" style={{ filter: elemFilter }}>
+          <SpriteLayers sprites={monSpr} pose={pose} onUnavailable={() => setSpriteUnavailable(true)} />
+        </div>
       </div>
     );
   }

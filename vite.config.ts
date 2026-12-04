@@ -4,11 +4,12 @@ import { fileURLToPath } from "url";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
+import { GAME_VERSION } from "./src/game/version";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const APP_CACHE_VERSION = "1.18.0";
+const APP_CACHE_VERSION = `${GAME_VERSION}.0`;
 
 function collectFiles(dir: string, base = dir): string[] {
   const out: string[] = [];
@@ -30,7 +31,9 @@ function aurelionOfflinePwa(): Plugin {
     closeBundle() {
       const distDir = path.resolve(__dirname, "dist");
       if (!fs.existsSync(distDir)) return;
-      const assets = Array.from(new Set(["/", ...collectFiles(distDir)]));
+      const manifestPath = `/asset-manifest-${GAME_VERSION}.json`;
+      const assets = Array.from(new Set(["/", ...collectFiles(distDir), manifestPath]));
+      fs.writeFileSync(path.join(distDir, manifestPath.slice(1)), JSON.stringify({ version: GAME_VERSION, assets }), "utf-8");
       const swCode = `/* AURELION Offline-First Service Worker v${APP_CACHE_VERSION} */
 const CACHE_NAME = "aurelion-offline-v${APP_CACHE_VERSION}";
 const FONT_CACHE = "aurelion-fonts-v1";
@@ -44,14 +47,14 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k.startsWith("aurelion-offline-") && k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    // Las pestañas abiertas pueden seguir usando una versión anterior: no borrar sus recursos.
+    self.clients.claim()
   );
 });
 
 self.addEventListener("message", (event) => {
   if (event.data === "SKIP_WAITING") self.skipWaiting();
+  if (event.data === "GET_VERSION" && event.ports[0]) event.ports[0].postMessage({ version: "${GAME_VERSION}" });
 });
 
 self.addEventListener("fetch", (event) => {
@@ -79,24 +82,10 @@ self.addEventListener("fetch", (event) => {
 
   if (url.origin !== self.location.origin) return;
 
-  // Navegación principal: sirve al instante desde caché (Offline-First) y actualiza en segundo plano
+  // Navegación: usar la versión más reciente si hay conexión; la instalación previa permite volver sin red.
   if (req.mode === "navigate" || url.pathname === "/" || url.pathname === "/index.html") {
     event.respondWith(
-      caches.open(CACHE_NAME).then(async (cache) => {
-        const cached = (await cache.match("/index.html")) || (await cache.match("/"));
-        const netPromise = fetch(req)
-          .then((res) => {
-            if (res && res.ok) cache.put("/index.html", res.clone());
-            return res;
-          })
-          .catch(() => null);
-        if (cached) {
-          event.waitUntil(netPromise);
-          return cached;
-        }
-        const net = await netPromise;
-        return net || new Response("Sin conexión", { status: 503 });
-      })
+      fetch(req).catch(async () => (await (await caches.open(CACHE_NAME)).match("/index.html")) || new Response("Sin conexión", { status: 503 }))
     );
     return;
   }

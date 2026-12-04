@@ -4,12 +4,12 @@ import { aiChoose, fighterFromMember, nextActor, newBattle, perform, type Action
 import { addExp, lootMult, memberStats, rnd } from "../game/state";
 import * as audio from "../game/audio";
 import { Chibi, Monster } from "./Sprites";
-import { getCharacterSpriteSet, MONSTER_SPRITES } from "../assets/sprites";
+import { getCharacterSpriteSet, MONSTER_SPRITES, type HeroSpriteSet } from "../assets/sprites";
 import { Icon } from "./Icons";
 import { GIcon, IconTile, fxTone } from "./GameIcons";
 import { Ambient, Confetti, FLASH_COLOR, FX_COLOR, FxBurst, PROJECTILE_FX, Projectile, type Proj } from "./BattleFx";
 import { itemIcon, itemTone, skillIcon } from "./iconMap";
-import PORTRAITS from "../assets/portraits";
+import { allyFormation } from "../game/formation";
 import { BIOME_BG, IMG, Bar, useG, type BattleCfg, type BattleResult } from "./ui";
 
 type Menu = "main" | "skills" | "items" | "target";
@@ -28,18 +28,45 @@ export default function BattleScreen({ cfg, onExit }: { cfg: BattleCfg; onExit: 
   const [banner, setBanner] = useState<string | null>(null); const [phase, setPhase] = useState<"fight" | "clear" | "win" | "lose" | "fled">("fight");
   const res = useRef<BattleResult>({ won: false, fled: false, waves: 0, exp: 0, copper: 0, items: [], levels: [] }); const keyN = useRef(1); const waveRef = useRef(0);
   const [note, setNote] = useState<string>("");
+  const [preparing, setPreparing] = useState(true);
+  const [battleLoadError, setBattleLoadError] = useState("");
+  const prepSequence = useRef(0);
+  const combatImages = useRef<HTMLImageElement[]>([]);
 
   const later = (fn: () => void, ms: number) => { const id = window.setTimeout(fn, ms); timers.current.push(id); };
   useEffect(() => () => { timers.current.forEach(clearTimeout); }, []);
 
-  const startWave = (i: number) => {
-    const enemies = cfg.waves[i].map((f) => structuredClone(f)); const allies = gRef.current.party.map((m) => fighterFromMember(gRef.current, m));
+  const startWave = async (i: number) => {
+    const sequence = ++prepSequence.current;
+    waveRef.current = i;
+    setPreparing(true); setBattleLoadError("");
+    const enemies = cfg.waves[i].map((f) => structuredClone(f));
+    const allies = gRef.current.party.map((m) => fighterFromMember(gRef.current, m));
+    const urls = new Set<string>();
+    for (const fighter of [...allies, ...enemies]) {
+      const sprites: HeroSpriteSet | undefined = fighter.look?.spriteId ? getCharacterSpriteSet(fighter.look.spriteId) : fighter.art ? MONSTER_SPRITES[fighter.art.split("+")[0]] : undefined;
+      if (sprites) for (const src of [sprites.idle, sprites.attack, sprites.ko]) if (src) urls.add(src);
+    }
+    try {
+      const loaded = await Promise.all([...urls].map(async (url) => {
+        const image = new Image(); image.src = url;
+        await image.decode();
+        if (!image.naturalWidth) throw new Error("Imagen vacía");
+        return image;
+      }));
+      if (sequence !== prepSequence.current) return;
+      combatImages.current = loaded;
+    } catch {
+      if (sequence !== prepSequence.current) return;
+      setBattleLoadError("No se pudieron preparar todas las posturas de este combate. Comprueba la conexión y vuelve a intentarlo.");
+      return;
+    }
     const boss = enemies.some((e) => e.boss);
-    B.current = newBattle(allies, enemies, gRef.current.patterns, cfg.noFlee || boss); waveRef.current = i; setWave(i); setPhase("fight"); setMenu("main"); setActive(null);
+    B.current = newBattle(allies, enemies, gRef.current.patterns, cfg.noFlee || boss); waveRef.current = i; setWave(i); setPhase("fight"); setMenu("main"); setActive(null); setPreparing(false);
     audio.play(boss ? "boss" : "battle"); if (boss) audio.sfx("alert");
     setBanner(boss ? `¡${enemies[0].name}!` : cfg.mode === "dungeon" ? `Piso ${i + 1}` : "¡Combate!"); later(() => setBanner(null), 1500); later(step, 1600);
   };
-  useEffect(() => { startWave(0); /* eslint-disable-next-line */ }, []);
+  useEffect(() => { void startWave(0); return () => { prepSequence.current++; combatImages.current = []; }; /* eslint-disable-next-line */ }, []);
 
   const center = (id: string) => {
     const f = field.current; const el = f?.querySelector(`[data-fid="${id}"]`) as HTMLElement | null; if (!f || !el) return null;
@@ -152,29 +179,14 @@ export default function BattleScreen({ cfg, onExit }: { cfg: BattleCfg; onExit: 
   };
 
   const unit = typeof window !== "undefined" ? Math.min(1.12, Math.max(0.58, window.innerWidth / 920)) : 1;
+  const formation = allyFormation(b?.fighters.filter((f) => f.team === "ally") ?? []);
   const renderF = (f: Fighter, i: number, n: number) => {
     const isA = f.team === "ally"; const dead = f.hp <= 0;
     const allyBase = n >= 6 ? 92 : n >= 5 ? 100 : 110;
     const sz = (isA ? (i === 0 ? allyBase * 1.08 : allyBase) : 114 * f.scale) * unit;
     let style: React.CSSProperties;
     if (isA) {
-      // Formación táctica de escuadrón completo (4 a 7 aliados): Héroe al frente + Vanguardia y Retaguardia
-      if (i === 0) {
-        style = { left: "24%", bottom: "22%" };
-      } else {
-        const idx = i - 1;
-        const m = Math.max(1, n - 1);
-        const frontCount = Math.ceil(m / 2);
-        const isFront = idx < frontCount;
-        const colIdx = isFront ? idx : idx - frontCount;
-        const colTotal = isFront ? frontCount : Math.max(1, m - frontCount);
-        const span = colTotal === 1 ? 0 : 34 / (colTotal - 1);
-        const baseBottom = colTotal === 1 ? 22 : 6 + colIdx * span;
-        style = {
-          left: isFront ? "13.5%" : "3%",
-          bottom: `${Math.round(baseBottom)}%`,
-        };
-      }
+      style = formation.get(f.id) ?? { left: "14%", bottom: "20%" };
     } else {
       const foeLeft = n === 1 && f.boss ? 12 : 5 + (i % 2) * 13;
       const foeRow = Math.floor(i / 2);
@@ -218,12 +230,7 @@ export default function BattleScreen({ cfg, onExit }: { cfg: BattleCfg; onExit: 
                 filter: f.auraColor && !dead ? `drop-shadow(0 0 14px ${f.auraColor})` : undefined,
               }}
             >
-              {f.hero && f.memberId && PORTRAITS[f.memberId] ? (
-                <div className="relative" style={{ width: sz, height: sz }}>
-                  <img src={PORTRAITS[f.memberId]} alt={f.name} draggable={false} className="w-full h-full object-cover object-top rounded-2xl border-2" style={{ borderColor: f.auraColor ?? "#f3c969", boxShadow: `0 8px 24px rgba(0,0,0,.55)${f.auraColor ? `, 0 0 26px ${f.auraColor}` : ""}` }} />
-                  <div className="absolute inset-x-0 bottom-0 h-1/3 rounded-b-2xl" style={{ background: "linear-gradient(to top, rgba(5,8,22,.85), transparent)" }} />
-                </div>
-              ) : f.look ? (
+              {f.look ? (
                 <Chibi look={f.look} size={sz} flip={!isA} pose={pose} />
               ) : (
                 <Monster art={f.art!} color={f.color} size={sz} pose={dead ? "ko" : "idle"} />
@@ -248,12 +255,13 @@ export default function BattleScreen({ cfg, onExit }: { cfg: BattleCfg; onExit: 
   return (
     <div className="fixed inset-0 flex flex-col bg-black screen-in">
       <div ref={field} className={`relative flex-1 min-h-0 overflow-hidden ${audio.settings.motion ? shake : ""}`}>
+        {preparing && <div className="absolute inset-0 z-[70] flex items-center justify-center bg-slate-950/95 p-4" role="status"><div className="panel p-5 max-w-md text-center"><p className="font-bold">{battleLoadError || "Preparando las posturas de combate…"}</p>{battleLoadError && <div className="flex gap-2 justify-center mt-4"><button className="btn btn-gold" onClick={() => void startWave(waveRef.current)}>Reintentar</button><button className="btn" onClick={() => onExit({ ...res.current, won: false, fled: true })}>Salir</button></div>}</div></div>}
         <div className={`absolute inset-0 bg-cover-img ${audio.settings.motion ? "kb" : ""}`} style={{ backgroundImage: `url(${BIOME_BG[cfg.biome]})` }} />
         <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(0,0,0,.35), transparent 30%, transparent 60%, rgba(0,0,0,.5))" }} />
         <Ambient biome={cfg.biome} />
         <div className="absolute top-2 left-2 right-2 flex items-start justify-between gap-2 z-20">
           <div className="panel px-3 py-1 text-sm font-extrabold flex items-center gap-1.5"><GIcon name="war" size={20} />{cfg.title}{cfg.mode === "dungeon" ? ` · Piso ${wave + 1}/${cfg.waves.length}` : ""}</div>
-          <div className="panel px-2 py-1 flex items-center gap-1 text-xs"><span className="opacity-70 mr-1">Turnos</span>{order.slice(0, 7).map((f, i) => <div key={f.id + i} className={`w-7 h-7 rounded-full overflow-hidden border-2 flex items-center justify-center bg-slate-800 text-sm ${i === 0 ? "ring-2 ring-yellow-300" : ""}`} style={{ borderColor: f.team === "ally" ? "#6fff9a" : "#ff7a7a" }}>{f.hero && f.memberId && PORTRAITS[f.memberId] ? <img src={PORTRAITS[f.memberId]} alt="" className="w-full h-full object-cover object-top" /> : f.look ? <Chibi look={f.look} size={44} style={{ marginTop: 2 }} /> : <Monster art={f.art!} color={f.color} size={34} />}</div>)}</div>
+          <div className="panel px-2 py-1 flex items-center gap-1 text-xs"><span className="opacity-70 mr-1">Turnos</span>{order.slice(0, 7).map((f, i) => <div key={f.id + i} className={`w-7 h-7 rounded-full overflow-hidden border-2 flex items-center justify-center bg-slate-800 text-sm ${i === 0 ? "ring-2 ring-yellow-300" : ""}`} style={{ borderColor: f.team === "ally" ? "#6fff9a" : "#ff7a7a" }}>{f.look ? <Chibi look={f.look} size={44} style={{ marginTop: 2 }} /> : <Monster art={f.art!} color={f.color} size={34} />}</div>)}</div>
         </div>
         {banner && <div className="absolute inset-0 flex items-center justify-center z-30 pointer-events-none"><div className="banner-sweep font-title text-4xl sm:text-6xl font-extrabold gold-text" style={{ filter: "drop-shadow(0 4px 0 #000) drop-shadow(0 0 24px rgba(0,0,0,.8))" }}>{banner}</div></div>}
         {note && <div className="absolute top-14 left-1/2 -translate-x-1/2 z-30 panel px-4 py-2 text-sm font-bold text-yellow-200 screen-in max-w-[90%] text-center flex items-center gap-2"><GIcon name="brain" size={20} />{note}</div>}
@@ -269,7 +277,7 @@ export default function BattleScreen({ cfg, onExit }: { cfg: BattleCfg; onExit: 
             {res.current.levels.slice(-3).map((l, i) => <div key={i} className="text-green-300 text-sm font-bold flex items-center justify-center gap-1"><GIcon name="star" size={16} />{l}</div>)}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 my-3">{g.party.map((m) => { const s = memberStats(g, m); return (<div key={m.id} className="panel-soft p-1 text-[11px]"><div className="font-bold truncate">{m.name}</div><Bar v={m.hp} max={s.hp} h={6} /><Bar v={m.mp} max={s.mp} color="#60a5fa" h={4} /></div>); })}</div>
             <div className="flex flex-wrap gap-2 justify-center mb-3">{inv.filter(([id]) => ITEMS[id].heal || ITEMS[id].mp).map(([id, n]) => (<button key={id} className="btn btn-sm" onClick={() => { const it = ITEMS[id]; set((gg) => { gg.inv[id]--; const m = [...gg.party].filter((x) => x.hp > 0).sort((a, c) => a.hp / memberStats(gg, a).hp - c.hp / memberStats(gg, c).hp)[0]; if (m) { const s = memberStats(gg, m); if (it.heal) m.hp = Math.min(s.hp, m.hp + it.heal); if (it.mp) m.mp = Math.min(s.mp, m.mp + it.mp); } }); audio.sfx("heal"); }}><GIcon name={itemIcon(id)} size={20} />{ITEMS[id].name} ×{n}</button>))}</div>
-            <div className="flex gap-2 justify-center"><button className="btn btn-gold" onClick={() => { audio.sfx("stairs"); startWave(wave + 1); }}><Icon name="down" size={16} /> Descender al piso {wave + 2}</button><button className="btn" onClick={() => { audio.sfx("back"); onExit({ ...res.current, won: false, fled: true }); }}><Icon name="door" size={16} /> Salir</button></div>
+            <div className="flex gap-2 justify-center"><button className="btn btn-gold" onClick={() => { audio.sfx("stairs"); void startWave(wave + 1); }}><Icon name="down" size={16} /> Descender al piso {wave + 2}</button><button className="btn" onClick={() => { audio.sfx("back"); onExit({ ...res.current, won: false, fled: true }); }}><Icon name="door" size={16} /> Salir</button></div>
           </div></div>
         )}
         {phase === "win" && (

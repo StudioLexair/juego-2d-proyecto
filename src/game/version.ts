@@ -5,13 +5,21 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.18";
+export const GAME_VERSION = "1.19";
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "1.19",
+    title: "Escuadrón Preparado",
+    badge: "Más reciente",
+    items: [
+      "El juego prepara sus recursos antes de comenzar y los combates muestran las posturas con mayor fluidez.",
+      "El escuadrón adopta una formación según el papel de cada integrante.",
+    ],
+  },
+  {
     version: "1.18",
     title: "Criaturas del Bosque",
-    badge: "Más reciente",
     items: [
       "La Liebre Espinosa y el Tronquito Andante estrenan ilustraciones propias.",
       "Ambos muestran nuevas posturas de guardia y derrota.",

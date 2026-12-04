@@ -21,6 +21,11 @@ export function canInstallPwa(): boolean {
   return deferredPrompt !== null;
 }
 
+export function setOfflineReady(ready: boolean): void {
+  swReady = ready;
+  notify();
+}
+
 export function isOfflineReady(): boolean {
   return swReady;
 }
@@ -50,35 +55,5 @@ export async function initPwa(): Promise<void> {
     notify();
   });
 
-  if (!("serviceWorker" in navigator)) return;
-
-  // En desarrollo no registramos SW de caché estricto para no interferir con HMR
-  if (!import.meta.env.PROD) return;
-
-  try {
-    const reg = await navigator.serviceWorker.register("/sw.js", { scope: "/" });
-    if (reg.active) {
-      swReady = true;
-      notify();
-    }
-    navigator.serviceWorker.ready.then(() => {
-      swReady = true;
-      notify();
-    });
-    reg.addEventListener("updatefound", () => {
-      const installing = reg.installing;
-      if (!installing) return;
-      installing.addEventListener("statechange", () => {
-        if (installing.state === "installed") {
-          swReady = true;
-          if (navigator.serviceWorker.controller) {
-            installing.postMessage("SKIP_WAITING");
-          }
-          notify();
-        }
-      });
-    });
-  } catch {
-    /* navegador sin soporte SW en este contexto */
-  }
+  // El estado sin conexión solo se marca listo cuando la carga completa lo verifica.
 }
