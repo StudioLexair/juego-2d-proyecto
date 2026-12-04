@@ -1,3 +1,12 @@
+import icewraithIdle from "./icewraith_idle.webp";
+import rimegolemIdle from "./rimegolem_idle.webp";
+import reeflingIdle from "./reefling_idle.webp";
+import skyrayIdle from "./skyray_idle.webp";
+import redcapIdle from "./redcap_idle.webp";
+import starviperIdle from "./starviper_idle.webp";
+import emberdrakeIdle from "./emberdrake_idle.webp";
+import marshlanternIdle from "./marshlantern_idle.webp";
+import scarabguardIdle from "./scarabguard_idle.webp";
 import frostkitIdle from "./frostkit_idle.webp";
 import sandjackalIdle from "./sandjackal_idle.webp";
 import cryptknightIdle from "./cryptknight_idle.webp";
@@ -260,6 +269,16 @@ export function getCharacterSpriteSet(spriteId?: string): HeroSpriteSet | undefi
 }
 
 export const MONSTER_SPRITES: Record<string, MonsterSpriteSet> = {
+  icewraith: { idle: icewraithIdle },
+  rimegolem: { idle: rimegolemIdle },
+  reefling: { idle: reeflingIdle },
+  skyray: { idle: skyrayIdle },
+  redcap: { idle: redcapIdle },
+  starviper: { idle: starviperIdle },
+  emberdrake: { idle: emberdrakeIdle },
+  marshlantern: { idle: marshlanternIdle },
+  scarabguard: { idle: scarabguardIdle },
+
   frostkit: { idle: frostkitIdle },
   sandjackal: { idle: sandjackalIdle },
   cryptknight: { idle: cryptknightIdle },

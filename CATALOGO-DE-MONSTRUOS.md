@@ -2,7 +2,7 @@
 
 **Alcance:** 65 monstruos normales definidos en el juego. Una guardia o derrota cuenta solo si es una ilustración propia integrada; quienes comparten o tiñen la imagen de otro siguen pendientes. Primero se completarán todas las guardias y después las derrotas.
 
-**Guardias: 37 de 65; faltan 28.**
+**Guardias: 46 de 65; faltan 19.**
 **Derrotas: 14 de 65; faltan 51.** Las derrotas sin ilustración propia usan la animación provisional del juego. La araña conserva la derrota provisional aceptada.
 
 | Monstruo | Guardia | Derrota |
@@ -38,16 +38,16 @@
 | Cometa de Almas (`soulkite`) | Pendiente | Pendiente |
 | Cría del Vacío (`voidling`) | Pendiente | Pendiente |
 | Chacal de Duna (`sandjackal`) | Lista | Pendiente |
-| Escarabajo Sepulcral (`scarabguard`) | Pendiente | Pendiente |
+| Escarabajo Sepulcral (`scarabguard`) | Lista | Pendiente |
 | Oráculo de Polvo (`dustoracle`) | Lista | Pendiente |
 | Centinela de Reliquia (`relicsentinel`) | Pendiente | Pendiente |
 | Necrófago de Enredadera (`vineghoul`) | Lista | Pendiente |
 | Cachorro de Escarcha (`frostkit`) | Lista | Pendiente |
-| Aparición de Hielo (`icewraith`) | Pendiente | Pendiente |
-| Gólem de Escarcha (`rimegolem`) | Pendiente | Pendiente |
+| Aparición de Hielo (`icewraith`) | Lista | Pendiente |
+| Gólem de Escarcha (`rimegolem`) | Lista | Pendiente |
 | Búho de Nieve (`snowowl`) | Lista | Pendiente |
 | Cría de Vermis Glacial (`frostwyrm`) | Pendiente | Pendiente |
-| Duende Coralino (`reefling`) | Pendiente | Pendiente |
+| Duende Coralino (`reefling`) | Lista | Pendiente |
 | Murciélago de Marea (`tidebat`) | Lista | Pendiente |
 | Tortuga de Nácar (`shellback`) | Lista | Pendiente |
 | Estrangulador de Kelp (`kelpstrangler`) | Pendiente | Pendiente |
@@ -56,22 +56,22 @@
 | Cometa de Tormenta (`stormkite`) | Pendiente | Pendiente |
 | Carnero de las Cumbres (`highlandram`) | Lista | Pendiente |
 | Duende de Nube (`cloudsprite`) | Lista | Pendiente |
-| Raya Celeste (`skyray`) | Pendiente | Pendiente |
+| Raya Celeste (`skyray`) | Lista | Pendiente |
 | Cuervo de Tempestad (`stormrook`) | Lista | Pendiente |
 | Escarabajo Solar (`sunscarab`) | Pendiente | Pendiente |
 | Fuego Espejo (`mirrorwisp`) | Pendiente | Pendiente |
 | Zorro Mecánico (`clockworkfox`) | Pendiente | Pendiente |
 | Hidra de Junco (`boghydra`) | Pendiente | Pendiente |
-| Farol de la Ciénaga (`marshlantern`) | Pendiente | Pendiente |
-| Trasgo Cascarrojo (`redcap`) | Pendiente | Pendiente |
+| Farol de la Ciénaga (`marshlantern`) | Lista | Pendiente |
+| Trasgo Cascarrojo (`redcap`) | Lista | Pendiente |
 | Jabalí de Guerra (`warboar`) | Lista | Lista |
 | Halcón de Hierro (`ironhawk`) | Pendiente | Pendiente |
 | Caballero de la Peste (`plagueknight`) | Pendiente | Pendiente |
 | Mago Hueco (`hollowmage`) | Pendiente | Pendiente |
 | Bestia de Cristal (`shardbeast`) | Pendiente | Pendiente |
-| Draco de Brasa (`emberdrake`) | Pendiente | Pendiente |
+| Draco de Brasa (`emberdrake`) | Lista | Pendiente |
 | Pesadilla Errante (`nightmare`) | Pendiente | Pendiente |
-| Víbora Estelar (`starviper`) | Pendiente | Pendiente |
+| Víbora Estelar (`starviper`) | Lista | Pendiente |
 
 ## Jefes: seguimiento separado
 
