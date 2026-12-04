@@ -5,13 +5,21 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.15";
+export const GAME_VERSION = "1.16";
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "1.16",
+    title: "Las Flores y el Arrecife",
+    badge: "Más reciente",
+    items: [
+      "El escudo de Nerón luce corregido y completa sus posturas de combate.",
+      "Fiora y Puck acompañan a Mei con ilustraciones propias.",
+    ],
+  },
+  {
     version: "1.15",
     title: "La Marea y el Arrecife",
-    badge: "Más reciente",
     items: [
       "Rashid completa sus posturas de combate.",
       "Nerón y Marina acompañan a Chloe con nuevas ilustraciones.",

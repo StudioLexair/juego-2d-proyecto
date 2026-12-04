@@ -65,7 +65,7 @@
 ### Monstruos (1 familia base completada — 2 sprites `.webp` en producción)
 - `wolf` (*Lobo Sombrío* + variantes elementales): ✅ `wolf_idle.webp` + ✅ `wolf_ko.webp`.
 
-### Compañeros ilustrados (21 completos de 26; 1 parcial)
+### Compañeros ilustrados (24 completos de 26)
 
 | Compañero | Guardia | Acción | Derrota |
 |---|---|---|---|
@@ -89,7 +89,9 @@
 | Sela Vientoclaro | ✅ | ✅ | ✅ |
 | Rashid Al-Hadid | ✅ | ✅ | ✅ |
 | Nadia Al-Noor | ✅ | ✅ | ✅ |
-| Nerón Coralgrey | ✅ | Pendiente | ✅ |
+| Nerón Coralgrey | ✅ | ✅ | ✅ |
 | Marina Perla | ✅ | ✅ | ✅ |
+| Fiora Rosalba | ✅ | ✅ | ✅ |
+| Puck Brisaverde | ✅ | ✅ | ✅ |
 
 Las posturas pendientes utilizan temporalmente la pose de guardia. Los demás compañeros conservan su aspecto provisional hasta recibir sus ilustraciones propias. La araña derrotada utiliza el volteo del dibujo original aceptado por el jugador.
