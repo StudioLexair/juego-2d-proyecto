@@ -62,7 +62,7 @@
 | 12 | Chica | `mei` | **Mei Lin** | *Orfeo, Lira del Viento Eterno* | ✅ `mei_idle.webp` | ✅ `mei_attack.webp` | ✅ `mei_ko.webp` |
 | 13 | Chica | `valeria` | **Valeria Solís** | *Némesis, Guadaña Carmesí* | ✅ `valeria_idle.webp` | ✅ `valeria_attack.webp` | ✅ `valeria_ko.webp` |
 
-### Monstruos (8 familias base — 16 sprites `.webp` en producción)
+### Monstruos (10 familias base con guardia; 8 con derrota ilustrada)
 - Lobo, limo, murciélago, goblin, esqueleto, araña, gólem de piedra y fuego fatuo: cada familia cuenta con guardia y derrota.
 - La derrota de la araña es el volteo provisional aceptado del original.
 
@@ -73,7 +73,8 @@
 - Zorro Feérico (`faefox`): guardia y derrota propias, con una sola cola.
 - Sapo de Turbera (`miretoad`): guardia y derrota propias.
 - Jabalí de Guerra (`warboar`): guardia y derrota propias.
-- Cangrejo de Cueva, Luciérnaga de Polen, Polilla Lunar y Demonio Menor: ilustraciones pendientes de revisión; conservan sus imágenes provisionales.
+- Guardia propia nueva: Wyvern Rapaz, Demonio Menor, Luciérnaga de Polen, Polilla Lunar, Sanguijuela Rúnica, Mímico de Bronce, Búho de Nieve, Ácaro de Hierro y Duende de Nube. Su derrota continúa provisional.
+- Cangrejo de Cueva: guardia pendiente de revisión anatómica; conserva su imagen provisional.
 - Seguimiento exacto de los 65 monstruos normales y los perfiles de jefe: `CATALOGO-DE-MONSTRUOS.md`.
 
 ### Compañeros ilustrados (26 completos de 26; 78 posturas)
@@ -107,4 +108,4 @@
 | Seraph Altaire | ✅ | ✅ | ✅ |
 | Cassia Aurum | ✅ | ✅ | ✅ |
 
-Los 26 compañeros ya cuentan con sus tres posturas propias. La araña derrotada utiliza el volteo del dibujo original aceptado por el jugador. Queda por continuar la ilustración de otras criaturas y personajes del mundo.
+Los 26 compañeros ya cuentan con sus tres posturas propias. La araña derrotada utiliza el volteo del dibujo original aceptado por el jugador. Primero se completarán las guardias de los monstruos y después sus derrotas.

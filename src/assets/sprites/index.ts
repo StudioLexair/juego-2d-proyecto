@@ -1,3 +1,12 @@
+import drakeIdle from "./drake_idle.webp";
+import demonIdle from "./demon_idle.webp";
+import pollenwispIdle from "./pollenwisp_idle.webp";
+import moonmothIdle from "./moonmoth_idle.webp";
+import runeleechIdle from "./runeleech_idle.webp";
+import mimicbudIdle from "./mimicbud_idle.webp";
+import snowowlIdle from "./snowowl_idle.webp";
+import ironmiteIdle from "./ironmite_idle.webp";
+import cloudspriteIdle from "./cloudsprite_idle.webp";
 import golemIdle from "./golem_idle.webp";
 import golemKo from "./golem_ko.webp";
 import wispIdle from "./wisp_idle.webp";
@@ -237,6 +246,16 @@ export function getCharacterSpriteSet(spriteId?: string): HeroSpriteSet | undefi
 }
 
 export const MONSTER_SPRITES: Record<string, MonsterSpriteSet> = {
+  drake: { idle: drakeIdle },
+  demon: { idle: demonIdle },
+  pollenwisp: { idle: pollenwispIdle },
+  moonmoth: { idle: moonmothIdle },
+  runeleech: { idle: runeleechIdle },
+  mimicbud: { idle: mimicbudIdle },
+  snowowl: { idle: snowowlIdle },
+  ironmite: { idle: ironmiteIdle },
+  cloudsprite: { idle: cloudspriteIdle },
+
   golem: { idle: golemIdle, ko: golemKo },
   wisp: { idle: wispIdle, ko: wispKo },
   miretoad: { idle: miretoadIdle, ko: miretoadKo },
