@@ -2,7 +2,7 @@ import { useState } from "react";
 import { CLASSES, SKILLS } from "../game/core";
 import { GUILD_BY_ID } from "../game/data";
 import * as audio from "../game/audio";
-import { divineWeaponBonus, EARTH_HEROES, type EarthHeroDef } from "../game/heroes13";
+import { divineWeaponBonus, EARTH_HEROES, heroTrinityRole, type EarthHeroDef, type TrinityRole } from "../game/heroes13";
 import { GIcon, IconTile, fxTone } from "./GameIcons";
 import { Icon } from "./Icons";
 import { Chibi } from "./Sprites";
@@ -201,7 +201,7 @@ export default function HeroSelectScreen({
               </div>
             </div>
 
-            {/* Padrinazgo en la Capital Central y Escuadrón de 3 a 6 compañeros */}
+            {/* Padrinazgo en la Capital Central y Grupo Táctico de 5 (1 Héroe + 4 Compañeros) */}
             <div className="panel p-4 space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-white/10">
                 <div>
@@ -218,16 +218,23 @@ export default function HeroSelectScreen({
               </div>
 
               <div>
-                <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center justify-between gap-2 flex-wrap mb-1.5">
                   <div className="font-title text-sm sm:text-base gold-text font-extrabold">
-                    Tu Escuadrón Asignado ({hero.companions.length} compañeros + tú = {hero.companions.length + 1} en combate)
+                    Grupo de 5 ({hero.companions.length} compañeros + tú · Rol tuyo: {heroTrinityRole(hero.cls)})
                   </div>
-                  <span className="text-[11px] opacity-75">Luchan todos juntos en pantalla</span>
+                  <span className="text-[11px] text-amber-200/85 font-semibold">
+                    1 Tanque · 1 Sanador · 3 DPS · Raids 10/25
+                  </span>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 gap-2">
                   {hero.companions.map((c) => {
                     const cc = CLASSES[c.cls];
+                    const roleBadge: Record<TrinityRole, string> = {
+                      Tanque: "bg-sky-500/20 border-sky-300/45 text-sky-200",
+                      Sanador: "bg-emerald-500/20 border-emerald-300/45 text-emerald-200",
+                      DPS: "bg-rose-500/20 border-rose-300/45 text-rose-200",
+                    };
                     return (
                       <div key={c.id} className="panel-soft p-2 flex items-center gap-2">
                         <div
@@ -237,7 +244,12 @@ export default function HeroSelectScreen({
                           <Chibi look={c.look} size={52} className="mt-1" />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <div className="font-extrabold text-xs truncate">{c.name}</div>
+                          <div className="flex items-center justify-between gap-1">
+                            <div className="font-extrabold text-xs truncate">{c.name}</div>
+                            <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded border shrink-0 ${roleBadge[c.trinityRole]}`}>
+                              {c.trinityRole}
+                            </span>
+                          </div>
                           <div className="text-[10px] text-amber-200/85 truncate">{c.roleTitle}</div>
                           <div className="text-[10px] opacity-70 flex items-center gap-1 mt-0.5">
                             <GIcon name={cc.icon} size={12} /> {cc.name}

@@ -5,13 +5,22 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.4";
+export const GAME_VERSION = "1.5";
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "1.5",
+    title: "Grupos de Cinco y Primeras Bestias",
+    badge: "Más reciente",
+    items: [
+      "Nuevas criaturas ilustradas de inicio: limo, murciélago, goblin, esqueleto y araña.",
+      "Grupos fijos de 5 integrantes (1 Tanque, 1 Sanador y 3 de Ataque) según la clase que elijas.",
+      "Compañeros equilibrados sin repetir aspecto dentro del mismo grupo.",
+    ],
+  },
+  {
     version: "1.4",
     title: "Los Trece Portadores en Combate",
-    badge: "Más reciente",
     items: [
       "Los 13 amigos (7 chicos y 6 chicas) lucen ilustraciones anime propias de cuerpo completo.",
       "Nuevas posturas de guardia, ataque y caída en combate con sus Armas Divinas únicas.",

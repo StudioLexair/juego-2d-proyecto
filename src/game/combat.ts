@@ -50,14 +50,14 @@ export function heroFighter(def: HeroDef, h: HState, level: number): Fighter {
 }
 export function heroSquadFighters(def: HeroDef, h: HState, level: number): Fighter[] {
   const leader = heroFighter(def, h, level);
-  const guards = def.companions.slice(0, 2).map((c, idx) => {
+  const guards = def.companions.slice(0, 4).map((c, idx) => {
     const lv = Math.max(1, level - 1);
     const s = statsFor(c.cls, lv);
-    const hp = Math.round(s.hp * 1.45);
+    const hp = Math.round(s.hp * 1.15);
     return {
       id: `e${idx + 1}`, name: c.name, team: "enemy" as const, look: c.look, cls: c.cls, level: lv,
       maxHp: hp, hp, maxMp: s.mp + 20, mp: s.mp + 20, atk: s.atk + 3 + h.rank * 4, def: s.def + 3 + h.rank * 3, mag: s.mag + 3 + h.rank * 4, spd: s.spd + 1,
-      skills: skillsFor(c.cls, lv), st: blank(), hero: true, intel: 0.65, caution: 0.4, learn: 0.3, scale: 0.98,
+      skills: skillsFor(c.cls, lv), st: blank(), hero: true, intel: 0.65, caution: 0.4, learn: 0.3, scale: 0.96,
     };
   });
   return [leader, ...guards];

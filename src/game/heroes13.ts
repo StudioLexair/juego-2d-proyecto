@@ -19,10 +19,22 @@ export interface DivineWeaponDef {
   growHp: number;
 }
 
+export type TrinityRole = "Tanque" | "Sanador" | "DPS";
+
+export type CompanionArchetypeId =
+  | "comp_tank"
+  | "comp_healer"
+  | "comp_blade"
+  | "comp_rogue"
+  | "comp_archer"
+  | "comp_mage";
+
 export interface CompanionTpl {
   id: string;
   name: string;
   roleTitle: string;
+  trinityRole: TrinityRole;
+  archetypeId: CompanionArchetypeId;
   cls: ClassId;
   look: Look;
 }
@@ -44,7 +56,7 @@ export interface EarthHeroDef {
   homeRegion: string; // región asignada tras partir del Reino Central
   look: Look;
   divineWeapon: DivineWeaponDef;
-  companions: CompanionTpl[]; // de 3 a 6 compañeros asignados en la Convocatoria Central
+  companions: CompanionTpl[]; // 4 compañeros fijos asignados (Grupo de 5 = 1 Tanque + 1 Sanador + 3 DPS)
   personality: { ambition: number; caution: number; greed: number; honor: number; curiosity: number };
   goal: HeroGoal;
   goalText: string;
@@ -68,27 +80,143 @@ export const DIVINE_SKILLS: Skill[] = [
   { id: "div_nemesis", name: "Cosecha Carmesí", icon: "crescent", mp: 12, target: "enemy", kind: "phys", power: 2.15, cat: "heavy", fx: "dark", effect: "drain", desc: "Arma Divina Némesis: tajo de guadaña que absorbe vitalidad para curarte." },
 ];
 
-const C = (
+/**
+ * 6 Arquetipos Visuales de Compañeros de Gremio:
+ * Permiten reutilizar sprites entre los 13 héroes (6 sets en vez de 52+),
+ * garantizando que dentro de un mismo Grupo de 5 NUNCA se repita el mismo aspecto
+ * y se cumpla siempre la Trinidad Táctica (1 Tanque + 1 Sanador + 3 DPS).
+ */
+export const COMPANION_ARCHETYPES: Record<
+  CompanionArchetypeId,
+  { cls: ClassId; trinityRole: TrinityRole; archetypeLabel: string; look: Look }
+> = {
+  comp_tank: {
+    cls: "tank",
+    trinityRole: "Tanque",
+    archetypeLabel: "Baluarte Jurado",
+    look: {
+      skin: "#ecc29e",
+      hair: "#6b4428",
+      hairStyle: 4,
+      eyes: "#3a7ae0",
+      c1: "#4a5f88",
+      c2: "#f3c969",
+      outfit: "armor",
+      weapon: "shield",
+      acc: "cape",
+      spriteId: "comp_tank",
+    },
+  },
+  comp_healer: {
+    cls: "healer",
+    trinityRole: "Sanador",
+    archetypeLabel: "Clériga del Alba",
+    look: {
+      skin: "#ffead8",
+      hair: "#ffd47e",
+      hairStyle: 1,
+      eyes: "#4ea8ff",
+      c1: "#f8fafc",
+      c2: "#7ec8ff",
+      outfit: "cleric",
+      weapon: "staff",
+      acc: "ribbon",
+      spriteId: "comp_healer",
+    },
+  },
+  comp_blade: {
+    cls: "blade",
+    trinityRole: "DPS",
+    archetypeLabel: "Campeón de Acero",
+    look: {
+      skin: "#e6b890",
+      hair: "#b83e2c",
+      hairStyle: 5,
+      eyes: "#d86a28",
+      c1: "#7a2e2e",
+      c2: "#f0c468",
+      outfit: "armor",
+      weapon: "greatsword",
+      acc: "headband",
+      spriteId: "comp_blade",
+    },
+  },
+  comp_rogue: {
+    cls: "rogue",
+    trinityRole: "DPS",
+    archetypeLabel: "Sombra Veloz",
+    look: {
+      skin: "#eab894",
+      hair: "#2e2838",
+      hairStyle: 3,
+      eyes: "#f0b840",
+      c1: "#342c48",
+      c2: "#c098f8",
+      outfit: "coat",
+      weapon: "dagger",
+      acc: "headband",
+      spriteId: "comp_rogue",
+    },
+  },
+  comp_archer: {
+    cls: "archer",
+    trinityRole: "DPS",
+    archetypeLabel: "Tiradora Silvana",
+    look: {
+      skin: "#f6d8be",
+      hair: "#4c8c58",
+      hairStyle: 2,
+      eyes: "#4fbf6f",
+      c1: "#2f6444",
+      c2: "#e8dc98",
+      outfit: "leather",
+      weapon: "bow",
+      acc: "elf",
+      spriteId: "comp_archer",
+    },
+  },
+  comp_mage: {
+    cls: "mage",
+    trinityRole: "DPS",
+    archetypeLabel: "Arcanista Astral",
+    look: {
+      skin: "#ffe8dc",
+      hair: "#7a5af0",
+      hairStyle: 2,
+      eyes: "#d06aff",
+      c1: "#3e2c7c",
+      c2: "#f4dcff",
+      outfit: "robe",
+      weapon: "book",
+      acc: "hat",
+      spriteId: "comp_mage",
+    },
+  },
+};
+
+const GC = (
   id: string,
   name: string,
   roleTitle: string,
-  cls: ClassId,
-  skin: string,
-  hair: string,
-  hairStyle: number,
-  eyes: string,
-  c1: string,
-  c2: string,
-  outfit: Look["outfit"],
-  weapon: Look["weapon"],
-  acc: Look["acc"] = "none"
-): CompanionTpl => ({
-  id,
-  name,
-  roleTitle,
-  cls,
-  look: { skin, hair, hairStyle, eyes, c1, c2, outfit, weapon, acc },
-});
+  archetypeId: CompanionArchetypeId
+): CompanionTpl => {
+  const arch = COMPANION_ARCHETYPES[archetypeId];
+  return {
+    id,
+    name,
+    roleTitle,
+    trinityRole: arch.trinityRole,
+    archetypeId,
+    cls: arch.cls,
+    look: { ...arch.look },
+  };
+};
+
+export function heroTrinityRole(cls: ClassId): TrinityRole {
+  if (cls === "tank") return "Tanque";
+  if (cls === "healer") return "Sanador";
+  return "DPS";
+}
 
 // ============ LOS 13 AMIGOS DE LA TIERRA (7 CHICOS + 6 CHICAS, 18 A 22 AÑOS) ============
 export const EARTH_HEROES: EarthHeroDef[] = [
@@ -114,10 +242,10 @@ export const EARTH_HEROES: EarthHeroDef[] = [
       skillId: "div_helios", baseAtk: 7, baseMag: 3, baseDef: 3, baseSpd: 2, baseHp: 18, growAtk: 3.2, growMag: 1.1, growDef: 1.2, growSpd: 0.5, growHp: 9,
     },
     companions: [
-      C("ren_c1", "Sir Caelum", "Guardia Real de Aurelia", "tank", "#e8c09c", "#6b4428", 4, "#3a7ae0", "#5a6c8e", "#ffe08a", "armor", "shield"),
-      C("ren_c2", "Lyra", "Sacerdotisa de la Corona", "healer", "#ffe6d4", "#ffd27a", 1, "#58b0ff", "#ffffff", "#7ec8ff", "cleric", "staff", "ribbon"),
-      C("ren_c3", "Varek", "Arquero Montaraz", "archer", "#eab892", "#3e5c3a", 3, "#4fbf6f", "#3f6a48", "#e8d9a0", "leather", "bow"),
-      C("ren_c4", "Iris", "Maga de la Corte", "mage", "#ffe8dc", "#7a5af0", 2, "#c06aff", "#4a3890", "#f2dcff", "robe", "book", "hat"),
+      GC("ren_c1", "Sir Caelum", "Guardia Real de Aurelia", "comp_tank"),
+      GC("ren_c2", "Varek", "Arquero Montaraz", "comp_archer"),
+      GC("ren_c3", "Lyra", "Sacerdotisa de la Corona", "comp_healer"),
+      GC("ren_c4", "Iris", "Maga de la Corte", "comp_mage"),
     ],
     personality: { ambition: 0.75, caution: 0.65, greed: 0.1, honor: 0.95, curiosity: 0.6 },
     goal: "protect",
@@ -144,11 +272,10 @@ export const EARTH_HEROES: EarthHeroDef[] = [
       skillId: "div_aegis", baseAtk: 5, baseMag: 2, baseDef: 8, baseSpd: 1, baseHp: 32, growAtk: 2.2, growMag: 0.8, growDef: 3.4, growSpd: 0.3, growHp: 15,
     },
     companions: [
-      C("liam_c1", "Torvald", "Campeón de Escarcha", "blade", "#e6b890", "#b8402a", 5, "#7a3a1a", "#7a4e36", "#d8d0c0", "armor", "greatsword"),
-      C("liam_c2", "Astrid", "Cazadora Boreal", "archer", "#fff0e6", "#cfe6ff", 2, "#5ac8ff", "#486a94", "#ffffff", "leather", "bow", "headband"),
-      C("liam_c3", "Soren", "Clérigo Rúnico", "healer", "#f2d2b6", "#e8d290", 0, "#3a8a6a", "#e8eef8", "#6aa8d8", "cleric", "staff"),
-      C("liam_c4", "Kara", "Exploradora de Clanes", "rogue", "#eab894", "#3a2e2e", 3, "#f0b840", "#3a3248", "#c8a4f0", "coat", "dagger"),
-      C("liam_c5", "Brom", "Escudero de Hierro", "tank", "#dcab82", "#5a3a22", 4, "#4a3a2a", "#586478", "#d09c4c", "armor", "shield"),
+      GC("liam_c1", "Torvald", "Campeón de Escarcha", "comp_blade"),
+      GC("liam_c2", "Kara", "Exploradora de Clanes", "comp_rogue"),
+      GC("liam_c3", "Soren", "Clériga Rúnica", "comp_healer"),
+      GC("liam_c4", "Astrid", "Cazadora Boreal", "comp_archer"),
     ],
     personality: { ambition: 0.65, caution: 0.55, greed: 0.15, honor: 0.95, curiosity: 0.55 },
     goal: "protect",
@@ -175,10 +302,10 @@ export const EARTH_HEROES: EarthHeroDef[] = [
       skillId: "div_longinus", baseAtk: 8, baseMag: 2, baseDef: 3, baseSpd: 4, baseHp: 16, growAtk: 3.3, growMag: 0.9, growDef: 1.3, growSpd: 0.8, growHp: 8,
     },
     companions: [
-      C("kae_c1", "Darian", "Vanguardia de Orlen", "tank", "#e6bc98", "#5c4228", 0, "#3a6ea8", "#68748c", "#f0c868", "armor", "shield"),
-      C("kae_c2", "Nessa", "Sanadora de Campaña", "healer", "#ffe4d0", "#98d888", 1, "#2fa84f", "#f4faf4", "#68c888", "cleric", "staff", "ribbon"),
-      C("kae_c3", "Riven", "Batidor de Caminos", "rogue", "#e4b690", "#2c2838", 3, "#e09a38", "#34304a", "#b8b0d8", "leather", "dagger", "headband"),
-      C("kae_c4", "Talia", "Arcanista Cartógrafa", "mage", "#ffe8d8", "#c86448", 2, "#5ac8ff", "#5c3048", "#ffd8b8", "robe", "book", "hat"),
+      GC("kae_c1", "Darian", "Vanguardia de Orlen", "comp_tank"),
+      GC("kae_c2", "Riven", "Batidor de Caminos", "comp_rogue"),
+      GC("kae_c3", "Nessa", "Sanadora de Campaña", "comp_healer"),
+      GC("kae_c4", "Talia", "Arcanista Cartógrafa", "comp_mage"),
     ],
     personality: { ambition: 0.7, caution: 0.8, greed: 0.2, honor: 0.85, curiosity: 0.9 },
     goal: "explore",
@@ -205,9 +332,10 @@ export const EARTH_HEROES: EarthHeroDef[] = [
       skillId: "div_ignis", baseAtk: 8, baseMag: 2, baseDef: 6, baseSpd: 2, baseHp: 26, growAtk: 3.0, growMag: 0.8, growDef: 2.6, growSpd: 0.4, growHp: 13,
     },
     companions: [
-      C("dan_c1", "Kael", "Herrero de Batalla", "blade", "#d8a47c", "#423024", 4, "#d06828", "#683828", "#f0b858", "armor", "sword"),
-      C("dan_c2", "Mina", "Alquimista de Fuego", "mage", "#ffe2cc", "#ff7898", 2, "#f0a830", "#7c2e52", "#ffe2a8", "robe", "staff", "hat"),
-      C("dan_c3", "Rhea", "Clériga de la Fragua", "healer", "#f4ccb0", "#f0c868", 1, "#48a868", "#f8f0e6", "#e08038", "cleric", "staff"),
+      GC("dan_c1", "Kael", "Herrero de Batalla", "comp_blade"),
+      GC("dan_c2", "Sylva", "Ballestera de la Fragua", "comp_archer"),
+      GC("dan_c3", "Rhea", "Clériga de la Fragua", "comp_healer"),
+      GC("dan_c4", "Mina", "Alquimista de Fuego", "comp_mage"),
     ],
     personality: { ambition: 0.85, caution: 0.35, greed: 0.25, honor: 0.85, curiosity: 0.5 },
     goal: "hunt",
@@ -234,10 +362,10 @@ export const EARTH_HEROES: EarthHeroDef[] = [
       skillId: "div_codex", baseAtk: 2, baseMag: 10, baseDef: 3, baseSpd: 3, baseHp: 14, growAtk: 0.8, growMag: 4.0, growDef: 1.2, growSpd: 0.6, growHp: 7,
     },
     companions: [
-      C("sor_c1", "Orin", "Custodio del Prisma", "tank", "#e4bc98", "#8894b0", 0, "#5ac8ff", "#3e4878", "#c8e0ff", "armor", "shield"),
-      C("sor_c2", "Sylvi", "Acólita de Luz", "healer", "#fff0e4", "#ffd8a8", 4, "#52b888", "#ffffff", "#a8e6cf", "cleric", "staff", "ribbon"),
-      C("sor_c3", "Fen", "Arquero Rúnico", "archer", "#ecc2a0", "#487860", 3, "#ffd23a", "#2f5448", "#d8f0c8", "leather", "bow"),
-      C("sor_c4", "Elara", "Tejedora Astral", "mage", "#ffe4d8", "#b47aff", 2, "#ff6ad0", "#4c2c7a", "#f4d8ff", "robe", "staff"),
+      GC("sor_c1", "Orin", "Custodio del Prisma", "comp_tank"),
+      GC("sor_c2", "Vael", "Espada Rúnica", "comp_blade"),
+      GC("sor_c3", "Sylvi", "Acólita de Luz", "comp_healer"),
+      GC("sor_c4", "Fen", "Tiradora Rúnica", "comp_archer"),
     ],
     personality: { ambition: 0.65, caution: 0.72, greed: 0.1, honor: 0.8, curiosity: 1.0 },
     goal: "knowledge",
@@ -264,9 +392,10 @@ export const EARTH_HEROES: EarthHeroDef[] = [
       skillId: "div_nyx", baseAtk: 7, baseMag: 3, baseDef: 2, baseSpd: 6, baseHp: 14, growAtk: 3.1, growMag: 1.1, growDef: 1.0, growSpd: 1.3, growHp: 7,
     },
     companions: [
-      C("noe_c1", "Corvo", "Espadachín Corsario", "blade", "#e2b48e", "#382a28", 5, "#e04848", "#582838", "#e8c878", "coat", "sword", "headband"),
-      C("noe_c2", "Vela", "Boticaria del Puerto", "healer", "#ffe6d4", "#68c8b8", 1, "#3a7ae0", "#2c5864", "#d8fff6", "cleric", "staff"),
-      C("noe_c3", "Jace", "Tirador de Cubierta", "archer", "#d8a47c", "#7a5230", 0, "#4fbf6f", "#483a2c", "#d8c498", "leather", "bow"),
+      GC("noe_c1", "Garran", "Escudo del Muelle", "comp_tank"),
+      GC("noe_c2", "Corvo", "Espadachín Corsario", "comp_blade"),
+      GC("noe_c3", "Vela", "Boticaria del Puerto", "comp_healer"),
+      GC("noe_c4", "Jace", "Tiradora de Cubierta", "comp_archer"),
     ],
     personality: { ambition: 0.72, caution: 0.75, greed: 0.45, honor: 0.65, curiosity: 0.85 },
     goal: "wealth",
@@ -293,11 +422,10 @@ export const EARTH_HEROES: EarthHeroDef[] = [
       skillId: "div_zephyr", baseAtk: 8, baseMag: 3, baseDef: 2, baseSpd: 5, baseHp: 15, growAtk: 3.2, growMag: 1.0, growDef: 1.1, growSpd: 1.1, growHp: 8,
     },
     companions: [
-      C("aid_c1", "Thalor", "Guardián del Roble", "tank", "#e6c09e", "#6a4e32", 4, "#3ca85c", "#3c5838", "#d8c888", "armor", "shield"),
-      C("aid_c2", "Liriel", "Druida de Lunaria", "healer", "#fff0e2", "#9cf090", 2, "#2fa84f", "#e8f8e8", "#78d878", "cleric", "staff", "elf"),
-      C("aid_c3", "Faelan", "Sombra del Dosel", "rogue", "#f0cca8", "#2e4238", 3, "#ffd23a", "#2c3e34", "#b8e0a8", "leather", "dagger", "elf"),
-      C("aid_c4", "Nyra", "Cantora Arcana", "mage", "#ffe8dc", "#78c8f8", 1, "#8a5be0", "#384c84", "#d8f0ff", "robe", "book", "elf"),
-      C("aid_c5", "Brin", "Hoja Silvana", "blade", "#eab894", "#b87838", 0, "#3a7ae0", "#426844", "#f0e0a8", "leather", "sword"),
+      GC("aid_c1", "Thalor", "Guardián del Roble", "comp_tank"),
+      GC("aid_c2", "Faelan", "Sombra del Dosel", "comp_rogue"),
+      GC("aid_c3", "Liriel", "Druida de Lunaria", "comp_healer"),
+      GC("aid_c4", "Nyra", "Cantora Arcana", "comp_mage"),
     ],
     personality: { ambition: 0.68, caution: 0.74, greed: 0.15, honor: 0.9, curiosity: 0.72 },
     goal: "hunt",
@@ -326,12 +454,10 @@ export const EARTH_HEROES: EarthHeroDef[] = [
       skillId: "div_lumina", baseAtk: 2, baseMag: 10, baseDef: 4, baseSpd: 3, baseHp: 20, growAtk: 0.8, growMag: 3.8, growDef: 1.6, growSpd: 0.6, growHp: 10,
     },
     companions: [
-      C("ari_c1", "Sir Roland", "Paladín del Alba", "tank", "#f0cca8", "#e0b448", 0, "#3a7ae0", "#d8dee8", "#f3c969", "armor", "shield"),
-      C("ari_c2", "Maren", "Espadachina Jurada", "blade", "#ffe2cc", "#c84858", 2, "#389868", "#8c2c3c", "#ffe0a8", "armor", "sword", "ribbon"),
-      C("ari_c3", "Theo", "Arquero de Hogarverde", "archer", "#e8bc96", "#7a4e2c", 3, "#4fbf6f", "#4c6e44", "#e8d8a0", "leather", "bow"),
-      C("ari_c4", "Celina", "Hechicera Solar", "mage", "#ffece0", "#ff94b8", 4, "#b04fff", "#6c3c8c", "#ffe4f4", "robe", "book", "hat"),
-      C("ari_c5", "Bram", "Escudero de Frontera", "tank", "#dca880", "#543822", 4, "#4a3a2a", "#607088", "#e05848", "armor", "greatsword"),
-      C("ari_c6", "Pip", "Explorador Veloz", "rogue", "#f4d0b2", "#58b898", 0, "#ffd23a", "#345458", "#d8f4e8", "coat", "dagger", "headband"),
+      GC("ari_c1", "Sir Roland", "Paladín del Alba", "comp_tank"),
+      GC("ari_c2", "Maren", "Campeón Jurado", "comp_blade"),
+      GC("ari_c3", "Theo", "Arquera de Hogarverde", "comp_archer"),
+      GC("ari_c4", "Celina", "Hechicera Solar", "comp_mage"),
     ],
     personality: { ambition: 0.6, caution: 0.72, greed: 0.05, honor: 1.0, curiosity: 0.7 },
     goal: "protect",
@@ -358,10 +484,10 @@ export const EARTH_HEROES: EarthHeroDef[] = [
       skillId: "div_murakumo", baseAtk: 9, baseMag: 3, baseDef: 2, baseSpd: 5, baseHp: 15, growAtk: 3.5, growMag: 1.0, growDef: 1.1, growSpd: 1.0, growHp: 8,
     },
     companions: [
-      C("yuk_c1", "Garrick", "Muralla de las Marcas", "tank", "#e0b088", "#484e5c", 4, "#3a7ae0", "#50586c", "#c8a858", "armor", "shield"),
-      C("yuk_c2", "Sela", "Clériga de Campaña", "healer", "#ffe6d4", "#f0b868", 1, "#2fa84f", "#f4f4fc", "#78b8f0", "cleric", "staff"),
-      C("yuk_c3", "Kestrel", "Cazadora de Sombras", "rogue", "#eab892", "#8c3848", 3, "#ffd23a", "#382838", "#f0a8b8", "leather", "dagger", "headband"),
-      C("yuk_c4", "Alaric", "Mago de Tormentas", "mage", "#f4d4b8", "#3868b8", 0, "#5ac8ff", "#2c3c6e", "#c8e4ff", "robe", "staff"),
+      GC("yuk_c1", "Garrick", "Muralla de las Marcas", "comp_tank"),
+      GC("yuk_c2", "Kestrel", "Cazador de Sombras", "comp_rogue"),
+      GC("yuk_c3", "Sela", "Clériga de Campaña", "comp_healer"),
+      GC("yuk_c4", "Alaric", "Arcanista de Tormentas", "comp_mage"),
     ],
     personality: { ambition: 0.82, caution: 0.6, greed: 0.1, honor: 0.96, curiosity: 0.55 },
     goal: "rank",
@@ -388,11 +514,10 @@ export const EARTH_HEROES: EarthHeroDef[] = [
       skillId: "div_ouroboros", baseAtk: 2, baseMag: 11, baseDef: 3, baseSpd: 3, baseHp: 15, growAtk: 0.7, growMag: 4.1, growDef: 1.2, growSpd: 0.6, growHp: 7,
     },
     companions: [
-      C("ele_c1", "Rashid", "Guardián del Sol", "tank", "#c88e62", "#1e1e28", 0, "#f0b030", "#8c5828", "#ffe082", "armor", "shield"),
-      C("ele_c2", "Zahra", "Danzarina de Acero", "blade", "#d69c72", "#281c2c", 2, "#38c8b0", "#8c2848", "#ffd278", "coat", "sword", "ribbon"),
-      C("ele_c3", "Tariq", "Arquero del Oasis", "archer", "#ce9468", "#4a3222", 3, "#4fbf6f", "#3e5c48", "#f0d898", "leather", "bow", "headband"),
-      C("ele_c4", "Nadia", "Sacerdotisa del Zafiro", "healer", "#e2ad84", "#324888", 1, "#5ac8ff", "#f4f8ff", "#58a8f0", "cleric", "staff"),
-      C("ele_c5", "Malik", "Erudito de las Dunas", "rogue", "#c68c60", "#3a2a24", 5, "#ffd23a", "#382c44", "#e8c070", "coat", "dagger"),
+      GC("ele_c1", "Rashid", "Guardián del Sol", "comp_tank"),
+      GC("ele_c2", "Zahra", "Campeón de Acero", "comp_blade"),
+      GC("ele_c3", "Nadia", "Sacerdotisa del Zafiro", "comp_healer"),
+      GC("ele_c4", "Tariq", "Arquera del Oasis", "comp_archer"),
     ],
     personality: { ambition: 0.78, caution: 0.8, greed: 0.2, honor: 0.8, curiosity: 0.98 },
     goal: "knowledge",
@@ -419,10 +544,10 @@ export const EARTH_HEROES: EarthHeroDef[] = [
       skillId: "div_andromeda", baseAtk: 7, baseMag: 4, baseDef: 3, baseSpd: 6, baseHp: 15, growAtk: 2.9, growMag: 1.4, growDef: 1.1, growSpd: 1.2, growHp: 8,
     },
     companions: [
-      C("chl_c1", "Nerón", "Baluarte del Arrecife", "tank", "#dca67e", "#2a4868", 4, "#38c8f0", "#2c4c6e", "#98e8ff", "armor", "shield"),
-      C("chl_c2", "Marina", "Cantora del Coral", "healer", "#ffead8", "#58d8c8", 2, "#3a7ae0", "#eefcff", "#68d8e8", "cleric", "staff", "ribbon"),
-      C("chl_c3", "Caspian", "Mosquetero del Mar", "archer", "#eab894", "#c88840", 0, "#2fa84f", "#2e4868", "#f0d888", "coat", "bow"),
-      C("chl_c4", "Coralia", "Maga de las Mareas", "mage", "#ffe4d4", "#6878e8", 1, "#ff6ad0", "#323c84", "#c8e8ff", "robe", "book"),
+      GC("chl_c1", "Nerón", "Baluarte del Arrecife", "comp_tank"),
+      GC("chl_c2", "Caspian", "Tiradora del Mar", "comp_archer"),
+      GC("chl_c3", "Marina", "Cantora del Coral", "comp_healer"),
+      GC("chl_c4", "Coralia", "Maga de las Mareas", "comp_mage"),
     ],
     personality: { ambition: 0.7, caution: 0.45, greed: 0.3, honor: 0.82, curiosity: 0.92 },
     goal: "explore",
@@ -449,12 +574,10 @@ export const EARTH_HEROES: EarthHeroDef[] = [
       skillId: "div_orfeo", baseAtk: 3, baseMag: 9, baseDef: 4, baseSpd: 4, baseHp: 18, growAtk: 0.9, growMag: 3.6, growDef: 1.5, growSpd: 0.8, growHp: 9,
     },
     companions: [
-      C("mei_c1", "Oberon", "Caballero de Ámbar", "tank", "#f0cca8", "#d8a848", 0, "#3ca85c", "#486848", "#ffe488", "armor", "shield"),
-      C("mei_c2", "Fiora", "Espada Primavera", "blade", "#ffe6d4", "#ff88a8", 2, "#38a878", "#883c5c", "#fff0c8", "noble", "sword", "ribbon"),
-      C("mei_c3", "Sylvan", "Arquero del Claro", "archer", "#eab894", "#78c868", 3, "#2fa84f", "#385c3c", "#e8f0b0", "leather", "bow", "elf"),
-      C("mei_c4", "Lyris", "Maga de Néctar", "mage", "#fff0e4", "#b888f8", 1, "#5ac8ff", "#54387c", "#f8e0ff", "robe", "book", "hat"),
-      C("mei_c5", "Torm", "Guardián del Sendero", "tank", "#d8a47c", "#684428", 4, "#4a3a2a", "#5c5448", "#d8b868", "armor", "greatsword"),
-      C("mei_c6", "Puck", "Explorador del Crepúsculo", "rogue", "#f4d2b4", "#48b8d8", 5, "#ffd23a", "#2c445c", "#c8f0ff", "coat", "dagger"),
+      GC("mei_c1", "Oberon", "Caballero de Ámbar", "comp_tank"),
+      GC("mei_c2", "Fiora", "Espada Primavera", "comp_blade"),
+      GC("mei_c3", "Puck", "Explorador del Crepúsculo", "comp_rogue"),
+      GC("mei_c4", "Lyris", "Maga de Néctar", "comp_mage"),
     ],
     personality: { ambition: 0.55, caution: 0.78, greed: 0.1, honor: 0.95, curiosity: 0.85 },
     goal: "protect",
@@ -481,11 +604,10 @@ export const EARTH_HEROES: EarthHeroDef[] = [
       skillId: "div_nemesis", baseAtk: 9, baseMag: 4, baseDef: 3, baseSpd: 4, baseHp: 18, growAtk: 3.4, growMag: 1.3, growDef: 1.2, growSpd: 0.7, growHp: 9,
     },
     companions: [
-      C("val_c1", "Seraph", "Templario Celeste", "tank", "#f4d4b8", "#e8eef8", 0, "#ffd23a", "#485884", "#ffe898", "armor", "shield"),
-      C("val_c2", "Cassia", "Sacerdotisa Estelar", "healer", "#ffe8d6", "#f0c468", 1, "#5ac8ff", "#ffffff", "#f3c969", "cleric", "staff", "halo"),
-      C("val_c3", "Viktor", "Cazador de Abismos", "archer", "#e0b088", "#2e2834", 3, "#e03a3a", "#382838", "#d8b078", "coat", "bow"),
-      C("val_c4", "Lyss", "Hechicera del Alba", "mage", "#ffe4d4", "#ff88c8", 4, "#8a5be0", "#542c6c", "#ffd8f0", "robe", "staff", "hat"),
-      C("val_c5", "Roric", "Lancero de la Guardia", "blade", "#dca880", "#6c482c", 5, "#3a7ae0", "#5c3c2c", "#e8c878", "armor", "spear"),
+      GC("val_c1", "Seraph", "Templario Celeste", "comp_tank"),
+      GC("val_c2", "Viktor", "Cazadora de Abismos", "comp_archer"),
+      GC("val_c3", "Cassia", "Sacerdotisa Estelar", "comp_healer"),
+      GC("val_c4", "Lyss", "Hechicera del Alba", "comp_mage"),
     ],
     personality: { ambition: 0.9, caution: 0.55, greed: 0.15, honor: 0.9, curiosity: 0.75 },
     goal: "rank",
@@ -689,7 +811,7 @@ export const PROLOGUE_SCRIPT: PrologueBeat[] = [
     scene: "central_summon",
     speaker: "Gran Maestra Odalys Verhart",
     role: "Líder del Gremio de Aventureros",
-    text: "Conocemos la ley de vuestras Armas Divinas. Por ello, cada reino y cada gremio aquí presente apadrinará a uno de vosotros y pondrá bajo su mando un escuadrón de entre tres y seis compañeros juramentados.",
+    text: "Conocemos la ley de vuestras Armas Divinas. Por ello, cada reino y cada gremio apadrinará a uno de vosotros con cuatro compañeros juramentados: un grupo táctico de cinco equilibrado entre defensa, sanación y ataque, listo para unir escuadrones en incursiones de diez o veinticinco cuando despierten los colosos.",
   },
   {
     act: "Acto IV · La Gran Convocatoria Central",

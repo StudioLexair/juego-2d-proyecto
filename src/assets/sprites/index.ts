@@ -53,6 +53,20 @@ import valeriaKo from "./valeria_ko.webp";
 import wolfIdle from "./wolf_idle.webp";
 import wolfKo from "./wolf_ko.webp";
 
+import slimeIdle from "./slime_idle.webp";
+import slimeKo from "./slime_ko.webp";
+
+import batIdle from "./bat_idle.webp";
+import batKo from "./bat_ko.webp";
+
+import goblinIdle from "./goblin_idle.webp";
+import goblinKo from "./goblin_ko.webp";
+
+import skeletonIdle from "./skeleton_idle.webp";
+import skeletonKo from "./skeleton_ko.webp";
+
+import spiderIdle from "./spider_idle.webp";
+
 import skHelios from "./sk_helios.webp";
 
 export interface HeroSpriteSet {
@@ -83,7 +97,12 @@ export const HERO_SPRITES: Record<string, HeroSpriteSet> = {
 };
 
 export const MONSTER_SPRITES: Record<string, MonsterSpriteSet> = {
+  slime: { idle: slimeIdle, ko: slimeKo },
+  bat: { idle: batIdle, ko: batKo },
+  goblin: { idle: goblinIdle, ko: goblinKo },
   wolf: { idle: wolfIdle, ko: wolfKo },
+  skeleton: { idle: skeletonIdle, ko: skeletonKo },
+  spider: { idle: spiderIdle },
 };
 
 export const SKILL_ICON_SPRITES: Record<string, string> = {
