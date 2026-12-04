@@ -5,13 +5,21 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.29";
+export const GAME_VERSION = "1.30";
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "1.30",
+    title: "Trece Destinos",
+    badge: "Más reciente",
+    items: [
+      "La elección de héroe tiene un nuevo escenario y una ficha más clara.",
+      "Conoce a tus compañeros después de elegir y descubre nuevos fondos para el prólogo.",
+    ],
+  },
+  {
     version: "1.29",
     title: "Fragmentos de Luz",
-    badge: "Más reciente",
     items: [
       "Las 65 criaturas normales ya tienen ilustraciones de guardia propias.",
       "Los monstruos derrotados se desintegran en fragmentos azules.",

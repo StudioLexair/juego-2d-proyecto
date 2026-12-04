@@ -63,17 +63,17 @@ export default function LoadingScreen({ onComplete }: { onComplete: () => void }
         }}
       />
 
-      {/* Ilustración principal: 13 héroes descansando sin armas mirando al horizonte */}
-      <img
+      {/* Los trece amigos aparecen juntos con sus ilustraciones propias. */}
+      <picture><source media="(max-width: 600px)" srcSet={IMG.loadingMobile} /><img
         src={IMG.loading}
-        alt="Los trece héroes descansando frente al horizonte"
+        alt="Los trece héroes reunidos frente al horizonte de Aurelion"
         fetchPriority="high"
         draggable={false}
         onLoad={() => setHeroBgReady(true)}
         className={`absolute inset-0 w-full h-full object-cover object-center loading-horizon-pan transition-opacity duration-700 ${
           heroBgReady ? "opacity-100" : "opacity-0"
         }`}
-      />
+      /></picture>
 
       {/* Viñeta cinematográfica suave que deja completamente limpia la silueta de los 13 héroes */}
       <div
@@ -105,7 +105,7 @@ export default function LoadingScreen({ onComplete }: { onComplete: () => void }
             </div>
           </div>
         </div>
-        <span className="chip !bg-black/45 !border-yellow-300/35 text-amber-100/90 !px-3 !py-1">
+        <span className="chip !bg-black/45 !border-yellow-300/35 text-amber-100/90 !px-3 !py-1 whitespace-nowrap">
           Versión {GAME_VERSION}
         </span>
       </div>

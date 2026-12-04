@@ -109,16 +109,16 @@ export default function PrologueScreen({
     switch (beat.scene) {
       case "earth_bus":
         return {
-          img: IMG.forest,
+          img: IMG.earthBus,
           overlay:
-            "linear-gradient(180deg, rgba(35,18,12,.58) 0%, rgba(58,32,14,.32) 45%, rgba(8,10,22,.94) 100%)",
+            "linear-gradient(180deg, rgba(10,12,24,.25) 0%, rgba(20,16,20,.14) 45%, rgba(8,10,22,.87) 100%)",
           filter: "saturate(1.15) sepia(0.18)",
         };
       case "ravine_crash":
         return {
-          img: IMG.abyss,
+          img: IMG.earthCrash,
           overlay:
-            "linear-gradient(180deg, rgba(22,6,12,.78) 0%, rgba(12,8,18,.68) 50%, rgba(3,4,10,.97) 100%)",
+            "linear-gradient(180deg, rgba(22,6,12,.22) 0%, rgba(12,8,18,.25) 50%, rgba(3,4,10,.88) 100%)",
           filter: "contrast(1.18) brightness(0.75)",
         };
       case "astral_god":
@@ -131,7 +131,7 @@ export default function PrologueScreen({
       case "central_summon":
       default:
         return {
-          img: IMG.guild,
+          img: IMG.summonHall,
           overlay:
             "linear-gradient(180deg, rgba(16,20,46,.45) 0%, rgba(14,18,40,.55) 50%, rgba(6,9,24,.95) 100%)",
           filter: "saturate(1.1)",
@@ -267,19 +267,7 @@ export default function PrologueScreen({
         </div>
       </div>
 
-      {/* Ilustración central sutil cuando habla el Dios de Aurelion o en la Convocatoria */}
-      <div className="relative z-10 flex-1 flex items-center justify-center px-6 pointer-events-none">
-        {beat.scene === "astral_god" && (
-          <div className="text-center screen-in">
-            <img
-              src={IMG.loading}
-              alt="Los trece amigos ante el horizonte astral"
-              className="w-72 sm:w-96 max-w-[82vw] rounded-2xl border border-yellow-300/45 shadow-2xl mx-auto opacity-90"
-              style={{ boxShadow: "0 0 42px rgba(243,201,105,.32)" }}
-            />
-          </div>
-        )}
-      </div>
+      <div className="relative z-10 flex-1 pointer-events-none" />
 
       {/* Caja de diálogo / narración estilo novela visual RPG */}
       <div className="relative z-20 p-3 sm:p-6 max-w-4xl w-full mx-auto">

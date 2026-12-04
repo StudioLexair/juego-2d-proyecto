@@ -393,3 +393,5 @@ body {
   .monster-dissolve-body { animation: monster-dissolve-reduced .25s ease-out both; }
   .monster-dissolve-particles { display: none; }
 }
+
+@media (max-width: 600px) { .loading-horizon-pan { animation: none; } }

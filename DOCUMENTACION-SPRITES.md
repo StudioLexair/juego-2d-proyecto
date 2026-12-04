@@ -41,6 +41,12 @@
 
 ---
 
+## Presentación de los trece héroes
+
+La carga reúne los trece sprites de guardia originales sobre un nuevo horizonte, con una composición adaptada para móvil. En la selección se usa un escenario del Gran Salón y se muestran únicamente los datos de la pestaña elegida. Los compañeros aparecen después de confirmar al protagonista, con diálogos y biografías opcionales. El prólogo utiliza escenarios propios para la guagua y el desfiladero.
+
+---
+
 ## 4. Progreso Actual de Activos Ilustrados
 
 ### Héroes Jugables (13 / 13 COMPLETADOS — 7 Chicos + 6 Chicas = 39 / 39 sprites `.webp` en producción)

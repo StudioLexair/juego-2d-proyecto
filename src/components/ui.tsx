@@ -3,7 +3,11 @@ import { RANKS, type Biome } from "../game/core";
 import type { Fighter } from "../game/combat";
 import type { Game } from "../game/state";
 import { GIcon } from "./GameIcons";
-import loadingImg from "../assets/loading.webp";
+import loadingImg from "../assets/loading_trece.webp";
+import loadingMobileImg from "../assets/loading_trece_movil.webp";
+import summonHallImg from "../assets/salon_convocatoria.webp";
+import earthBusImg from "../assets/prologo_guagua.webp";
+import earthCrashImg from "../assets/prologo_desfiladero.webp";
 import titleImg from "../assets/title.jpg";
 import guildImg from "../assets/guild.jpg";
 import dungeonImg from "../assets/dungeon.jpg";
@@ -21,7 +25,7 @@ import worldmapImg from "../assets/worldmap.webp";
 import portalImg from "../assets/portal.webp";
 
 export const IMG = {
-  loading: loadingImg,
+  loading: loadingImg, loadingMobile: loadingMobileImg, summonHall: summonHallImg, earthBus: earthBusImg, earthCrash: earthCrashImg,
   title: titleImg, guild: guildImg, dungeon: dungeonImg, forest: forestImg, town: townImg,
   ruins: ruinsImg, abyss: abyssImg, logo: logoImg,
   board: boardImg, market: marketImg, smithy: smithyImg, victory: victoryImg, defeat: defeatImg,
