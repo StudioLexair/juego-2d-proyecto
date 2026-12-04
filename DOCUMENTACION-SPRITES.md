@@ -43,14 +43,19 @@
 
 ## 4. Progreso Actual de Activos Ilustrados
 
-### Héroes Jugables (4 / 13 completados — 12 sprites `.webp` en producción)
-| # | ID | Héroe | Arma Divina | `idle` | `attack` | `ko` | Icono Habilidad Divina |
-|---|---|---|---|---|---|---|---|
-| 1 | `ren` | **Ren Takahashi** | *Helios, Espada del Alba* | ✅ `ren_idle.webp` | ✅ `ren_attack.webp` | ✅ `ren_ko.webp` | ✅ `sk_helios.webp` (*Tajo del Sol Naciente*) |
-| 2 | `liam` | **Liam Vance** | *Aegis Astral* | ✅ `liam_idle.webp` | ✅ `liam_attack.webp` | ✅ `liam_ko.webp` | ⏳ Pendiente siguiente tanda (*Égida de las Estrellas*) |
-| 3 | `aria` | **Aria Lindholm** | *Lumina, Cetro de la Gracia* | ✅ `aria_idle.webp` | ✅ `aria_attack.webp` | ✅ `aria_ko.webp` | ⏳ Pendiente siguiente tanda (*Milagro de la Aurora*) |
-| 4 | `yuki` | **Yuki Shinohara** | *Murakumo, Hoja de Escarcha* | ✅ `yuki_idle.webp` | ✅ `yuki_attack.webp` | ✅ `yuki_ko.webp` | ⏳ Pendiente siguiente tanda (*Corte del Cero Absoluto*) |
-| 5–13 | `kaelen`, `dante`, `sora`, `noel`, `aiden`, `elena`, `chloe`, `mei`, `valeria` | Restantes 9 amigos | Sus 9 Armas Divinas | ⏳ Siguientes tandas | ⏳ | ⏳ | ⏳ |
+### Héroes Jugables (6 / 13 con las 3 poses completas + Kaelen 2/3 — 20 sprites `.webp` en producción)
+> Guía maestra de prompts de los héroes: ver **`PROMPTS-HEROES-AURELION.md`**.
+
+| # | ID | Héroe | Arma Divina | `idle` | `attack` | `ko` |
+|---|---|---|---|---|---|---|
+| 1 | `ren` | **Ren Takahashi** | *Helios, Espada del Alba* | ✅ `ren_idle.webp` | ✅ `ren_attack.webp` | ✅ `ren_ko.webp` |
+| 2 | `liam` | **Liam Vance** | *Aegis Astral* | ✅ `liam_idle.webp` | ✅ `liam_attack.webp` | ✅ `liam_ko.webp` |
+| 3 | `aria` | **Aria Lindholm** | *Lumina, Cetro de la Gracia* | ✅ `aria_idle.webp` | ✅ `aria_attack.webp` | ✅ `aria_ko.webp` |
+| 4 | `yuki` | **Yuki Shinohara** | *Murakumo, Hoja de Escarcha* | ✅ `yuki_idle.webp` | ✅ `yuki_attack.webp` | ✅ `yuki_ko.webp` |
+| 5 | `dante` | **Dante Bellini** | *Ignis, Guanteletes del Titán* | ✅ `dante_idle.webp` | ✅ `dante_attack.webp` | ✅ `dante_ko.webp` |
+| 6 | `sora` | **Sora Hoshino** | *Codex Aeterna* | ✅ `sora_idle.webp` | ✅ `sora_attack.webp` | ✅ `sora_ko.webp` |
+| 7 | `kaelen` | **Kaelen Moreau** | *Longinus, Lanza del Horizonte* | ✅ `kaelen_idle.webp` | ✅ `kaelen_attack.webp` | ⏳ Regenerar en siguiente tanda (descartada figura duplicada en auditoría) |
+| 8–13 | `noel`, `aiden`, `elena`, `chloe`, `mei`, `valeria` | Restantes 6 amigos | Sus 6 Armas Divinas | ⏳ Siguientes tandas | ⏳ | ⏳ |
 
 ### Monstruos (1 familia base completada — 2 sprites `.webp` en producción)
 - `wolf` (*Lobo Sombrío* + variantes elementales): ✅ `wolf_idle.webp` + ✅ `wolf_ko.webp`.

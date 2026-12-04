@@ -168,7 +168,7 @@ export const EARTH_HEROES: EarthHeroDef[] = [
     sponsorGuild: "exploradores",
     homeRegion: "orlen",
     intel: 0.92,
-    look: { skin: "#f0CEAC", hair: "#3d4c63", hairStyle: 3, eyes: "#48d0b0", c1: "#234a52", c2: "#d8f6ee", outfit: "coat", weapon: "spear", acc: "cape", aura: "#5af0d0" },
+    look: { skin: "#f0CEAC", hair: "#3d4c63", hairStyle: 3, eyes: "#48d0b0", c1: "#234a52", c2: "#d8f6ee", outfit: "coat", weapon: "spear", acc: "cape", aura: "#5af0d0", spriteId: "kaelen" },
     divineWeapon: {
       id: "dw_longinus", name: "Longinus, Lanza del Horizonte", typeLabel: "Lanza Divina", icon: "trident",
       desc: "Lanza relámpago capaz de atravesar cualquier coraza sin perder velocidad.",
@@ -198,7 +198,7 @@ export const EARTH_HEROES: EarthHeroDef[] = [
     sponsorGuild: "artesanos",
     homeRegion: "kharzun",
     intel: 0.7,
-    look: { skin: "#e6b68a", hair: "#9e2a22", hairStyle: 5, eyes: "#ff8828", c1: "#7a2420", c2: "#ffc868", outfit: "armor", weapon: "greatsword", acc: "headband", aura: "#ff7a38" },
+    look: { skin: "#e6b68a", hair: "#9e2a22", hairStyle: 5, eyes: "#ff8828", c1: "#7a2420", c2: "#ffc868", outfit: "armor", weapon: "greatsword", acc: "headband", aura: "#ff7a38", spriteId: "dante" },
     divineWeapon: {
       id: "dw_ignis", name: "Ignis, Guanteletes del Titán", typeLabel: "Guanteletes Divinos", icon: "fireball",
       desc: "Brazales sagrados de magma vivo que convierten cada embestida en un terremoto ígneo.",
@@ -227,7 +227,7 @@ export const EARTH_HEROES: EarthHeroDef[] = [
     sponsorGuild: "magos",
     homeRegion: "arcanum",
     intel: 0.94,
-    look: { skin: "#ffe6d4", hair: "#4f62d8", hairStyle: 1, eyes: "#ffd23a", c1: "#2e2a6e", c2: "#ffe89e", outfit: "robe", weapon: "book", acc: "hat", aura: "#9a7aff" },
+    look: { skin: "#ffe6d4", hair: "#4f62d8", hairStyle: 1, eyes: "#ffd23a", c1: "#2e2a6e", c2: "#ffe89e", outfit: "robe", weapon: "book", acc: "hat", aura: "#9a7aff", spriteId: "sora" },
     divineWeapon: {
       id: "dw_codex", name: "Codex Aeterna", typeLabel: "Grimorio Divino", icon: "book",
       desc: "Tomo flotante cuyas páginas escriben hechizos estelares a medida que su portador madura.",

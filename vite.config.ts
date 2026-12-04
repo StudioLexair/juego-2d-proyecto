@@ -8,7 +8,7 @@ import { defineConfig, type Plugin } from "vite";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const APP_CACHE_VERSION = "1.3.3";
+const APP_CACHE_VERSION = "1.3.4";
 
 function collectFiles(dir: string, base = dir): string[] {
   const out: string[] = [];
