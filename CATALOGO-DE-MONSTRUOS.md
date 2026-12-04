@@ -2,7 +2,7 @@
 
 **Alcance:** 65 monstruos normales definidos en el juego. Una guardia o derrota cuenta solo si es una ilustración propia integrada; quienes comparten o tiñen la imagen de otro siguen pendientes. Primero se completarán todas las guardias y después las derrotas.
 
-**Guardias: 28 de 65; faltan 37.**
+**Guardias: 37 de 65; faltan 28.**
 **Derrotas: 14 de 65; faltan 51.** Las derrotas sin ilustración propia usan la animación provisional del juego. La araña conserva la derrota provisional aceptada.
 
 | Monstruo | Guardia | Derrota |
@@ -26,29 +26,29 @@
 | Acechajuncos (`reedstalker`) | Pendiente | Pendiente |
 | Polilla Lunar (`moonmoth`) | Lista | Pendiente |
 | Cangrejo de Cueva (`cavecrab`) | Pendiente | Pendiente |
-| Mosca de Polvo (`dustgnat`) | Pendiente | Pendiente |
+| Mosca de Polvo (`dustgnat`) | Lista | Pendiente |
 | Sanguijuela Rúnica (`runeleech`) | Lista | Pendiente |
 | Ácaro de Hierro (`ironmite`) | Lista | Pendiente |
-| Caballero de Cripta (`cryptknight`) | Pendiente | Pendiente |
+| Caballero de Cripta (`cryptknight`) | Lista | Pendiente |
 | Espectro Farol (`lanternwraith`) | Lista | Pendiente |
 | Mímico de Bronce (`mimicbud`) | Lista | Pendiente |
 | Reptador de Ceniza (`ashcrawler`) | Pendiente | Pendiente |
-| Diablillo de Brasa (`emberling`) | Pendiente | Pendiente |
+| Diablillo de Brasa (`emberling`) | Lista | Pendiente |
 | Búfalo de Obsidiana (`obsidianox`) | Lista | Pendiente |
 | Cometa de Almas (`soulkite`) | Pendiente | Pendiente |
 | Cría del Vacío (`voidling`) | Pendiente | Pendiente |
-| Chacal de Duna (`sandjackal`) | Pendiente | Pendiente |
+| Chacal de Duna (`sandjackal`) | Lista | Pendiente |
 | Escarabajo Sepulcral (`scarabguard`) | Pendiente | Pendiente |
-| Oráculo de Polvo (`dustoracle`) | Pendiente | Pendiente |
+| Oráculo de Polvo (`dustoracle`) | Lista | Pendiente |
 | Centinela de Reliquia (`relicsentinel`) | Pendiente | Pendiente |
-| Necrófago de Enredadera (`vineghoul`) | Pendiente | Pendiente |
-| Cachorro de Escarcha (`frostkit`) | Pendiente | Pendiente |
+| Necrófago de Enredadera (`vineghoul`) | Lista | Pendiente |
+| Cachorro de Escarcha (`frostkit`) | Lista | Pendiente |
 | Aparición de Hielo (`icewraith`) | Pendiente | Pendiente |
 | Gólem de Escarcha (`rimegolem`) | Pendiente | Pendiente |
 | Búho de Nieve (`snowowl`) | Lista | Pendiente |
 | Cría de Vermis Glacial (`frostwyrm`) | Pendiente | Pendiente |
 | Duende Coralino (`reefling`) | Pendiente | Pendiente |
-| Murciélago de Marea (`tidebat`) | Pendiente | Pendiente |
+| Murciélago de Marea (`tidebat`) | Lista | Pendiente |
 | Tortuga de Nácar (`shellback`) | Lista | Pendiente |
 | Estrangulador de Kelp (`kelpstrangler`) | Pendiente | Pendiente |
 | Pez Linterna Abisal (`abyssangler`) | Lista | Pendiente |
@@ -57,7 +57,7 @@
 | Carnero de las Cumbres (`highlandram`) | Lista | Pendiente |
 | Duende de Nube (`cloudsprite`) | Lista | Pendiente |
 | Raya Celeste (`skyray`) | Pendiente | Pendiente |
-| Cuervo de Tempestad (`stormrook`) | Pendiente | Pendiente |
+| Cuervo de Tempestad (`stormrook`) | Lista | Pendiente |
 | Escarabajo Solar (`sunscarab`) | Pendiente | Pendiente |
 | Fuego Espejo (`mirrorwisp`) | Pendiente | Pendiente |
 | Zorro Mecánico (`clockworkfox`) | Pendiente | Pendiente |

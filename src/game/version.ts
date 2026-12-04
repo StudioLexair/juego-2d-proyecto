@@ -5,13 +5,20 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.24";
+export const GAME_VERSION = "1.25";
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "1.25",
+    title: "Criaturas de Bosques y Ruinas",
+    badge: "Más reciente",
+    items: [
+      "Nueve criaturas estrenan ilustraciones de guardia propias.",
+    ],
+  },
+  {
     version: "1.24",
     title: "Monstruos de la Marea y la Montaña",
-    badge: "Más reciente",
     items: [
       "Cinco criaturas estrenan ilustraciones de guardia propias.",
     ],
