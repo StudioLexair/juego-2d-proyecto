@@ -5,13 +5,21 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.13";
+export const GAME_VERSION = "1.14";
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "1.14",
+    title: "El Sol y el Zafiro",
+    badge: "Más reciente",
+    items: [
+      "Rashid y Nadia acompañan a Elena con nuevas ilustraciones.",
+      "Nadia ya cuenta con sus tres posturas de combate.",
+    ],
+  },
+  {
     version: "1.13",
     title: "El Muro y el Viento",
-    badge: "Más reciente",
     items: [
       "Garran completa sus posturas de combate.",
       "Garrick y Sela acompañan a Yuki con ilustraciones propias.",
