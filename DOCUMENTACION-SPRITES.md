@@ -21,9 +21,9 @@
 2. **Normalización previa a `1024×1024` (`design_refs/norm/*_1024.png`):**
    - Antes de usar cualquier pose `idle` como referencia para `attack` o `ko`, se recorta y centra sobre un lienzo cuadrado `#FFFFFF` de `1024×1024` con altura estándar de `800 px` de pie.
    - Esto evita que distintas relaciones de aspecto (`1:2`, `2:3`, `1:1`) estiren o encojan el cuerpo o las armas.
-3. **Referencias múltiples obligatorias (`images`):**
-   - Para `attack`: pasar el `*_idle_1024.png` del personaje junto con la referencia maestra `ren_idle_1024.png` / `ren_attack_1024.png` para fijar escala corporal y tamaño de arma.
-   - Para `ko`: pasar el `*_idle_1024.png` del personaje junto con una referencia maestra horizontal (`ren_ko_1024.png` o `aria_ko_raw.png`) para garantizar que quede tendido horizontalmente con su arma exacta al lado.
+3. **Identidad de referencia (`images`):**
+   - Para acción, usar la guardia del propio personaje como referencia principal de identidad y equipo.
+   - Para derrota, si hace falta, añadir otra imagen exclusivamente como guía de postura, sin copiar su identidad ni sus armas.
 4. **Auditoría visual obligatoria (`read_file`):** cada imagen generada se revisa visualmente antes de recortarla. Si no cambia la postura o presenta cualquier fallo anatómico o de arma, se regenera antes de pasar a producción.
 5. **Límite por turno de la herramienta:** máximo **10 generaciones por turno** (planificar tandas de `3 héroes × 3 poses = 9` o bloques de iconos sin exceder 10).
 
@@ -33,7 +33,7 @@
 
 1. **Extracción sin halo blanco:**
    - *Flood-fill* desde los 4 bordes sobre blanco puro (`>= 243`) para no tocar ojos, armaduras blancas ni filos plateados.
-   - Eliminación automática de huecos blancos internos cerrados (entre brazo y empuñadura/arma) rodeados por tinta oscura (`mediana < 85`).
+   - Revisar los huecos internos individualmente: eliminar únicamente los que sean fondo, preservando vestuario, pelo y armas blancos.
    - Desmezcla de color (*color unmixing*) en el anillo exterior de `2 px` para eliminar cualquier borde blanco sobre fondos oscuros.
 2. **Alineación de pivote (`512×512` WebP):**
    - `idle` y `attack`: altura máxima `90–91 %`, apoyados a `16 px` del borde inferior (`~35–60 KB` por `.webp`).
@@ -62,10 +62,11 @@
 | 12 | Chica | `mei` | **Mei Lin** | *Orfeo, Lira del Viento Eterno* | ✅ `mei_idle.webp` | ✅ `mei_attack.webp` | ✅ `mei_ko.webp` |
 | 13 | Chica | `valeria` | **Valeria Solís** | *Némesis, Guadaña Carmesí* | ✅ `valeria_idle.webp` | ✅ `valeria_attack.webp` | ✅ `valeria_ko.webp` |
 
-### Monstruos (1 familia base completada — 2 sprites `.webp` en producción)
-- `wolf` (*Lobo Sombrío* + variantes elementales): ✅ `wolf_idle.webp` + ✅ `wolf_ko.webp`.
+### Monstruos (6 familias base — 12 sprites `.webp` en producción)
+- Lobo, limo, murciélago, goblin, esqueleto y araña: cada familia cuenta con guardia y derrota.
+- La derrota de la araña es el volteo provisional aceptado del original.
 
-### Compañeros ilustrados (24 completos de 26)
+### Compañeros ilustrados (26 completos de 26; 78 posturas)
 
 | Compañero | Guardia | Acción | Derrota |
 |---|---|---|---|
@@ -93,5 +94,7 @@
 | Marina Perla | ✅ | ✅ | ✅ |
 | Fiora Rosalba | ✅ | ✅ | ✅ |
 | Puck Brisaverde | ✅ | ✅ | ✅ |
+| Seraph Altaire | ✅ | ✅ | ✅ |
+| Cassia Aurum | ✅ | ✅ | ✅ |
 
-Las posturas pendientes utilizan temporalmente la pose de guardia. Los demás compañeros conservan su aspecto provisional hasta recibir sus ilustraciones propias. La araña derrotada utiliza el volteo del dibujo original aceptado por el jugador.
+Los 26 compañeros ya cuentan con sus tres posturas propias. La araña derrotada utiliza el volteo del dibujo original aceptado por el jugador. Queda por continuar la ilustración de otras criaturas y personajes del mundo.

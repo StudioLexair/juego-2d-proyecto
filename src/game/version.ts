@@ -5,13 +5,21 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.16";
+export const GAME_VERSION = "1.17";
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "1.17",
+    title: "Las Estrellas del Crepúsculo",
+    badge: "Más reciente",
+    items: [
+      "Seraph y Cassia acompañan a Valeria con ilustraciones propias.",
+      "Los 26 compañeros ya tienen sus tres posturas de combate.",
+    ],
+  },
+  {
     version: "1.16",
     title: "Las Flores y el Arrecife",
-    badge: "Más reciente",
     items: [
       "El escudo de Nerón luce corregido y completa sus posturas de combate.",
       "Fiora y Puck acompañan a Mei con ilustraciones propias.",

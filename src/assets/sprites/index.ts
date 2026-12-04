@@ -1,3 +1,10 @@
+import seraphIdle from "./comp_25_seraph_idle.webp";
+import seraphAttack from "./comp_25_seraph_attack.webp";
+import seraphKo from "./comp_25_seraph_ko.webp";
+import cassiaIdle from "./comp_26_cassia_idle.webp";
+import cassiaAttack from "./comp_26_cassia_attack.webp";
+import cassiaKo from "./comp_26_cassia_ko.webp";
+
 import neronAttack from "./comp_21_neron_attack.webp";
 import fioraIdle from "./comp_23_fiora_idle.webp";
 import fioraAttack from "./comp_23_fiora_attack.webp";
@@ -204,6 +211,8 @@ export const COMPANION_SPRITES: Record<string, HeroSpriteSet> = {
   comp_22_marina: { idle: marinaIdle, attack: marinaAttack, ko: marinaKo },
   comp_23_fiora: { idle: fioraIdle, attack: fioraAttack, ko: fioraKo },
   comp_24_puck: { idle: puckIdle, attack: puckAttack, ko: puckKo },
+  comp_25_seraph: { idle: seraphIdle, attack: seraphAttack, ko: seraphKo },
+  comp_26_cassia: { idle: cassiaIdle, attack: cassiaAttack, ko: cassiaKo },
 };
 
 export function getCharacterSpriteSet(spriteId?: string): HeroSpriteSet | undefined {
