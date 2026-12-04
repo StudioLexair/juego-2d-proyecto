@@ -5,13 +5,20 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.20";
+export const GAME_VERSION = "1.21";
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "1.21",
+    title: "Criaturas de la Turbera",
+    badge: "Más reciente",
+    items: [
+      "El Sapo de Turbera y el Jabalí de Guerra estrenan ilustraciones de guardia y derrota.",
+    ],
+  },
+  {
     version: "1.20",
     title: "Habitantes del Bosque",
-    badge: "Más reciente",
     items: [
       "El Brote Musgoso y el Zorro Feérico estrenan ilustraciones propias de guardia y derrota.",
     ],

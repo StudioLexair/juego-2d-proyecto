@@ -1,3 +1,7 @@
+import miretoadIdle from "./miretoad_idle.webp";
+import miretoadKo from "./miretoad_ko.webp";
+import warboarIdle from "./warboar_idle.webp";
+import warboarKo from "./warboar_ko.webp";
 import mosslingIdle from "./mossling_idle.webp";
 import mosslingKo from "./mossling_ko.webp";
 import faefoxIdle from "./faefox_idle.webp";
@@ -229,6 +233,8 @@ export function getCharacterSpriteSet(spriteId?: string): HeroSpriteSet | undefi
 }
 
 export const MONSTER_SPRITES: Record<string, MonsterSpriteSet> = {
+  miretoad: { idle: miretoadIdle, ko: miretoadKo },
+  warboar: { idle: warboarIdle, ko: warboarKo },
   mossling: { idle: mosslingIdle, ko: mosslingKo },
   faefox: { idle: faefoxIdle, ko: faefoxKo },
   thornhare: { idle: thornhareIdle, ko: thornhareKo },

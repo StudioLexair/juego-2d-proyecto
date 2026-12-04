@@ -71,7 +71,9 @@
 - Tronquito Andante (`barkling`): guardia y derrota, con diseño propio que no se comparte con los jefes de raíz.
 - Brote Musgoso (`mossling`): guardia y derrota propias.
 - Zorro Feérico (`faefox`): guardia y derrota propias, con una sola cola.
-- Cangrejo de Cueva y Luciérnaga de Polen: ilustraciones pendientes de revisión; conservan sus imágenes provisionales.
+- Sapo de Turbera (`miretoad`): guardia y derrota propias.
+- Jabalí de Guerra (`warboar`): guardia y derrota propias.
+- Cangrejo de Cueva, Luciérnaga de Polen y Polilla Lunar: ilustraciones pendientes de revisión; conservan sus imágenes provisionales.
 
 ### Compañeros ilustrados (26 completos de 26; 78 posturas)
 
