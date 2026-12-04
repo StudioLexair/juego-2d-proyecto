@@ -5,3 +5,4 @@ dist
 .dev.vars
 # masters de arte sin comprimir (los .webp optimizados sí se versionan)
 art-source/
+design_refs/

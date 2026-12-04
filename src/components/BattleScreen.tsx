@@ -4,6 +4,7 @@ import { aiChoose, fighterFromMember, nextActor, newBattle, perform, type Action
 import { addExp, lootMult, memberStats, rnd } from "../game/state";
 import * as audio from "../game/audio";
 import { Chibi, Monster } from "./Sprites";
+import { HERO_SPRITES, MONSTER_SPRITES } from "../assets/sprites";
 import { Icon } from "./Icons";
 import { GIcon, IconTile, fxTone } from "./GameIcons";
 import { Ambient, Confetti, FLASH_COLOR, FX_COLOR, FxBurst, PROJECTILE_FX, Projectile, type Proj } from "./BattleFx";
@@ -192,14 +193,44 @@ export default function BattleScreen({ cfg, onExit }: { cfg: BattleCfg; onExit: 
         {targetable(f) && <div className="absolute -inset-2 rounded-full border-2 border-yellow-300 animate-pulse" style={{ boxShadow: "0 0 18px #ffe27a" }} />}
         {mine.map((x) => <div key={x.key} className={`float-num float-${x.kind}`} style={{ left: "50%", top: 0, color: x.color }}>{x.status && <GIcon name={x.status} size={20} className="inline mr-1 -mt-1" />}{x.text}</div>)}
         {my.map((x) => <div key={x.key} className="absolute z-40 pointer-events-none" style={{ left: "50%", top: sz * 0.45 }}><FxBurst kind={x.fx} /></div>)}
-        <div data-fid={f.id} className={`${dead ? (isA ? "dead" : "dead-foe") : "sprite-idle"} ${anim[f.id] ?? ""}`} style={{ animationDelay: `${i * 0.3}s`, filter: f.auraColor && !dead ? `drop-shadow(0 0 14px ${f.auraColor})` : undefined }}>
-          {f.hero && f.memberId && PORTRAITS[f.memberId] ? (
-            <div className="relative" style={{ width: sz, height: sz }}>
-              <img src={PORTRAITS[f.memberId]} alt={f.name} draggable={false} className="w-full h-full object-cover object-top rounded-2xl border-2" style={{ borderColor: f.auraColor ?? "#f3c969", boxShadow: `0 8px 24px rgba(0,0,0,.55)${f.auraColor ? `, 0 0 26px ${f.auraColor}` : ""}` }} />
-              <div className="absolute inset-x-0 bottom-0 h-1/3 rounded-b-2xl" style={{ background: "linear-gradient(to top, rgba(5,8,22,.85), transparent)" }} />
+        {(() => {
+          const curAnim = anim[f.id] ?? "";
+          const isAtk = curAnim.startsWith("atk-") || curAnim.startsWith("cast-");
+          const pose: "idle" | "attack" | "ko" = dead ? "ko" : isAtk ? "attack" : "idle";
+          const hasKoSprite = !!(
+            f.look?.spriteId
+              ? HERO_SPRITES[f.look.spriteId]?.ko
+              : f.art && MONSTER_SPRITES[f.art.split("+")[0]]?.ko
+          );
+          const deadCls = dead
+            ? hasKoSprite
+              ? "opacity-90 saturate-75 transition-opacity duration-500"
+              : isA
+              ? "dead"
+              : "dead-foe"
+            : "sprite-idle";
+          return (
+            <div
+              data-fid={f.id}
+              className={`${deadCls} ${curAnim}`}
+              style={{
+                animationDelay: `${i * 0.3}s`,
+                filter: f.auraColor && !dead ? `drop-shadow(0 0 14px ${f.auraColor})` : undefined,
+              }}
+            >
+              {f.hero && f.memberId && PORTRAITS[f.memberId] ? (
+                <div className="relative" style={{ width: sz, height: sz }}>
+                  <img src={PORTRAITS[f.memberId]} alt={f.name} draggable={false} className="w-full h-full object-cover object-top rounded-2xl border-2" style={{ borderColor: f.auraColor ?? "#f3c969", boxShadow: `0 8px 24px rgba(0,0,0,.55)${f.auraColor ? `, 0 0 26px ${f.auraColor}` : ""}` }} />
+                  <div className="absolute inset-x-0 bottom-0 h-1/3 rounded-b-2xl" style={{ background: "linear-gradient(to top, rgba(5,8,22,.85), transparent)" }} />
+                </div>
+              ) : f.look ? (
+                <Chibi look={f.look} size={sz} flip={!isA} pose={pose} />
+              ) : (
+                <Monster art={f.art!} color={f.color} size={sz} pose={dead ? "ko" : "idle"} />
+              )}
             </div>
-          ) : f.look ? <Chibi look={f.look} size={sz} flip={!isA} /> : <Monster art={f.art!} color={f.color} size={sz} />}
-        </div>
+          );
+        })()}
         <div className="w-full -mt-1 px-1" style={{ opacity: dead ? 0 : 1, transition: "opacity .5s" }}>
           <div className="text-[11px] font-black text-center truncate" style={{ textShadow: "0 1px 3px #000, 0 0 6px #000" }}>{f.boss && <GIcon name="crown" size={13} className="inline mr-0.5 -mt-0.5" />}{f.name} <span className="opacity-70">Nv{f.level}</span></div>
           <Bar v={f.hp} max={f.maxHp} color={isA ? "#4ade80" : "#f87171"} h={7} />

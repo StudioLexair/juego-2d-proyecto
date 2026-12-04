@@ -13,6 +13,7 @@ export interface Look {
   weapon: "sword" | "staff" | "bow" | "dagger" | "greatsword" | "spear" | "book" | "shield" | "none";
   acc?: "hat" | "crown" | "elf" | "cape" | "horns" | "halo" | "ribbon" | "headband" | "none";
   aura?: string;
+  spriteId?: string;
 }
 export interface Stats { hp: number; mp: number; atk: number; def: number; mag: number; spd: number }
 

@@ -107,7 +107,7 @@ export const EARTH_HEROES: EarthHeroDef[] = [
     sponsorGuild: "aventureros",
     homeRegion: "valtheris",
     intel: 0.85,
-    look: { skin: "#f4d2b0", hair: "#1f2638", hairStyle: 0, eyes: "#f0a830", c1: "#243b7a", c2: "#ffe28a", outfit: "noble", weapon: "sword", acc: "cape", aura: "#ffd25a" },
+    look: { skin: "#f4d2b0", hair: "#1f2638", hairStyle: 0, eyes: "#f0a830", c1: "#243b7a", c2: "#ffe28a", outfit: "noble", weapon: "sword", acc: "cape", aura: "#ffd25a", spriteId: "ren" },
     divineWeapon: {
       id: "dw_helios", name: "Helios, Espada del Alba", typeLabel: "Espada Divina", icon: "sword",
       desc: "Hoja sagrada forjada con el primer rayo de Aurelion. Evoluciona al absorber experiencia en combate.",

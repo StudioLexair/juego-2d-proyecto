@@ -1,6 +1,7 @@
 import type React from "react";
 import { useId } from "react";
 import type { Look } from "../game/core";
+import { HERO_SPRITES, MONSTER_SPRITES } from "../assets/sprites";
 
 // Sprites chibi anime vectoriales. Cuadrícula base 64x64, renderizado suave (no pixel art).
 function shade(hex: string, amt: number) {
@@ -39,8 +40,52 @@ function Weapon({ w, c1, c2 }: { w: Look["weapon"]; c1: string; c2: string }) {
   }
 }
 
-export function Chibi({ look, size = 128, flip = false, className = "", style }: { look: Look; size?: number; flip?: boolean; className?: string; style?: React.CSSProperties }) {
-  const uid = useId().replace(/[:]/g, ""); const { skin, hair, hairStyle, eyes, c1, c2, outfit, weapon, acc, aura } = look;
+export function Chibi({
+  look,
+  size = 128,
+  flip = false,
+  className = "",
+  style,
+  pose = "idle",
+}: {
+  look: Look;
+  size?: number;
+  flip?: boolean;
+  className?: string;
+  style?: React.CSSProperties;
+  pose?: "idle" | "attack" | "ko";
+}) {
+  const uid = useId().replace(/[:]/g, ""); const { skin, hair, hairStyle, eyes, c1, c2, outfit, weapon, acc, aura, spriteId } = look;
+  const heroSpr = spriteId ? HERO_SPRITES[spriteId] : undefined;
+  if (heroSpr) {
+    const src = pose === "attack" ? (heroSpr.attack ?? heroSpr.idle) : pose === "ko" ? (heroSpr.ko ?? heroSpr.idle) : heroSpr.idle;
+    return (
+      <div
+        className={`relative inline-flex items-end justify-center select-none ${className}`}
+        style={{
+          width: size,
+          height: size,
+          transform: flip ? "scaleX(-1)" : undefined,
+          ...style,
+        }}
+      >
+        <div
+          className="absolute bottom-[3%] left-1/2 -translate-x-1/2 rounded-full pointer-events-none"
+          style={{
+            width: pose === "ko" ? "76%" : "54%",
+            height: "10%",
+            background: "radial-gradient(ellipse at center, rgba(0,0,0,.48) 0%, rgba(0,0,0,0) 72%)",
+          }}
+        />
+        <img
+          src={src}
+          alt=""
+          draggable={false}
+          className="relative z-10 w-full h-full object-contain pointer-events-none"
+        />
+      </div>
+    );
+  }
   const hairD = shade(hair, -0.28), hairL = shade(hair, 0.28), skinD = shade(skin, -0.12);
   const bangs = hairStyle === 0 ? BANGS_SPIKY : hairStyle === 5 ? BANGS_WILD : hairStyle === 4 ? BANGS_CURL : hairStyle === 1 || hairStyle === 3 ? BANGS_SIDE : hairStyle === 2 ? BANGS_LONG : BANGS_SMOOTH;
   const body = () => {
@@ -120,10 +165,67 @@ export function Chibi({ look, size = 128, flip = false, className = "", style }:
 }
 
 // ================= CRIATURAS =================
-export function Monster({ art, color = "#888", size = 128, flip = false, className = "" }: { art: string; color?: string; size?: number; flip?: boolean; className?: string }) {
+export function Monster({
+  art,
+  color = "#888",
+  size = 128,
+  flip = false,
+  className = "",
+  pose = "idle",
+}: {
+  art: string;
+  color?: string;
+  size?: number;
+  flip?: boolean;
+  className?: string;
+  pose?: "idle" | "ko";
+}) {
   const uid = useId().replace(/[:]/g, ""); const L = shade(color, 0.3), D = shade(color, -0.3);
   const eye = (x: number, y: number, r = 3) => (<g className="monster-eye"><circle cx={x} cy={y} r={r+0.45} fill="#fff" stroke={OUT} strokeWidth=".8"/><circle cx={x} cy={y+.15} r={r*.72} fill={shade(color,.48)}/><circle cx={x-.25} cy={y+.35} r={r*.48} fill="#171426"/><circle cx={x-r*.32} cy={y-r*.32} r={r*.25} fill="#fff"/><circle cx={x+r*.24} cy={y+r*.22} r={r*.12} fill="#fff" opacity=".9"/></g>);
   const [base, ...mods] = art.split("+");
+  const monSpr = MONSTER_SPRITES[base];
+  if (monSpr) {
+    const src = pose === "ko" ? (monSpr.ko ?? monSpr.idle) : monSpr.idle;
+    const elemFilter = mods.includes("ice")
+      ? "hue-rotate(155deg) brightness(1.14)"
+      : mods.includes("fire")
+      ? "hue-rotate(-32deg) saturate(1.38) brightness(1.06)"
+      : mods.includes("storm")
+      ? "hue-rotate(42deg) brightness(1.12)"
+      : mods.includes("void")
+      ? "hue-rotate(52deg) saturate(1.32)"
+      : mods.includes("gold")
+      ? "sepia(0.45) saturate(1.65) brightness(1.12)"
+      : mods.includes("leaf")
+      ? "hue-rotate(96deg) saturate(1.2)"
+      : undefined;
+    return (
+      <div
+        className={`relative inline-flex items-end justify-center select-none ${className}`}
+        style={{
+          width: size * 1.14,
+          height: size,
+          transform: flip ? "scaleX(-1)" : undefined,
+        }}
+      >
+        <div
+          className="absolute bottom-[3%] left-1/2 -translate-x-1/2 rounded-full pointer-events-none"
+          style={{
+            width: "78%",
+            height: "11%",
+            background: "radial-gradient(ellipse at center, rgba(0,0,0,.52) 0%, rgba(0,0,0,0) 74%)",
+          }}
+        />
+        <img
+          src={src}
+          alt=""
+          draggable={false}
+          className="relative z-10 w-full h-full object-contain pointer-events-none"
+          style={{ filter: elemFilter }}
+        />
+      </div>
+    );
+  }
   let inner: React.ReactElement;
   switch (base) {
     case "slime": inner = (<g><path d="M8 54 C4 36 18 18 32 18 C46 18 60 36 56 54 Q32 60 8 54Z" fill={`url(#g${uid})`} stroke={OUT} strokeWidth="1.3" /><ellipse cx="22" cy="28" rx="6" ry="3.2" fill="#fff" opacity=".5" transform="rotate(-25 22 28)" />{eye(24, 42, 4)}{eye(40, 42, 4)}<path d="M28 49 Q32 52 36 49" fill="none" stroke={OUT} strokeWidth="1.3" strokeLinecap="round" /></g>); break;
