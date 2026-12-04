@@ -1,3 +1,11 @@
+import sylviIdle from "./comp_10_sylvi_idle.webp";
+import sylviKo from "./comp_10_sylvi_ko.webp";
+import garranIdle from "./comp_11_garran_idle.webp";
+import garranAttack from "./comp_11_garran_attack.webp";
+import velaIdle from "./comp_12_vela_idle.webp";
+import velaAttack from "./comp_12_vela_attack.webp";
+import velaKo from "./comp_12_vela_ko.webp";
+
 import rheaIdle from "./comp_07_rhea_idle.webp";
 import rheaAttack from "./comp_07_rhea_attack.webp";
 import rheaKo from "./comp_07_rhea_ko.webp";
@@ -137,6 +145,9 @@ export const COMPANION_SPRITES: Record<string, HeroSpriteSet> = {
   comp_07_rhea: { idle: rheaIdle, attack: rheaAttack, ko: rheaKo },
   comp_08_mina: { idle: minaIdle, attack: minaAttack, ko: minaKo },
   comp_09_orin: { idle: orinIdle, attack: orinAttack, ko: orinKo },
+  comp_10_sylvi: { idle: sylviIdle, ko: sylviKo },
+  comp_11_garran: { idle: garranIdle, attack: garranAttack },
+  comp_12_vela: { idle: velaIdle, attack: velaAttack, ko: velaKo },
 };
 
 export function getCharacterSpriteSet(spriteId?: string): HeroSpriteSet | undefined {

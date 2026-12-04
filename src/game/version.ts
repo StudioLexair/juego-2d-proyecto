@@ -5,13 +5,21 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.9";
+export const GAME_VERSION = "1.10";
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "1.10",
+    title: "Estrellas y Bruma",
+    badge: "Más reciente",
+    items: [
+      "Sylvi, Garran y Vela llegan con nuevas ilustraciones para sus aventuras.",
+      "La boticaria Vela ya cuenta con sus tres posturas de combate.",
+    ],
+  },
+  {
     version: "1.9",
     title: "Llama Blanca y Velo Arcano",
-    badge: "Más reciente",
     items: [
       "Rhea, Mina y Orin llegan con ilustraciones propias para sus aventuras y combates.",
       "El grupo de Dante ya cuenta con sus dos compañeras ilustradas.",
