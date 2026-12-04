@@ -5,13 +5,21 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.12";
+export const GAME_VERSION = "1.13";
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "1.13",
+    title: "El Muro y el Viento",
+    badge: "Más reciente",
+    items: [
+      "Garran completa sus posturas de combate.",
+      "Garrick y Sela acompañan a Yuki con ilustraciones propias.",
+    ],
+  },
+  {
     version: "1.12",
     title: "El Dosel y la Gracia Solar",
-    badge: "Más reciente",
     items: [
       "Thalor y Liriel completan sus posturas de combate.",
       "Roland y Theo se unen con ilustraciones propias para sus aventuras.",
