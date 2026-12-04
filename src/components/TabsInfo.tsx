@@ -68,9 +68,13 @@ export function HeroesTab() {
               <div className="panel-soft p-2"><Icon name="location" size={14} className="inline -mt-0.5 mr-1" />{placeOf(h)}<div className="opacity-60">{h.status} · {h.lastAct}</div></div>
               <div className="panel-soft p-2"><GIcon name="crown" size={16} className="inline -mt-0.5 mr-1" />{def.sponsorRealm}<div className="opacity-70">Escuadrón: +{def.companions.length} compañeros</div></div>
             </div>
-            <div className="panel-soft p-2 text-xs">
-              <b>Compañeros asignados en el Reino Central:</b>{" "}
-              <span className="opacity-85">{def.companions.map((c) => `${c.name} (${c.roleTitle})`).join(", ")}.</span>
+            <div className="panel-soft p-2 text-xs space-y-1">
+              <b>Compañeros juramentados (Trío 1 Tanque · 1 Sanador · 1 DPS):</b>
+              {def.companions.map((c) => (
+                <div key={c.id} className="opacity-90 text-[11px]">
+                  · <b>{c.name}</b> ({c.age}a · {c.trinityRole} · {c.roleTitle}) — <span className="opacity-80">{c.bio}</span>
+                </div>
+              ))}
             </div>
             <div className="panel-soft p-2 text-xs"><b><GIcon name="target" size={16} className="inline -mt-0.5 mr-1" />Propósito en Aurelion:</b> {h.goalText}<div className="mt-1"><b>Plan actual:</b> {h.plan.length ? h.plan.map((s) => s.label).join(" → ") : "Replanificando…"}</div></div>
             <div className="grid grid-cols-5 gap-1 text-[10px]">{([["Ambición", p.ambition], ["Cautela", p.caution], ["Codicia", p.greed], ["Honor", p.honor], ["Curiosidad", p.curiosity]] as const).map(([n, v]) => <div key={n}><div className="opacity-70">{n}</div><Bar v={v} max={1} color="#f3c969" h={6} /></div>)}</div>
@@ -100,7 +104,7 @@ export function HeroesTab() {
     <div className="space-y-3">
       <Section title="Los Trece Amigos · Héroes de las Armas Divinas" icon="hero">
         <p className="text-xs sm:text-sm opacity-85 leading-relaxed">
-          Convocados juntos en el Reino Central tras la tragedia en las montañas, los trece amigos tuvieron que separarse por la <b>Ley de Resonancia</b>: las Armas Divinas exigen inmensa experiencia para evolucionar y bloquean su crecimiento si combaten juntas. Tus otros doce amigos recorren el mundo vivo liderando sus propios escuadrones de 3 a 6 compañeros.
+          Convocados juntos en el Reino Central tras la tragedia en las montañas, los trece amigos tuvieron que separarse por la <b>Ley de Resonancia</b>: las Armas Divinas exigen inmensa experiencia para evolucionar y bloquean su crecimiento si combaten juntas. Tus otros doce amigos recorren el mundo vivo liderando sus propios tríos junto a dos compañeros únicos (1 Tanque, 1 Sanador y 1 DPS).
         </p>
       </Section>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">

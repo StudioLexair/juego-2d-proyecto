@@ -66,6 +66,7 @@ import skeletonIdle from "./skeleton_idle.webp";
 import skeletonKo from "./skeleton_ko.webp";
 
 import spiderIdle from "./spider_idle.webp";
+import spiderKo from "./spider_ko.webp";
 
 import skHelios from "./sk_helios.webp";
 
@@ -102,7 +103,7 @@ export const MONSTER_SPRITES: Record<string, MonsterSpriteSet> = {
   goblin: { idle: goblinIdle, ko: goblinKo },
   wolf: { idle: wolfIdle, ko: wolfKo },
   skeleton: { idle: skeletonIdle, ko: skeletonKo },
-  spider: { idle: spiderIdle },
+  spider: { idle: spiderIdle, ko: spiderKo },
 };
 
 export const SKILL_ICON_SPRITES: Record<string, string> = {

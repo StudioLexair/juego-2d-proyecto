@@ -5,13 +5,22 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.5";
+export const GAME_VERSION = "1.6";
 
 export const RELEASES: ReleaseNote[] = [
   {
-    version: "1.5",
-    title: "Grupos de Cinco y Primeras Bestias",
+    version: "1.6",
+    title: "Los 26 Compañeros Vivos y Tríos de Combate",
     badge: "Más reciente",
+    items: [
+      "Tríos equilibrados (1 Tanque, 1 Sanador y 1 de Ataque): 2 compañeros únicos por cada uno de los 13 héroes.",
+      "26 compañeros irrepetibles (de 18 a 27 años) con historia, carácter propio y frases vivas.",
+      "Araña Tejevenenos completada con su postura de derrota en combate.",
+    ],
+  },
+  {
+    version: "1.5",
+    title: "Primeras Bestias Ilustradas",
     items: [
       "Nuevas criaturas ilustradas de inicio: limo, murciélago, goblin, esqueleto y araña.",
       "Grupos fijos de 5 integrantes (1 Tanque, 1 Sanador y 3 de Ataque) según la clase que elijas.",

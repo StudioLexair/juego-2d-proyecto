@@ -21,21 +21,16 @@ export interface DivineWeaponDef {
 
 export type TrinityRole = "Tanque" | "Sanador" | "DPS";
 
-export type CompanionArchetypeId =
-  | "comp_tank"
-  | "comp_healer"
-  | "comp_blade"
-  | "comp_rogue"
-  | "comp_archer"
-  | "comp_mage";
-
 export interface CompanionTpl {
   id: string;
   name: string;
+  age: number; // de 18 a 27 años
+  gender: "M" | "F";
   roleTitle: string;
   trinityRole: TrinityRole;
-  archetypeId: CompanionArchetypeId;
   cls: ClassId;
+  bio: string;
+  quote: string;
   look: Look;
 }
 
@@ -56,7 +51,7 @@ export interface EarthHeroDef {
   homeRegion: string; // región asignada tras partir del Reino Central
   look: Look;
   divineWeapon: DivineWeaponDef;
-  companions: CompanionTpl[]; // 4 compañeros fijos asignados (Grupo de 5 = 1 Tanque + 1 Sanador + 3 DPS)
+  companions: CompanionTpl[]; // 2 compañeros únicos (Grupo de 3 = 1 Tanque + 1 Sanador + 1 DPS; 26 en total)
   personality: { ambition: number; caution: number; greed: number; honor: number; curiosity: number };
   goal: HeroGoal;
   goalText: string;
@@ -80,143 +75,35 @@ export const DIVINE_SKILLS: Skill[] = [
   { id: "div_nemesis", name: "Cosecha Carmesí", icon: "crescent", mp: 12, target: "enemy", kind: "phys", power: 2.15, cat: "heavy", fx: "dark", effect: "drain", desc: "Arma Divina Némesis: tajo de guadaña que absorbe vitalidad para curarte." },
 ];
 
-/**
- * 6 Arquetipos Visuales de Compañeros de Gremio:
- * Permiten reutilizar sprites entre los 13 héroes (6 sets en vez de 52+),
- * garantizando que dentro de un mismo Grupo de 5 NUNCA se repita el mismo aspecto
- * y se cumpla siempre la Trinidad Táctica (1 Tanque + 1 Sanador + 3 DPS).
- */
-export const COMPANION_ARCHETYPES: Record<
-  CompanionArchetypeId,
-  { cls: ClassId; trinityRole: TrinityRole; archetypeLabel: string; look: Look }
-> = {
-  comp_tank: {
-    cls: "tank",
-    trinityRole: "Tanque",
-    archetypeLabel: "Baluarte Jurado",
-    look: {
-      skin: "#ecc29e",
-      hair: "#6b4428",
-      hairStyle: 4,
-      eyes: "#3a7ae0",
-      c1: "#4a5f88",
-      c2: "#f3c969",
-      outfit: "armor",
-      weapon: "shield",
-      acc: "cape",
-      spriteId: "comp_tank",
-    },
-  },
-  comp_healer: {
-    cls: "healer",
-    trinityRole: "Sanador",
-    archetypeLabel: "Clériga del Alba",
-    look: {
-      skin: "#ffead8",
-      hair: "#ffd47e",
-      hairStyle: 1,
-      eyes: "#4ea8ff",
-      c1: "#f8fafc",
-      c2: "#7ec8ff",
-      outfit: "cleric",
-      weapon: "staff",
-      acc: "ribbon",
-      spriteId: "comp_healer",
-    },
-  },
-  comp_blade: {
-    cls: "blade",
-    trinityRole: "DPS",
-    archetypeLabel: "Campeón de Acero",
-    look: {
-      skin: "#e6b890",
-      hair: "#b83e2c",
-      hairStyle: 5,
-      eyes: "#d86a28",
-      c1: "#7a2e2e",
-      c2: "#f0c468",
-      outfit: "armor",
-      weapon: "greatsword",
-      acc: "headband",
-      spriteId: "comp_blade",
-    },
-  },
-  comp_rogue: {
-    cls: "rogue",
-    trinityRole: "DPS",
-    archetypeLabel: "Sombra Veloz",
-    look: {
-      skin: "#eab894",
-      hair: "#2e2838",
-      hairStyle: 3,
-      eyes: "#f0b840",
-      c1: "#342c48",
-      c2: "#c098f8",
-      outfit: "coat",
-      weapon: "dagger",
-      acc: "headband",
-      spriteId: "comp_rogue",
-    },
-  },
-  comp_archer: {
-    cls: "archer",
-    trinityRole: "DPS",
-    archetypeLabel: "Tiradora Silvana",
-    look: {
-      skin: "#f6d8be",
-      hair: "#4c8c58",
-      hairStyle: 2,
-      eyes: "#4fbf6f",
-      c1: "#2f6444",
-      c2: "#e8dc98",
-      outfit: "leather",
-      weapon: "bow",
-      acc: "elf",
-      spriteId: "comp_archer",
-    },
-  },
-  comp_mage: {
-    cls: "mage",
-    trinityRole: "DPS",
-    archetypeLabel: "Arcanista Astral",
-    look: {
-      skin: "#ffe8dc",
-      hair: "#7a5af0",
-      hairStyle: 2,
-      eyes: "#d06aff",
-      c1: "#3e2c7c",
-      c2: "#f4dcff",
-      outfit: "robe",
-      weapon: "book",
-      acc: "hat",
-      spriteId: "comp_mage",
-    },
-  },
-};
-
-const GC = (
-  id: string,
-  name: string,
-  roleTitle: string,
-  archetypeId: CompanionArchetypeId
-): CompanionTpl => {
-  const arch = COMPANION_ARCHETYPES[archetypeId];
-  return {
-    id,
-    name,
-    roleTitle,
-    trinityRole: arch.trinityRole,
-    archetypeId,
-    cls: arch.cls,
-    look: { ...arch.look },
-  };
-};
-
 export function heroTrinityRole(cls: ClassId): TrinityRole {
   if (cls === "tank") return "Tanque";
   if (cls === "healer") return "Sanador";
   return "DPS";
 }
+
+const UC = (
+  id: string,
+  name: string,
+  age: number,
+  gender: "M" | "F",
+  roleTitle: string,
+  trinityRole: TrinityRole,
+  cls: ClassId,
+  bio: string,
+  quote: string,
+  look: Look
+): CompanionTpl => ({
+  id,
+  name,
+  age,
+  gender,
+  roleTitle,
+  trinityRole,
+  cls,
+  bio,
+  quote,
+  look: { ...look, spriteId: id },
+});
 
 // ============ LOS 13 AMIGOS DE LA TIERRA (7 CHICOS + 6 CHICAS, 18 A 22 AÑOS) ============
 export const EARTH_HEROES: EarthHeroDef[] = [
@@ -242,10 +129,30 @@ export const EARTH_HEROES: EarthHeroDef[] = [
       skillId: "div_helios", baseAtk: 7, baseMag: 3, baseDef: 3, baseSpd: 2, baseHp: 18, growAtk: 3.2, growMag: 1.1, growDef: 1.2, growSpd: 0.5, growHp: 9,
     },
     companions: [
-      GC("ren_c1", "Sir Caelum", "Guardia Real de Aurelia", "comp_tank"),
-      GC("ren_c2", "Varek", "Arquero Montaraz", "comp_archer"),
-      GC("ren_c3", "Lyra", "Sacerdotisa de la Corona", "comp_healer"),
-      GC("ren_c4", "Iris", "Maga de la Corte", "comp_mage"),
+      UC(
+        "comp_01_caelum",
+        "Caelum Thorne",
+        27,
+        "M",
+        "Excapitán de la Guardia Real",
+        "Tanque",
+        "tank",
+        "Veterano gruñón por las mañanas y alérgico a la pompa cortesana; planta su pavés delante de Ren como un hermano mayor.",
+        "«Baja un poco esa espada brillante, chico; el primer golpe hoy me lo llevo yo.»",
+        { skin: "#e8c09c", hair: "#4a3324", hairStyle: 4, eyes: "#3a7ae0", c1: "#3e5278", c2: "#e8c870", outfit: "armor", weapon: "shield", acc: "cape" }
+      ),
+      UC(
+        "comp_02_lyra",
+        "Lyra Solenne",
+        19,
+        "F",
+        "Novicia Mayor de la Catedral",
+        "Sanador",
+        "healer",
+        "Perfeccionista, aplicada y adorablemente regañona cuando alguien vuelve herido; lleva las cuentas del grupo al céntimo.",
+        "«¡Quieto ahí! Eso no es solo un rasguño, siéntate antes de que te cure de un bastonazo.»",
+        { skin: "#ffe6d4", hair: "#f2c868", hairStyle: 1, eyes: "#58b0ff", c1: "#ffffff", c2: "#7ec8ff", outfit: "cleric", weapon: "staff", acc: "ribbon" }
+      ),
     ],
     personality: { ambition: 0.75, caution: 0.65, greed: 0.1, honor: 0.95, curiosity: 0.6 },
     goal: "protect",
@@ -272,10 +179,30 @@ export const EARTH_HEROES: EarthHeroDef[] = [
       skillId: "div_aegis", baseAtk: 5, baseMag: 2, baseDef: 8, baseSpd: 1, baseHp: 32, growAtk: 2.2, growMag: 0.8, growDef: 3.4, growSpd: 0.3, growHp: 15,
     },
     companions: [
-      GC("liam_c1", "Torvald", "Campeón de Escarcha", "comp_blade"),
-      GC("liam_c2", "Kara", "Exploradora de Clanes", "comp_rogue"),
-      GC("liam_c3", "Soren", "Clériga Rúnica", "comp_healer"),
-      GC("liam_c4", "Astrid", "Cazadora Boreal", "comp_archer"),
+      UC(
+        "comp_03_soren",
+        "Soren Lindqvist",
+        25,
+        "M",
+        "Cirujano Rúnico de Skaldholm",
+        "Sanador",
+        "healer",
+        "Intelectual flemático, friolero pese a ser norteño y de humor seco; siempre guarda sopa caliente para el grupo.",
+        "«Fascinante plan, Liam: parar el garrote con la cara. Intenta esquivar por cortesía médica.»",
+        { skin: "#f2d4ba", hair: "#d8d4c4", hairStyle: 0, eyes: "#3a8a6a", c1: "#e8eef8", c2: "#6aa8d8", outfit: "cleric", weapon: "staff", acc: "none" }
+      ),
+      UC(
+        "comp_04_astrid",
+        "Astrid Ulfsdottir",
+        21,
+        "F",
+        "Cazadora de Ventiscas",
+        "DPS",
+        "archer",
+        "Directa sin filtro, ferozmente competitiva en puntería con Liam, pero la primera en defender a sus amigos.",
+        "«¡Ese lleva mi nombre, Liam! ¡Clávalos al suelo con tu escudo y yo pongo las flechas!»",
+        { skin: "#fff0e6", hair: "#dcecff", hairStyle: 2, eyes: "#5ac8ff", c1: "#3e628c", c2: "#ffffff", outfit: "leather", weapon: "bow", acc: "headband" }
+      ),
     ],
     personality: { ambition: 0.65, caution: 0.55, greed: 0.15, honor: 0.95, curiosity: 0.55 },
     goal: "protect",
@@ -302,10 +229,30 @@ export const EARTH_HEROES: EarthHeroDef[] = [
       skillId: "div_longinus", baseAtk: 8, baseMag: 2, baseDef: 3, baseSpd: 4, baseHp: 16, growAtk: 3.3, growMag: 0.9, growDef: 1.3, growSpd: 0.8, growHp: 8,
     },
     companions: [
-      GC("kae_c1", "Darian", "Vanguardia de Orlen", "comp_tank"),
-      GC("kae_c2", "Riven", "Batidor de Caminos", "comp_rogue"),
-      GC("kae_c3", "Nessa", "Sanadora de Campaña", "comp_healer"),
-      GC("kae_c4", "Talia", "Arcanista Cartógrafa", "comp_mage"),
+      UC(
+        "comp_05_darian",
+        "Darian Valmont",
+        24,
+        "M",
+        "Caballero Errante Desheredado",
+        "Tanque",
+        "tank",
+        "Galante, bromista y amante del buen vino; tachó su propio blasón noble por defender aldeanos y enseña a Kaelen a relajarse.",
+        "«Relaja el ceño, estratega; si salimos vivos de esta gruta invito yo a la mejor cosecha.»",
+        { skin: "#eab892", hair: "#8c4a2e", hairStyle: 0, eyes: "#b87830", c1: "#6e2438", c2: "#f0c868", outfit: "armor", weapon: "shield", acc: "cape" }
+      ),
+      UC(
+        "comp_06_nessa",
+        "Nessa Verdigris",
+        20,
+        "F",
+        "Boticaria y Curandera de Caminos",
+        "Sanador",
+        "healer",
+        "Franca, terrenal y con olor a menta fresca; mientras Kaelen y Darian debaten tácticas, ella ya montó el campamento.",
+        "«Mucho mapa y mucho blasón, pero casi pisáis ortigas negras. Traed acá esas manos.»",
+        { skin: "#ffe4d0", hair: "#6e7a48", hairStyle: 1, eyes: "#2fa84f", c1: "#f4faf0", c2: "#68b878", outfit: "cleric", weapon: "staff", acc: "ribbon" }
+      ),
     ],
     personality: { ambition: 0.7, caution: 0.8, greed: 0.2, honor: 0.85, curiosity: 0.9 },
     goal: "explore",
@@ -332,10 +279,30 @@ export const EARTH_HEROES: EarthHeroDef[] = [
       skillId: "div_ignis", baseAtk: 8, baseMag: 2, baseDef: 6, baseSpd: 2, baseHp: 26, growAtk: 3.0, growMag: 0.8, growDef: 2.6, growSpd: 0.4, growHp: 13,
     },
     companions: [
-      GC("dan_c1", "Kael", "Herrero de Batalla", "comp_blade"),
-      GC("dan_c2", "Sylva", "Ballestera de la Fragua", "comp_archer"),
-      GC("dan_c3", "Rhea", "Clériga de la Fragua", "comp_healer"),
-      GC("dan_c4", "Mina", "Alquimista de Fuego", "comp_mage"),
+      UC(
+        "comp_07_rhea",
+        "Rhea Cobrefuego",
+        26,
+        "F",
+        "Clériga de la Llama Blanca",
+        "Sanador",
+        "healer",
+        "Sobrina adoptiva de Durin; voz potente, risa cálida y carácter de hermana mayor que frena las locuras de Dante.",
+        "«¡Como vuelvas a parar una maza con la frente te sueldo el casco, Dante! Ven que te cure.»",
+        { skin: "#ecb894", hair: "#d87838", hairStyle: 1, eyes: "#3ca868", c1: "#f8f0e4", c2: "#e88438", outfit: "cleric", weapon: "staff", acc: "none" }
+      ),
+      UC(
+        "comp_08_mina",
+        "Mina Chispa",
+        18,
+        "F",
+        "Alquimista Piromante",
+        "DPS",
+        "mage",
+        "Prodigio caótica con hollín en la nariz y gafas de latón; compite con Dante por ver quién hace más ruido.",
+        "«¡Quieto un segundo, Dante! ¡Esta esfera ígnea solo les va a quemar las cejas a ellos… creo!»",
+        { skin: "#ffe2cc", hair: "#ff7890", hairStyle: 4, eyes: "#f0a830", c1: "#6e2c4c", c2: "#ffe098", outfit: "robe", weapon: "book", acc: "headband" }
+      ),
     ],
     personality: { ambition: 0.85, caution: 0.35, greed: 0.25, honor: 0.85, curiosity: 0.5 },
     goal: "hunt",
@@ -362,10 +329,30 @@ export const EARTH_HEROES: EarthHeroDef[] = [
       skillId: "div_codex", baseAtk: 2, baseMag: 10, baseDef: 3, baseSpd: 3, baseHp: 14, growAtk: 0.8, growMag: 4.0, growDef: 1.2, growSpd: 0.6, growHp: 7,
     },
     companions: [
-      GC("sor_c1", "Orin", "Custodio del Prisma", "comp_tank"),
-      GC("sor_c2", "Vael", "Espada Rúnica", "comp_blade"),
-      GC("sor_c3", "Sylvi", "Acólita de Luz", "comp_healer"),
-      GC("sor_c4", "Fen", "Tiradora Rúnica", "comp_archer"),
+      UC(
+        "comp_09_orin",
+        "Orin Kaelcroft",
+        27,
+        "M",
+        "Centinela del Velo Arcano",
+        "Tanque",
+        "tank",
+        "Silencioso y firme como una roca; talla figuritas de constelaciones en madera para Sora y protege la retaguardia sin fallar.",
+        "«Lee tus estrellas tranquilo, Sora. Mientras este escudo siga en pie, nada pasará.»",
+        { skin: "#e4bc98", hair: "#9aa4bc", hairStyle: 4, eyes: "#5ac8ff", c1: "#2e3868", c2: "#c8e0ff", outfit: "armor", weapon: "shield", acc: "cape" }
+      ),
+      UC(
+        "comp_10_sylvi",
+        "Sylvi Lumis",
+        19,
+        "F",
+        "Acólita de Teurgia Estelar",
+        "Sanador",
+        "healer",
+        "Lectora nocturna algo despistada en camino llano, pero de una firmeza luminosa en cuanto alguien necesita auxilio.",
+        "«Casi me tropiezo con la túnica otra vez… ¡pero la barrera curativa ya os cubre!»",
+        { skin: "#fff0e4", hair: "#ffe0a8", hairStyle: 4, eyes: "#52b888", c1: "#ffffff", c2: "#a8e6cf", outfit: "cleric", weapon: "staff", acc: "ribbon" }
+      ),
     ],
     personality: { ambition: 0.65, caution: 0.72, greed: 0.1, honor: 0.8, curiosity: 1.0 },
     goal: "knowledge",
@@ -392,10 +379,30 @@ export const EARTH_HEROES: EarthHeroDef[] = [
       skillId: "div_nyx", baseAtk: 7, baseMag: 3, baseDef: 2, baseSpd: 6, baseHp: 14, growAtk: 3.1, growMag: 1.1, growDef: 1.0, growSpd: 1.3, growHp: 7,
     },
     companions: [
-      GC("noe_c1", "Garran", "Escudo del Muelle", "comp_tank"),
-      GC("noe_c2", "Corvo", "Espadachín Corsario", "comp_blade"),
-      GC("noe_c3", "Vela", "Boticaria del Puerto", "comp_healer"),
-      GC("noe_c4", "Jace", "Tiradora de Cubierta", "comp_archer"),
+      UC(
+        "comp_11_garran",
+        "Garran Marbrava",
+        26,
+        "M",
+        "Rompeolas de los Muelles",
+        "Tanque",
+        "tank",
+        "Exmarinero curtido que pilla al vuelo cada mentira de Noel, cocina el mejor guiso del puerto y usa un timón acorazado por escudo.",
+        "«Menos pose de tipo duro, Noel, y pásame la sal; mañana nos tocan cuevas húmedas.»",
+        { skin: "#d8a47c", hair: "#242228", hairStyle: 5, eyes: "#4888b8", c1: "#344258", c2: "#c84848", outfit: "armor", weapon: "shield", acc: "none" }
+      ),
+      UC(
+        "comp_12_vela",
+        "Vela Mirell",
+        23,
+        "F",
+        "Boticaria Nocturna del Puerto",
+        "Sanador",
+        "healer",
+        "Lengua afilada e ingenio callejero que encaja al dedillo con Noel; refunfuña al curar imprudencias pero se desvela por sus amigos.",
+        "«Si abres un cofre con trampa te curo igual… pero me pagas el antídoto en postres.»",
+        { skin: "#ffe6d4", hair: "#348c8c", hairStyle: 4, eyes: "#3a7ae0", c1: "#244e58", c2: "#b8fff0", outfit: "coat", weapon: "staff", acc: "none" }
+      ),
     ],
     personality: { ambition: 0.72, caution: 0.75, greed: 0.45, honor: 0.65, curiosity: 0.85 },
     goal: "wealth",
@@ -422,10 +429,30 @@ export const EARTH_HEROES: EarthHeroDef[] = [
       skillId: "div_zephyr", baseAtk: 8, baseMag: 3, baseDef: 2, baseSpd: 5, baseHp: 15, growAtk: 3.2, growMag: 1.0, growDef: 1.1, growSpd: 1.1, growHp: 8,
     },
     companions: [
-      GC("aid_c1", "Thalor", "Guardián del Roble", "comp_tank"),
-      GC("aid_c2", "Faelan", "Sombra del Dosel", "comp_rogue"),
-      GC("aid_c3", "Liriel", "Druida de Lunaria", "comp_healer"),
-      GC("aid_c4", "Nyra", "Cantora Arcana", "comp_mage"),
+      UC(
+        "comp_13_thalor",
+        "Thalor Raizfirme",
+        25,
+        "M",
+        "Guardián Mestizo del Roble",
+        "Tanque",
+        "tank",
+        "Semielfo paciente como un árbol milenario; interpreta de forma cómicamente literal los dichos terrestres de Aiden.",
+        "«Tus ojos ven lejos, Aiden. Apunta sin prisa; ninguna garra llegará hasta tus botas.»",
+        { skin: "#e6c09e", hair: "#5a442e", hairStyle: 3, eyes: "#3ca85c", c1: "#385438", c2: "#d8c478", outfit: "armor", weapon: "shield", acc: "elf" }
+      ),
+      UC(
+        "comp_14_liriel",
+        "Liriel Hojaalba",
+        20,
+        "F",
+        "Druida Cantora del Rocío",
+        "Sanador",
+        "healer",
+        "Curiosa y luminosa, sale por primera vez de Sylvaris y hace mil preguntas encantadoras sobre cómo era la Tierra.",
+        "«¡Espera, Aiden! ¿Viajábais dentro de una caja metálica con ruedas? ¡Dibújamelo luego!»",
+        { skin: "#fff0e2", hair: "#98ecc0", hairStyle: 1, eyes: "#2fa84f", c1: "#f4fcf4", c2: "#78d878", outfit: "cleric", weapon: "staff", acc: "elf" }
+      ),
     ],
     personality: { ambition: 0.68, caution: 0.74, greed: 0.15, honor: 0.9, curiosity: 0.72 },
     goal: "hunt",
@@ -454,10 +481,30 @@ export const EARTH_HEROES: EarthHeroDef[] = [
       skillId: "div_lumina", baseAtk: 2, baseMag: 10, baseDef: 4, baseSpd: 3, baseHp: 20, growAtk: 0.8, growMag: 3.8, growDef: 1.6, growSpd: 0.6, growHp: 10,
     },
     companions: [
-      GC("ari_c1", "Sir Roland", "Paladín del Alba", "comp_tank"),
-      GC("ari_c2", "Maren", "Campeón Jurado", "comp_blade"),
-      GC("ari_c3", "Theo", "Arquera de Hogarverde", "comp_archer"),
-      GC("ari_c4", "Celina", "Hechicera Solar", "comp_mage"),
+      UC(
+        "comp_15_roland",
+        "Sir Roland de Alba",
+        23,
+        "M",
+        "Paladín Jurado de Hogarverde",
+        "Tanque",
+        "tank",
+        "Caballeroso hasta ponerse rojo cuando Theo le gasta una broma; pule su escudo cada noche para ser digno de proteger a Aria.",
+        "«¡N-no estoy nervioso, Theo! Señorita Aria, a mi espalda: ¡nada quebrará mi guardia!»",
+        { skin: "#f0cca8", hair: "#e4bc54", hairStyle: 0, eyes: "#3a7ae0", c1: "#e8eef6", c2: "#f3c969", outfit: "armor", weapon: "shield", acc: "cape" }
+      ),
+      UC(
+        "comp_16_theo",
+        "Theo Espinoverde",
+        19,
+        "M",
+        "Montaraz de las Colinas",
+        "DPS",
+        "archer",
+        "Hijo de molineros de puntería prodigiosa y lengua rápida; pincha la solemnidad de Roland pero cuida de que Aria descanse.",
+        "«Tranquila, jefa: Sir Armadura Espejo los deslumbra y yo les clavo tres flechas.»",
+        { skin: "#e8bc96", hair: "#74482a", hairStyle: 5, eyes: "#4fbf6f", c1: "#3e643c", c2: "#f0dc88", outfit: "leather", weapon: "bow", acc: "none" }
+      ),
     ],
     personality: { ambition: 0.6, caution: 0.72, greed: 0.05, honor: 1.0, curiosity: 0.7 },
     goal: "protect",
@@ -484,10 +531,30 @@ export const EARTH_HEROES: EarthHeroDef[] = [
       skillId: "div_murakumo", baseAtk: 9, baseMag: 3, baseDef: 2, baseSpd: 5, baseHp: 15, growAtk: 3.5, growMag: 1.0, growDef: 1.1, growSpd: 1.0, growHp: 8,
     },
     companions: [
-      GC("yuk_c1", "Garrick", "Muralla de las Marcas", "comp_tank"),
-      GC("yuk_c2", "Kestrel", "Cazador de Sombras", "comp_rogue"),
-      GC("yuk_c3", "Sela", "Clériga de Campaña", "comp_healer"),
-      GC("yuk_c4", "Alaric", "Arcanista de Tormentas", "comp_mage"),
+      UC(
+        "comp_17_garrick",
+        "Garrick Murogris",
+        27,
+        "M",
+        "Sargento Primero de Fuerte Roble",
+        "Tanque",
+        "tank",
+        "Veterano pragmático de diez años de frontera; recuerda a la autoexigente Yuki que descansar también es deber de un guerrero.",
+        "«Buen corte, chica. Pero baja los hombros al acabar; el acero tenso siempre se parte.»",
+        { skin: "#e0b088", hair: "#525866", hairStyle: 4, eyes: "#4870a0", c1: "#444c5e", c2: "#b84444", outfit: "armor", weapon: "shield", acc: "none" }
+      ),
+      UC(
+        "comp_18_sela",
+        "Sela Vientoclaro",
+        21,
+        "F",
+        "Clériga de Campaña Ambulante",
+        "Sanador",
+        "healer",
+        "Optimista incansable con caramelos de miel en el bolsillo; la única capaz de arrancarles risas a Yuki y al sargento Garrick.",
+        "«¡Fuera esas caras serias! Hemos ganado enteros; tomad un dulce de miel, orden médica.»",
+        { skin: "#ffe6d4", hair: "#f0b868", hairStyle: 2, eyes: "#3ca868", c1: "#f4f6fc", c2: "#78b8f0", outfit: "cleric", weapon: "staff", acc: "ribbon" }
+      ),
     ],
     personality: { ambition: 0.82, caution: 0.6, greed: 0.1, honor: 0.96, curiosity: 0.55 },
     goal: "rank",
@@ -514,10 +581,30 @@ export const EARTH_HEROES: EarthHeroDef[] = [
       skillId: "div_ouroboros", baseAtk: 2, baseMag: 11, baseDef: 3, baseSpd: 3, baseHp: 15, growAtk: 0.7, growMag: 4.1, growDef: 1.2, growSpd: 0.6, growHp: 7,
     },
     companions: [
-      GC("ele_c1", "Rashid", "Guardián del Sol", "comp_tank"),
-      GC("ele_c2", "Zahra", "Campeón de Acero", "comp_blade"),
-      GC("ele_c3", "Nadia", "Sacerdotisa del Zafiro", "comp_healer"),
-      GC("ele_c4", "Tariq", "Arquera del Oasis", "comp_archer"),
+      UC(
+        "comp_19_rashid",
+        "Rashid Al-Hadid",
+        25,
+        "M",
+        "Guardia Jurado del Sol Dorado",
+        "Tanque",
+        "tank",
+        "Poeta aficionado y maestro del escudo solar; prepara café especiado en cada acampada y media en los debates académicos.",
+        "«Hasta las estrellas necesitan un horizonte firme. Avanzad, damas; mi escudo es vuestra duna.»",
+        { skin: "#c68c60", hair: "#1e1e28", hairStyle: 0, eyes: "#f0b030", c1: "#8c5828", c2: "#ffe082", outfit: "armor", weapon: "shield", acc: "headband" }
+      ),
+      UC(
+        "comp_20_nadia",
+        "Nadia Al-Noor",
+        22,
+        "F",
+        "Astrónoma-Sacerdotisa de Sahir",
+        "Sanador",
+        "healer",
+        "Orgullosa erudita que pasó de rivalizar en teorías con Elena a ser su confidente inseparable; detesta los camellos tercos.",
+        "«Tu ecuación sobre el maná era brillante, Elena… aunque jamás lo admitiré en público.»",
+        { skin: "#deaa82", hair: "#263878", hairStyle: 1, eyes: "#5ac8ff", c1: "#f4f8ff", c2: "#4898f0", outfit: "cleric", weapon: "staff", acc: "crown" }
+      ),
     ],
     personality: { ambition: 0.78, caution: 0.8, greed: 0.2, honor: 0.8, curiosity: 0.98 },
     goal: "knowledge",
@@ -544,10 +631,30 @@ export const EARTH_HEROES: EarthHeroDef[] = [
       skillId: "div_andromeda", baseAtk: 7, baseMag: 4, baseDef: 3, baseSpd: 6, baseHp: 15, growAtk: 2.9, growMag: 1.4, growDef: 1.1, growSpd: 1.2, growHp: 8,
     },
     companions: [
-      GC("chl_c1", "Nerón", "Baluarte del Arrecife", "comp_tank"),
-      GC("chl_c2", "Caspian", "Tiradora del Mar", "comp_archer"),
-      GC("chl_c3", "Marina", "Cantora del Coral", "comp_healer"),
-      GC("chl_c4", "Coralia", "Maga de las Mareas", "comp_mage"),
+      UC(
+        "comp_21_neron",
+        "Nerón Coralgrey",
+        24,
+        "M",
+        "Guardia de Abordaje del Arrecife",
+        "Tanque",
+        "tank",
+        "Sobrino rebelde de la Almirante Nerea; tranquilo entre tormentas marinas pero con vértigo cómico en las montañas altas.",
+        "«Por las mareas, Chloe, avísame medio segundo antes de saltar al centro de seis bestias.»",
+        { skin: "#dca67e", hair: "#285078", hairStyle: 5, eyes: "#38c8f0", c1: "#24486c", c2: "#98e8ff", outfit: "armor", weapon: "shield", acc: "none" }
+      ),
+      UC(
+        "comp_22_marina",
+        "Marina Perla",
+        18,
+        "F",
+        "Cantora de las Aguas Claras",
+        "Sanador",
+        "healer",
+        "Risueña isleña que colecciona caracolas para su abuela y acompaña con cantos marinos cada acrobacia de Chloe.",
+        "«¡Eso ha sido increíble, Chloe! ¡No pares, que la marea curativa te sigue el ritmo!»",
+        { skin: "#ffead8", hair: "#52d8c8", hairStyle: 1, eyes: "#3a7ae0", c1: "#eefcff", c2: "#68d8e8", outfit: "cleric", weapon: "staff", acc: "ribbon" }
+      ),
     ],
     personality: { ambition: 0.7, caution: 0.45, greed: 0.3, honor: 0.82, curiosity: 0.92 },
     goal: "explore",
@@ -574,10 +681,30 @@ export const EARTH_HEROES: EarthHeroDef[] = [
       skillId: "div_orfeo", baseAtk: 3, baseMag: 9, baseDef: 4, baseSpd: 4, baseHp: 18, growAtk: 0.9, growMag: 3.6, growDef: 1.5, growSpd: 0.8, growHp: 9,
     },
     companions: [
-      GC("mei_c1", "Oberon", "Caballero de Ámbar", "comp_tank"),
-      GC("mei_c2", "Fiora", "Espada Primavera", "comp_blade"),
-      GC("mei_c3", "Puck", "Explorador del Crepúsculo", "comp_rogue"),
-      GC("mei_c4", "Lyris", "Maga de Néctar", "comp_mage"),
+      UC(
+        "comp_23_fiora",
+        "Fiora Rosalba",
+        22,
+        "F",
+        "Dama Caballero del Pétalo Áureo",
+        "Tanque",
+        "tank",
+        "Orgullosa dama marcial que se derrite en secreto ante los dulces caseros de Mei y la protege como a una hermana sagrada.",
+        "«Ejem… gracias por el té con miel, Mei. ¡Y tú, Puck, deja de reírte y cubre el flanco!»",
+        { skin: "#ffe6d4", hair: "#ff88a8", hairStyle: 3, eyes: "#38a878", c1: "#f6f2ec", c2: "#f0c868", outfit: "armor", weapon: "shield", acc: "ribbon" }
+      ),
+      UC(
+        "comp_24_puck",
+        "Puck Brisaverde",
+        20,
+        "M",
+        "Explorador de Filos Gemelos",
+        "DPS",
+        "rogue",
+        "Bromista ágil criado en los bosques feéricos; adora la cocina de Mei y vive picando el protocolo estirado de Fiora.",
+        "«¡Otra vez te gano por dos monstruos, Fiora! Guardadme el último bollo de Mei.»",
+        { skin: "#f4d2b4", hair: "#48b8d8", hairStyle: 5, eyes: "#ffd23a", c1: "#284c48", c2: "#e8c868", outfit: "coat", weapon: "dagger", acc: "elf" }
+      ),
     ],
     personality: { ambition: 0.55, caution: 0.78, greed: 0.1, honor: 0.95, curiosity: 0.85 },
     goal: "protect",
@@ -604,10 +731,30 @@ export const EARTH_HEROES: EarthHeroDef[] = [
       skillId: "div_nemesis", baseAtk: 9, baseMag: 4, baseDef: 3, baseSpd: 4, baseHp: 18, growAtk: 3.4, growMag: 1.3, growDef: 1.2, growSpd: 0.7, growHp: 9,
     },
     companions: [
-      GC("val_c1", "Seraph", "Templario Celeste", "comp_tank"),
-      GC("val_c2", "Viktor", "Cazadora de Abismos", "comp_archer"),
-      GC("val_c3", "Cassia", "Sacerdotisa Estelar", "comp_healer"),
-      GC("val_c4", "Lyss", "Hechicera del Alba", "comp_mage"),
+      UC(
+        "comp_25_seraph",
+        "Seraph Altaire",
+        24,
+        "M",
+        "Templario de las Islas Flotantes",
+        "Tanque",
+        "tank",
+        "Criado en un santuario celeste sin pisar tabernas; se toma cada ironía de Valeria al pie de la letra con lealtad absoluta.",
+        "«He comprobado tu pulso y no mueres literalmente de hambre, Valeria, pero compré pan.»",
+        { skin: "#f4d4b8", hair: "#e8eef8", hairStyle: 0, eyes: "#ffd23a", c1: "#3c548c", c2: "#ffe898", outfit: "armor", weapon: "shield", acc: "cape" }
+      ),
+      UC(
+        "comp_26_cassia",
+        "Cassia Aurum",
+        23,
+        "F",
+        "Prelada Médica de la Estrella",
+        "Sanador",
+        "healer",
+        "Directa, apasionada y alérgica al protocolo absurdo igual que Valeria; le traduce el mundo real al literal Seraph.",
+        "«Me caes bien, Valeria Solís: cero miedo y cien por cien agallas. Tú siega, yo te cubro.»",
+        { skin: "#ffe8d6", hair: "#f0c458", hairStyle: 1, eyes: "#5ac8ff", c1: "#fcf8f4", c2: "#b82c44", outfit: "cleric", weapon: "staff", acc: "crown" }
+      ),
     ],
     personality: { ambition: 0.9, caution: 0.55, greed: 0.15, honor: 0.9, curiosity: 0.75 },
     goal: "rank",
@@ -811,7 +958,7 @@ export const PROLOGUE_SCRIPT: PrologueBeat[] = [
     scene: "central_summon",
     speaker: "Gran Maestra Odalys Verhart",
     role: "Líder del Gremio de Aventureros",
-    text: "Conocemos la ley de vuestras Armas Divinas. Por ello, cada reino y cada gremio apadrinará a uno de vosotros con cuatro compañeros juramentados: un grupo táctico de cinco equilibrado entre defensa, sanación y ataque, listo para unir escuadrones en incursiones de diez o veinticinco cuando despierten los colosos.",
+    text: "Conocemos la ley de vuestras Armas Divinas. Por ello, cada reino y cada gremio pondrá a vuestro lado a dos compañeros juramentados únicos: formaréis un trío equilibrado entre defensa, sanación y ataque.",
   },
   {
     act: "Acto IV · La Gran Convocatoria Central",

@@ -218,16 +218,16 @@ export default function HeroSelectScreen({
               </div>
 
               <div>
-                <div className="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+                <div className="flex items-center justify-between gap-2 flex-wrap mb-2">
                   <div className="font-title text-sm sm:text-base gold-text font-extrabold">
-                    Grupo de 5 ({hero.companions.length} compañeros + tú · Rol tuyo: {heroTrinityRole(hero.cls)})
+                    Tu Trío Juramentado ({hero.companions.length} compañeros únicos + tú · Rol tuyo: {heroTrinityRole(hero.cls)})
                   </div>
                   <span className="text-[11px] text-amber-200/85 font-semibold">
-                    1 Tanque · 1 Sanador · 3 DPS · Raids 10/25
+                    1 Tanque · 1 Sanador · 1 DPS
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {hero.companions.map((c) => {
                     const cc = CLASSES[c.cls];
                     const roleBadge: Record<TrinityRole, string> = {
@@ -236,24 +236,32 @@ export default function HeroSelectScreen({
                       DPS: "bg-rose-500/20 border-rose-300/45 text-rose-200",
                     };
                     return (
-                      <div key={c.id} className="panel-soft p-2 flex items-center gap-2">
-                        <div
-                          className="w-12 h-12 rounded-xl overflow-hidden shrink-0 flex items-center justify-center"
-                          style={{ background: "radial-gradient(circle at 50% 35%, rgba(243,201,105,.22), #0b1024)" }}
-                        >
-                          <Chibi look={c.look} size={52} className="mt-1" />
+                      <div key={c.id} className="panel-soft p-2.5 flex flex-col gap-2">
+                        <div className="flex items-center gap-2.5">
+                          <div
+                            className="w-14 h-14 rounded-xl overflow-hidden shrink-0 flex items-center justify-center"
+                            style={{ background: "radial-gradient(circle at 50% 35%, rgba(243,201,105,.22), #0b1024)" }}
+                          >
+                            <Chibi look={c.look} size={58} className="mt-1" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center justify-between gap-1">
+                              <div className="font-extrabold text-xs sm:text-sm truncate">{c.name}</div>
+                              <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded border shrink-0 ${roleBadge[c.trinityRole]}`}>
+                                {c.trinityRole}
+                              </span>
+                            </div>
+                            <div className="text-[10px] text-amber-200/90 truncate">
+                              {c.age} años · {c.roleTitle}
+                            </div>
+                            <div className="text-[10px] opacity-75 flex items-center gap-1 mt-0.5">
+                              <GIcon name={cc.icon} size={12} /> {cc.name}
+                            </div>
+                          </div>
                         </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center justify-between gap-1">
-                            <div className="font-extrabold text-xs truncate">{c.name}</div>
-                            <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded border shrink-0 ${roleBadge[c.trinityRole]}`}>
-                              {c.trinityRole}
-                            </span>
-                          </div>
-                          <div className="text-[10px] text-amber-200/85 truncate">{c.roleTitle}</div>
-                          <div className="text-[10px] opacity-70 flex items-center gap-1 mt-0.5">
-                            <GIcon name={cc.icon} size={12} /> {cc.name}
-                          </div>
+                        <div className="text-[11px] text-blue-100/85 leading-snug">{c.bio}</div>
+                        <div className="text-[10px] italic text-amber-100/80 border-l-2 border-amber-300/40 pl-2">
+                          {c.quote}
                         </div>
                       </div>
                     );
