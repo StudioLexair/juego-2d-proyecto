@@ -5,13 +5,21 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.11";
+export const GAME_VERSION = "1.12";
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "1.12",
+    title: "El Dosel y la Gracia Solar",
+    badge: "Más reciente",
+    items: [
+      "Thalor y Liriel completan sus posturas de combate.",
+      "Roland y Theo se unen con ilustraciones propias para sus aventuras.",
+    ],
+  },
+  {
     version: "1.11",
     title: "Voces del Bosque",
-    badge: "Más reciente",
     items: [
       "Sylvi estrena su postura de acción y ya tiene su colección completa.",
       "Thalor y Liriel llegan con nuevas ilustraciones para sus aventuras.",

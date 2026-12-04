@@ -65,7 +65,7 @@
 ### Monstruos (1 familia base completada — 2 sprites `.webp` en producción)
 - `wolf` (*Lobo Sombrío* + variantes elementales): ✅ `wolf_idle.webp` + ✅ `wolf_ko.webp`.
 
-### Compañeros ilustrados (11 completos de 26; 3 parciales)
+### Compañeros ilustrados (15 completos de 26; 1 parcial)
 
 | Compañero | Guardia | Acción | Derrota |
 |---|---|---|---|
@@ -81,7 +81,9 @@
 | Sylvi Lumis | ✅ | ✅ | ✅ |
 | Garran Marbrava | ✅ | ✅ | Pendiente |
 | Vela Mirell | ✅ | ✅ | ✅ |
-| Thalor Raizfirme | ✅ | ✅ | Pendiente |
-| Liriel Hojaalba | ✅ | Pendiente | ✅ |
+| Thalor Raizfirme | ✅ | ✅ | ✅ |
+| Liriel Hojaalba | ✅ | ✅ | ✅ |
+| Sir Roland de Alba | ✅ | ✅ | ✅ |
+| Theo Espinoverde | ✅ | ✅ | ✅ |
 
 Las posturas pendientes utilizan temporalmente la pose de guardia. Los demás compañeros conservan su aspecto provisional hasta recibir sus ilustraciones propias. La araña derrotada utiliza el volteo del dibujo original aceptado por el jugador.

@@ -1,3 +1,12 @@
+import thalorKo from "./comp_13_thalor_ko.webp";
+import lirielAttack from "./comp_14_liriel_attack.webp";
+import rolandIdle from "./comp_15_roland_idle.webp";
+import rolandAttack from "./comp_15_roland_attack.webp";
+import rolandKo from "./comp_15_roland_ko.webp";
+import theoIdle from "./comp_16_theo_idle.webp";
+import theoAttack from "./comp_16_theo_attack.webp";
+import theoKo from "./comp_16_theo_ko.webp";
+
 import sylviAttack from "./comp_10_sylvi_attack.webp";
 import thalorIdle from "./comp_13_thalor_idle.webp";
 import thalorAttack from "./comp_13_thalor_attack.webp";
@@ -154,8 +163,10 @@ export const COMPANION_SPRITES: Record<string, HeroSpriteSet> = {
   comp_10_sylvi: { idle: sylviIdle, attack: sylviAttack, ko: sylviKo },
   comp_11_garran: { idle: garranIdle, attack: garranAttack },
   comp_12_vela: { idle: velaIdle, attack: velaAttack, ko: velaKo },
-  comp_13_thalor: { idle: thalorIdle, attack: thalorAttack },
-  comp_14_liriel: { idle: lirielIdle, ko: lirielKo },
+  comp_13_thalor: { idle: thalorIdle, attack: thalorAttack, ko: thalorKo },
+  comp_14_liriel: { idle: lirielIdle, attack: lirielAttack, ko: lirielKo },
+  comp_15_roland: { idle: rolandIdle, attack: rolandAttack, ko: rolandKo },
+  comp_16_theo: { idle: theoIdle, attack: theoAttack, ko: theoKo },
 };
 
 export function getCharacterSpriteSet(spriteId?: string): HeroSpriteSet | undefined {
