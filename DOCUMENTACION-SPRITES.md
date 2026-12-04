@@ -69,7 +69,9 @@
 #### Nuevos monstruos individuales
 - Liebre Espinosa (`thornhare`): guardia y derrota, con diseño propio que no se comparte con los zorros.
 - Tronquito Andante (`barkling`): guardia y derrota, con diseño propio que no se comparte con los jefes de raíz.
-- Cangrejo de Cueva: ilustraciones pendientes de revisión anatómica; conserva su imagen provisional.
+- Brote Musgoso (`mossling`): guardia y derrota propias.
+- Zorro Feérico (`faefox`): guardia y derrota propias, con una sola cola.
+- Cangrejo de Cueva y Luciérnaga de Polen: ilustraciones pendientes de revisión; conservan sus imágenes provisionales.
 
 ### Compañeros ilustrados (26 completos de 26; 78 posturas)
 

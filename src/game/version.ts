@@ -5,13 +5,20 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.19";
+export const GAME_VERSION = "1.20";
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "1.20",
+    title: "Habitantes del Bosque",
+    badge: "Más reciente",
+    items: [
+      "El Brote Musgoso y el Zorro Feérico estrenan ilustraciones propias de guardia y derrota.",
+    ],
+  },
+  {
     version: "1.19",
     title: "Escuadrón Preparado",
-    badge: "Más reciente",
     items: [
       "El juego prepara sus recursos antes de comenzar y los combates muestran las posturas con mayor fluidez.",
       "El escuadrón adopta una formación según el papel de cada integrante.",

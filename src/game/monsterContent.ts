@@ -3,10 +3,10 @@ import type { Biome, MonsterTpl } from "./core";
 // 55 criaturas adicionales: ilustraciones propias cuando están disponibles y arte provisional para las demás.
 type Row = [id: string, name: string, art: string, color: string, hp: number, atk: number, def: number, mag: number, spd: number, skills: string[], drop: string, value: number, intel: number, biomes: Biome[]];
 const rows: Row[] = [
-  ["mossling","Brote Musgoso","slime+leaf","#7cc66a",.8,.8,1,.7,.8,["bite","acid"],"Musgo luminiscente",8,.12,["forest"]],
+  ["mossling","Brote Musgoso","mossling","#7cc66a",.8,.8,1,.7,.8,["bite","acid"],"Musgo luminiscente",8,.12,["forest"]],
   ["thornhare","Liebre Espinosa","thornhare","#9dbd72",.7,1,.7,.4,1.7,["claw","dodge"],"Espina curva",9,.18,["forest"]],
   ["barkling","Tronquito Andante","barkling","#7a9a55",1.2,.9,1.4,.5,.7,["slam","ward"],"Corteza viva",15,.2,["forest","ruins"]],
-  ["faefox","Zorro Feérico","fox+gold","#e9a6d5",.8,1,.8,1.2,1.5,["claw","dodge","curse"],"Cola de hada",22,.55,["forest"]],
+  ["faefox","Zorro Feérico","faefox","#e9a6d5",.8,1,.8,1.2,1.5,["claw","dodge","curse"],"Cola de hada",22,.55,["forest"]],
   ["pollenwisp","Luciérnaga de Polen","wisp+leaf","#f7dd68",.6,.5,.5,1.4,1.6,["flame","ward"],"Polen dorado",13,.3,["forest"]],
   ["miretoad","Sapo de Turbera","slime+aqua","#77a86b",1.1,.9,1,.8,.6,["bite","acid"],"Saco de toxina",16,.24,["forest","dungeon"]],
   ["reedstalker","Acechajuncos","spider+leaf","#547d61",.9,1.1,.8,.8,1.3,["bite","acid","dodge"],"Fibra de junco",18,.4,["forest"]],
