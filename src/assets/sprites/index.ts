@@ -27,6 +27,7 @@ import soraAttack from "./sora_attack.webp";
 import soraKo from "./sora_ko.webp";
 
 import noelIdle from "./noel_idle.webp";
+import noelAttack from "./noel_attack.webp";
 import noelKo from "./noel_ko.webp";
 
 import aidenIdle from "./aiden_idle.webp";
@@ -36,6 +37,16 @@ import aidenKo from "./aiden_ko.webp";
 import elenaIdle from "./elena_idle.webp";
 import elenaAttack from "./elena_attack.webp";
 import elenaKo from "./elena_ko.webp";
+
+import chloeIdle from "./chloe_idle.webp";
+import chloeAttack from "./chloe_attack.webp";
+import chloeKo from "./chloe_ko.webp";
+
+import meiIdle from "./mei_idle.webp";
+
+import valeriaIdle from "./valeria_idle.webp";
+import valeriaAttack from "./valeria_attack.webp";
+import valeriaKo from "./valeria_ko.webp";
 
 import wolfIdle from "./wolf_idle.webp";
 import wolfKo from "./wolf_ko.webp";
@@ -61,9 +72,12 @@ export const HERO_SPRITES: Record<string, HeroSpriteSet> = {
   kaelen: { idle: kaelenIdle, attack: kaelenAttack, ko: kaelenKo },
   dante: { idle: danteIdle, attack: danteAttack, ko: danteKo },
   sora: { idle: soraIdle, attack: soraAttack, ko: soraKo },
-  noel: { idle: noelIdle, ko: noelKo },
+  noel: { idle: noelIdle, attack: noelAttack, ko: noelKo },
   aiden: { idle: aidenIdle, attack: aidenAttack, ko: aidenKo },
   elena: { idle: elenaIdle, attack: elenaAttack, ko: elenaKo },
+  chloe: { idle: chloeIdle, attack: chloeAttack, ko: chloeKo },
+  mei: { idle: meiIdle },
+  valeria: { idle: valeriaIdle, attack: valeriaAttack, ko: valeriaKo },
 };
 
 export const MONSTER_SPRITES: Record<string, MonsterSpriteSet> = {

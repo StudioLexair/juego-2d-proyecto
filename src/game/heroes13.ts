@@ -412,7 +412,7 @@ export const EARTH_HEROES: EarthHeroDef[] = [
     sponsorGuild: "navegantes",
     homeRegion: "thalassia",
     intel: 0.8,
-    look: { skin: "#ffe6d2", hair: "#ff74a6", hairStyle: 4, eyes: "#38c8f0", c1: "#8a2f64", c2: "#ffe8f4", outfit: "coat", weapon: "dagger", acc: "ribbon", aura: "#ff8ac8" },
+    look: { skin: "#ffe6d2", hair: "#ff74a6", hairStyle: 4, eyes: "#38c8f0", c1: "#8a2f64", c2: "#ffe8f4", outfit: "coat", weapon: "dagger", acc: "ribbon", aura: "#ff8ac8", spriteId: "chloe" },
     divineWeapon: {
       id: "dw_andromeda", name: "Andrómeda, Cadenas de Luz", typeLabel: "Cadenas Divinas", icon: "chains",
       desc: "Eslabones de luz rosada que se extienden a voluntad para atrapar y quebrar filas enteras.",
@@ -442,7 +442,7 @@ export const EARTH_HEROES: EarthHeroDef[] = [
     sponsorGuild: "comerciantes",
     homeRegion: "ambar",
     intel: 0.82,
-    look: { skin: "#ffece0", hair: "#2b3a34", hairStyle: 4, eyes: "#48c878", c1: "#388e6c", c2: "#fff2c2", outfit: "cleric", weapon: "staff", acc: "ribbon", aura: "#7ef4b8" },
+    look: { skin: "#ffece0", hair: "#2b3a34", hairStyle: 4, eyes: "#48c878", c1: "#388e6c", c2: "#fff2c2", outfit: "cleric", weapon: "staff", acc: "ribbon", aura: "#7ef4b8", spriteId: "mei" },
     divineWeapon: {
       id: "dw_orfeo", name: "Orfeo, Lira del Viento Eterno", typeLabel: "Reliquia Armónica Divina", icon: "halo",
       desc: "Arpa astral cuyas cuerdas de jade curan el alma y multiplican el valor de sus aliados.",
@@ -474,7 +474,7 @@ export const EARTH_HEROES: EarthHeroDef[] = [
     sponsorGuild: "aventureros",
     homeRegion: "valtheris",
     intel: 0.89,
-    look: { skin: "#ecc29e", hair: "#b8293d", hairStyle: 2, eyes: "#ffd23a", c1: "#5c1a2e", c2: "#ffd88a", outfit: "noble", weapon: "greatsword", acc: "cape", aura: "#ff5a7a" },
+    look: { skin: "#ecc29e", hair: "#b8293d", hairStyle: 2, eyes: "#ffd23a", c1: "#5c1a2e", c2: "#ffd88a", outfit: "noble", weapon: "greatsword", acc: "cape", aura: "#ff5a7a", spriteId: "valeria" },
     divineWeapon: {
       id: "dw_nemesis", name: "Némesis, Guadaña Carmesí", typeLabel: "Guadaña Divina", icon: "crescent",
       desc: "Guadaña de filo crepuscular que siega monstruos y convierte el daño en fuerza vital.",

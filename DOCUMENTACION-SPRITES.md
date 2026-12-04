@@ -43,7 +43,7 @@
 
 ## 4. Progreso Actual de Activos Ilustrados
 
-### Héroes Jugables (9 / 13 con las 3 poses completas + Noel 2/3 — 29 sprites `.webp` en producción)
+### Héroes Jugables (12 / 13 con las 3 poses completas + Mei 1/3 — 37 / 39 sprites `.webp` en producción)
 > Guía maestra de prompts de los héroes: ver **`PROMPTS-HEROES-AURELION.md`**.
 
 | # | ID | Héroe | Arma Divina | `idle` | `attack` | `ko` |
@@ -55,10 +55,12 @@
 | 5 | `kaelen` | **Kaelen Moreau** | *Longinus, Lanza del Horizonte* | ✅ `kaelen_idle.webp` | ✅ `kaelen_attack.webp` | ✅ `kaelen_ko.webp` |
 | 6 | `dante` | **Dante Bellini** | *Ignis, Guanteletes del Titán* | ✅ `dante_idle.webp` | ✅ `dante_attack.webp` | ✅ `dante_ko.webp` |
 | 7 | `sora` | **Sora Hoshino** | *Codex Aeterna* | ✅ `sora_idle.webp` | ✅ `sora_attack.webp` | ✅ `sora_ko.webp` |
-| 8 | `aiden` | **Aiden Cross** | *Céfiro, Arco de las Mil Leguas* | ✅ `aiden_idle.webp` | ✅ `aiden_attack.webp` | ✅ `aiden_ko.webp` |
-| 9 | `elena` | **Elena Kovács** | *Ouroboros, Báculo Estelar* | ✅ `elena_idle.webp` | ✅ `elena_attack.webp` | ✅ `elena_ko.webp` |
-| 10 | `noel` | **Noel Richter** | *Nyx & Erebus* | ✅ `noel_idle.webp` | ⏳ Corregir hoja superior extra en puño derecho (tanda final) | ✅ `noel_ko.webp` |
-| 11–13 | `chloe`, `mei`, `valeria` | Últimas 3 heroínas | Sus 3 Armas Divinas | ⏳ Tanda final (`1 + 9 = 10` llamadas) | ⏳ | ⏳ |
+| 8 | `noel` | **Noel Richter** | *Nyx & Erebus* | ✅ `noel_idle.webp` | ✅ `noel_attack.webp` | ✅ `noel_ko.webp` |
+| 9 | `aiden` | **Aiden Cross** | *Céfiro, Arco de las Mil Leguas* | ✅ `aiden_idle.webp` | ✅ `aiden_attack.webp` | ✅ `aiden_ko.webp` |
+| 10 | `elena` | **Elena Kovács** | *Ouroboros, Báculo Estelar* | ✅ `elena_idle.webp` | ✅ `elena_attack.webp` | ✅ `elena_ko.webp` |
+| 11 | `chloe` | **Chloe Dubois** | *Andrómeda, Cadenas de Luz* | ✅ `chloe_idle.webp` | ✅ `chloe_attack.webp` | ✅ `chloe_ko.webp` |
+| 12 | `valeria` | **Valeria Solís** | *Némesis, Guadaña Carmesí* | ✅ `valeria_idle.webp` | ✅ `valeria_attack.webp` | ✅ `valeria_ko.webp` |
+| 13 | `mei` | **Mei Lin** | *Orfeo, Lira del Viento Eterno* | ✅ `mei_idle.webp` | ⏳ Regenerar `mei_attack` (3.ª mano detectada) | ⏳ Regenerar `mei_ko` (lira duplicada detectada) |
 
 ### Monstruos (1 familia base completada — 2 sprites `.webp` en producción)
 - `wolf` (*Lobo Sombrío* + variantes elementales): ✅ `wolf_idle.webp` + ✅ `wolf_ko.webp`.
