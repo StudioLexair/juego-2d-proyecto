@@ -65,7 +65,7 @@
 ### Monstruos (1 familia base completada — 2 sprites `.webp` en producción)
 - `wolf` (*Lobo Sombrío* + variantes elementales): ✅ `wolf_idle.webp` + ✅ `wolf_ko.webp`.
 
-### Compañeros ilustrados (6 de 26)
+### Compañeros ilustrados (9 de 26)
 
 | Compañero | Guardia | Acción | Derrota |
 |---|---|---|---|
@@ -75,5 +75,8 @@
 | Astrid Ulfsdottir | ✅ | ✅ | ✅ |
 | Darian Valmont | ✅ | ✅ | ✅ |
 | Nessa Verdigris | ✅ | ✅ | ✅ |
+| Rhea Cobrefuego | ✅ | ✅ | ✅ |
+| Mina Chispa | ✅ | ✅ | ✅ |
+| Orin Kaelcroft | ✅ | ✅ | ✅ |
 
 Los demás compañeros conservan su aspecto provisional hasta recibir sus ilustraciones propias. La araña derrotada utiliza el volteo del dibujo original aceptado por el jugador.

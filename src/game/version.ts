@@ -5,13 +5,21 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.8";
+export const GAME_VERSION = "1.9";
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "1.9",
+    title: "Llama Blanca y Velo Arcano",
+    badge: "Más reciente",
+    items: [
+      "Rhea, Mina y Orin llegan con ilustraciones propias para sus aventuras y combates.",
+      "El grupo de Dante ya cuenta con sus dos compañeras ilustradas.",
+    ],
+  },
+  {
     version: "1.8",
     title: "La Cazadora y los Compañeros de Orlen",
-    badge: "Más reciente",
     items: [
       "Astrid, Darian y Nessa llegan con ilustraciones propias para sus aventuras y combates.",
       "Los grupos de Liam y Kaelen ya cuentan con compañeros ilustrados.",
