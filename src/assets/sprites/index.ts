@@ -1,3 +1,13 @@
+import caelumIdle from "./comp_01_caelum_idle.webp";
+import caelumAttack from "./comp_01_caelum_attack.webp";
+import caelumKo from "./comp_01_caelum_ko.webp";
+import lyraIdle from "./comp_02_lyra_idle.webp";
+import lyraAttack from "./comp_02_lyra_attack.webp";
+import lyraKo from "./comp_02_lyra_ko.webp";
+import sorenIdle from "./comp_03_soren_idle.webp";
+import sorenAttack from "./comp_03_soren_attack.webp";
+import sorenKo from "./comp_03_soren_ko.webp";
+
 import renIdle from "./ren_idle.webp";
 import renAttack from "./ren_attack.webp";
 import renKo from "./ren_ko.webp";
@@ -96,6 +106,16 @@ export const HERO_SPRITES: Record<string, HeroSpriteSet> = {
   mei: { idle: meiIdle, attack: meiAttack, ko: meiKo },
   valeria: { idle: valeriaIdle, attack: valeriaAttack, ko: valeriaKo },
 };
+
+export const COMPANION_SPRITES: Record<string, HeroSpriteSet> = {
+  comp_01_caelum: { idle: caelumIdle, attack: caelumAttack, ko: caelumKo },
+  comp_02_lyra: { idle: lyraIdle, attack: lyraAttack, ko: lyraKo },
+  comp_03_soren: { idle: sorenIdle, attack: sorenAttack, ko: sorenKo },
+};
+
+export function getCharacterSpriteSet(spriteId?: string): HeroSpriteSet | undefined {
+  return spriteId ? HERO_SPRITES[spriteId] ?? COMPANION_SPRITES[spriteId] : undefined;
+}
 
 export const MONSTER_SPRITES: Record<string, MonsterSpriteSet> = {
   slime: { idle: slimeIdle, ko: slimeKo },

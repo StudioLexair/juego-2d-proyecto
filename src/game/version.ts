@@ -5,13 +5,21 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.6";
+export const GAME_VERSION = "1.7";
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "1.7",
+    title: "Los Compañeros del Alba y del Norte",
+    badge: "Más reciente",
+    items: [
+      "Caelum, Lyra y Soren llegan con ilustraciones propias para sus aventuras y combates.",
+      "La araña Tejevenenos conserva su aspecto original al ser derrotada.",
+    ],
+  },
+  {
     version: "1.6",
     title: "Los 26 Compañeros Vivos y Tríos de Combate",
-    badge: "Más reciente",
     items: [
       "Tríos equilibrados (1 Tanque, 1 Sanador y 1 de Ataque): 2 compañeros únicos por cada uno de los 13 héroes.",
       "26 compañeros irrepetibles (de 18 a 27 años) con historia, carácter propio y frases vivas.",

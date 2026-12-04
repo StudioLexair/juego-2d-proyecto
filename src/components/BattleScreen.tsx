@@ -4,7 +4,7 @@ import { aiChoose, fighterFromMember, nextActor, newBattle, perform, type Action
 import { addExp, lootMult, memberStats, rnd } from "../game/state";
 import * as audio from "../game/audio";
 import { Chibi, Monster } from "./Sprites";
-import { HERO_SPRITES, MONSTER_SPRITES } from "../assets/sprites";
+import { getCharacterSpriteSet, MONSTER_SPRITES } from "../assets/sprites";
 import { Icon } from "./Icons";
 import { GIcon, IconTile, fxTone } from "./GameIcons";
 import { Ambient, Confetti, FLASH_COLOR, FX_COLOR, FxBurst, PROJECTILE_FX, Projectile, type Proj } from "./BattleFx";
@@ -199,7 +199,7 @@ export default function BattleScreen({ cfg, onExit }: { cfg: BattleCfg; onExit: 
           const pose: "idle" | "attack" | "ko" = dead ? "ko" : isAtk ? "attack" : "idle";
           const hasKoSprite = !!(
             f.look?.spriteId
-              ? HERO_SPRITES[f.look.spriteId]?.ko
+              ? getCharacterSpriteSet(f.look.spriteId)?.ko
               : f.art && MONSTER_SPRITES[f.art.split("+")[0]]?.ko
           );
           const deadCls = dead

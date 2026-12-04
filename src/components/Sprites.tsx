@@ -1,7 +1,7 @@
 import type React from "react";
 import { useId } from "react";
 import type { Look } from "../game/core";
-import { HERO_SPRITES, MONSTER_SPRITES } from "../assets/sprites";
+import { getCharacterSpriteSet, MONSTER_SPRITES } from "../assets/sprites";
 
 // Sprites chibi anime vectoriales. Cuadrícula base 64x64, renderizado suave (no pixel art).
 function shade(hex: string, amt: number) {
@@ -56,7 +56,7 @@ export function Chibi({
   pose?: "idle" | "attack" | "ko";
 }) {
   const uid = useId().replace(/[:]/g, ""); const { skin, hair, hairStyle, eyes, c1, c2, outfit, weapon, acc, aura, spriteId } = look;
-  const heroSpr = spriteId ? HERO_SPRITES[spriteId] : undefined;
+  const heroSpr = getCharacterSpriteSet(spriteId);
   if (heroSpr) {
     const src = pose === "attack" ? (heroSpr.attack ?? heroSpr.idle) : pose === "ko" ? (heroSpr.ko ?? heroSpr.idle) : heroSpr.idle;
     return (

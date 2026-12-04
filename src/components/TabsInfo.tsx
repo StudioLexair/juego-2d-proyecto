@@ -71,8 +71,9 @@ export function HeroesTab() {
             <div className="panel-soft p-2 text-xs space-y-1">
               <b>Compañeros juramentados (Trío 1 Tanque · 1 Sanador · 1 DPS):</b>
               {def.companions.map((c) => (
-                <div key={c.id} className="opacity-90 text-[11px]">
-                  · <b>{c.name}</b> ({c.age}a · {c.trinityRole} · {c.roleTitle}) — <span className="opacity-80">{c.bio}</span>
+                <div key={c.id} className="opacity-90 text-[11px] flex items-center gap-2">
+                  <Chibi look={c.look} size={52} className="shrink-0" />
+                  <div><b>{c.name}</b> ({c.age}a · {c.trinityRole} · {c.roleTitle}) — <span className="opacity-80">{c.bio}</span></div>
                 </div>
               ))}
             </div>
