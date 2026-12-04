@@ -1,3 +1,10 @@
+import voidlingIdle from "./voidling_idle.webp";
+import relicsentinelIdle from "./relicsentinel_idle.webp";
+import kelpstranglerIdle from "./kelpstrangler_idle.webp";
+import mirrorwispIdle from "./mirrorwisp_idle.webp";
+import clockworkfoxIdle from "./clockworkfox_idle.webp";
+import shardbeastIdle from "./shardbeast_idle.webp";
+import cavecrabIdle from "./cavecrab_idle.webp";
 import icewraithIdle from "./icewraith_idle.webp";
 import rimegolemIdle from "./rimegolem_idle.webp";
 import reeflingIdle from "./reefling_idle.webp";
@@ -269,6 +276,14 @@ export function getCharacterSpriteSet(spriteId?: string): HeroSpriteSet | undefi
 }
 
 export const MONSTER_SPRITES: Record<string, MonsterSpriteSet> = {
+  voidling: { idle: voidlingIdle },
+  relicsentinel: { idle: relicsentinelIdle },
+  kelpstrangler: { idle: kelpstranglerIdle },
+  mirrorwisp: { idle: mirrorwispIdle },
+  clockworkfox: { idle: clockworkfoxIdle },
+  shardbeast: { idle: shardbeastIdle },
+  cavecrab: { idle: cavecrabIdle },
+
   icewraith: { idle: icewraithIdle },
   rimegolem: { idle: rimegolemIdle },
   reefling: { idle: reeflingIdle },

@@ -2,7 +2,7 @@
 
 **Alcance:** 65 monstruos normales definidos en el juego. Una guardia o derrota cuenta solo si es una ilustración propia integrada; quienes comparten o tiñen la imagen de otro siguen pendientes. Primero se completarán todas las guardias y después las derrotas.
 
-**Guardias: 46 de 65; faltan 19.**
+**Guardias: 53 de 65; faltan 12.**
 **Derrotas: 14 de 65; faltan 51.** Las derrotas sin ilustración propia usan la animación provisional del juego. La araña conserva la derrota provisional aceptada.
 
 | Monstruo | Guardia | Derrota |
@@ -25,7 +25,7 @@
 | Sapo de Turbera (`miretoad`) | Lista | Lista |
 | Acechajuncos (`reedstalker`) | Pendiente | Pendiente |
 | Polilla Lunar (`moonmoth`) | Lista | Pendiente |
-| Cangrejo de Cueva (`cavecrab`) | Pendiente | Pendiente |
+| Cangrejo de Cueva (`cavecrab`) | Lista | Pendiente |
 | Mosca de Polvo (`dustgnat`) | Lista | Pendiente |
 | Sanguijuela Rúnica (`runeleech`) | Lista | Pendiente |
 | Ácaro de Hierro (`ironmite`) | Lista | Pendiente |
@@ -36,11 +36,11 @@
 | Diablillo de Brasa (`emberling`) | Lista | Pendiente |
 | Búfalo de Obsidiana (`obsidianox`) | Lista | Pendiente |
 | Cometa de Almas (`soulkite`) | Pendiente | Pendiente |
-| Cría del Vacío (`voidling`) | Pendiente | Pendiente |
+| Cría del Vacío (`voidling`) | Lista | Pendiente |
 | Chacal de Duna (`sandjackal`) | Lista | Pendiente |
 | Escarabajo Sepulcral (`scarabguard`) | Lista | Pendiente |
 | Oráculo de Polvo (`dustoracle`) | Lista | Pendiente |
-| Centinela de Reliquia (`relicsentinel`) | Pendiente | Pendiente |
+| Centinela de Reliquia (`relicsentinel`) | Lista | Pendiente |
 | Necrófago de Enredadera (`vineghoul`) | Lista | Pendiente |
 | Cachorro de Escarcha (`frostkit`) | Lista | Pendiente |
 | Aparición de Hielo (`icewraith`) | Lista | Pendiente |
@@ -50,7 +50,7 @@
 | Duende Coralino (`reefling`) | Lista | Pendiente |
 | Murciélago de Marea (`tidebat`) | Lista | Pendiente |
 | Tortuga de Nácar (`shellback`) | Lista | Pendiente |
-| Estrangulador de Kelp (`kelpstrangler`) | Pendiente | Pendiente |
+| Estrangulador de Kelp (`kelpstrangler`) | Lista | Pendiente |
 | Pez Linterna Abisal (`abyssangler`) | Lista | Pendiente |
 | Draco de Arrecife (`reefdrake`) | Pendiente | Pendiente |
 | Cometa de Tormenta (`stormkite`) | Pendiente | Pendiente |
@@ -59,8 +59,8 @@
 | Raya Celeste (`skyray`) | Lista | Pendiente |
 | Cuervo de Tempestad (`stormrook`) | Lista | Pendiente |
 | Escarabajo Solar (`sunscarab`) | Pendiente | Pendiente |
-| Fuego Espejo (`mirrorwisp`) | Pendiente | Pendiente |
-| Zorro Mecánico (`clockworkfox`) | Pendiente | Pendiente |
+| Fuego Espejo (`mirrorwisp`) | Lista | Pendiente |
+| Zorro Mecánico (`clockworkfox`) | Lista | Pendiente |
 | Hidra de Junco (`boghydra`) | Pendiente | Pendiente |
 | Farol de la Ciénaga (`marshlantern`) | Lista | Pendiente |
 | Trasgo Cascarrojo (`redcap`) | Lista | Pendiente |
@@ -68,7 +68,7 @@
 | Halcón de Hierro (`ironhawk`) | Pendiente | Pendiente |
 | Caballero de la Peste (`plagueknight`) | Pendiente | Pendiente |
 | Mago Hueco (`hollowmage`) | Pendiente | Pendiente |
-| Bestia de Cristal (`shardbeast`) | Pendiente | Pendiente |
+| Bestia de Cristal (`shardbeast`) | Lista | Pendiente |
 | Draco de Brasa (`emberdrake`) | Lista | Pendiente |
 | Pesadilla Errante (`nightmare`) | Pendiente | Pendiente |
 | Víbora Estelar (`starviper`) | Lista | Pendiente |

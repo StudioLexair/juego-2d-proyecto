@@ -5,13 +5,20 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.26";
+export const GAME_VERSION = "1.27";
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "1.27",
+    title: "Secretos de las Cavernas",
+    badge: "Más reciente",
+    items: [
+      "Siete criaturas estrenan ilustraciones de guardia propias.",
+    ],
+  },
+  {
     version: "1.26",
     title: "Criaturas de Hielo y Arrecife",
-    badge: "Más reciente",
     items: [
       "Nueve criaturas estrenan ilustraciones de guardia propias.",
     ],
