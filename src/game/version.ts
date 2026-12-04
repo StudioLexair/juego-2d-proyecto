@@ -5,13 +5,21 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.14";
+export const GAME_VERSION = "1.15";
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "1.15",
+    title: "La Marea y el Arrecife",
+    badge: "Más reciente",
+    items: [
+      "Rashid completa sus posturas de combate.",
+      "Nerón y Marina acompañan a Chloe con nuevas ilustraciones.",
+    ],
+  },
+  {
     version: "1.14",
     title: "El Sol y el Zafiro",
-    badge: "Más reciente",
     items: [
       "Rashid y Nadia acompañan a Elena con nuevas ilustraciones.",
       "Nadia ya cuenta con sus tres posturas de combate.",
