@@ -1,3 +1,8 @@
+import thornhareIdle from "./thornhare_idle.webp";
+import thornhareKo from "./thornhare_ko.webp";
+import barklingIdle from "./barkling_idle.webp";
+import barklingKo from "./barkling_ko.webp";
+
 import seraphIdle from "./comp_25_seraph_idle.webp";
 import seraphAttack from "./comp_25_seraph_attack.webp";
 import seraphKo from "./comp_25_seraph_ko.webp";
@@ -220,6 +225,8 @@ export function getCharacterSpriteSet(spriteId?: string): HeroSpriteSet | undefi
 }
 
 export const MONSTER_SPRITES: Record<string, MonsterSpriteSet> = {
+  thornhare: { idle: thornhareIdle, ko: thornhareKo },
+  barkling: { idle: barklingIdle, ko: barklingKo },
   slime: { idle: slimeIdle, ko: slimeKo },
   bat: { idle: batIdle, ko: batKo },
   goblin: { idle: goblinIdle, ko: goblinKo },

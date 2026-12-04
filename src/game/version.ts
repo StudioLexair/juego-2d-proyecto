@@ -5,13 +5,21 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.17";
+export const GAME_VERSION = "1.18";
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "1.18",
+    title: "Criaturas del Bosque",
+    badge: "Más reciente",
+    items: [
+      "La Liebre Espinosa y el Tronquito Andante estrenan ilustraciones propias.",
+      "Ambos muestran nuevas posturas de guardia y derrota.",
+    ],
+  },
+  {
     version: "1.17",
     title: "Las Estrellas del Crepúsculo",
-    badge: "Más reciente",
     items: [
       "Seraph y Cassia acompañan a Valeria con ilustraciones propias.",
       "Los 26 compañeros ya tienen sus tres posturas de combate.",

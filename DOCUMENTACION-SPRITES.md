@@ -66,6 +66,11 @@
 - Lobo, limo, murciélago, goblin, esqueleto y araña: cada familia cuenta con guardia y derrota.
 - La derrota de la araña es el volteo provisional aceptado del original.
 
+#### Nuevos monstruos individuales
+- Liebre Espinosa (`thornhare`): guardia y derrota, con diseño propio que no se comparte con los zorros.
+- Tronquito Andante (`barkling`): guardia y derrota, con diseño propio que no se comparte con los jefes de raíz.
+- Cangrejo de Cueva: ilustraciones pendientes de revisión anatómica; conserva su imagen provisional.
+
 ### Compañeros ilustrados (26 completos de 26; 78 posturas)
 
 | Compañero | Guardia | Acción | Derrota |
