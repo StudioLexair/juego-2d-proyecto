@@ -5,13 +5,21 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.10";
+export const GAME_VERSION = "1.11";
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "1.11",
+    title: "Voces del Bosque",
+    badge: "Más reciente",
+    items: [
+      "Sylvi estrena su postura de acción y ya tiene su colección completa.",
+      "Thalor y Liriel llegan con nuevas ilustraciones para sus aventuras.",
+    ],
+  },
+  {
     version: "1.10",
     title: "Estrellas y Bruma",
-    badge: "Más reciente",
     items: [
       "Sylvi, Garran y Vela llegan con nuevas ilustraciones para sus aventuras.",
       "La boticaria Vela ya cuenta con sus tres posturas de combate.",
