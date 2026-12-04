@@ -257,7 +257,7 @@ export const EARTH_HEROES: EarthHeroDef[] = [
     sponsorGuild: "informantes",
     homeRegion: "marisma",
     intel: 0.88,
-    look: { skin: "#eed0b4", hair: "#24222e", hairStyle: 3, eyes: "#c05aff", c1: "#26203a", c2: "#b88cff", outfit: "coat", weapon: "dagger", acc: "cape", aura: "#b05aff" },
+    look: { skin: "#eed0b4", hair: "#24222e", hairStyle: 3, eyes: "#c05aff", c1: "#26203a", c2: "#b88cff", outfit: "coat", weapon: "dagger", acc: "cape", aura: "#b05aff", spriteId: "noel" },
     divineWeapon: {
       id: "dw_nyx", name: "Nyx & Erebus", typeLabel: "Dagas Gemelas Divinas", icon: "dagger",
       desc: "Hojas mellizas de sombra y plata lunar que cortan el viento antes de ser vistas.",
@@ -286,7 +286,7 @@ export const EARTH_HEROES: EarthHeroDef[] = [
     sponsorGuild: "cazadores",
     homeRegion: "sylvaris",
     intel: 0.84,
-    look: { skin: "#f4d4b6", hair: "#4a7c58", hairStyle: 0, eyes: "#4fe07a", c1: "#28583c", c2: "#e8f4b8", outfit: "leather", weapon: "bow", acc: "cape", aura: "#6ff098" },
+    look: { skin: "#f4d4b6", hair: "#4a7c58", hairStyle: 0, eyes: "#4fe07a", c1: "#28583c", c2: "#e8f4b8", outfit: "leather", weapon: "bow", acc: "cape", aura: "#6ff098", spriteId: "aiden" },
     divineWeapon: {
       id: "dw_zephyr", name: "Céfiro, Arco de las Mil Leguas", typeLabel: "Arco Divino", icon: "bow",
       desc: "Arco tallado en luz de viento eterno; sus flechas se multiplican en pleno vuelo.",
@@ -381,7 +381,7 @@ export const EARTH_HEROES: EarthHeroDef[] = [
     sponsorGuild: "alquimistas",
     homeRegion: "qadresh",
     intel: 0.96,
-    look: { skin: "#ffe8da", hair: "#6c48c8", hairStyle: 1, eyes: "#e066ff", c1: "#3d2674", c2: "#ffd97d", outfit: "noble", weapon: "staff", acc: "crown", aura: "#c47aff" },
+    look: { skin: "#ffe8da", hair: "#6c48c8", hairStyle: 1, eyes: "#e066ff", c1: "#3d2674", c2: "#ffd97d", outfit: "noble", weapon: "staff", acc: "crown", aura: "#c47aff", spriteId: "elena" },
     divineWeapon: {
       id: "dw_ouroboros", name: "Ouroboros, Báculo Estelar", typeLabel: "Báculo Divino", icon: "staff",
       desc: "Báculo de oro y zafiro eterno que canaliza tormentas astrales sin agotar el espíritu.",

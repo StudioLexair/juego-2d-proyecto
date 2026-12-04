@@ -43,7 +43,7 @@
 
 ## 4. Progreso Actual de Activos Ilustrados
 
-### Héroes Jugables (6 / 13 con las 3 poses completas + Kaelen 2/3 — 20 sprites `.webp` en producción)
+### Héroes Jugables (9 / 13 con las 3 poses completas + Noel 2/3 — 29 sprites `.webp` en producción)
 > Guía maestra de prompts de los héroes: ver **`PROMPTS-HEROES-AURELION.md`**.
 
 | # | ID | Héroe | Arma Divina | `idle` | `attack` | `ko` |
@@ -52,10 +52,13 @@
 | 2 | `liam` | **Liam Vance** | *Aegis Astral* | ✅ `liam_idle.webp` | ✅ `liam_attack.webp` | ✅ `liam_ko.webp` |
 | 3 | `aria` | **Aria Lindholm** | *Lumina, Cetro de la Gracia* | ✅ `aria_idle.webp` | ✅ `aria_attack.webp` | ✅ `aria_ko.webp` |
 | 4 | `yuki` | **Yuki Shinohara** | *Murakumo, Hoja de Escarcha* | ✅ `yuki_idle.webp` | ✅ `yuki_attack.webp` | ✅ `yuki_ko.webp` |
-| 5 | `dante` | **Dante Bellini** | *Ignis, Guanteletes del Titán* | ✅ `dante_idle.webp` | ✅ `dante_attack.webp` | ✅ `dante_ko.webp` |
-| 6 | `sora` | **Sora Hoshino** | *Codex Aeterna* | ✅ `sora_idle.webp` | ✅ `sora_attack.webp` | ✅ `sora_ko.webp` |
-| 7 | `kaelen` | **Kaelen Moreau** | *Longinus, Lanza del Horizonte* | ✅ `kaelen_idle.webp` | ✅ `kaelen_attack.webp` | ⏳ Regenerar en siguiente tanda (descartada figura duplicada en auditoría) |
-| 8–13 | `noel`, `aiden`, `elena`, `chloe`, `mei`, `valeria` | Restantes 6 amigos | Sus 6 Armas Divinas | ⏳ Siguientes tandas | ⏳ | ⏳ |
+| 5 | `kaelen` | **Kaelen Moreau** | *Longinus, Lanza del Horizonte* | ✅ `kaelen_idle.webp` | ✅ `kaelen_attack.webp` | ✅ `kaelen_ko.webp` |
+| 6 | `dante` | **Dante Bellini** | *Ignis, Guanteletes del Titán* | ✅ `dante_idle.webp` | ✅ `dante_attack.webp` | ✅ `dante_ko.webp` |
+| 7 | `sora` | **Sora Hoshino** | *Codex Aeterna* | ✅ `sora_idle.webp` | ✅ `sora_attack.webp` | ✅ `sora_ko.webp` |
+| 8 | `aiden` | **Aiden Cross** | *Céfiro, Arco de las Mil Leguas* | ✅ `aiden_idle.webp` | ✅ `aiden_attack.webp` | ✅ `aiden_ko.webp` |
+| 9 | `elena` | **Elena Kovács** | *Ouroboros, Báculo Estelar* | ✅ `elena_idle.webp` | ✅ `elena_attack.webp` | ✅ `elena_ko.webp` |
+| 10 | `noel` | **Noel Richter** | *Nyx & Erebus* | ✅ `noel_idle.webp` | ⏳ Corregir hoja superior extra en puño derecho (tanda final) | ✅ `noel_ko.webp` |
+| 11–13 | `chloe`, `mei`, `valeria` | Últimas 3 heroínas | Sus 3 Armas Divinas | ⏳ Tanda final (`1 + 9 = 10` llamadas) | ⏳ | ⏳ |
 
 ### Monstruos (1 familia base completada — 2 sprites `.webp` en producción)
 - `wolf` (*Lobo Sombrío* + variantes elementales): ✅ `wolf_idle.webp` + ✅ `wolf_ko.webp`.
