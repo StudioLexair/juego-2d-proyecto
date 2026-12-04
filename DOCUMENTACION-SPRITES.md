@@ -62,8 +62,8 @@
 | 12 | Chica | `mei` | **Mei Lin** | *Orfeo, Lira del Viento Eterno* | ✅ `mei_idle.webp` | ✅ `mei_attack.webp` | ✅ `mei_ko.webp` |
 | 13 | Chica | `valeria` | **Valeria Solís** | *Némesis, Guadaña Carmesí* | ✅ `valeria_idle.webp` | ✅ `valeria_attack.webp` | ✅ `valeria_ko.webp` |
 
-### Monstruos (6 familias base — 12 sprites `.webp` en producción)
-- Lobo, limo, murciélago, goblin, esqueleto y araña: cada familia cuenta con guardia y derrota.
+### Monstruos (8 familias base — 16 sprites `.webp` en producción)
+- Lobo, limo, murciélago, goblin, esqueleto, araña, gólem de piedra y fuego fatuo: cada familia cuenta con guardia y derrota.
 - La derrota de la araña es el volteo provisional aceptado del original.
 
 #### Nuevos monstruos individuales
@@ -73,7 +73,8 @@
 - Zorro Feérico (`faefox`): guardia y derrota propias, con una sola cola.
 - Sapo de Turbera (`miretoad`): guardia y derrota propias.
 - Jabalí de Guerra (`warboar`): guardia y derrota propias.
-- Cangrejo de Cueva, Luciérnaga de Polen y Polilla Lunar: ilustraciones pendientes de revisión; conservan sus imágenes provisionales.
+- Cangrejo de Cueva, Luciérnaga de Polen, Polilla Lunar y Demonio Menor: ilustraciones pendientes de revisión; conservan sus imágenes provisionales.
+- Seguimiento exacto de los 65 monstruos normales y los perfiles de jefe: `CATALOGO-DE-MONSTRUOS.md`.
 
 ### Compañeros ilustrados (26 completos de 26; 78 posturas)
 

@@ -5,13 +5,20 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.21";
+export const GAME_VERSION = "1.22";
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "1.22",
+    title: "Piedra y Lumbre",
+    badge: "Más reciente",
+    items: [
+      "El Gólem de Piedra y el Fuego Fatuo estrenan ilustraciones de guardia y derrota.",
+    ],
+  },
+  {
     version: "1.21",
     title: "Criaturas de la Turbera",
-    badge: "Más reciente",
     items: [
       "El Sapo de Turbera y el Jabalí de Guerra estrenan ilustraciones de guardia y derrota.",
     ],
