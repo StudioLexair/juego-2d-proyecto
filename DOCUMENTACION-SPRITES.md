@@ -43,24 +43,24 @@
 
 ## 4. Progreso Actual de Activos Ilustrados
 
-### Héroes Jugables (12 / 13 con las 3 poses completas + Mei 1/3 — 37 / 39 sprites `.webp` en producción)
+### Héroes Jugables (13 / 13 COMPLETADOS — 7 Chicos + 6 Chicas = 39 / 39 sprites `.webp` en producción)
 > Guía maestra de prompts de los héroes: ver **`PROMPTS-HEROES-AURELION.md`**.
 
-| # | ID | Héroe | Arma Divina | `idle` | `attack` | `ko` |
-|---|---|---|---|---|---|---|
-| 1 | `ren` | **Ren Takahashi** | *Helios, Espada del Alba* | ✅ `ren_idle.webp` | ✅ `ren_attack.webp` | ✅ `ren_ko.webp` |
-| 2 | `liam` | **Liam Vance** | *Aegis Astral* | ✅ `liam_idle.webp` | ✅ `liam_attack.webp` | ✅ `liam_ko.webp` |
-| 3 | `aria` | **Aria Lindholm** | *Lumina, Cetro de la Gracia* | ✅ `aria_idle.webp` | ✅ `aria_attack.webp` | ✅ `aria_ko.webp` |
-| 4 | `yuki` | **Yuki Shinohara** | *Murakumo, Hoja de Escarcha* | ✅ `yuki_idle.webp` | ✅ `yuki_attack.webp` | ✅ `yuki_ko.webp` |
-| 5 | `kaelen` | **Kaelen Moreau** | *Longinus, Lanza del Horizonte* | ✅ `kaelen_idle.webp` | ✅ `kaelen_attack.webp` | ✅ `kaelen_ko.webp` |
-| 6 | `dante` | **Dante Bellini** | *Ignis, Guanteletes del Titán* | ✅ `dante_idle.webp` | ✅ `dante_attack.webp` | ✅ `dante_ko.webp` |
-| 7 | `sora` | **Sora Hoshino** | *Codex Aeterna* | ✅ `sora_idle.webp` | ✅ `sora_attack.webp` | ✅ `sora_ko.webp` |
-| 8 | `noel` | **Noel Richter** | *Nyx & Erebus* | ✅ `noel_idle.webp` | ✅ `noel_attack.webp` | ✅ `noel_ko.webp` |
-| 9 | `aiden` | **Aiden Cross** | *Céfiro, Arco de las Mil Leguas* | ✅ `aiden_idle.webp` | ✅ `aiden_attack.webp` | ✅ `aiden_ko.webp` |
-| 10 | `elena` | **Elena Kovács** | *Ouroboros, Báculo Estelar* | ✅ `elena_idle.webp` | ✅ `elena_attack.webp` | ✅ `elena_ko.webp` |
-| 11 | `chloe` | **Chloe Dubois** | *Andrómeda, Cadenas de Luz* | ✅ `chloe_idle.webp` | ✅ `chloe_attack.webp` | ✅ `chloe_ko.webp` |
-| 12 | `valeria` | **Valeria Solís** | *Némesis, Guadaña Carmesí* | ✅ `valeria_idle.webp` | ✅ `valeria_attack.webp` | ✅ `valeria_ko.webp` |
-| 13 | `mei` | **Mei Lin** | *Orfeo, Lira del Viento Eterno* | ✅ `mei_idle.webp` | ⏳ Regenerar `mei_attack` (3.ª mano detectada) | ⏳ Regenerar `mei_ko` (lira duplicada detectada) |
+| # | Género | ID | Héroe | Arma Divina | `idle` | `attack` | `ko` |
+|---|---|---|---|---|---|---|---|
+| 1 | Chico | `ren` | **Ren Takahashi** | *Helios, Espada del Alba* | ✅ `ren_idle.webp` | ✅ `ren_attack.webp` | ✅ `ren_ko.webp` |
+| 2 | Chico | `liam` | **Liam Vance** | *Aegis Astral* | ✅ `liam_idle.webp` | ✅ `liam_attack.webp` | ✅ `liam_ko.webp` |
+| 3 | Chico | `kaelen` | **Kaelen Moreau** | *Longinus, Lanza del Horizonte* | ✅ `kaelen_idle.webp` | ✅ `kaelen_attack.webp` | ✅ `kaelen_ko.webp` |
+| 4 | Chico | `dante` | **Dante Bellini** | *Ignis, Guanteletes del Titán* | ✅ `dante_idle.webp` | ✅ `dante_attack.webp` | ✅ `dante_ko.webp` |
+| 5 | Chico | `sora` | **Sora Hoshino** | *Codex Aeterna* | ✅ `sora_idle.webp` | ✅ `sora_attack.webp` | ✅ `sora_ko.webp` |
+| 6 | Chico | `noel` | **Noel Richter** | *Nyx & Erebus* | ✅ `noel_idle.webp` | ✅ `noel_attack.webp` | ✅ `noel_ko.webp` |
+| 7 | Chico | `aiden` | **Aiden Cross** | *Céfiro, Arco de las Mil Leguas* | ✅ `aiden_idle.webp` | ✅ `aiden_attack.webp` | ✅ `aiden_ko.webp` |
+| 8 | Chica | `aria` | **Aria Lindholm** | *Lumina, Cetro de la Gracia* | ✅ `aria_idle.webp` | ✅ `aria_attack.webp` | ✅ `aria_ko.webp` |
+| 9 | Chica | `yuki` | **Yuki Shinohara** | *Murakumo, Hoja de Escarcha* | ✅ `yuki_idle.webp` | ✅ `yuki_attack.webp` | ✅ `yuki_ko.webp` |
+| 10 | Chica | `elena` | **Elena Kovács** | *Ouroboros, Báculo Estelar* | ✅ `elena_idle.webp` | ✅ `elena_attack.webp` | ✅ `elena_ko.webp` |
+| 11 | Chica | `chloe` | **Chloe Dubois** | *Andrómeda, Cadenas de Luz* | ✅ `chloe_idle.webp` | ✅ `chloe_attack.webp` | ✅ `chloe_ko.webp` |
+| 12 | Chica | `mei` | **Mei Lin** | *Orfeo, Lira del Viento Eterno* | ✅ `mei_idle.webp` | ✅ `mei_attack.webp` | ✅ `mei_ko.webp` |
+| 13 | Chica | `valeria` | **Valeria Solís** | *Némesis, Guadaña Carmesí* | ✅ `valeria_idle.webp` | ✅ `valeria_attack.webp` | ✅ `valeria_ko.webp` |
 
 ### Monstruos (1 familia base completada — 2 sprites `.webp` en producción)
 - `wolf` (*Lobo Sombrío* + variantes elementales): ✅ `wolf_idle.webp` + ✅ `wolf_ko.webp`.

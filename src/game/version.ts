@@ -5,13 +5,22 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.3";
+export const GAME_VERSION = "1.4";
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "1.4",
+    title: "Los Trece Portadores en Combate",
+    badge: "Más reciente",
+    items: [
+      "Los 13 amigos (7 chicos y 6 chicas) lucen ilustraciones anime propias de cuerpo completo.",
+      "Nuevas posturas de guardia, ataque y caída en combate con sus Armas Divinas únicas.",
+      "Primeras bestias ilustradas de estilo coleccionable en las batallas.",
+    ],
+  },
+  {
     version: "1.3",
     title: "La Convocatoria del Reino Central",
-    badge: "Más reciente",
     items: [
       "Nuevo prólogo narrado con diálogos sobre el viaje de los trece amigos y su llegada a Aurelion.",
       "Los 13 amigos ya son elegibles desde el inicio, cada uno con su propia Arma Divina evolutiva.",

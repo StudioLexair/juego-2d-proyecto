@@ -43,6 +43,8 @@ import chloeAttack from "./chloe_attack.webp";
 import chloeKo from "./chloe_ko.webp";
 
 import meiIdle from "./mei_idle.webp";
+import meiAttack from "./mei_attack.webp";
+import meiKo from "./mei_ko.webp";
 
 import valeriaIdle from "./valeria_idle.webp";
 import valeriaAttack from "./valeria_attack.webp";
@@ -76,7 +78,7 @@ export const HERO_SPRITES: Record<string, HeroSpriteSet> = {
   aiden: { idle: aidenIdle, attack: aidenAttack, ko: aidenKo },
   elena: { idle: elenaIdle, attack: elenaAttack, ko: elenaKo },
   chloe: { idle: chloeIdle, attack: chloeAttack, ko: chloeKo },
-  mei: { idle: meiIdle },
+  mei: { idle: meiIdle, attack: meiAttack, ko: meiKo },
   valeria: { idle: valeriaIdle, attack: valeriaAttack, ko: valeriaKo },
 };
 
