@@ -5,13 +5,21 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.7";
+export const GAME_VERSION = "1.8";
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "1.8",
+    title: "La Cazadora y los Compañeros de Orlen",
+    badge: "Más reciente",
+    items: [
+      "Astrid, Darian y Nessa llegan con ilustraciones propias para sus aventuras y combates.",
+      "Los grupos de Liam y Kaelen ya cuentan con compañeros ilustrados.",
+    ],
+  },
+  {
     version: "1.7",
     title: "Los Compañeros del Alba y del Norte",
-    badge: "Más reciente",
     items: [
       "Caelum, Lyra y Soren llegan con ilustraciones propias para sus aventuras y combates.",
       "La araña Tejevenenos conserva su aspecto original al ser derrotada.",

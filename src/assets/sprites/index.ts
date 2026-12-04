@@ -1,3 +1,13 @@
+import astridIdle from "./comp_04_astrid_idle.webp";
+import astridAttack from "./comp_04_astrid_attack.webp";
+import astridKo from "./comp_04_astrid_ko.webp";
+import darianIdle from "./comp_05_darian_idle.webp";
+import darianAttack from "./comp_05_darian_attack.webp";
+import darianKo from "./comp_05_darian_ko.webp";
+import nessaIdle from "./comp_06_nessa_idle.webp";
+import nessaAttack from "./comp_06_nessa_attack.webp";
+import nessaKo from "./comp_06_nessa_ko.webp";
+
 import caelumIdle from "./comp_01_caelum_idle.webp";
 import caelumAttack from "./comp_01_caelum_attack.webp";
 import caelumKo from "./comp_01_caelum_ko.webp";
@@ -111,6 +121,9 @@ export const COMPANION_SPRITES: Record<string, HeroSpriteSet> = {
   comp_01_caelum: { idle: caelumIdle, attack: caelumAttack, ko: caelumKo },
   comp_02_lyra: { idle: lyraIdle, attack: lyraAttack, ko: lyraKo },
   comp_03_soren: { idle: sorenIdle, attack: sorenAttack, ko: sorenKo },
+  comp_04_astrid: { idle: astridIdle, attack: astridAttack, ko: astridKo },
+  comp_05_darian: { idle: darianIdle, attack: darianAttack, ko: darianKo },
+  comp_06_nessa: { idle: nessaIdle, attack: nessaAttack, ko: nessaKo },
 };
 
 export function getCharacterSpriteSet(spriteId?: string): HeroSpriteSet | undefined {
