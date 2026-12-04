@@ -4,6 +4,7 @@ import { aiChoose, fighterFromMember, nextActor, newBattle, perform, type Action
 import { addExp, lootMult, memberStats, rnd } from "../game/state";
 import * as audio from "../game/audio";
 import { Chibi, Monster } from "./Sprites";
+import { MonsterDissolve } from "./MonsterDissolve";
 import { getCharacterSpriteSet, MONSTER_SPRITES, type HeroSpriteSet } from "../assets/sprites";
 import { Icon } from "./Icons";
 import { GIcon, IconTile, fxTone } from "./GameIcons";
@@ -132,7 +133,7 @@ export default function BattleScreen({ cfg, onExit }: { cfg: BattleCfg; onExit: 
     const b = B.current; if (!b) return;
     const { actor, events } = nextActor(b); if (events.length) showEvents(events); force();
     if (!actor) {
-      if (b.over === "win") later(finishWave, 800);
+      if (b.over === "win") later(finishWave, 1500);
       else if (b.over === "lose") { syncParty(); setPhase("lose"); audio.sfx("lose"); audio.play("none"); }
       else if (b.over === "fled") { syncParty(); res.current.fled = true; setPhase("fled"); }
       return;
@@ -209,22 +210,18 @@ export default function BattleScreen({ cfg, onExit }: { cfg: BattleCfg; onExit: 
           const curAnim = anim[f.id] ?? "";
           const isAtk = curAnim.startsWith("atk-") || curAnim.startsWith("cast-");
           const pose: "idle" | "attack" | "ko" = dead ? "ko" : isAtk ? "attack" : "idle";
-          const hasKoSprite = !!(
-            f.look?.spriteId
-              ? getCharacterSpriteSet(f.look.spriteId)?.ko
-              : f.art && MONSTER_SPRITES[f.art.split("+")[0]]?.ko
-          );
+          // Los personajes mantienen su postura de caída; solo los monstruos se fragmentan.
+          const isDefeatedMonster = dead && !isA && !f.look;
+          const hasKoSprite = !!(f.look?.spriteId && getCharacterSpriteSet(f.look.spriteId)?.ko);
           const deadCls = dead
-            ? hasKoSprite
+            ? isDefeatedMonster ? "" : hasKoSprite
               ? "opacity-90 saturate-75 transition-opacity duration-500"
-              : isA
-              ? "dead"
-              : "dead-foe"
+              : isA ? "dead" : "dead-foe"
             : "sprite-idle";
           return (
             <div
               data-fid={f.id}
-              className={`${deadCls} ${curAnim}`}
+              className={`${deadCls} ${isDefeatedMonster ? "" : curAnim}`}
               style={{
                 animationDelay: `${i * 0.3}s`,
                 filter: f.auraColor && !dead ? `drop-shadow(0 0 14px ${f.auraColor})` : undefined,
@@ -232,8 +229,12 @@ export default function BattleScreen({ cfg, onExit }: { cfg: BattleCfg; onExit: 
             >
               {f.look ? (
                 <Chibi look={f.look} size={sz} flip={!isA} pose={pose} />
+              ) : isDefeatedMonster ? (
+                <MonsterDissolve reducedMotion={!audio.settings.motion}>
+                  <Monster art={f.art!} color={f.color} size={sz} pose="idle" />
+                </MonsterDissolve>
               ) : (
-                <Monster art={f.art!} color={f.color} size={sz} pose={dead ? "ko" : "idle"} />
+                <Monster art={f.art!} color={f.color} size={sz} pose="idle" />
               )}
             </div>
           );

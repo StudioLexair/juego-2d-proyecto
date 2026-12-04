@@ -62,25 +62,11 @@
 | 12 | Chica | `mei` | **Mei Lin** | *Orfeo, Lira del Viento Eterno* | ✅ `mei_idle.webp` | ✅ `mei_attack.webp` | ✅ `mei_ko.webp` |
 | 13 | Chica | `valeria` | **Valeria Solís** | *Némesis, Guadaña Carmesí* | ✅ `valeria_idle.webp` | ✅ `valeria_attack.webp` | ✅ `valeria_ko.webp` |
 
-### Monstruos (10 familias base con guardia; 8 con derrota ilustrada)
-- Lobo, limo, murciélago, goblin, esqueleto, araña, gólem de piedra y fuego fatuo: cada familia cuenta con guardia y derrota.
-- La derrota de la araña es el volteo provisional aceptado del original.
+### Monstruos normales (65 de 65 guardias completas)
 
-#### Nuevos monstruos individuales
-- Liebre Espinosa (`thornhare`): guardia y derrota, con diseño propio que no se comparte con los zorros.
-- Tronquito Andante (`barkling`): guardia y derrota, con diseño propio que no se comparte con los jefes de raíz.
-- Brote Musgoso (`mossling`): guardia y derrota propias.
-- Zorro Feérico (`faefox`): guardia y derrota propias, con una sola cola.
-- Sapo de Turbera (`miretoad`): guardia y derrota propias.
-- Jabalí de Guerra (`warboar`): guardia y derrota propias.
-- Guardia propia nueva: Wyvern Rapaz, Demonio Menor, Luciérnaga de Polen, Polilla Lunar, Sanguijuela Rúnica, Mímico de Bronce, Búho de Nieve, Ácaro de Hierro y Duende de Nube. Su derrota continúa provisional.
-- Guardia propia nueva: Espectro Farol, Búfalo de Obsidiana, Tortuga de Nácar, Pez Linterna Abisal y Carnero de las Cumbres. Sus derrotas continúan provisionales.
-- Guardia propia nueva: Cachorro de Escarcha, Chacal de Duna, Caballero de Cripta, Mosca de Polvo, Diablillo de Brasa, Necrófago de Enredadera, Cuervo de Tempestad, Murciélago de Marea y Oráculo de Polvo. Sus derrotas continúan provisionales.
-- Guardia propia nueva: Aparición de Hielo, Gólem de Escarcha, Duende Coralino, Raya Celeste, Trasgo Cascarrojo, Víbora Estelar, Draco de Brasa, Farol de la Ciénaga y Escarabajo Sepulcral. Sus derrotas continúan provisionales.
-- Guardia propia nueva: Cría del Vacío, Centinela de Reliquia, Estrangulador de Kelp, Fuego Espejo, Zorro Mecánico, Bestia de Cristal y Cangrejo de Cueva. Sus derrotas continúan provisionales.
-- Guardia propia nueva: Reptador de Ceniza, Cometa de Almas, Draco de Arrecife, Cometa de Tormenta, Hidra de Junco, Halcón de Hierro, Caballero de la Peste, Mago Hueco y Pesadilla Errante. Sus derrotas continúan provisionales.
-- Acechajuncos, Cría de Vermis Glacial y Escarabajo Solar: guardias pendientes de revisión; conservan sus imágenes provisionales.
-- Seguimiento exacto de los 65 monstruos normales y los perfiles de jefe: `CATALOGO-DE-MONSTRUOS.md`.
+Las 65 criaturas normales cuentan con guardia propia; Acechajuncos, Cría de Vermis Glacial y Escarabajo Solar completan el catálogo. Los 24 perfiles de jefe se siguen por separado en `CATALOGO-DE-MONSTRUOS.md`.
+
+Por decisión del jugador, ya no se necesitan ni se usan poses de caída de monstruos. Al ser derrotados se desintegran en fragmentos cuadrados azules con un sonido suave; los dibujos de caída anteriores se conservan únicamente como archivo. Los héroes y compañeros conservan sus propias poses de derrota. El efecto respeta la opción de movimiento reducido y la preferencia de accesibilidad del dispositivo.
 
 ### Compañeros ilustrados (26 completos de 26; 78 posturas)
 
@@ -113,4 +99,4 @@
 | Seraph Altaire | ✅ | ✅ | ✅ |
 | Cassia Aurum | ✅ | ✅ | ✅ |
 
-Los 26 compañeros ya cuentan con sus tres posturas propias. La araña derrotada utiliza el volteo del dibujo original aceptado por el jugador. Primero se completarán las guardias de los monstruos y después sus derrotas.
+Los 26 compañeros ya cuentan con sus tres posturas propias. Las guardias de los monstruos normales están completas; su derrota utiliza desintegración en lugar de una postura ilustrada.

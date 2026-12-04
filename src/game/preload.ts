@@ -63,7 +63,10 @@ export async function prepareGameAssets(onProgress: (progress: LoadingProgress) 
     }
     urls = [...new Set(manifest.assets)];
   } else {
-    const images = import.meta.glob<string>("../assets/**/*.{webp,png,jpg,jpeg,svg,woff2}", { eager: true, query: "?url", import: "default" });
+    const images = import.meta.glob<string>([
+      "../assets/**/*.{webp,png,jpg,jpeg,svg,woff2}",
+      "!../assets/sprites/{golem,wisp,miretoad,warboar,mossling,faefox,thornhare,barkling,slime,bat,goblin,wolf,skeleton,spider}_ko.webp",
+    ], { eager: true, query: "?url", import: "default" });
     urls = [...new Set(Object.values(images))];
   }
   const workerPromise = waitForWorker(signal);

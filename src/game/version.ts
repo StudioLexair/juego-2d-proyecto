@@ -5,13 +5,21 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.28";
+export const GAME_VERSION = "1.29";
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "1.29",
+    title: "Fragmentos de Luz",
+    badge: "Más reciente",
+    items: [
+      "Las 65 criaturas normales ya tienen ilustraciones de guardia propias.",
+      "Los monstruos derrotados se desintegran en fragmentos azules.",
+    ],
+  },
+  {
     version: "1.28",
     title: "Criaturas de Cielo y Ciénaga",
-    badge: "Más reciente",
     items: [
       "Nueve criaturas estrenan ilustraciones de guardia propias.",
     ],

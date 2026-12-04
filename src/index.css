@@ -375,3 +375,21 @@ body {
     animation: none !important;
   }
 }
+
+/* Al ser derrotado, el monstruo se convierte en fragmentos de luz azul. */
+.monster-dissolve { position: relative; pointer-events: none; }
+.monster-dissolve-body { animation: monster-dissolve-body 1.32s ease-out both; }
+.monster-dissolve-particles { position: absolute; left: -65%; top: -65%; width: 230%; height: 230%; pointer-events: none; z-index: 12; }
+@keyframes monster-dissolve-body {
+  0%, 15% { opacity: 1; filter: none; }
+  25% { opacity: 1; filter: brightness(2.2) sepia(.25) hue-rotate(155deg) saturate(2); }
+  48% { opacity: .35; filter: brightness(2) sepia(.3) hue-rotate(155deg) saturate(2); }
+  70%, 100% { opacity: 0; filter: brightness(2) hue-rotate(155deg); }
+}
+.monster-dissolve-reduced .monster-dissolve-body { animation: monster-dissolve-reduced .25s ease-out both; }
+.monster-dissolve-reduced .monster-dissolve-particles { display: none; }
+@keyframes monster-dissolve-reduced { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .monster-dissolve-body { animation: monster-dissolve-reduced .25s ease-out both; }
+  .monster-dissolve-particles { display: none; }
+}

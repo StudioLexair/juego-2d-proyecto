@@ -1,3 +1,6 @@
+import reedstalkerIdle from "./reedstalker_idle.webp";
+import frostwyrmIdle from "./frostwyrm_idle.webp";
+import sunscarabIdle from "./sunscarab_idle.webp";
 import ashcrawlerIdle from "./ashcrawler_idle.webp";
 import soulkiteIdle from "./soulkite_idle.webp";
 import reefdrakeIdle from "./reefdrake_idle.webp";
@@ -47,21 +50,13 @@ import snowowlIdle from "./snowowl_idle.webp";
 import ironmiteIdle from "./ironmite_idle.webp";
 import cloudspriteIdle from "./cloudsprite_idle.webp";
 import golemIdle from "./golem_idle.webp";
-import golemKo from "./golem_ko.webp";
 import wispIdle from "./wisp_idle.webp";
-import wispKo from "./wisp_ko.webp";
 import miretoadIdle from "./miretoad_idle.webp";
-import miretoadKo from "./miretoad_ko.webp";
 import warboarIdle from "./warboar_idle.webp";
-import warboarKo from "./warboar_ko.webp";
 import mosslingIdle from "./mossling_idle.webp";
-import mosslingKo from "./mossling_ko.webp";
 import faefoxIdle from "./faefox_idle.webp";
-import faefoxKo from "./faefox_ko.webp";
 import thornhareIdle from "./thornhare_idle.webp";
-import thornhareKo from "./thornhare_ko.webp";
 import barklingIdle from "./barkling_idle.webp";
-import barklingKo from "./barkling_ko.webp";
 
 import seraphIdle from "./comp_25_seraph_idle.webp";
 import seraphAttack from "./comp_25_seraph_attack.webp";
@@ -205,22 +200,16 @@ import valeriaAttack from "./valeria_attack.webp";
 import valeriaKo from "./valeria_ko.webp";
 
 import wolfIdle from "./wolf_idle.webp";
-import wolfKo from "./wolf_ko.webp";
 
 import slimeIdle from "./slime_idle.webp";
-import slimeKo from "./slime_ko.webp";
 
 import batIdle from "./bat_idle.webp";
-import batKo from "./bat_ko.webp";
 
 import goblinIdle from "./goblin_idle.webp";
-import goblinKo from "./goblin_ko.webp";
 
 import skeletonIdle from "./skeleton_idle.webp";
-import skeletonKo from "./skeleton_ko.webp";
 
 import spiderIdle from "./spider_idle.webp";
-import spiderKo from "./spider_ko.webp";
 
 import skHelios from "./sk_helios.webp";
 
@@ -285,6 +274,10 @@ export function getCharacterSpriteSet(spriteId?: string): HeroSpriteSet | undefi
 }
 
 export const MONSTER_SPRITES: Record<string, MonsterSpriteSet> = {
+  reedstalker: { idle: reedstalkerIdle },
+  frostwyrm: { idle: frostwyrmIdle },
+  sunscarab: { idle: sunscarabIdle },
+
   ashcrawler: { idle: ashcrawlerIdle },
   soulkite: { idle: soulkiteIdle },
   reefdrake: { idle: reefdrakeIdle },
@@ -339,20 +332,20 @@ export const MONSTER_SPRITES: Record<string, MonsterSpriteSet> = {
   ironmite: { idle: ironmiteIdle },
   cloudsprite: { idle: cloudspriteIdle },
 
-  golem: { idle: golemIdle, ko: golemKo },
-  wisp: { idle: wispIdle, ko: wispKo },
-  miretoad: { idle: miretoadIdle, ko: miretoadKo },
-  warboar: { idle: warboarIdle, ko: warboarKo },
-  mossling: { idle: mosslingIdle, ko: mosslingKo },
-  faefox: { idle: faefoxIdle, ko: faefoxKo },
-  thornhare: { idle: thornhareIdle, ko: thornhareKo },
-  barkling: { idle: barklingIdle, ko: barklingKo },
-  slime: { idle: slimeIdle, ko: slimeKo },
-  bat: { idle: batIdle, ko: batKo },
-  goblin: { idle: goblinIdle, ko: goblinKo },
-  wolf: { idle: wolfIdle, ko: wolfKo },
-  skeleton: { idle: skeletonIdle, ko: skeletonKo },
-  spider: { idle: spiderIdle, ko: spiderKo },
+  golem: { idle: golemIdle },
+  wisp: { idle: wispIdle },
+  miretoad: { idle: miretoadIdle },
+  warboar: { idle: warboarIdle },
+  mossling: { idle: mosslingIdle },
+  faefox: { idle: faefoxIdle },
+  thornhare: { idle: thornhareIdle },
+  barkling: { idle: barklingIdle },
+  slime: { idle: slimeIdle },
+  bat: { idle: batIdle },
+  goblin: { idle: goblinIdle },
+  wolf: { idle: wolfIdle },
+  skeleton: { idle: skeletonIdle },
+  spider: { idle: spiderIdle },
 };
 
 export const SKILL_ICON_SPRITES: Record<string, string> = {
