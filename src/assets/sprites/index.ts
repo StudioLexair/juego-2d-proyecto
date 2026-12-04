@@ -1,3 +1,8 @@
+import lanternwraithIdle from "./lanternwraith_idle.webp";
+import obsidianoxIdle from "./obsidianox_idle.webp";
+import shellbackIdle from "./shellback_idle.webp";
+import abyssanglerIdle from "./abyssangler_idle.webp";
+import highlandramIdle from "./highlandram_idle.webp";
 import drakeIdle from "./drake_idle.webp";
 import demonIdle from "./demon_idle.webp";
 import pollenwispIdle from "./pollenwisp_idle.webp";
@@ -246,6 +251,12 @@ export function getCharacterSpriteSet(spriteId?: string): HeroSpriteSet | undefi
 }
 
 export const MONSTER_SPRITES: Record<string, MonsterSpriteSet> = {
+  lanternwraith: { idle: lanternwraithIdle },
+  obsidianox: { idle: obsidianoxIdle },
+  shellback: { idle: shellbackIdle },
+  abyssangler: { idle: abyssanglerIdle },
+  highlandram: { idle: highlandramIdle },
+
   drake: { idle: drakeIdle },
   demon: { idle: demonIdle },
   pollenwisp: { idle: pollenwispIdle },

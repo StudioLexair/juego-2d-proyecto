@@ -2,7 +2,7 @@
 
 **Alcance:** 65 monstruos normales definidos en el juego. Una guardia o derrota cuenta solo si es una ilustración propia integrada; quienes comparten o tiñen la imagen de otro siguen pendientes. Primero se completarán todas las guardias y después las derrotas.
 
-**Guardias: 23 de 65; faltan 42.**
+**Guardias: 28 de 65; faltan 37.**
 **Derrotas: 14 de 65; faltan 51.** Las derrotas sin ilustración propia usan la animación provisional del juego. La araña conserva la derrota provisional aceptada.
 
 | Monstruo | Guardia | Derrota |
@@ -30,11 +30,11 @@
 | Sanguijuela Rúnica (`runeleech`) | Lista | Pendiente |
 | Ácaro de Hierro (`ironmite`) | Lista | Pendiente |
 | Caballero de Cripta (`cryptknight`) | Pendiente | Pendiente |
-| Espectro Farol (`lanternwraith`) | Pendiente | Pendiente |
+| Espectro Farol (`lanternwraith`) | Lista | Pendiente |
 | Mímico de Bronce (`mimicbud`) | Lista | Pendiente |
 | Reptador de Ceniza (`ashcrawler`) | Pendiente | Pendiente |
 | Diablillo de Brasa (`emberling`) | Pendiente | Pendiente |
-| Búfalo de Obsidiana (`obsidianox`) | Pendiente | Pendiente |
+| Búfalo de Obsidiana (`obsidianox`) | Lista | Pendiente |
 | Cometa de Almas (`soulkite`) | Pendiente | Pendiente |
 | Cría del Vacío (`voidling`) | Pendiente | Pendiente |
 | Chacal de Duna (`sandjackal`) | Pendiente | Pendiente |
@@ -49,12 +49,12 @@
 | Cría de Vermis Glacial (`frostwyrm`) | Pendiente | Pendiente |
 | Duende Coralino (`reefling`) | Pendiente | Pendiente |
 | Murciélago de Marea (`tidebat`) | Pendiente | Pendiente |
-| Tortuga de Nácar (`shellback`) | Pendiente | Pendiente |
+| Tortuga de Nácar (`shellback`) | Lista | Pendiente |
 | Estrangulador de Kelp (`kelpstrangler`) | Pendiente | Pendiente |
-| Pez Linterna Abisal (`abyssangler`) | Pendiente | Pendiente |
+| Pez Linterna Abisal (`abyssangler`) | Lista | Pendiente |
 | Draco de Arrecife (`reefdrake`) | Pendiente | Pendiente |
 | Cometa de Tormenta (`stormkite`) | Pendiente | Pendiente |
-| Carnero de las Cumbres (`highlandram`) | Pendiente | Pendiente |
+| Carnero de las Cumbres (`highlandram`) | Lista | Pendiente |
 | Duende de Nube (`cloudsprite`) | Lista | Pendiente |
 | Raya Celeste (`skyray`) | Pendiente | Pendiente |
 | Cuervo de Tempestad (`stormrook`) | Pendiente | Pendiente |

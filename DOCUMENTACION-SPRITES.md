@@ -74,6 +74,7 @@
 - Sapo de Turbera (`miretoad`): guardia y derrota propias.
 - Jabalí de Guerra (`warboar`): guardia y derrota propias.
 - Guardia propia nueva: Wyvern Rapaz, Demonio Menor, Luciérnaga de Polen, Polilla Lunar, Sanguijuela Rúnica, Mímico de Bronce, Búho de Nieve, Ácaro de Hierro y Duende de Nube. Su derrota continúa provisional.
+- Guardia propia nueva: Espectro Farol, Búfalo de Obsidiana, Tortuga de Nácar, Pez Linterna Abisal y Carnero de las Cumbres. Sus derrotas continúan provisionales.
 - Cangrejo de Cueva: guardia pendiente de revisión anatómica; conserva su imagen provisional.
 - Seguimiento exacto de los 65 monstruos normales y los perfiles de jefe: `CATALOGO-DE-MONSTRUOS.md`.
 
