@@ -1,3 +1,12 @@
+import ashcrawlerIdle from "./ashcrawler_idle.webp";
+import soulkiteIdle from "./soulkite_idle.webp";
+import reefdrakeIdle from "./reefdrake_idle.webp";
+import stormkiteIdle from "./stormkite_idle.webp";
+import boghydraIdle from "./boghydra_idle.webp";
+import ironhawkIdle from "./ironhawk_idle.webp";
+import plagueknightIdle from "./plagueknight_idle.webp";
+import hollowmageIdle from "./hollowmage_idle.webp";
+import nightmareIdle from "./nightmare_idle.webp";
 import voidlingIdle from "./voidling_idle.webp";
 import relicsentinelIdle from "./relicsentinel_idle.webp";
 import kelpstranglerIdle from "./kelpstrangler_idle.webp";
@@ -276,6 +285,16 @@ export function getCharacterSpriteSet(spriteId?: string): HeroSpriteSet | undefi
 }
 
 export const MONSTER_SPRITES: Record<string, MonsterSpriteSet> = {
+  ashcrawler: { idle: ashcrawlerIdle },
+  soulkite: { idle: soulkiteIdle },
+  reefdrake: { idle: reefdrakeIdle },
+  stormkite: { idle: stormkiteIdle },
+  boghydra: { idle: boghydraIdle },
+  ironhawk: { idle: ironhawkIdle },
+  plagueknight: { idle: plagueknightIdle },
+  hollowmage: { idle: hollowmageIdle },
+  nightmare: { idle: nightmareIdle },
+
   voidling: { idle: voidlingIdle },
   relicsentinel: { idle: relicsentinelIdle },
   kelpstrangler: { idle: kelpstranglerIdle },

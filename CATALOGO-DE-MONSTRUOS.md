@@ -2,7 +2,7 @@
 
 **Alcance:** 65 monstruos normales definidos en el juego. Una guardia o derrota cuenta solo si es una ilustración propia integrada; quienes comparten o tiñen la imagen de otro siguen pendientes. Primero se completarán todas las guardias y después las derrotas.
 
-**Guardias: 53 de 65; faltan 12.**
+**Guardias: 62 de 65; faltan 3.**
 **Derrotas: 14 de 65; faltan 51.** Las derrotas sin ilustración propia usan la animación provisional del juego. La araña conserva la derrota provisional aceptada.
 
 | Monstruo | Guardia | Derrota |
@@ -32,10 +32,10 @@
 | Caballero de Cripta (`cryptknight`) | Lista | Pendiente |
 | Espectro Farol (`lanternwraith`) | Lista | Pendiente |
 | Mímico de Bronce (`mimicbud`) | Lista | Pendiente |
-| Reptador de Ceniza (`ashcrawler`) | Pendiente | Pendiente |
+| Reptador de Ceniza (`ashcrawler`) | Lista | Pendiente |
 | Diablillo de Brasa (`emberling`) | Lista | Pendiente |
 | Búfalo de Obsidiana (`obsidianox`) | Lista | Pendiente |
-| Cometa de Almas (`soulkite`) | Pendiente | Pendiente |
+| Cometa de Almas (`soulkite`) | Lista | Pendiente |
 | Cría del Vacío (`voidling`) | Lista | Pendiente |
 | Chacal de Duna (`sandjackal`) | Lista | Pendiente |
 | Escarabajo Sepulcral (`scarabguard`) | Lista | Pendiente |
@@ -52,8 +52,8 @@
 | Tortuga de Nácar (`shellback`) | Lista | Pendiente |
 | Estrangulador de Kelp (`kelpstrangler`) | Lista | Pendiente |
 | Pez Linterna Abisal (`abyssangler`) | Lista | Pendiente |
-| Draco de Arrecife (`reefdrake`) | Pendiente | Pendiente |
-| Cometa de Tormenta (`stormkite`) | Pendiente | Pendiente |
+| Draco de Arrecife (`reefdrake`) | Lista | Pendiente |
+| Cometa de Tormenta (`stormkite`) | Lista | Pendiente |
 | Carnero de las Cumbres (`highlandram`) | Lista | Pendiente |
 | Duende de Nube (`cloudsprite`) | Lista | Pendiente |
 | Raya Celeste (`skyray`) | Lista | Pendiente |
@@ -61,16 +61,16 @@
 | Escarabajo Solar (`sunscarab`) | Pendiente | Pendiente |
 | Fuego Espejo (`mirrorwisp`) | Lista | Pendiente |
 | Zorro Mecánico (`clockworkfox`) | Lista | Pendiente |
-| Hidra de Junco (`boghydra`) | Pendiente | Pendiente |
+| Hidra de Junco (`boghydra`) | Lista | Pendiente |
 | Farol de la Ciénaga (`marshlantern`) | Lista | Pendiente |
 | Trasgo Cascarrojo (`redcap`) | Lista | Pendiente |
 | Jabalí de Guerra (`warboar`) | Lista | Lista |
-| Halcón de Hierro (`ironhawk`) | Pendiente | Pendiente |
-| Caballero de la Peste (`plagueknight`) | Pendiente | Pendiente |
-| Mago Hueco (`hollowmage`) | Pendiente | Pendiente |
+| Halcón de Hierro (`ironhawk`) | Lista | Pendiente |
+| Caballero de la Peste (`plagueknight`) | Lista | Pendiente |
+| Mago Hueco (`hollowmage`) | Lista | Pendiente |
 | Bestia de Cristal (`shardbeast`) | Lista | Pendiente |
 | Draco de Brasa (`emberdrake`) | Lista | Pendiente |
-| Pesadilla Errante (`nightmare`) | Pendiente | Pendiente |
+| Pesadilla Errante (`nightmare`) | Lista | Pendiente |
 | Víbora Estelar (`starviper`) | Lista | Pendiente |
 
 ## Jefes: seguimiento separado

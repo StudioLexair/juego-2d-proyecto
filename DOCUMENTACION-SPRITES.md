@@ -78,7 +78,8 @@
 - Guardia propia nueva: Cachorro de Escarcha, Chacal de Duna, Caballero de Cripta, Mosca de Polvo, Diablillo de Brasa, Necrófago de Enredadera, Cuervo de Tempestad, Murciélago de Marea y Oráculo de Polvo. Sus derrotas continúan provisionales.
 - Guardia propia nueva: Aparición de Hielo, Gólem de Escarcha, Duende Coralino, Raya Celeste, Trasgo Cascarrojo, Víbora Estelar, Draco de Brasa, Farol de la Ciénaga y Escarabajo Sepulcral. Sus derrotas continúan provisionales.
 - Guardia propia nueva: Cría del Vacío, Centinela de Reliquia, Estrangulador de Kelp, Fuego Espejo, Zorro Mecánico, Bestia de Cristal y Cangrejo de Cueva. Sus derrotas continúan provisionales.
-- Reptador de Ceniza, Cometa de Almas y Cría de Vermis Glacial: guardias pendientes de revisión; conservan sus imágenes provisionales.
+- Guardia propia nueva: Reptador de Ceniza, Cometa de Almas, Draco de Arrecife, Cometa de Tormenta, Hidra de Junco, Halcón de Hierro, Caballero de la Peste, Mago Hueco y Pesadilla Errante. Sus derrotas continúan provisionales.
+- Acechajuncos, Cría de Vermis Glacial y Escarabajo Solar: guardias pendientes de revisión; conservan sus imágenes provisionales.
 - Seguimiento exacto de los 65 monstruos normales y los perfiles de jefe: `CATALOGO-DE-MONSTRUOS.md`.
 
 ### Compañeros ilustrados (26 completos de 26; 78 posturas)
