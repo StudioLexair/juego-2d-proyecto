@@ -1,6 +1,7 @@
 // Set de iconos ilustrados propios de AURELION (sustituye por completo a los emoji).
 // Rejilla 32x32, contorno oscuro común, relleno en 2-3 tonos. Todo vectorial y original.
 import type { CSSProperties, ReactElement } from "react";
+import { SKILL_ICON_SPRITES } from "../assets/sprites";
 
 const O = "#1b1230";
 const W = "#fff";
@@ -231,6 +232,28 @@ const G: Record<GName, () => ReactElement> = {
 };
 
 export function GIcon({ name, size = 24, className = "", style, title }: { name: GName | (string & {}); size?: number; className?: string; style?: CSSProperties; title?: string }) {
+  const spr = SKILL_ICON_SPRITES[name];
+  if (spr) {
+    return (
+      <img
+        src={spr}
+        alt={title ?? ""}
+        width={size}
+        height={size}
+        draggable={false}
+        className={className}
+        style={{
+          width: size,
+          height: size,
+          borderRadius: Math.max(4, Math.round(size * 0.22)),
+          objectFit: "cover",
+          flexShrink: 0,
+          boxShadow: "inset 0 0 0 1px rgba(255,226,122,.65), 0 1px 3px rgba(0,0,0,.55)",
+          ...style,
+        }}
+      />
+    );
+  }
   const draw = G[name as GName] ?? G.question;
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" className={className} style={{ flexShrink: 0, filter: "drop-shadow(0 1px 1.2px rgba(0,0,0,.55))", ...style }} role={title ? "img" : undefined} aria-hidden={title ? undefined : true} aria-label={title}>
@@ -250,6 +273,23 @@ const TONES: Record<Tone, [string, string, string]> = {
 };
 export function IconTile({ name, size = 40, tone = "steel", className = "", dim = false }: { name: GName | (string & {}); size?: number; tone?: Tone; className?: string; dim?: boolean }) {
   const [a, b, c] = TONES[tone];
+  const spr = SKILL_ICON_SPRITES[name];
+  if (spr) {
+    return (
+      <span
+        className={`inline-flex items-center justify-center shrink-0 overflow-hidden relative ${className}`}
+        style={{
+          width: size,
+          height: size,
+          borderRadius: Math.max(6, size * 0.24),
+          opacity: dim ? 0.45 : 1,
+          boxShadow: `0 0 0 1.5px ${c}aa, inset 0 0 0 1px rgba(255,255,255,.32), 0 2px 6px rgba(0,0,0,.55)`,
+        }}
+      >
+        <img src={spr} alt="" draggable={false} className="w-full h-full object-cover select-none pointer-events-none" />
+      </span>
+    );
+  }
   return (
     <span className={`inline-flex items-center justify-center shrink-0 ${className}`} style={{
       width: size, height: size, borderRadius: Math.max(6, size * 0.24), opacity: dim ? 0.45 : 1,

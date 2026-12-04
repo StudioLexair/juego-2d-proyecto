@@ -53,7 +53,7 @@ export interface EarthHeroDef {
 
 // Habilidades únicas de las 13 Armas Divinas
 export const DIVINE_SKILLS: Skill[] = [
-  { id: "div_helios", name: "Tajo del Sol Naciente", icon: "sun", mp: 12, target: "allEnemies", kind: "phys", power: 1.85, cat: "heavy", fx: "holy", desc: "Arma Divina Helios: onda solar que abrasa a todos los enemigos." },
+  { id: "div_helios", name: "Tajo del Sol Naciente", icon: "sk_helios", mp: 12, target: "allEnemies", kind: "phys", power: 1.85, cat: "heavy", fx: "holy", desc: "Arma Divina Helios: onda solar que abrasa a todos los enemigos." },
   { id: "div_aegis", name: "Égida de las Estrellas", icon: "sacredshield", mp: 11, target: "allAllies", kind: "buff", power: 0, cat: "support", fx: "holy", effect: "barrier", desc: "Arma Divina Aegis: alza un domo astral que protege a todo el escuadrón." },
   { id: "div_longinus", name: "Perforación Celeste", icon: "trident", mp: 11, target: "enemy", kind: "phys", power: 2.35, cat: "heavy", fx: "bolt", effect: "pierce", desc: "Arma Divina Longinus: estocada relámpago que ignora la defensa." },
   { id: "div_ignis", name: "Puño Cataclísmico", icon: "fireball", mp: 12, target: "enemy", kind: "phys", power: 2.2, cat: "heavy", fx: "fire", effect: "stun", chance: 0.45, desc: "Arma Divina Ignis: impacto volcánico capaz de aturdir al enemigo." },
@@ -137,7 +137,7 @@ export const EARTH_HEROES: EarthHeroDef[] = [
     sponsorGuild: "mercenarios",
     homeRegion: "nordheim",
     intel: 0.75,
-    look: { skin: "#f6d4b8", hair: "#d88438", hairStyle: 5, eyes: "#38a8f0", c1: "#2d527c", c2: "#cde8ff", outfit: "armor", weapon: "shield", acc: "cape", aura: "#7fd8ff" },
+    look: { skin: "#f6d4b8", hair: "#d88438", hairStyle: 5, eyes: "#38a8f0", c1: "#2d527c", c2: "#cde8ff", outfit: "armor", weapon: "shield", acc: "cape", aura: "#7fd8ff", spriteId: "liam" },
     divineWeapon: {
       id: "dw_aegis", name: "Aegis Astral", typeLabel: "Escudo Divino", icon: "sacredshield",
       desc: "Baluarte indestructible bendecido por las estrellas del norte. Protege a todo el escuadrón.",
@@ -319,7 +319,7 @@ export const EARTH_HEROES: EarthHeroDef[] = [
     sponsorGuild: "sanadores",
     homeRegion: "lumen",
     intel: 0.86,
-    look: { skin: "#ffead8", hair: "#f6cf68", hairStyle: 1, eyes: "#48a8ff", c1: "#fffaf0", c2: "#f3c969", outfit: "noble", weapon: "staff", acc: "halo", aura: "#ffe999" },
+    look: { skin: "#ffead8", hair: "#f6cf68", hairStyle: 1, eyes: "#48a8ff", c1: "#fffaf0", c2: "#f3c969", outfit: "noble", weapon: "staff", acc: "halo", aura: "#ffe999", spriteId: "aria" },
     divineWeapon: {
       id: "dw_lumina", name: "Lumina, Cetro de la Gracia", typeLabel: "Cetro Divino", icon: "sun",
       desc: "Cetro coronado por un lucero puro que sana heridas y disipa cualquier oscuridad.",
@@ -351,7 +351,7 @@ export const EARTH_HEROES: EarthHeroDef[] = [
     sponsorGuild: "cazadores",
     homeRegion: "marcas",
     intel: 0.87,
-    look: { skin: "#fff0e6", hair: "#dcebff", hairStyle: 2, eyes: "#48b8ff", c1: "#24345c", c2: "#d8f2ff", outfit: "coat", weapon: "sword", acc: "ribbon", aura: "#88e2ff" },
+    look: { skin: "#fff0e6", hair: "#dcebff", hairStyle: 2, eyes: "#48b8ff", c1: "#24345c", c2: "#d8f2ff", outfit: "coat", weapon: "sword", acc: "ribbon", aura: "#88e2ff", spriteId: "yuki" },
     divineWeapon: {
       id: "dw_murakumo", name: "Murakumo, Hoja de Escarcha", typeLabel: "Katana Divina", icon: "ice",
       desc: "Katana cristalina cuyo filo congela el aire y parte la magia enemiga en dos.",
