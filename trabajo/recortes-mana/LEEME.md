@@ -7,3 +7,9 @@ Se conservan los originales, sin sustituirlos, en `respaldo/formas-mana-original
 - Las herramientas están en `herramientas/recortar_mana_provisional.py` y `herramientas/recortar_ren.py`. Ninguna puede distinguir con certeza todas las partes blancas de un dibujo de su fondo sin revisión individual. Los archivos originales no se modifican.
 
 Las poses y el VFX son una prueba visual; no están integrados en combate. El escenario secuencial de los trece no se debe crear hasta que el usuario lo ordene. Las habilidades y cargas necesitan definición y acuerdo antes de implementarse.
+
+## Primera tanda de revisión
+
+Se revisaron los huecos evidentes y bordes de **Liam, Kaelen, Dante, Sora y Aiden**, guardia y ataque (10 imágenes), por medio de una selección localizada y comprobaciones visuales en fondos oscuros y claros. Los resultados RGBA a 1024 están en `lote-01/`; sus copias WebP de 512 × 512 están en `lote-01/webp512/`. Son propuestas de recorte para revisión, no imágenes aprobadas por el usuario ni integradas en el juego. No se modificó el diseño de Aiden ni su arma; su fuente original aprobada sigue en el respaldo. Las partes luminosas y los efectos se han procurado conservar, pero la transparencia puede requerir retoques según el fondo.
+
+Ren se revisó anteriormente en `revision-ren/`. Permanecen por revisar individualmente las dos poses de Noel, Aria, Yuki, Elena, Chloe, Mei y Valeria: **14 imágenes de siete héroes**. `pendientes/` conserva los borradores iniciales, incluidos los que ya tienen una revisión posterior, por seguridad.
