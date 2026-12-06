@@ -85,7 +85,10 @@ self.addEventListener("fetch", (event) => {
   // Navegación: usar la versión más reciente si hay conexión; la instalación previa permite volver sin red.
   if (req.mode === "navigate" || url.pathname === "/" || url.pathname === "/index.html") {
     event.respondWith(
-      fetch(req).catch(async () => (await (await caches.open(CACHE_NAME)).match("/index.html")) || new Response("Sin conexión", { status: 503 }))
+      fetch(req).catch(async () => {
+        const cache = await caches.open(CACHE_NAME);
+        return (await cache.match("/")) || (await cache.match("/index.html")) || new Response("Sin conexión", { status: 503 });
+      })
     );
     return;
   }
