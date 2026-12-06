@@ -5,13 +5,21 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.34";
+export const GAME_VERSION = "1.35";
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "1.35",
+    title: "Formas Monstruosas",
+    badge: "Más reciente",
+    items: [
+      "Los siete subjefes estrenan nuevos diseños monstruosos.",
+      "El Rey Hueco ahora porta una gran espada y tiene extremidades más largas.",
+    ],
+  },
+  {
     version: "1.34",
     title: "Los Siete Subjefes",
-    badge: "Más reciente",
     items: [
       "Ya están preparadas las ilustraciones de los siete subjefes.",
       "Sus encuentros en las mazmorras llegarán más adelante.",

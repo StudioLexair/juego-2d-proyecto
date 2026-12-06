@@ -113,4 +113,4 @@ Los 26 compañeros ya cuentan con sus tres posturas propias. Las guardias de los
 
 ### Los siete nuevos subjefes
 
-Siete ilustraciones propias de guardia están preparadas en 512 × 512 con transparencia y registradas como recursos del juego. Los encuentros, habilidades, relaciones con los grandes jefes y ubicación en mazmorras siguen pendientes; no se han sustituido los 24 perfiles provisionales. Véase `CATALOGO-SUBJEFES.md`.
+Siete ilustraciones propias de guardia en estilo anime y chibi están preparadas en 512 × 512 con transparencia y registradas como recursos del juego. Tras su transformación son monstruos sin sentimientos ni expresiones humanas; el Rey Hueco tiene extremidades largas y una gran espada. Los encuentros, habilidades, relaciones con los grandes jefes y ubicación en mazmorras siguen pendientes; no se han sustituido los 24 perfiles provisionales. Véase `CATALOGO-SUBJEFES.md`.

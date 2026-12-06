@@ -2,17 +2,19 @@
 
 ## Alcance y estado
 
-Los siete subjefes fueron personas de Aurelion, transformadas por uno o varios de los siete grandes jefes mediante el poder del dios malévolo sellado. Cada uno dispone de una ilustración propia de guardia; sus enfrentamientos, habilidades y ubicación aún no están implementados. Los títulos, relaciones e historias propuestas pueden revisarse. Los siete grandes jefes y el dios sellado son seres distintos y todavía no tienen diseños propios en este catálogo. Los 24 perfiles anteriores son provisionales y no representan a estos siete subjefes.
+Los siete subjefes fueron seres normales de Aurelion, transformados por uno o varios de los siete grandes jefes mediante el poder del dios malévolo sellado. **Tras su transformación son monstruos sin sentimientos ni expresiones humanas**: su historia profunda pertenece a su vida anterior, no a una personalidad humana actual. El Rey Hueco fue un rey humano; los demás detalles de sus vidas anteriores siguen siendo propuestas por definir. Sus enfrentamientos, habilidades y ubicación aún no están implementados.
 
-| Subjefe | Vida anterior | Recuerdo o conflicto | Imagen |
+Los diseños son originales en estilo anime y chibi, con cel shading y contorno oscuro cerrado. La anatomía es monstruosa y no humanoide, salvo la estructura esquelética del Rey Hueco, exigida por su diseño; este tiene extremidades largas y espada colosal. Los siete grandes jefes y el dios sellado son seres distintos y aún no tienen diseños propios en este catálogo. Los 24 perfiles anteriores son provisionales y no representan a estos siete subjefes.
+
+| Subjefe | Referencia de vida anterior | Forma actual | Imagen de guardia |
 |---|---|---|---|
-| Rey Hueco | Rey humano | Quiso salvar a su pueblo y ahora protege a los muertos en los que se convirtió. | `subjefe_rey_hueco_idle.webp` |
-| Reina del Espejo | Reina elfa | Buscó a su pueblo perdido y quedó atrapada entre reflejos y recuerdos. | `subjefe_reina_espejo_idle.webp` |
-| Forjador Encadenado | Artesano enano | Forzó armas para salvar a su familia; conserva una herramienta hecha para su hija. | `subjefe_forjador_idle.webp` |
-| Madre de las Profundidades | Sanadora humana | Buscó proteger a niños refugiados; ahora cuida a las criaturas de su mazmorra. | `subjefe_madre_idle.webp` |
-| Devorador de Mareas | Navegante humano | Salvó a los pasajeros de su barco, pero nunca volvió a tierra; conserva una brújula. | `subjefe_devorador_idle.webp` |
-| Heraldo de la Tormenta | Mensajera humana | Deseó no volver a llegar tarde y quedó atrapada al servicio de un jefe. | `subjefe_heraldo_idle.webp` |
-| Guardián del Umbral | Persona que ayudó durante los sellos | Reconoce que los sellos se debilitan e intenta advertir a los héroes. | `subjefe_guardian_idle.webp` |
+| Rey Hueco | Rey humano | Esqueleto gigante de extremidades largas y espada colosal. | `subjefe_rey_hueco_idle.webp` |
+| Reina del Espejo | Reina élfica (propuesta) | Bestia cuadrúpeda de cristal oscuro, con corona y cola de espejo. | `subjefe_reina_espejo_idle.webp` |
+| Forjador Encadenado | Artesano enano (propuesta) | Bestia de forja encadenada, de forma reptiliana y cola de yunque. | `subjefe_forjador_idle.webp` |
+| Madre de las Profundidades | Sanadora (propuesta) | Monstruo acorazado de las profundidades con tentáculos. | `subjefe_madre_idle.webp` |
+| Devorador de Mareas | Navegante (propuesta) | Leviatán serpentino abisal. | `subjefe_devorador_idle.webp` |
+| Heraldo de la Tormenta | Mensajera (propuesta) | Bestia alada de cráneo óseo con marcas de tormenta. | `subjefe_heraldo_idle.webp` |
+| Guardián del Umbral | Una persona común (propuesta) | Bestia cuadrúpeda mineral con marcas y cadenas. | `subjefe_guardian_idle.webp` |
 
 ## Marco de la historia acordado
 
