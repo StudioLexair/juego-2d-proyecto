@@ -17,7 +17,7 @@ const MASTER_SPRITES: Record<string, string> = {
   aventureros: "npc_odalys", ladrones: "npc_velvet", comerciantes: "npc_ambrose",
   magos: "npc_ysolde", artesanos: "npc_durin", sanadores: "npc_maelis",
   exploradores: "npc_ilyra", informantes: "npc_susurro", alquimistas: "npc_flamel",
-  cazadores: "npc_skadi",
+  cazadores: "npc_skadi", mercenarios: "npc_rhogar", navegantes: "npc_nerea",
 };
 const MASTER_MEMBERS: Record<string, string> = {
   "aventureros|Odalys Verhart": "npc_odalys", "ladrones|Velvet": "npc_velvet",
@@ -25,6 +25,7 @@ const MASTER_MEMBERS: Record<string, string> = {
   "artesanos|Durin Cobrefuego": "npc_durin", "sanadores|Maelis": "npc_maelis",
   "exploradores|Ilyra Windfoot": "npc_ilyra", "informantes|El Susurro": "npc_susurro",
   "alquimistas|Flamel Orr": "npc_flamel", "cazadores|Skadi": "npc_skadi",
+  "mercenarios|Rhogar Valk": "npc_rhogar", "navegantes|Nerea Coralgrey": "npc_nerea",
 };
 
 export function memberLook(seed: string): Look {

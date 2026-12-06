@@ -5,13 +5,21 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.32";
+export const GAME_VERSION = "1.33";
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "1.33",
+    title: "Los Doce Maestros",
+    badge: "Más reciente",
+    items: [
+      "Rhogar y Nerea estrenan ilustraciones propias.",
+      "Los doce líderes de gremio ya tienen su ilustración de guardia.",
+    ],
+  },
+  {
     version: "1.32",
     title: "Rostros de los Gremios",
-    badge: "Más reciente",
     items: [
       "Nueve líderes de gremio estrenan ilustraciones propias.",
     ],

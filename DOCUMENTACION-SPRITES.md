@@ -76,7 +76,7 @@ Por decisión del jugador, ya no se necesitan ni se usan poses de caída de mons
 
 ### Grandes maestros de gremio
 
-Se ilustran por tandas, respetando `BIBLIA-NPCS-REALEZA-GREMIOS-Y-OFICIOS.md`. Diez de los 12 líderes tienen ilustración propia de guardia; faltan Rhogar y Nerea. Odalys y Ysolde aparecen también en el prólogo. El seguimiento está en `CATALOGO-JEFES-DE-GREMIO.md`.
+Se ilustran por tandas, respetando `BIBLIA-NPCS-REALEZA-GREMIOS-Y-OFICIOS.md`. Los 12 líderes tienen ilustración propia de guardia; no faltan líderes por ilustrar en esta postura. Odalys y Ysolde aparecen también en el prólogo. El seguimiento está en `CATALOGO-JEFES-DE-GREMIO.md`.
 
 ### Compañeros ilustrados (26 completos de 26; 78 posturas)
 

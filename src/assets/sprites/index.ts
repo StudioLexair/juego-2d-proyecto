@@ -1,3 +1,5 @@
+import rhogarIdle from "./npc_rhogar_idle.webp";
+import nereaIdle from "./npc_nerea_idle.webp";
 import velvetIdle from "./npc_velvet_idle.webp";
 import ambroseIdle from "./npc_ambrose_idle.webp";
 import ysoldeIdle from "./npc_ysolde_idle.webp";
@@ -281,6 +283,8 @@ export const COMPANION_SPRITES: Record<string, HeroSpriteSet> = {
 
 // Los personajes del mundo tienen identificadores propios y no comparten su imagen.
 export const NPC_SPRITES: Record<string, HeroSpriteSet> = {
+  npc_rhogar: { idle: rhogarIdle },
+  npc_nerea: { idle: nereaIdle },
   npc_odalys: { idle: odalysIdle },
   npc_velvet: { idle: velvetIdle },
   npc_ambrose: { idle: ambroseIdle },
