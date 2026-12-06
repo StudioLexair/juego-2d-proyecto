@@ -14,4 +14,4 @@ Los nombres y diseños son propuestas revisables; no se han asignado de forma de
 | Plaga de la Tormenta | Monstruo alado de quitina y aguijón | `jefe_tormenta_idle.webp` |
 | Quebrantador del Sello | Bestia mineral encadenada con arco pétreo | `jefe_sello_idle.webp` |
 
-**Imágenes de guardia:** 7 de 7 preparadas. **Encuentros jugables:** 0 de 7. El diseño del dios malévolo sellado permanece pendiente.
+**Imágenes de guardia:** 7 de 7 preparadas. **Encuentros jugables:** 0 de 7. El dios malévolo sellado tiene tres diseños de guardia propios, documentados en `DIOS-SELLADO-TRES-FORMAS.md`; su combate está pendiente.

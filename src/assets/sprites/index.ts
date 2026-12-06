@@ -1,3 +1,6 @@
+import dios_sellado_nino_idle from "./dios_sellado_nino_idle.webp";
+import dios_sellado_dragon_idle from "./dios_sellado_dragon_idle.webp";
+import dios_sellado_mana_idle from "./dios_sellado_mana_idle.webp";
 import jefe_osario_idle from "./jefe_osario_idle.webp";
 import jefe_prisma_idle from "./jefe_prisma_idle.webp";
 import jefe_fornal_idle from "./jefe_fornal_idle.webp";
@@ -317,6 +320,11 @@ export function getCharacterSpriteSet(spriteId?: string): HeroSpriteSet | undefi
 }
 
 export const MONSTER_SPRITES: Record<string, MonsterSpriteSet> = {
+  // Tres formas del dios sellado, reservadas para el combate final.
+  dios_sellado_nino: { idle: dios_sellado_nino_idle },
+  dios_sellado_dragon: { idle: dios_sellado_dragon_idle },
+  dios_sellado_mana: { idle: dios_sellado_mana_idle },
+
   // Grandes jefes: ilustraciones reservadas para encuentros aún por diseñar.
   jefe_osario: { idle: jefe_osario_idle },
   jefe_prisma: { idle: jefe_prisma_idle },

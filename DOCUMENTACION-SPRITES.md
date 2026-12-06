@@ -118,3 +118,7 @@ Siete ilustraciones propias de guardia en estilo anime y chibi están preparadas
 ### Los siete grandes jefes
 
 Hay siete ilustraciones propias de guardia en 512 × 512 con transparencia, registradas como recursos del juego. Son seres creados por los dioses malévolos, distintos de los subjefes transformados y de los 24 perfiles provisionales. Sus nombres y diseños son propuestas; combates, fragmentos, mazmorras y relaciones aún no están implementados. Véase `CATALOGO-GRANDES-JEFES.md`.
+
+### El dios malévolo sellado
+
+Las tres formas de guardia —niño, dragón y dragón de maná— cuentan con ilustraciones en 512 × 512 con transparencia, registradas como recursos del juego. Son tres formas del mismo jefe, no tres enemigos distintos. La transformación en combate, las barras de vida, habilidades y encuentros aún no están implementados. Véase `DIOS-SELLADO-TRES-FORMAS.md`.

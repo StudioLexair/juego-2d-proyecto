@@ -5,13 +5,21 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.36";
+export const GAME_VERSION = "1.37";
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "1.37",
+    title: "El Dios Sellado",
+    badge: "Más reciente",
+    items: [
+      "El dios sellado tiene ilustraciones para sus tres formas.",
+      "Su enfrentamiento final llegará más adelante.",
+    ],
+  },
+  {
     version: "1.36",
     title: "Los Siete Grandes Jefes",
-    badge: "Más reciente",
     items: [
       "Los siete grandes jefes cuentan con ilustraciones monstruosas propias.",
       "Sus encuentros y mazmorras llegarán más adelante.",
