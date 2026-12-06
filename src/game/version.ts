@@ -5,13 +5,21 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.33";
+export const GAME_VERSION = "1.34";
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "1.34",
+    title: "Los Siete Subjefes",
+    badge: "Más reciente",
+    items: [
+      "Ya están preparadas las ilustraciones de los siete subjefes.",
+      "Sus encuentros en las mazmorras llegarán más adelante.",
+    ],
+  },
+  {
     version: "1.33",
     title: "Los Doce Maestros",
-    badge: "Más reciente",
     items: [
       "Rhogar y Nerea estrenan ilustraciones propias.",
       "Los doce líderes de gremio ya tienen su ilustración de guardia.",

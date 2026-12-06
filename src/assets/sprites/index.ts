@@ -1,3 +1,10 @@
+import subjefe_rey_hueco_idle from "./subjefe_rey_hueco_idle.webp";
+import subjefe_reina_espejo_idle from "./subjefe_reina_espejo_idle.webp";
+import subjefe_forjador_idle from "./subjefe_forjador_idle.webp";
+import subjefe_madre_idle from "./subjefe_madre_idle.webp";
+import subjefe_devorador_idle from "./subjefe_devorador_idle.webp";
+import subjefe_heraldo_idle from "./subjefe_heraldo_idle.webp";
+import subjefe_guardian_idle from "./subjefe_guardian_idle.webp";
 import rhogarIdle from "./npc_rhogar_idle.webp";
 import nereaIdle from "./npc_nerea_idle.webp";
 import velvetIdle from "./npc_velvet_idle.webp";
@@ -303,6 +310,15 @@ export function getCharacterSpriteSet(spriteId?: string): HeroSpriteSet | undefi
 }
 
 export const MONSTER_SPRITES: Record<string, MonsterSpriteSet> = {
+  // Diseños preparados para los siete subjefes; sus encuentros aún no están asignados.
+  subjefe_rey_hueco: { idle: subjefe_rey_hueco_idle },
+  subjefe_reina_espejo: { idle: subjefe_reina_espejo_idle },
+  subjefe_forjador: { idle: subjefe_forjador_idle },
+  subjefe_madre: { idle: subjefe_madre_idle },
+  subjefe_devorador: { idle: subjefe_devorador_idle },
+  subjefe_heraldo: { idle: subjefe_heraldo_idle },
+  subjefe_guardian: { idle: subjefe_guardian_idle },
+
   reedstalker: { idle: reedstalkerIdle },
   frostwyrm: { idle: frostwyrmIdle },
   sunscarab: { idle: sunscarabIdle },

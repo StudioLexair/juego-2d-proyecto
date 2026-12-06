@@ -110,3 +110,7 @@ Se ilustran por tandas, respetando `BIBLIA-NPCS-REALEZA-GREMIOS-Y-OFICIOS.md`. L
 | Cassia Aurum | ✅ | ✅ | ✅ |
 
 Los 26 compañeros ya cuentan con sus tres posturas propias. Las guardias de los monstruos normales están completas; su derrota utiliza desintegración en lugar de una postura ilustrada.
+
+### Los siete nuevos subjefes
+
+Siete ilustraciones propias de guardia están preparadas en 512 × 512 con transparencia y registradas como recursos del juego. Los encuentros, habilidades, relaciones con los grandes jefes y ubicación en mazmorras siguen pendientes; no se han sustituido los 24 perfiles provisionales. Véase `CATALOGO-SUBJEFES.md`.
