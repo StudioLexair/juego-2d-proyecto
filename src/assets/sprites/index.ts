@@ -1,3 +1,4 @@
+import odalysIdle from "./npc_odalys_idle.webp";
 import reedstalkerIdle from "./reedstalker_idle.webp";
 import frostwyrmIdle from "./frostwyrm_idle.webp";
 import sunscarabIdle from "./sunscarab_idle.webp";
@@ -269,8 +270,13 @@ export const COMPANION_SPRITES: Record<string, HeroSpriteSet> = {
   comp_26_cassia: { idle: cassiaIdle, attack: cassiaAttack, ko: cassiaKo },
 };
 
+// Los personajes del mundo tienen identificadores propios y no comparten su imagen.
+export const NPC_SPRITES: Record<string, HeroSpriteSet> = {
+  npc_odalys: { idle: odalysIdle },
+};
+
 export function getCharacterSpriteSet(spriteId?: string): HeroSpriteSet | undefined {
-  return spriteId ? HERO_SPRITES[spriteId] ?? COMPANION_SPRITES[spriteId] : undefined;
+  return spriteId ? HERO_SPRITES[spriteId] ?? COMPANION_SPRITES[spriteId] ?? NPC_SPRITES[spriteId] : undefined;
 }
 
 export const MONSTER_SPRITES: Record<string, MonsterSpriteSet> = {

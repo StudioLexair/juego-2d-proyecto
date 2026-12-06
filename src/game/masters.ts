@@ -25,6 +25,8 @@ export function memberLook(seed: string): Look {
     outfit: pickAt(OUTFITS, h, 1),
     weapon: pickAt(WEAPONS, h, 2),
     acc: pickAt(ACCS, h, 3),
+    // El miembro destacado y la gran maestra son la misma persona.
+    ...(seed === "aventureros|Odalys Verhart" ? { spriteId: "npc_odalys" } : {}),
   };
 }
 
@@ -35,5 +37,5 @@ export const GUILD_AURA: Record<string, string> = {
   alquimistas: "#a0e05a", mercenarios: "#e05555", cazadores: "#c88a4a", navegantes: "#4fa8e0",
 };
 export function masterLook(id: string, name: string): Look {
-  return { ...memberLook(id + "|" + name), aura: GUILD_AURA[id] };
+  return { ...memberLook(id + "|" + name), aura: GUILD_AURA[id], ...(id === "aventureros" ? { spriteId: "npc_odalys" } : {}) };
 }

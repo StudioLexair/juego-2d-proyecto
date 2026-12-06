@@ -74,6 +74,10 @@ Las 65 criaturas normales cuentan con guardia propia; Acechajuncos, Cría de Ver
 
 Por decisión del jugador, ya no se necesitan ni se usan poses de caída de monstruos. Al ser derrotados se desintegran en fragmentos cuadrados azules con un sonido suave; los dibujos de caída anteriores se conservan únicamente como archivo. Los héroes y compañeros conservan sus propias poses de derrota. El efecto respeta la opción de movimiento reducido y la preferencia de accesibilidad del dispositivo.
 
+### Grandes maestros de gremio
+
+Se están ilustrando uno por uno, respetando `BIBLIA-NPCS-REALEZA-GREMIOS-Y-OFICIOS.md`. Odalys Verhart cuenta con una ilustración propia de guardia en el prólogo y el Gremio de Aventureros. Quedan 11 de los 12 líderes sin ilustración propia; el seguimiento está en `CATALOGO-JEFES-DE-GREMIO.md`.
+
 ### Compañeros ilustrados (26 completos de 26; 78 posturas)
 
 | Compañero | Guardia | Acción | Derrota |

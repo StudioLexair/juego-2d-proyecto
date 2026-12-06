@@ -5,13 +5,20 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.30";
+export const GAME_VERSION = "1.31";
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "1.31",
+    title: "La Gran Maestra",
+    badge: "Más reciente",
+    items: [
+      "Odalys Verhart, del Gremio de Aventureros, estrena una ilustración propia.",
+    ],
+  },
+  {
     version: "1.30",
     title: "Trece Destinos",
-    badge: "Más reciente",
     items: [
       "La elección de héroe tiene un nuevo escenario y una ficha más clara.",
       "Conoce a tus compañeros después de elegir y descubre nuevos fondos para el prólogo.",
