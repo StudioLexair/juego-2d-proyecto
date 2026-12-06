@@ -1,0 +1,158 @@
+[
+  {
+    "heroe": "ren",
+    "pose": "guardia",
+    "origen": "design_refs/ren_forma_mana/ren_helios_mana_v2.png",
+    "respaldo": "respaldo/formas-mana-originales/ren_guardia.png"
+  },
+  {
+    "heroe": "ren",
+    "pose": "ataque",
+    "origen": "design_refs/ataques_mana/ren_v2.png",
+    "respaldo": "respaldo/formas-mana-originales/ren_ataque.png"
+  },
+  {
+    "heroe": "liam",
+    "pose": "guardia",
+    "origen": "design_refs/formas_mana/liam.png",
+    "respaldo": "respaldo/formas-mana-originales/liam_guardia.png"
+  },
+  {
+    "heroe": "liam",
+    "pose": "ataque",
+    "origen": "design_refs/ataques_mana/liam_v4.png",
+    "respaldo": "respaldo/formas-mana-originales/liam_ataque.png"
+  },
+  {
+    "heroe": "kaelen",
+    "pose": "guardia",
+    "origen": "design_refs/formas_mana/kaelen.png",
+    "respaldo": "respaldo/formas-mana-originales/kaelen_guardia.png"
+  },
+  {
+    "heroe": "kaelen",
+    "pose": "ataque",
+    "origen": "design_refs/ataques_mana/kaelen_v4.png",
+    "respaldo": "respaldo/formas-mana-originales/kaelen_ataque.png"
+  },
+  {
+    "heroe": "dante",
+    "pose": "guardia",
+    "origen": "design_refs/formas_mana/dante.png",
+    "respaldo": "respaldo/formas-mana-originales/dante_guardia.png"
+  },
+  {
+    "heroe": "dante",
+    "pose": "ataque",
+    "origen": "design_refs/mana_revision/ataque_dante.png",
+    "respaldo": "respaldo/formas-mana-originales/dante_ataque.png"
+  },
+  {
+    "heroe": "sora",
+    "pose": "guardia",
+    "origen": "design_refs/formas_mana/sora.png",
+    "respaldo": "respaldo/formas-mana-originales/sora_guardia.png"
+  },
+  {
+    "heroe": "sora",
+    "pose": "ataque",
+    "origen": "design_refs/mana_revision/ataque_sora.png",
+    "respaldo": "respaldo/formas-mana-originales/sora_ataque.png"
+  },
+  {
+    "heroe": "noel",
+    "pose": "guardia",
+    "origen": "design_refs/mana_revision/guardia_noel.png",
+    "respaldo": "respaldo/formas-mana-originales/noel_guardia.png"
+  },
+  {
+    "heroe": "noel",
+    "pose": "ataque",
+    "origen": "design_refs/mana_revision/noel_ataque_v5.png",
+    "respaldo": "respaldo/formas-mana-originales/noel_ataque.png"
+  },
+  {
+    "heroe": "aiden",
+    "pose": "guardia",
+    "origen": "design_refs/aiden_mana_nuevo/guardia_v1.png",
+    "respaldo": "respaldo/formas-mana-originales/aiden_guardia.png"
+  },
+  {
+    "heroe": "aiden",
+    "pose": "ataque",
+    "origen": "design_refs/aiden_mana_nuevo/ataque_v1.png",
+    "respaldo": "respaldo/formas-mana-originales/aiden_ataque.png"
+  },
+  {
+    "heroe": "aria",
+    "pose": "guardia",
+    "origen": "design_refs/formas_mana/aria.png",
+    "respaldo": "respaldo/formas-mana-originales/aria_guardia.png"
+  },
+  {
+    "heroe": "aria",
+    "pose": "ataque",
+    "origen": "design_refs/ataques_mana/aria_v2.png",
+    "respaldo": "respaldo/formas-mana-originales/aria_ataque.png"
+  },
+  {
+    "heroe": "yuki",
+    "pose": "guardia",
+    "origen": "design_refs/formas_mana/yuki.png",
+    "respaldo": "respaldo/formas-mana-originales/yuki_guardia.png"
+  },
+  {
+    "heroe": "yuki",
+    "pose": "ataque",
+    "origen": "design_refs/ataques_mana/yuki_v6.png",
+    "respaldo": "respaldo/formas-mana-originales/yuki_ataque.png"
+  },
+  {
+    "heroe": "elena",
+    "pose": "guardia",
+    "origen": "design_refs/formas_mana/elena.png",
+    "respaldo": "respaldo/formas-mana-originales/elena_guardia.png"
+  },
+  {
+    "heroe": "elena",
+    "pose": "ataque",
+    "origen": "design_refs/ataques_mana/elena_v2.png",
+    "respaldo": "respaldo/formas-mana-originales/elena_ataque.png"
+  },
+  {
+    "heroe": "chloe",
+    "pose": "guardia",
+    "origen": "design_refs/formas_mana/chloe.png",
+    "respaldo": "respaldo/formas-mana-originales/chloe_guardia.png"
+  },
+  {
+    "heroe": "chloe",
+    "pose": "ataque",
+    "origen": "design_refs/ataques_mana/chloe_v2.png",
+    "respaldo": "respaldo/formas-mana-originales/chloe_ataque.png"
+  },
+  {
+    "heroe": "mei",
+    "pose": "guardia",
+    "origen": "design_refs/formas_mana/mei.png",
+    "respaldo": "respaldo/formas-mana-originales/mei_guardia.png"
+  },
+  {
+    "heroe": "mei",
+    "pose": "ataque",
+    "origen": "design_refs/ataques_mana/mei_v2.png",
+    "respaldo": "respaldo/formas-mana-originales/mei_ataque.png"
+  },
+  {
+    "heroe": "valeria",
+    "pose": "guardia",
+    "origen": "design_refs/mana_revision/guardia_valeria.png",
+    "respaldo": "respaldo/formas-mana-originales/valeria_guardia.png"
+  },
+  {
+    "heroe": "valeria",
+    "pose": "ataque",
+    "origen": "design_refs/mana_revision/ataque_valeria_v2.png",
+    "respaldo": "respaldo/formas-mana-originales/valeria_ataque.png"
+  }
+]
