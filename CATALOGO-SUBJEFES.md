@@ -4,7 +4,7 @@
 
 Los siete subjefes fueron seres normales de Aurelion, transformados por uno o varios de los siete grandes jefes mediante el poder del dios malévolo sellado. **Tras su transformación son monstruos sin sentimientos ni expresiones humanas**: su historia profunda pertenece a su vida anterior, no a una personalidad humana actual. El Rey Hueco fue un rey humano; los demás detalles de sus vidas anteriores siguen siendo propuestas por definir. Sus enfrentamientos, habilidades y ubicación aún no están implementados.
 
-Los diseños son originales en estilo anime y chibi, con cel shading y contorno oscuro cerrado. La anatomía es monstruosa y no humanoide, salvo la estructura esquelética del Rey Hueco, exigida por su diseño; este tiene extremidades largas y espada colosal. Los siete grandes jefes y el dios sellado son seres distintos y aún no tienen diseños propios en este catálogo. Los 24 perfiles anteriores son provisionales y no representan a estos siete subjefes.
+Los diseños son originales en estilo anime y chibi, con cel shading y contorno oscuro cerrado. La anatomía es monstruosa y no humanoide, salvo la estructura esquelética del Rey Hueco, exigida por su diseño; este tiene extremidades largas y espada colosal. Los siete grandes jefes y el dios sellado son seres distintos: los siete jefes ya tienen diseños propios en `CATALOGO-GRANDES-JEFES.md`; el dios sellado todavía no. Los 24 perfiles anteriores son provisionales y no representan a estos siete subjefes.
 
 | Subjefe | Referencia de vida anterior | Forma actual | Imagen de guardia |
 |---|---|---|---|

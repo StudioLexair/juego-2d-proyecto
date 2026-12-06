@@ -1,3 +1,10 @@
+import jefe_osario_idle from "./jefe_osario_idle.webp";
+import jefe_prisma_idle from "./jefe_prisma_idle.webp";
+import jefe_fornal_idle from "./jefe_fornal_idle.webp";
+import jefe_vacio_idle from "./jefe_vacio_idle.webp";
+import jefe_abisal_idle from "./jefe_abisal_idle.webp";
+import jefe_tormenta_idle from "./jefe_tormenta_idle.webp";
+import jefe_sello_idle from "./jefe_sello_idle.webp";
 import subjefe_rey_hueco_idle from "./subjefe_rey_hueco_idle.webp";
 import subjefe_reina_espejo_idle from "./subjefe_reina_espejo_idle.webp";
 import subjefe_forjador_idle from "./subjefe_forjador_idle.webp";
@@ -310,6 +317,15 @@ export function getCharacterSpriteSet(spriteId?: string): HeroSpriteSet | undefi
 }
 
 export const MONSTER_SPRITES: Record<string, MonsterSpriteSet> = {
+  // Grandes jefes: ilustraciones reservadas para encuentros aún por diseñar.
+  jefe_osario: { idle: jefe_osario_idle },
+  jefe_prisma: { idle: jefe_prisma_idle },
+  jefe_fornal: { idle: jefe_fornal_idle },
+  jefe_vacio: { idle: jefe_vacio_idle },
+  jefe_abisal: { idle: jefe_abisal_idle },
+  jefe_tormenta: { idle: jefe_tormenta_idle },
+  jefe_sello: { idle: jefe_sello_idle },
+
   // Diseños preparados para los siete subjefes; sus encuentros aún no están asignados.
   subjefe_rey_hueco: { idle: subjefe_rey_hueco_idle },
   subjefe_reina_espejo: { idle: subjefe_reina_espejo_idle },
