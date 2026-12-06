@@ -1,3 +1,12 @@
+import velvetIdle from "./npc_velvet_idle.webp";
+import ambroseIdle from "./npc_ambrose_idle.webp";
+import ysoldeIdle from "./npc_ysolde_idle.webp";
+import durinIdle from "./npc_durin_idle.webp";
+import maelisIdle from "./npc_maelis_idle.webp";
+import ilyraIdle from "./npc_ilyra_idle.webp";
+import susurroIdle from "./npc_susurro_idle.webp";
+import flamelIdle from "./npc_flamel_idle.webp";
+import skadiIdle from "./npc_skadi_idle.webp";
 import odalysIdle from "./npc_odalys_idle.webp";
 import reedstalkerIdle from "./reedstalker_idle.webp";
 import frostwyrmIdle from "./frostwyrm_idle.webp";
@@ -273,6 +282,16 @@ export const COMPANION_SPRITES: Record<string, HeroSpriteSet> = {
 // Los personajes del mundo tienen identificadores propios y no comparten su imagen.
 export const NPC_SPRITES: Record<string, HeroSpriteSet> = {
   npc_odalys: { idle: odalysIdle },
+  npc_velvet: { idle: velvetIdle },
+  npc_ambrose: { idle: ambroseIdle },
+  npc_ysolde: { idle: ysoldeIdle },
+  npc_durin: { idle: durinIdle },
+  npc_maelis: { idle: maelisIdle },
+  npc_ilyra: { idle: ilyraIdle },
+  npc_susurro: { idle: susurroIdle },
+  npc_flamel: { idle: flamelIdle },
+  npc_skadi: { idle: skadiIdle },
+
 };
 
 export function getCharacterSpriteSet(spriteId?: string): HeroSpriteSet | undefined {

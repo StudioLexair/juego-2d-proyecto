@@ -13,6 +13,20 @@ const OUTFITS: Look["outfit"][] = ["robe", "leather", "coat", "noble", "cleric",
 const WEAPONS: Look["weapon"][] = ["staff", "dagger", "book", "sword", "shield", "bow"];
 const ACCS: Look["acc"][] = ["none", "hat", "headband", "cape", "ribbon", "none", "halo"];
 
+const MASTER_SPRITES: Record<string, string> = {
+  aventureros: "npc_odalys", ladrones: "npc_velvet", comerciantes: "npc_ambrose",
+  magos: "npc_ysolde", artesanos: "npc_durin", sanadores: "npc_maelis",
+  exploradores: "npc_ilyra", informantes: "npc_susurro", alquimistas: "npc_flamel",
+  cazadores: "npc_skadi",
+};
+const MASTER_MEMBERS: Record<string, string> = {
+  "aventureros|Odalys Verhart": "npc_odalys", "ladrones|Velvet": "npc_velvet",
+  "comerciantes|Ambrose Quill": "npc_ambrose", "magos|Ysolde Varn": "npc_ysolde",
+  "artesanos|Durin Cobrefuego": "npc_durin", "sanadores|Maelis": "npc_maelis",
+  "exploradores|Ilyra Windfoot": "npc_ilyra", "informantes|El Susurro": "npc_susurro",
+  "alquimistas|Flamel Orr": "npc_flamel", "cazadores|Skadi": "npc_skadi",
+};
+
 export function memberLook(seed: string): Look {
   const h = hash(seed);
   return {
@@ -26,7 +40,7 @@ export function memberLook(seed: string): Look {
     weapon: pickAt(WEAPONS, h, 2),
     acc: pickAt(ACCS, h, 3),
     // El miembro destacado y la gran maestra son la misma persona.
-    ...(seed === "aventureros|Odalys Verhart" ? { spriteId: "npc_odalys" } : {}),
+    ...(MASTER_MEMBERS[seed] ? { spriteId: MASTER_MEMBERS[seed] } : {}),
   };
 }
 
@@ -37,5 +51,5 @@ export const GUILD_AURA: Record<string, string> = {
   alquimistas: "#a0e05a", mercenarios: "#e05555", cazadores: "#c88a4a", navegantes: "#4fa8e0",
 };
 export function masterLook(id: string, name: string): Look {
-  return { ...memberLook(id + "|" + name), aura: GUILD_AURA[id], ...(id === "aventureros" ? { spriteId: "npc_odalys" } : {}) };
+  return { ...memberLook(id + "|" + name), aura: GUILD_AURA[id], ...(MASTER_SPRITES[id] ? { spriteId: MASTER_SPRITES[id] } : {}) };
 }

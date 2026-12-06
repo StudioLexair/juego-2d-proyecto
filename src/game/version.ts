@@ -5,13 +5,20 @@ export interface ReleaseNote {
   items: string[];
 }
 
-export const GAME_VERSION = "1.31";
+export const GAME_VERSION = "1.32";
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: "1.32",
+    title: "Rostros de los Gremios",
+    badge: "Más reciente",
+    items: [
+      "Nueve líderes de gremio estrenan ilustraciones propias.",
+    ],
+  },
+  {
     version: "1.31",
     title: "La Gran Maestra",
-    badge: "Más reciente",
     items: [
       "Odalys Verhart, del Gremio de Aventureros, estrena una ilustración propia.",
     ],
