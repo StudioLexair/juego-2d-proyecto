@@ -11,7 +11,9 @@ var tiempo := 0.0
 @onready var tarjeta: PanelContainer = $Tarjeta
 @onready var titulo: Label = $Tarjeta/VBox/Encabezado/Texto/Titulo
 @onready var subtitulo: Label = $Tarjeta/VBox/Encabezado/Texto/Subtitulo
-@onready var detalle: Label = $Tarjeta/VBox/ScrollDetalle/Detalle
+@onready var detalle: Label = $Tarjeta/VBox/ScrollDetalle/Contenido/Detalle
+@onready var atributos: VBoxContainer = $Tarjeta/VBox/ScrollDetalle/Contenido/Atributos
+@onready var arma_label: Label = $Tarjeta/VBox/ScrollDetalle/Contenido/Arma
 @onready var elegir: Button = $Tarjeta/VBox/Elegir
 @onready var retrato: TextureRect = $Tarjeta/VBox/Encabezado/Retrato
 
@@ -81,9 +83,18 @@ func _acomodar() -> void:
   var sprite: TextureRect = fig.get_node("Sprite")
   sprite.position = Vector2((cell_w - sprite_dim) * 0.5, 0)
   sprite.size = Vector2(sprite_dim, sprite_dim)
-  var circle: TextureRect = fig.get_node("Circulo")
-  circle.position = Vector2(-cell_w * 0.14, sprite_dim * 0.90)
-  circle.size = Vector2(cell_w * 1.28, sprite_dim * 0.16)
+  sprite.pivot_offset = Vector2(sprite_dim * 0.5, sprite_dim * 0.96)
+  var diametro := cell_w * 1.28
+  var circle: Control = fig.get_node("Circulo")
+  circle.position = Vector2((cell_w - diametro) * 0.5, sprite_dim * 0.95 - diametro * 0.16)
+  circle.size = Vector2(diametro, diametro)
+  circle.scale = Vector2(1.0, 0.32)
+  var giro: TextureRect = circle.get_node("Giro")
+  giro.size = Vector2(diametro, diametro)
+  giro.pivot_offset = giro.size * 0.5
+  var flecha: TextureRect = fig.get_node("Flecha")
+  flecha.size = Vector2(cell_w * 0.38, cell_w * 0.38)
+  flecha.position = Vector2((cell_w - flecha.size.x) * 0.5, -flecha.size.y * 0.88)
   var zone: Button = fig.get_node("Zona")
   zone.position = Vector2(0, 0)
   zone.size = Vector2(cell_w, sprite_dim)
@@ -96,10 +107,18 @@ func _iluminar(i: int, encendido: bool) -> void:
  retratos[i].get_node("Sprite").modulate = Color(1.35, 1.35, 1.48) if encendido else Color.WHITE
 
 func _process(delta: float) -> void:
+ if not is_visible_in_tree(): return
  tiempo += delta
+ for i in range(retratos.size()):
+  var sprite: TextureRect = retratos[i].get_node("Sprite")
+  var respirar := sin(tiempo * 2.0 + i * 0.38)
+  sprite.scale = Vector2(1.0 - 0.012 * respirar, 1.0 + 0.024 * respirar)
  if retratos.size() == 13:
-  var circle: TextureRect = retratos[indice].get_node("Circulo")
-  circle.modulate.a = 0.78 + 0.2 * sin(tiempo * 2.3)
+  var circle: Control = retratos[indice].get_node("Circulo")
+  circle.modulate.a = 0.82 + 0.16 * sin(tiempo * 2.3)
+  circle.get_node("Giro").rotation = tiempo * 0.55
+  var flecha: TextureRect = retratos[indice].get_node("Flecha")
+  flecha.position.y = -flecha.size.y * 0.88 + 3.5 * sin(tiempo * 3.1)
 
 func _input(event: InputEvent) -> void:
  if not visible or $Guia.visible or not event is InputEventKey or not event.pressed or event.echo: return
@@ -138,7 +157,11 @@ func _refrescar() -> void:
  titulo.text = h.name
  subtitulo.text = "%s · %d años\n%s" % [clase.name, int(h.age), h.title]
  elegir.text = "Elegir a %s  →" % h.name.split(" ")[0]
- for i in range(13): retratos[i].get_node("Circulo").visible = i == indice
+ for i in range(13):
+  retratos[i].get_node("Circulo").visible = i == indice
+  retratos[i].get_node("Flecha").visible = i == indice
+ atributos.visible = pestana == "atributos"
+ arma_label.visible = pestana == "atributos"
  for i in range(3):
   var b: Button = $Tarjeta/VBox/Pestanas.get_child(i)
   b.modulate = Color(1.25, 1.25, 1.1) if ["atributos", "habilidad", "historia"][i] == pestana else Color(0.8, 0.85, 1.0)
@@ -151,4 +174,8 @@ func _refrescar() -> void:
   if h.id == "mei": detalle.text += "\n\nLa sinfonía de apoyo aprobada está pendiente de integración en Godot."
  else:
   var base: Dictionary = ReglasAurelion.atributos_seleccion(clase, arma)
-  detalle.text = "✦ ATRIBUTOS INICIALES · NIVEL 1\n\nSalud     %d\nManá       %d\nAtaque    %d\nDefensa  %d\nMagia      %d\nVelocidad  %d\n\n✦ ARMA DIVINA\n%s" % [int(base.hp), int(base.mp), int(base.atk), int(base.def), int(base.mag), int(base.spd), arma.name]
+  detalle.text = "✦ ATRIBUTOS INICIALES · NIVEL 1"
+  var claves := ["hp", "mp", "atk", "def", "mag", "spd"]
+  for i in range(claves.size()):
+   atributos.get_child(i).get_node("Valor").text = str(int(base[claves[i]]))
+  arma_label.text = "✦ ARMA DIVINA\n" + arma.name

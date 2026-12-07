@@ -14,6 +14,8 @@ El editor Godot NO está incluido en este proyecto: es una herramienta independi
 
 ## Candidata de interfaz por capas
 
+- La convocatoria añade círculo giratorio, flecha flotante, respiración suave de los 13 sprites, panel ornamental independiente y atlas reutilizable de 12 iconos. Ver `documentacion/ICONOS_Y_CONVOCATORIA_ANIMADA.md`.
+
 - El salón y la calle de Aurelia son fondos independientes, sin paneles de interfaz incrustados. Los estilos, los personajes, las sombras y el círculo se colocan como nodos o recursos separados y editables.
 - Los 13 héroes se pueden seleccionar en el salón mediante zonas invisibles; una guía divina provisional los presenta. El panel lateral cambia sin recargar.
 - El prólogo muestra marcos de diálogo y rostros a partir de sprites disponibles; las pantallas de llegada, ciudad, escuadrón y gremio también se han ajustado.
