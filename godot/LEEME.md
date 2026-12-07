@@ -14,7 +14,7 @@ El editor Godot NO está incluido en este proyecto: es una herramienta independi
 
 ## Candidata de interfaz por capas
 
-- Escena de personaje reutilizable para jugador, NPC, enemigo y jefe; `Nearest` en los sprites de personajes. Consulta `documentacion/PERSONAJES_Y_FILTROS.md`.
+- Escena de personaje reutilizable para jugador, NPC, enemigo y jefe; filtrado específico para reducir sprites en la interfaz. Consulta `documentacion/PERSONAJES_Y_FILTROS.md`.
 
 - Botones gráficos generados con cinco estados en las pantallas, filtros revisados y MSAA 2D desactivado en Compatibility. Consulta `documentacion/TEXTURAS_Y_BOTONES.md`.
 

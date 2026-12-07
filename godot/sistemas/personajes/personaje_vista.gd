@@ -1,6 +1,16 @@
 @tool
 extends Control
 ## Adaptador para mostrar la misma escena de personaje dentro de interfaces.
+## En esta vista el arte ilustrado se reduce: usar mipmaps evita aliasing.
+const MATERIAL_REDUCCION = preload("res://recursos/interfaz/personajes/nitidez_reduccion.tres")
+@export_enum("Heredar:0", "Nearest:1", "Linear:2", "Nearest + mipmaps:3", "Linear + mipmaps:4") var filtro_personaje := 4:
+ set(value):
+  filtro_personaje = value
+  if is_inside_tree(): _actualizar()
+@export var optimizar_reduccion := true:
+ set(value):
+  optimizar_reduccion = value
+  if is_inside_tree(): _actualizar()
 @export var texture: Texture2D:
  set(value):
   texture = value
@@ -21,6 +31,11 @@ func _ready() -> void:
 func _actualizar() -> void:
  var actor = get_node_or_null("PersonajeBase")
  if actor == null: return
+ for nombre in ["Sprite2D", "AnimatedSprite2D"]:
+  var lienzo = actor.get_node_or_null(nombre) as CanvasItem
+  if lienzo:
+   lienzo.texture_filter = filtro_personaje
+   lienzo.material = MATERIAL_REDUCCION if optimizar_reduccion and filtro_personaje == 4 else null
  actor.textura = texture
  actor.animaciones = animaciones
  actor.usar_animaciones = usar_animaciones

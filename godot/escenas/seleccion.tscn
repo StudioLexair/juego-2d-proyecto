@@ -91,9 +91,9 @@ mouse_filter = 2
 [node name="Heroe01" type="Control" parent="Escenario"]
 layout_mode = 0
 offset_left = 59.157
-offset_top = 212.400
+offset_top = 167.079
 offset_right = 177.471
-offset_bottom = 371.700
+offset_bottom = 348.100
 mouse_filter = 2
 [node name="Circulo" type="Control" parent="Escenario/Heroe01"]
 visible = false
@@ -108,9 +108,9 @@ expand_mode = 1
 stretch_mode = 0
 [node name="Sprite" parent="Escenario/Heroe01" instance=ExtResource("vista_personaje")]
 layout_mode = 0
-offset_left = -20.493
-offset_right = 138.807
-offset_bottom = 159.300
+offset_left = -31.353
+offset_right = 149.668
+offset_bottom = 181.021
 texture = ExtResource("heroe_01")
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe01"]
 visible = false
@@ -133,9 +133,9 @@ theme_override_styles/disabled = SubResource("empty")
 [node name="Heroe02" type="Control" parent="Escenario"]
 layout_mode = 0
 offset_left = 177.471
-offset_top = 212.400
+offset_top = 167.079
 offset_right = 295.786
-offset_bottom = 371.700
+offset_bottom = 348.100
 mouse_filter = 2
 [node name="Circulo" type="Control" parent="Escenario/Heroe02"]
 visible = false
@@ -150,9 +150,9 @@ expand_mode = 1
 stretch_mode = 0
 [node name="Sprite" parent="Escenario/Heroe02" instance=ExtResource("vista_personaje")]
 layout_mode = 0
-offset_left = -20.493
-offset_right = 138.807
-offset_bottom = 159.300
+offset_left = -31.353
+offset_right = 149.668
+offset_bottom = 181.021
 texture = ExtResource("heroe_02")
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe02"]
 visible = false
@@ -175,9 +175,9 @@ theme_override_styles/disabled = SubResource("empty")
 [node name="Heroe03" type="Control" parent="Escenario"]
 layout_mode = 0
 offset_left = 295.786
-offset_top = 212.400
+offset_top = 167.079
 offset_right = 414.100
-offset_bottom = 371.700
+offset_bottom = 348.100
 mouse_filter = 2
 [node name="Circulo" type="Control" parent="Escenario/Heroe03"]
 visible = false
@@ -192,9 +192,9 @@ expand_mode = 1
 stretch_mode = 0
 [node name="Sprite" parent="Escenario/Heroe03" instance=ExtResource("vista_personaje")]
 layout_mode = 0
-offset_left = -20.493
-offset_right = 138.807
-offset_bottom = 159.300
+offset_left = -31.353
+offset_right = 149.668
+offset_bottom = 181.021
 texture = ExtResource("heroe_03")
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe03"]
 visible = false
@@ -217,9 +217,9 @@ theme_override_styles/disabled = SubResource("empty")
 [node name="Heroe04" type="Control" parent="Escenario"]
 layout_mode = 0
 offset_left = 414.100
-offset_top = 212.400
+offset_top = 167.079
 offset_right = 532.414
-offset_bottom = 371.700
+offset_bottom = 348.100
 mouse_filter = 2
 [node name="Circulo" type="Control" parent="Escenario/Heroe04"]
 visible = false
@@ -234,9 +234,9 @@ expand_mode = 1
 stretch_mode = 0
 [node name="Sprite" parent="Escenario/Heroe04" instance=ExtResource("vista_personaje")]
 layout_mode = 0
-offset_left = -20.493
-offset_right = 138.807
-offset_bottom = 159.300
+offset_left = -31.353
+offset_right = 149.668
+offset_bottom = 181.021
 texture = ExtResource("heroe_04")
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe04"]
 visible = false
@@ -259,9 +259,9 @@ theme_override_styles/disabled = SubResource("empty")
 [node name="Heroe05" type="Control" parent="Escenario"]
 layout_mode = 0
 offset_left = 532.414
-offset_top = 212.400
+offset_top = 167.079
 offset_right = 650.729
-offset_bottom = 371.700
+offset_bottom = 348.100
 mouse_filter = 2
 [node name="Circulo" type="Control" parent="Escenario/Heroe05"]
 visible = false
@@ -276,9 +276,9 @@ expand_mode = 1
 stretch_mode = 0
 [node name="Sprite" parent="Escenario/Heroe05" instance=ExtResource("vista_personaje")]
 layout_mode = 0
-offset_left = -20.493
-offset_right = 138.807
-offset_bottom = 159.300
+offset_left = -31.353
+offset_right = 149.668
+offset_bottom = 181.021
 texture = ExtResource("heroe_05")
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe05"]
 visible = false
@@ -301,9 +301,9 @@ theme_override_styles/disabled = SubResource("empty")
 [node name="Heroe06" type="Control" parent="Escenario"]
 layout_mode = 0
 offset_left = 650.729
-offset_top = 212.400
+offset_top = 167.079
 offset_right = 769.043
-offset_bottom = 371.700
+offset_bottom = 348.100
 mouse_filter = 2
 [node name="Circulo" type="Control" parent="Escenario/Heroe06"]
 visible = false
@@ -318,9 +318,9 @@ expand_mode = 1
 stretch_mode = 0
 [node name="Sprite" parent="Escenario/Heroe06" instance=ExtResource("vista_personaje")]
 layout_mode = 0
-offset_left = -20.493
-offset_right = 138.807
-offset_bottom = 159.300
+offset_left = -31.353
+offset_right = 149.668
+offset_bottom = 181.021
 texture = ExtResource("heroe_06")
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe06"]
 visible = false
@@ -343,9 +343,9 @@ theme_override_styles/disabled = SubResource("empty")
 [node name="Heroe07" type="Control" parent="Escenario"]
 layout_mode = 0
 offset_left = 0.000
-offset_top = 377.600
+offset_top = 373.579
 offset_right = 118.314
-offset_bottom = 536.900
+offset_bottom = 554.600
 mouse_filter = 2
 [node name="Circulo" type="Control" parent="Escenario/Heroe07"]
 visible = false
@@ -360,9 +360,9 @@ expand_mode = 1
 stretch_mode = 0
 [node name="Sprite" parent="Escenario/Heroe07" instance=ExtResource("vista_personaje")]
 layout_mode = 0
-offset_left = -20.493
-offset_right = 138.807
-offset_bottom = 159.300
+offset_left = -31.353
+offset_right = 149.668
+offset_bottom = 181.021
 texture = ExtResource("heroe_07")
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe07"]
 visible = false
@@ -385,9 +385,9 @@ theme_override_styles/disabled = SubResource("empty")
 [node name="Heroe08" type="Control" parent="Escenario"]
 layout_mode = 0
 offset_left = 118.314
-offset_top = 377.600
+offset_top = 373.579
 offset_right = 236.629
-offset_bottom = 536.900
+offset_bottom = 554.600
 mouse_filter = 2
 [node name="Circulo" type="Control" parent="Escenario/Heroe08"]
 visible = false
@@ -402,9 +402,9 @@ expand_mode = 1
 stretch_mode = 0
 [node name="Sprite" parent="Escenario/Heroe08" instance=ExtResource("vista_personaje")]
 layout_mode = 0
-offset_left = -20.493
-offset_right = 138.807
-offset_bottom = 159.300
+offset_left = -31.353
+offset_right = 149.668
+offset_bottom = 181.021
 texture = ExtResource("heroe_08")
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe08"]
 visible = false
@@ -427,9 +427,9 @@ theme_override_styles/disabled = SubResource("empty")
 [node name="Heroe09" type="Control" parent="Escenario"]
 layout_mode = 0
 offset_left = 236.629
-offset_top = 377.600
+offset_top = 373.579
 offset_right = 354.943
-offset_bottom = 536.900
+offset_bottom = 554.600
 mouse_filter = 2
 [node name="Circulo" type="Control" parent="Escenario/Heroe09"]
 visible = false
@@ -444,9 +444,9 @@ expand_mode = 1
 stretch_mode = 0
 [node name="Sprite" parent="Escenario/Heroe09" instance=ExtResource("vista_personaje")]
 layout_mode = 0
-offset_left = -20.493
-offset_right = 138.807
-offset_bottom = 159.300
+offset_left = -31.353
+offset_right = 149.668
+offset_bottom = 181.021
 texture = ExtResource("heroe_09")
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe09"]
 visible = false
@@ -469,9 +469,9 @@ theme_override_styles/disabled = SubResource("empty")
 [node name="Heroe10" type="Control" parent="Escenario"]
 layout_mode = 0
 offset_left = 354.943
-offset_top = 377.600
+offset_top = 373.579
 offset_right = 473.257
-offset_bottom = 536.900
+offset_bottom = 554.600
 mouse_filter = 2
 [node name="Circulo" type="Control" parent="Escenario/Heroe10"]
 visible = false
@@ -486,9 +486,9 @@ expand_mode = 1
 stretch_mode = 0
 [node name="Sprite" parent="Escenario/Heroe10" instance=ExtResource("vista_personaje")]
 layout_mode = 0
-offset_left = -20.493
-offset_right = 138.807
-offset_bottom = 159.300
+offset_left = -31.353
+offset_right = 149.668
+offset_bottom = 181.021
 texture = ExtResource("heroe_10")
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe10"]
 visible = false
@@ -511,9 +511,9 @@ theme_override_styles/disabled = SubResource("empty")
 [node name="Heroe11" type="Control" parent="Escenario"]
 layout_mode = 0
 offset_left = 473.257
-offset_top = 377.600
+offset_top = 373.579
 offset_right = 591.571
-offset_bottom = 536.900
+offset_bottom = 554.600
 mouse_filter = 2
 [node name="Circulo" type="Control" parent="Escenario/Heroe11"]
 visible = false
@@ -528,9 +528,9 @@ expand_mode = 1
 stretch_mode = 0
 [node name="Sprite" parent="Escenario/Heroe11" instance=ExtResource("vista_personaje")]
 layout_mode = 0
-offset_left = -20.493
-offset_right = 138.807
-offset_bottom = 159.300
+offset_left = -31.353
+offset_right = 149.668
+offset_bottom = 181.021
 texture = ExtResource("heroe_11")
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe11"]
 visible = false
@@ -553,9 +553,9 @@ theme_override_styles/disabled = SubResource("empty")
 [node name="Heroe12" type="Control" parent="Escenario"]
 layout_mode = 0
 offset_left = 591.571
-offset_top = 377.600
+offset_top = 373.579
 offset_right = 709.886
-offset_bottom = 536.900
+offset_bottom = 554.600
 mouse_filter = 2
 [node name="Circulo" type="Control" parent="Escenario/Heroe12"]
 visible = false
@@ -570,9 +570,9 @@ expand_mode = 1
 stretch_mode = 0
 [node name="Sprite" parent="Escenario/Heroe12" instance=ExtResource("vista_personaje")]
 layout_mode = 0
-offset_left = -20.493
-offset_right = 138.807
-offset_bottom = 159.300
+offset_left = -31.353
+offset_right = 149.668
+offset_bottom = 181.021
 texture = ExtResource("heroe_12")
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe12"]
 visible = false
@@ -595,9 +595,9 @@ theme_override_styles/disabled = SubResource("empty")
 [node name="Heroe13" type="Control" parent="Escenario"]
 layout_mode = 0
 offset_left = 709.886
-offset_top = 377.600
+offset_top = 373.579
 offset_right = 828.200
-offset_bottom = 536.900
+offset_bottom = 554.600
 mouse_filter = 2
 [node name="Circulo" type="Control" parent="Escenario/Heroe13"]
 visible = false
@@ -612,9 +612,9 @@ expand_mode = 1
 stretch_mode = 0
 [node name="Sprite" parent="Escenario/Heroe13" instance=ExtResource("vista_personaje")]
 layout_mode = 0
-offset_left = -20.493
-offset_right = 138.807
-offset_bottom = 159.300
+offset_left = -31.353
+offset_right = 149.668
+offset_bottom = 181.021
 texture = ExtResource("heroe_13")
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe13"]
 visible = false

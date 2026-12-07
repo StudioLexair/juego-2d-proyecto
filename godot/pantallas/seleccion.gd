@@ -72,11 +72,11 @@ func _acomodar() -> void:
  escenario.position = Vector2(20, 105)
  escenario.size = Vector2(w - sidebar - 55, h - 130)
  var cell_w := escenario.size.x / 7.0
- var sprite_dim := minf(cell_w * 1.36, escenario.size.y * 0.27)
+ var sprite_dim := minf(cell_w * 1.53, escenario.size.y * 0.31)
  for i in range(13):
   var row := 0 if i < 6 else 1
   var col := i if row == 0 else i - 6
-  var baseline := escenario.size.y * (0.63 if row == 0 else 0.91)
+  var baseline := escenario.size.y * (0.59 if row == 0 else 0.94)
   var fig: Control = retratos[i]
   fig.position = Vector2((col + (0.5 if row == 0 else 0.0)) * cell_w, baseline - sprite_dim)
   fig.size = Vector2(cell_w, sprite_dim)
@@ -104,7 +104,7 @@ func _acomodar() -> void:
  $Guia/Dialogo.size = Vector2(w * 0.43, h * 0.35)
 
 func _iluminar(i: int, encendido: bool) -> void:
- retratos[i].get_node("Sprite").modulate = Color(1.35, 1.35, 1.48) if encendido else Color.WHITE
+ retratos[i].get_node("Sprite").modulate = Color(0.92, 0.97, 1.0) if encendido else Color.WHITE
 
 func _process(delta: float) -> void:
  if not is_visible_in_tree(): return
