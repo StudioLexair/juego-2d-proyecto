@@ -5,78 +5,30 @@ signal entrar(id: String)
 var heroe: Dictionary = {}
 var paso := 0
 var detalles := false
-var encabezado: HBoxContainer
-var escenario: PanelContainer
-var tarjeta: PanelContainer
-var imagen: TextureRect
-var marca: Label
-var etiqueta: Label
-var nombre: Label
-var linea: Label
-var info: Label
-var ver_mas: Button
-var anterior: Button
-var siguiente: Button
+@onready var encabezado: HBoxContainer = $Encabezado
+@onready var escenario: PanelContainer = $Escenario
+@onready var tarjeta: PanelContainer = $Tarjeta
+@onready var imagen: TextureRect = $Escenario/VBoxContainer/Imagen
+@onready var marca: Label = $Escenario/VBoxContainer/Marca
+@onready var etiqueta: Label = $Tarjeta/VBoxContainer/Etiqueta
+@onready var nombre: Label = $Tarjeta/VBoxContainer/Nombre
+@onready var linea: Label = $Tarjeta/VBoxContainer/Linea
+@onready var info: Label = $Tarjeta/VBoxContainer/Info
+@onready var ver_mas: Button = $Tarjeta/VBoxContainer/VerMas
+@onready var anterior: Button = $Tarjeta/VBoxContainer/HBoxContainer/Anterior
+@onready var siguiente: Button = $Tarjeta/VBoxContainer/HBoxContainer/Siguiente
 
 func _ready() -> void:
- EstiloAurelion.fondo(self, "res://recursos/salon_convocatoria.webp", 0.69)
- encabezado = HBoxContainer.new()
- add_child(encabezado)
- var atras := EstiloAurelion.boton("← Cambiar héroe", Vector2(195, 44))
- atras.pressed.connect(func(): volver.emit())
- encabezado.add_child(atras)
- var titulo := EstiloAurelion.texto("✦  LA CONVOCATORIA  ✦", 23, Color("f2d18d"), true)
- titulo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
- encabezado.add_child(titulo)
- var relleno := Control.new()
- relleno.custom_minimum_size = Vector2(195, 44)
- encabezado.add_child(relleno)
- escenario = PanelContainer.new()
- escenario.add_theme_stylebox_override("panel", EstiloAurelion.caja(Color(0.035, 0.075, 0.12, 0.83), Color("b69a61")))
- add_child(escenario)
- var escena := VBoxContainer.new()
- escena.alignment = BoxContainer.ALIGNMENT_CENTER
- escenario.add_child(escena)
- marca = EstiloAurelion.texto("✧\nUN NUEVO COMIENZO", 28, Color("f0d397"), true)
- escena.add_child(marca)
- imagen = EstiloAurelion.imagen("res://recursos/sprites/ren_idle.webp", Vector2(340, 320))
- imagen.size_flags_vertical = Control.SIZE_EXPAND_FILL
- imagen.visible = false
- escena.add_child(imagen)
- tarjeta = PanelContainer.new()
- tarjeta.add_theme_stylebox_override("panel", EstiloAurelion.caja(Color(0.035, 0.055, 0.105, 0.94), Color("b69a61")))
- add_child(tarjeta)
- var caja := VBoxContainer.new()
- caja.add_theme_constant_override("separation", 12)
- tarjeta.add_child(caja)
- etiqueta = EstiloAurelion.texto("", 14, Color("d2b67b"))
- caja.add_child(etiqueta)
- nombre = EstiloAurelion.texto("", 27, Color("fff2d6"))
- caja.add_child(nombre)
- linea = EstiloAurelion.texto("", 20)
- caja.add_child(linea)
- ver_mas = EstiloAurelion.boton("+ Conocer más", Vector2(170, 42))
- ver_mas.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+ $Encabezado/Button.pressed.connect(func(): volver.emit())
  ver_mas.pressed.connect(func(): detalles = not detalles; _refrescar())
- caja.add_child(ver_mas)
- info = EstiloAurelion.texto("", 16, Color("bdcee0"))
- info.size_flags_vertical = Control.SIZE_EXPAND_FILL
- caja.add_child(info)
- var fila := HBoxContainer.new()
- caja.add_child(fila)
- anterior = EstiloAurelion.boton("← Anterior", Vector2(150, 44))
  anterior.pressed.connect(func(): paso = maxi(0, paso - 1); detalles = false; _refrescar())
- fila.add_child(anterior)
- var espacio := Control.new()
- espacio.size_flags_horizontal = Control.SIZE_EXPAND_FILL
- fila.add_child(espacio)
- siguiente = EstiloAurelion.boton("Continuar →", Vector2(180, 44))
  siguiente.pressed.connect(_avanzar)
- fila.add_child(siguiente)
  resized.connect(_acomodar)
  call_deferred("_acomodar")
 
 func presentar(id: String) -> void:
+ paso = 0
+ detalles = false
  heroe = Catalogo.heroe(id)
  if heroe.is_empty():
   volver.emit()

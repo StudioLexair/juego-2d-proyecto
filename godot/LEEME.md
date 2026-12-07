@@ -1,6 +1,6 @@
 # Aurelion: Las Trece Estrellas — Godot
 
-**Versión 0.3.0 de la migración**, desarrollada y probada con Godot 4.7.2 estable. Es una prueba parcial y no sustituye todavía el juego web.
+**Versión 0.3.1 de la migración**, desarrollada y probada con Godot 4.7.2 estable. Es una prueba parcial y no sustituye todavía el juego web.
 
 ## Cómo abrirla
 
@@ -11,6 +11,12 @@
 5. La versión intenta abrirse a pantalla completa al ejecutarse como ventana independiente. F11 alterna entre pantalla completa y ventana. En Godot, si aparece la barra del juego incrustado, abre el menú de tres puntos de esa barra y desactiva «Incrustar juego en la próxima ejecución» («Embed Game on Next Play»); vuelve a pulsar F5. La ejecución incrustada no permite cambiar el modo de ventana. Si prefieres mantenerla incrustada, selecciona «Ajustar para llenar» («Stretch to Fit») en ese menú.
 
 El editor Godot NO está incluido en este proyecto: es una herramienta independiente.
+
+## Correcciones de esta versión
+
+- Las siete pantallas y la escena principal tienen sus nodos serializados y visibles en el árbol del editor.
+- Revisión de las 90 poses de compañeros y líderes; restauración de recortes y proporciones detectados, incluidas las guardias de Roland, Theo, Fiora y Puck. Los sprites de la web no se han modificado.
+- Es una corrección de la prueba existente, no una versión completa: misiones y combate siguen pendientes.
 
 ## Lo que puedes probar
 
@@ -24,8 +30,8 @@ Las miniaturas se han preparado desde los sprites originales sin cambiar sus dis
 
 ## Organización
 
-- `escenas/`: escenas de Godot para menú, prólogo, selección, llegada, ciudad, escuadrón y gremio. Sus controles se construyen desde los scripts.
-- `pantallas/`: lógica y nodos de cada pantalla.
+- `escenas/`: escenas de Godot para menú, prólogo, selección, llegada, ciudad, escuadrón y gremio. Sus controles y jerarquías están serializados en las escenas para editarlos en Godot.
+- `pantallas/`: lógica de cada pantalla y referencias a sus nodos serializados.
 - `sistemas/`: navegación, catálogo, sesión de prueba, estilos y reglas portadas.
 - `datos/`: datos extraídos de la versión anterior; son información, no mecánicas de juego ya integradas.
 - `recursos/`: imágenes locales, sin descarga al ejecutar.

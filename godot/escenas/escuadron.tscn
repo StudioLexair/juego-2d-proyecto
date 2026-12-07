@@ -1,12 +1,482 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://pantallas/escuadron.gd" id="1"]
+[ext_resource type="Script" path="res://pantallas/escuadron.gd" id="1_ms8yq"]
+[ext_resource type="Texture2D" path="res://recursos/town.jpg" id="2_aadra"]
+[ext_resource type="Texture2D" path="res://recursos/sprites/ren_idle.webp" id="3_178rd"]
 
-[node name="Escuadron" type="Control"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5dtmr"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.07450981, 0.12941177, 0.22352941, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.6627451, 0.54509807, 0.32941177, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uj2a7"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.20392157, 0.27450982, 0.3647059, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95686275, 0.84705883, 0.58431375, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hsc58"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.14117648, 0.23137255, 0.33333334, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95686275, 0.84705883, 0.58431375, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hnlc8"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.16078432, 0.21568628, 0.2784314, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9607843, 0.827451, 0.54509807, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pkpbk"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.035, 0.055, 0.105, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7137255, 0.6039216, 0.38039216, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xq66e"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.14901961, 0.23529412, 0.32156864, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.94509804, 0.827451, 0.56078434, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g8xky"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.20392157, 0.27450982, 0.3647059, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95686275, 0.84705883, 0.58431375, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mkx6n"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.14117648, 0.23137255, 0.33333334, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95686275, 0.84705883, 0.58431375, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e5ky1"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.16078432, 0.21568628, 0.2784314, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9607843, 0.827451, 0.54509807, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_erjol"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.07450981, 0.12941177, 0.22352941, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5176471, 0.43529412, 0.3019608, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f4hkk"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.20392157, 0.27450982, 0.3647059, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95686275, 0.84705883, 0.58431375, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hrgxb"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.14117648, 0.23137255, 0.33333334, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95686275, 0.84705883, 0.58431375, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_srr7n"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.16078432, 0.21568628, 0.2784314, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9607843, 0.827451, 0.54509807, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_16jb8"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.07450981, 0.12941177, 0.22352941, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5176471, 0.43529412, 0.3019608, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qbn17"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.20392157, 0.27450982, 0.3647059, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95686275, 0.84705883, 0.58431375, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_22ahu"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.14117648, 0.23137255, 0.33333334, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95686275, 0.84705883, 0.58431375, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ngo8k"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.16078432, 0.21568628, 0.2784314, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9607843, 0.827451, 0.54509807, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gr7xs"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.035, 0.055, 0.105, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7137255, 0.6039216, 0.38039216, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="Escuadron" type="Control" unique_id=772698376]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1")
+script = ExtResource("1_ms8yq")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1557285801]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("2_aadra")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1214852928]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.02, 0.035, 0.08, 0.73)
+
+[node name="Barra" type="HBoxContainer" parent="." unique_id=1736574975]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 22.0
+offset_right = 1246.0
+offset_bottom = 70.0
+
+[node name="Button" type="Button" parent="Barra" unique_id=657344725]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9490196, 0.83137256, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dtmr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_uj2a7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hsc58")
+theme_override_styles/focus = SubResource("StyleBoxFlat_hnlc8")
+text = "← Ciudad"
+
+[node name="Label" type="Label" parent="Barra" unique_id=1556232997]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9529412, 0.8235294, 0.54901963, 1)
+theme_override_font_sizes/font_size = 23
+text = "✦  TU ESCUADRÓN  ✦"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Control" type="Control" parent="Barra" unique_id=1080515663]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+
+[node name="Contenido" type="HBoxContainer" parent="." unique_id=932325152]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 90.0
+offset_right = 1246.0
+offset_bottom = 1245.0
+theme_override_constants/separation = 20
+
+[node name="Visual" type="PanelContainer" parent="Contenido" unique_id=719464166]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_pkpbk")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Contenido/Visual" unique_id=2005109020]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Label" type="Label" parent="Contenido/Visual/VBoxContainer" unique_id=1140387688]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83137256, 0.7137255, 0.4745098, 1)
+theme_override_font_sizes/font_size = 15
+text = "COMPAÑEROS DE VIAJE"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Imagen" type="TextureRect" parent="Contenido/Visual/VBoxContainer" unique_id=1530349759]
+texture_filter = 4
+custom_minimum_size = Vector2(320, 300)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("3_178rd")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Botonera" type="HBoxContainer" parent="Contenido/Visual/VBoxContainer" unique_id=1664752908]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Button" type="Button" parent="Contenido/Visual/VBoxContainer/Botonera" unique_id=80711086]
+custom_minimum_size = Vector2(120, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.9490196, 0.83137256, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_xq66e")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_g8xky")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mkx6n")
+theme_override_styles/focus = SubResource("StyleBoxFlat_e5ky1")
+text = "Ren"
+
+[node name="Button2" type="Button" parent="Contenido/Visual/VBoxContainer/Botonera" unique_id=1384474816]
+custom_minimum_size = Vector2(120, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.9490196, 0.83137256, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_erjol")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_f4hkk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hrgxb")
+theme_override_styles/focus = SubResource("StyleBoxFlat_srr7n")
+text = "Caelum"
+
+[node name="Button3" type="Button" parent="Contenido/Visual/VBoxContainer/Botonera" unique_id=1427006713]
+custom_minimum_size = Vector2(120, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.9490196, 0.83137256, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_16jb8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qbn17")
+theme_override_styles/hover = SubResource("StyleBoxFlat_22ahu")
+theme_override_styles/focus = SubResource("StyleBoxFlat_ngo8k")
+text = "Lyra"
+
+[node name="Tarjeta" type="PanelContainer" parent="Contenido" unique_id=924389621]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_gr7xs")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Contenido/Tarjeta" unique_id=2108895933]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Label" type="Label" parent="Contenido/Tarjeta/VBoxContainer" unique_id=1285608055]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83137256, 0.7137255, 0.4745098, 1)
+theme_override_font_sizes/font_size = 15
+text = "MIEMBRO SELECCIONADO"
+autowrap_mode = 3
+
+[node name="Nombre" type="Label" parent="Contenido/Tarjeta/VBoxContainer" unique_id=705965601]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94509804, 0.8156863, 1)
+theme_override_font_sizes/font_size = 30
+text = "Ren Takahashi"
+autowrap_mode = 3
+
+[node name="Subtitulo" type="Label" parent="Contenido/Tarjeta/VBoxContainer" unique_id=353557315]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7411765, 0.80784315, 0.87058824, 1)
+theme_override_font_sizes/font_size = 17
+text = "Espadachín · Nivel 1
+Portador de la Espada Solar"
+autowrap_mode = 3
+
+[node name="Estadisticas" type="Label" parent="Contenido/Tarjeta/VBoxContainer" unique_id=1911554766]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9647059, 0.93333334, 0.8627451, 1)
+theme_override_font_sizes/font_size = 20
+text = "SALUD  88    MANÁ  20
+
+ATAQUE  17    DEFENSA  12
+MAGIA  9       VELOCIDAD  11"
+autowrap_mode = 3
+
+[node name="EquipoLabel" type="Label" parent="Contenido/Tarjeta/VBoxContainer" unique_id=1954522649]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.9019608, 0.8352941, 0.6745098, 1)
+theme_override_font_sizes/font_size = 17
+text = "ARMA DIVINA
+Helios, Espada del Alba
+
+Armadura de Madera · Amuleto de Madera"
+autowrap_mode = 3
+
+[node name="Label2" type="Label" parent="Contenido/Tarjeta/VBoxContainer" unique_id=1281673940]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68235296, 0.74509805, 0.8156863, 1)
+theme_override_font_sizes/font_size = 14
+text = "Atributos iniciales según la clase, el equipo y el gremio patrocinador. El equipo y los objetos aún no se pueden modificar."
+autowrap_mode = 3

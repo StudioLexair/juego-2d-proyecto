@@ -2,80 +2,36 @@ extends Control
 signal volver
 
 var actual := 0
-var barra: HBoxContainer
+@onready var barra: HBoxContainer = $Barra
 var cuadros_ajuste := 0
-var contenido: HBoxContainer
-var visual: PanelContainer
-var tarjeta: PanelContainer
-var imagen: TextureRect
-var nombre: Label
-var subtitulo: Label
-var estadisticas: Label
-var equipo_label: Label
-var botonera: HBoxContainer
+@onready var contenido: HBoxContainer = $Contenido
+@onready var visual: PanelContainer = $Contenido/Visual
+@onready var tarjeta: PanelContainer = $Contenido/Tarjeta
+@onready var imagen: TextureRect = $Contenido/Visual/VBoxContainer/Imagen
+@onready var nombre: Label = $Contenido/Tarjeta/VBoxContainer/Nombre
+@onready var subtitulo: Label = $Contenido/Tarjeta/VBoxContainer/Subtitulo
+@onready var estadisticas: Label = $Contenido/Tarjeta/VBoxContainer/Estadisticas
+@onready var equipo_label: Label = $Contenido/Tarjeta/VBoxContainer/EquipoLabel
+@onready var botonera: HBoxContainer = $Contenido/Visual/VBoxContainer/Botonera
 var botones: Array[Button] = []
 
 func _ready() -> void:
- EstiloAurelion.fondo(self, "res://recursos/town.jpg", 0.73)
- barra = HBoxContainer.new()
- add_child(barra)
- var atras := EstiloAurelion.boton("← Ciudad", Vector2(150, 48))
- atras.pressed.connect(func(): volver.emit())
- barra.add_child(atras)
- var title := EstiloAurelion.texto("✦  TU ESCUADRÓN  ✦", 23, Color("f3d28c"), true)
- title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
- barra.add_child(title)
- var space := Control.new()
- space.custom_minimum_size = Vector2(150, 48)
- barra.add_child(space)
- contenido = HBoxContainer.new()
- contenido.add_theme_constant_override("separation", 20)
- add_child(contenido)
- visual = _panel()
- contenido.add_child(visual)
- var left := VBoxContainer.new()
- left.add_theme_constant_override("separation", 6)
- visual.add_child(left)
- left.add_child(EstiloAurelion.texto("COMPAÑEROS DE VIAJE", 15, Color("d4b679"), true))
- imagen = EstiloAurelion.imagen("res://recursos/sprites/ren_idle.webp", Vector2(320, 300))
- imagen.size_flags_vertical = Control.SIZE_EXPAND_FILL
- left.add_child(imagen)
- botonera = HBoxContainer.new()
- botonera.add_theme_constant_override("separation", 6)
- left.add_child(botonera)
- for i in range(Sesion.miembros().size()):
-  var miembro: Dictionary = Sesion.miembros()[i]
-  var b := EstiloAurelion.boton(miembro.name.split(" ")[0], Vector2(120, 44))
-  b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+ $Barra/Button.pressed.connect(func(): volver.emit())
+ for i in range(botonera.get_child_count()):
+  var b: Button = botonera.get_child(i)
   var eleccion := i
   b.pressed.connect(func(): _elegir(eleccion))
   botones.append(b)
-  botonera.add_child(b)
- tarjeta = _panel()
- contenido.add_child(tarjeta)
- var right := VBoxContainer.new()
- right.add_theme_constant_override("separation", 14)
- tarjeta.add_child(right)
- right.add_child(EstiloAurelion.texto("MIEMBRO SELECCIONADO", 15, Color("d4b679")))
- nombre = EstiloAurelion.texto("", 30, Color("fff1d0"))
- right.add_child(nombre)
- subtitulo = EstiloAurelion.texto("", 17, Color("bdcede"))
- right.add_child(subtitulo)
- estadisticas = EstiloAurelion.texto("", 20)
- right.add_child(estadisticas)
- equipo_label = EstiloAurelion.texto("", 17, Color("e6d5ac"))
- equipo_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
- right.add_child(equipo_label)
- right.add_child(EstiloAurelion.texto("Atributos iniciales según la clase, el equipo y el gremio patrocinador. El equipo y los objetos aún no se pueden modificar.", 14, Color("aebed0")))
  resized.connect(_programar_ajuste)
  _programar_ajuste()
- _refrescar()
 
-func _panel() -> PanelContainer:
- var p := PanelContainer.new()
- p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
- p.add_theme_stylebox_override("panel", EstiloAurelion.caja(Color(0.035, 0.055, 0.105, 0.94), Color("b69a61")))
- return p
+func activar() -> void:
+ if Sesion.elegido().is_empty(): return
+ actual = 0
+ var miembros = Sesion.miembros()
+ for i in range(botones.size()): botones[i].text = miembros[i].name.split(" ")[0]
+ _refrescar()
+ _programar_ajuste()
 
 func _acomodar() -> void:
  if not is_instance_valid(contenido): return

@@ -1,6 +1,13 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://sistemas/principal.gd" id="1"]
+[ext_resource type="PackedScene" path="res://escenas/menu.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://escenas/prologo.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://escenas/seleccion.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://escenas/llegada.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://escenas/ciudad.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://escenas/escuadron.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://escenas/gremio.tscn" id="8"]
 
 [node name="Principal" type="Control"]
 layout_mode = 3
@@ -10,3 +17,39 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
+
+[node name="Menu" parent="." instance=ExtResource("2")]
+
+[node name="Prologo" parent="." instance=ExtResource("3")]
+visible = false
+
+[node name="Seleccion" parent="." instance=ExtResource("4")]
+visible = false
+
+[node name="Llegada" parent="." instance=ExtResource("5")]
+visible = false
+
+[node name="Ciudad" parent="." instance=ExtResource("6")]
+visible = false
+
+[node name="Escuadron" parent="." instance=ExtResource("7")]
+visible = false
+
+[node name="Gremio" parent="." instance=ExtResource("8")]
+visible = false
+
+[node name="AvisoRecursos" type="Label" parent="."]
+visible = false
+offset_left = 40.0
+offset_top = 40.0
+offset_right = 1240.0
+offset_bottom = 690.0
+autowrap_mode = 3
+
+[editable path="Menu"]
+[editable path="Prologo"]
+[editable path="Seleccion"]
+[editable path="Llegada"]
+[editable path="Ciudad"]
+[editable path="Escuadron"]
+[editable path="Gremio"]

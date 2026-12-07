@@ -5,109 +5,41 @@ signal elegido(id: String)
 
 var indice := 0
 var pestana := "atributos"
-var retrato: TextureRect
-var titulo: Label
-var subtitulo: Label
-var detalle: Label
-var elegir: Button
-var indicador: Label
+@onready var retrato: TextureRect = $Escenario/VBoxContainer/Retrato
+@onready var titulo: Label = $Tarjeta/VBoxContainer/Titulo
+@onready var subtitulo: Label = $Tarjeta/VBoxContainer/Subtitulo
+@onready var detalle: Label = $Tarjeta/VBoxContainer/Detalle
+@onready var elegir: Button = $Tarjeta/VBoxContainer/Elegir
+@onready var indicador: Label = $Escenario/VBoxContainer/Indicador
 var retratos: Array[Button] = []
-var barra: HBoxContainer
-var escenario: PanelContainer
-var tarjeta: PanelContainer
-var leyenda: Label
-var scroll: ScrollContainer
+@onready var barra: HBoxContainer = $Barra
+@onready var escenario: PanelContainer = $Escenario
+@onready var tarjeta: PanelContainer = $Tarjeta
+@onready var leyenda: Label = $Leyenda
+@onready var scroll: ScrollContainer = $Scroll
 
 func _ready() -> void:
- EstiloAurelion.fondo(self, "res://recursos/salon_convocatoria.webp", 0.72)
- barra = HBoxContainer.new()
- barra.position = Vector2(32, 22)
- barra.size = Vector2(1216, 46)
- add_child(barra)
- var volver_btn := EstiloAurelion.boton("← Menú", Vector2(140, 44))
- volver_btn.pressed.connect(func(): volver.emit())
- barra.add_child(volver_btn)
- var encabezado := EstiloAurelion.texto("✦  LA GRAN CONVOCATORIA  ✦", 23, Color("f2d18d"), true)
- encabezado.size_flags_horizontal = Control.SIZE_EXPAND_FILL
- barra.add_child(encabezado)
- var historia_btn := EstiloAurelion.boton("Ver historia", Vector2(160, 44))
- historia_btn.pressed.connect(func(): historia.emit())
- barra.add_child(historia_btn)
- escenario = PanelContainer.new()
- escenario.position = Vector2(34, 90)
- escenario.size = Vector2(610, 410)
- escenario.add_theme_stylebox_override("panel", EstiloAurelion.caja(Color(0.035, 0.075, 0.12, 0.83), Color("b69a61")))
- add_child(escenario)
- var escena_box := VBoxContainer.new()
- escena_box.alignment = BoxContainer.ALIGNMENT_CENTER
- escenario.add_child(escena_box)
- escena_box.add_child(EstiloAurelion.texto("LOS TRECE AMIGOS", 15, Color("dcc189"), true))
- retrato = EstiloAurelion.imagen("res://recursos/sprites/ren_idle.webp", Vector2(360, 300))
- retrato.size_flags_vertical = Control.SIZE_EXPAND_FILL
- escena_box.add_child(retrato)
- indicador = EstiloAurelion.texto("", 20, Color("f5dcaa"), true)
- escena_box.add_child(indicador)
- tarjeta = PanelContainer.new()
- tarjeta.position = Vector2(664, 90)
- tarjeta.size = Vector2(582, 410)
- tarjeta.add_theme_stylebox_override("panel", EstiloAurelion.caja(Color(0.035, 0.055, 0.105, 0.94), Color("b69a61")))
- add_child(tarjeta)
- var tarjeta_box := VBoxContainer.new()
- tarjeta_box.add_theme_constant_override("separation", 8)
- tarjeta.add_child(tarjeta_box)
- tarjeta_box.add_child(EstiloAurelion.texto("✦ HÉROE ELEGIDO", 14, Color("d2b67b")))
- titulo = EstiloAurelion.texto("", 29, Color("fff2d6"))
- tarjeta_box.add_child(titulo)
- subtitulo = EstiloAurelion.texto("", 17, Color("becfe0"))
- tarjeta_box.add_child(subtitulo)
- var tabs := HBoxContainer.new()
- tabs.add_theme_constant_override("separation", 8)
- tarjeta_box.add_child(tabs)
- for par in [["atributos", "Atributos"], ["habilidad", "Habilidad"], ["historia", "Historia"]]:
-  var boton := EstiloAurelion.boton(par[1], Vector2(125, 40))
-  boton.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-  var clave: String = par[0]
-  boton.pressed.connect(func(): _pestana(clave))
-  tabs.add_child(boton)
- detalle = EstiloAurelion.texto("", 17, Color("ebeff5"))
- detalle.size_flags_vertical = Control.SIZE_EXPAND_FILL
- tarjeta_box.add_child(detalle)
- elegir = EstiloAurelion.boton("Elegir", Vector2(300, 46))
+ $Barra/Button.pressed.connect(func(): volver.emit())
+ $Barra/Button2.pressed.connect(func(): historia.emit())
+ var tabs = $Tarjeta/VBoxContainer/HBoxContainer.get_children()
+ for i in range(3):
+  var clave: String = ["atributos", "habilidad", "historia"][i]
+  tabs[i].pressed.connect(func(): _pestana(clave))
  elegir.pressed.connect(func(): elegido.emit(Catalogo.heroes[indice].id))
- tarjeta_box.add_child(elegir)
- leyenda = EstiloAurelion.texto("ELIGE TU DESTINO  ·  Los trece héroes", 14, Color("efcf88"))
- leyenda.position = Vector2(39, 550)
- leyenda.size = Vector2(700, 24)
- add_child(leyenda)
- scroll = ScrollContainer.new()
- scroll.position = Vector2(35, 575)
- scroll.size = Vector2(1210, 135)
- scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
- add_child(scroll)
- var fila := HBoxContainer.new()
- fila.add_theme_constant_override("separation", 7)
- scroll.add_child(fila)
- for i in range(Catalogo.heroes.size()):
-  var h: Dictionary = Catalogo.heroes[i]
-  var b := EstiloAurelion.boton("", Vector2(85, 125))
-  b.tooltip_text = h.name
+ for i in range($Scroll/HBoxContainer.get_child_count()):
+  var b: Button = $Scroll/HBoxContainer.get_child(i)
   var actual := i
   b.pressed.connect(func(): _seleccionar(actual))
-  fila.add_child(b)
   retratos.append(b)
-  var contenido := VBoxContainer.new()
-  contenido.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-  contenido.mouse_filter = Control.MOUSE_FILTER_IGNORE
-  b.add_child(contenido)
-  var img := EstiloAurelion.imagen("res://recursos/retratos/%s.webp" % h.id, Vector2(77, 94))
-  img.mouse_filter = Control.MOUSE_FILTER_IGNORE
-  contenido.add_child(img)
-  var nombre := EstiloAurelion.texto(h.name.split(" ")[0], 12, Color("fff2d4"), true)
-  nombre.mouse_filter = Control.MOUSE_FILTER_IGNORE
-  contenido.add_child(nombre)
  resized.connect(_acomodar)
  call_deferred("_acomodar")
  _refrescar()
+
+func activar() -> void:
+ indice = 0
+ pestana = "atributos"
+ _refrescar()
+ call_deferred("_acomodar")
 
 func _acomodar() -> void:
  if not is_instance_valid(barra): return
@@ -136,6 +68,7 @@ func _pestana(clave: String) -> void:
  _refrescar()
 
 func _refrescar() -> void:
+ if not Catalogo.errores.is_empty(): return
  var h: Dictionary = Catalogo.heroes[indice]
  var clase: Dictionary = Catalogo.clases[h.cls]
  var arma: Dictionary = h.divineWeapon

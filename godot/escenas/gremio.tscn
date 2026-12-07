@@ -1,12 +1,257 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://pantallas/gremio.gd" id="1"]
+[ext_resource type="Script" path="res://pantallas/gremio.gd" id="1_noaji"]
+[ext_resource type="Texture2D" path="res://recursos/guild.jpg" id="2_3jfh7"]
+[ext_resource type="Texture2D" path="res://recursos/sprites/npc_odalys_idle.webp" id="3_j122d"]
 
-[node name="Gremio" type="Control"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sli4v"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.07450981, 0.12941177, 0.22352941, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.6627451, 0.54509807, 0.32941177, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qvbyj"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.20392157, 0.27450982, 0.3647059, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95686275, 0.84705883, 0.58431375, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_llnu2"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.14117648, 0.23137255, 0.33333334, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95686275, 0.84705883, 0.58431375, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8mjes"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.16078432, 0.21568628, 0.2784314, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9607843, 0.827451, 0.54509807, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3h07c"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.035, 0.055, 0.105, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7137255, 0.6039216, 0.38039216, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3larr"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.035, 0.055, 0.105, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7137255, 0.6039216, 0.38039216, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="Gremio" type="Control" unique_id=1948354296]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1")
+script = ExtResource("1_noaji")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=661805609]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("2_3jfh7")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=863982696]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.02, 0.035, 0.08, 0.65)
+
+[node name="Barra" type="HBoxContainer" parent="." unique_id=396958017]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 22.0
+offset_right = 1246.0
+offset_bottom = 789.0
+
+[node name="Button" type="Button" parent="Barra" unique_id=668095322]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9490196, 0.83137256, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_sli4v")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qvbyj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_llnu2")
+theme_override_styles/focus = SubResource("StyleBoxFlat_8mjes")
+text = "← Ciudad"
+
+[node name="Label" type="Label" parent="Barra" unique_id=718453799]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9529412, 0.8235294, 0.54901963, 1)
+theme_override_font_sizes/font_size = 23
+text = "✦  GREMIO DE AVENTUREROS  ✦"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Control" type="Control" parent="Barra" unique_id=1587467334]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+
+[node name="Contenido" type="HBoxContainer" parent="." unique_id=2112535950]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 90.0
+offset_right = 1246.0
+offset_bottom = 10289.0
+theme_override_constants/separation = 20
+
+[node name="PanelContainer" type="PanelContainer" parent="Contenido" unique_id=793662426]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_3h07c")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Contenido/PanelContainer" unique_id=861982704]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Contenido/PanelContainer/VBoxContainer" unique_id=1160401669]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83137256, 0.7137255, 0.4745098, 1)
+theme_override_font_sizes/font_size = 15
+text = "GRAN MAESTRA"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="Contenido/PanelContainer/VBoxContainer" unique_id=404609467]
+texture_filter = 4
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("3_j122d")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label2" type="Label" parent="Contenido/PanelContainer/VBoxContainer" unique_id=931381249]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94509804, 0.8156863, 1)
+theme_override_font_sizes/font_size = 24
+text = "Odalys Verhart"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="PanelContainer2" type="PanelContainer" parent="Contenido" unique_id=1456128304]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_3larr")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Contenido/PanelContainer2" unique_id=1779949393]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Label" type="Label" parent="Contenido/PanelContainer2/VBoxContainer" unique_id=1973538222]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83137256, 0.7137255, 0.4745098, 1)
+theme_override_font_sizes/font_size = 15
+text = "BIENVENIDO AL GREMIO"
+autowrap_mode = 3
+
+[node name="Label2" type="Label" parent="Contenido/PanelContainer2/VBoxContainer" unique_id=166538284]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94509804, 0.8156863, 1)
+theme_override_font_sizes/font_size = 28
+text = "Gremio de Aventureros"
+autowrap_mode = 3
+
+[node name="Label3" type="Label" parent="Contenido/PanelContainer2/VBoxContainer" unique_id=15698510]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9647059, 0.93333334, 0.8627451, 1)
+theme_override_font_sizes/font_size = 18
+text = "Explorar mazmorras, eliminar monstruos, investigar ruinas, rescatar personas, escoltar viajeros y proteger inocentes."
+autowrap_mode = 3
+
+[node name="Label4" type="Label" parent="Contenido/PanelContainer2/VBoxContainer" unique_id=133521867]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.8392157, 0.6666667, 1)
+theme_override_font_sizes/font_size = 17
+text = "ACTIVIDADES
+Caza, escolta, rescate, mazmorras"
+autowrap_mode = 3
+
+[node name="Label5" type="Label" parent="Contenido/PanelContainer2/VBoxContainer" unique_id=1342890977]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.79607844, 0.84705883, 0.8980392, 1)
+theme_override_font_sizes/font_size = 16
+text = "NORMAS
+• Neutral ante guerras entre reinos.
+• Acepta contratos civiles aun en guerra.
+• Interviene si hay amenaza directa a miembros, sedes o población."
+autowrap_mode = 3
+
+[node name="Control" type="Control" parent="Contenido/PanelContainer2/VBoxContainer" unique_id=1041973637]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label6" type="Label" parent="Contenido/PanelContainer2/VBoxContainer" unique_id=275097812]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72156864, 0.78039217, 0.84705883, 1)
+theme_override_font_sizes/font_size = 14
+text = "El tablón de misiones y los ascensos están en desarrollo."
+autowrap_mode = 3
