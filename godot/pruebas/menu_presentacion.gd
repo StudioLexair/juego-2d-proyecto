@@ -29,7 +29,7 @@ func _probar() -> void:
   await RenderingServer.frame_post_draw
   root.get_texture().get_image().save_png(captura)
  DirAccess.remove_absolute(ProjectSettings.globalize_path("user://prueba_visita_test.json"))
- if fallos.is_empty(): print("OK: menú, botones en atlas, foco y disposición con visita guardada.")
+ if fallos.is_empty(): print("OK: menú, botones gráficos, foco y disposición con visita guardada.")
  else:
   for f in fallos: printerr("FALLO: ",f)
  quit(0 if fallos.is_empty() else 1)

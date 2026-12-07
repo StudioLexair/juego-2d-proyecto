@@ -12,3 +12,4 @@ Menú renovado, fuentes locales, botones en atlas y carga asíncrona real.
 Rediseño por capas: salón y ciudad limpios, interfaz separada y escenas editables.
 Pendiente de revisión gráfica completa de advertencias en el editor.
 Convocatoria: círculo giratorio, flecha flotante, respiración y atlas de 12 iconos.
+Botones gráficos de interfaz, filtros lineales y MSAA desactivado en Compatibility.

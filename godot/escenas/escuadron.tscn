@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Theme" path="res://recursos/fonts/tema_interfaz.tres" id="tema_unificado"]
 [ext_resource type="Script" path="res://pantallas/escuadron.gd" id="1_ms8yq"]
 [ext_resource type="Texture2D" path="res://recursos/interfaz/rediseño/aurelia_calle.webp" id="2_aadra"]
 [ext_resource type="Texture2D" path="res://recursos/sprites/ren_idle.webp" id="3_178rd"]
@@ -295,7 +296,9 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
+
 [node name="Escuadron" type="Control" unique_id=772698376]
+theme = ExtResource("tema_unificado")
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -332,10 +335,6 @@ custom_minimum_size = Vector2(150, 48)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.9490196, 0.83137256, 1)
 theme_override_font_sizes/font_size = 17
-theme_override_styles/normal = SubResource("StyleBoxFlat_5dtmr")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_uj2a7")
-theme_override_styles/hover = SubResource("StyleBoxFlat_hsc58")
-theme_override_styles/focus = SubResource("StyleBoxFlat_hnlc8")
 text = "← Ciudad"
 
 [node name="Label" type="Label" parent="Barra" unique_id=1556232997]
@@ -397,10 +396,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(1, 0.9490196, 0.83137256, 1)
 theme_override_font_sizes/font_size = 17
-theme_override_styles/normal = SubResource("StyleBoxFlat_xq66e")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_g8xky")
-theme_override_styles/hover = SubResource("StyleBoxFlat_mkx6n")
-theme_override_styles/focus = SubResource("StyleBoxFlat_e5ky1")
 text = "Ren"
 
 [node name="Button2" type="Button" parent="Contenido/Visual/VBoxContainer/Botonera" unique_id=1384474816]
@@ -409,10 +404,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(1, 0.9490196, 0.83137256, 1)
 theme_override_font_sizes/font_size = 17
-theme_override_styles/normal = SubResource("StyleBoxFlat_erjol")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_f4hkk")
-theme_override_styles/hover = SubResource("StyleBoxFlat_hrgxb")
-theme_override_styles/focus = SubResource("StyleBoxFlat_srr7n")
 text = "Caelum"
 
 [node name="Button3" type="Button" parent="Contenido/Visual/VBoxContainer/Botonera" unique_id=1427006713]
@@ -421,10 +412,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(1, 0.9490196, 0.83137256, 1)
 theme_override_font_sizes/font_size = 17
-theme_override_styles/normal = SubResource("StyleBoxFlat_16jb8")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_qbn17")
-theme_override_styles/hover = SubResource("StyleBoxFlat_22ahu")
-theme_override_styles/focus = SubResource("StyleBoxFlat_ngo8k")
 text = "Lyra"
 
 [node name="Tarjeta" type="PanelContainer" parent="Contenido" unique_id=924389621]

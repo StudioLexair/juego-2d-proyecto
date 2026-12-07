@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Theme" path="res://recursos/fonts/tema_interfaz.tres" id="tema_unificado"]
 [ext_resource type="Script" path="res://pantallas/prologo.gd" id="1_ayihq"]
 [ext_resource type="Texture2D" path="res://recursos/prologo_guagua.webp" id="2_i1fpd"]
 
@@ -277,7 +278,9 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
+
 [node name="Prologo" type="Control" unique_id=2034116816]
+theme = ExtResource("tema_unificado")
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -314,10 +317,6 @@ custom_minimum_size = Vector2(130, 42)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.9490196, 0.83137256, 1)
 theme_override_font_sizes/font_size = 17
-theme_override_styles/normal = SubResource("StyleBoxFlat_f3ep1")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_78kgm")
-theme_override_styles/hover = SubResource("StyleBoxFlat_1xkty")
-theme_override_styles/focus = SubResource("StyleBoxFlat_ppeb8")
 text = "← Menú"
 
 [node name="Acto" type="Label" parent="Superior" unique_id=106586403]
@@ -335,10 +334,6 @@ custom_minimum_size = Vector2(150, 36)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.9490196, 0.83137256, 1)
 theme_override_font_sizes/font_size = 17
-theme_override_styles/normal = SubResource("StyleBoxFlat_imy7c")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_b2ulj")
-theme_override_styles/hover = SubResource("StyleBoxFlat_dl6km")
-theme_override_styles/focus = SubResource("StyleBoxFlat_3c20l")
 text = "Elegir héroe →"
 
 [node name="MarcoNarrativo" type="TextureRect" parent="."]
@@ -391,10 +386,6 @@ custom_minimum_size = Vector2(112, 36)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.9490196, 0.83137256, 1)
 theme_override_font_sizes/font_size = 17
-theme_override_styles/normal = SubResource("StyleBoxFlat_cw8r4")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_icucu")
-theme_override_styles/hover = SubResource("StyleBoxFlat_kmq0s")
-theme_override_styles/focus = SubResource("StyleBoxFlat_6gnef")
 text = "← Anterior"
 
 [node name="Contador" type="Label" parent="Panel/VBoxContainer/HBoxContainer" unique_id=1268499950]
@@ -412,8 +403,4 @@ custom_minimum_size = Vector2(130, 36)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.9490196, 0.83137256, 1)
 theme_override_font_sizes/font_size = 17
-theme_override_styles/normal = SubResource("StyleBoxFlat_d66x1")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_ii03o")
-theme_override_styles/hover = SubResource("StyleBoxFlat_5ci4f")
-theme_override_styles/focus = SubResource("StyleBoxFlat_u7bxp")
 text = "Continuar →"

@@ -14,6 +14,8 @@ El editor Godot NO está incluido en este proyecto: es una herramienta independi
 
 ## Candidata de interfaz por capas
 
+- Botones gráficos generados con cinco estados en las pantallas, filtros revisados y MSAA 2D desactivado en Compatibility. Consulta `documentacion/TEXTURAS_Y_BOTONES.md`.
+
 - La convocatoria añade círculo giratorio, flecha flotante, respiración suave de los 13 sprites, panel ornamental independiente y atlas reutilizable de 12 iconos. Ver `documentacion/ICONOS_Y_CONVOCATORIA_ANIMADA.md`.
 
 - El salón y la calle de Aurelia son fondos independientes, sin paneles de interfaz incrustados. Los estilos, los personajes, las sombras y el círculo se colocan como nodos o recursos separados y editables.

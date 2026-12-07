@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Theme" path="res://recursos/fonts/tema_interfaz.tres" id="tema_unificado"]
 [ext_resource type="Script" path="res://pantallas/gremio.gd" id="1_noaji"]
 [ext_resource type="Texture2D" path="res://recursos/guild.jpg" id="2_3jfh7"]
 [ext_resource type="Texture2D" path="res://recursos/sprites/npc_odalys_idle.webp" id="3_j122d"]
@@ -103,7 +104,9 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
+
 [node name="Gremio" type="Control" unique_id=1948354296]
+theme = ExtResource("tema_unificado")
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -140,10 +143,6 @@ custom_minimum_size = Vector2(150, 48)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.9490196, 0.83137256, 1)
 theme_override_font_sizes/font_size = 17
-theme_override_styles/normal = SubResource("StyleBoxFlat_sli4v")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_qvbyj")
-theme_override_styles/hover = SubResource("StyleBoxFlat_llnu2")
-theme_override_styles/focus = SubResource("StyleBoxFlat_8mjes")
 text = "← Ciudad"
 
 [node name="Label" type="Label" parent="Barra" unique_id=718453799]

@@ -1,7 +1,21 @@
-[gd_resource type="Theme" load_steps=2 format=3]
+[gd_resource type="Theme" load_steps=7 format=3]
 
 [ext_resource type="FontFile" path="res://recursos/fonts/AlegreyaSans-Regular.ttf" id="1"]
+[ext_resource type="StyleBox" path="res://recursos/interfaz/botones_v2/interfaz_normal.tres" id="2"]
+[ext_resource type="StyleBox" path="res://recursos/interfaz/botones_v2/interfaz_hover.tres" id="3"]
+[ext_resource type="StyleBox" path="res://recursos/interfaz/botones_v2/interfaz_pressed.tres" id="4"]
+[ext_resource type="StyleBox" path="res://recursos/interfaz/botones_v2/interfaz_disabled.tres" id="5"]
+[ext_resource type="StyleBox" path="res://recursos/interfaz/botones_v2/interfaz_focus.tres" id="6"]
 
 [resource]
 default_font = ExtResource("1")
 default_font_size = 18
+Button/styles/normal = ExtResource("2")
+Button/styles/hover = ExtResource("3")
+Button/styles/pressed = ExtResource("4")
+Button/styles/disabled = ExtResource("5")
+Button/styles/focus = ExtResource("6")
+Button/colors/font_color = Color(1, 0.94, 0.8, 1)
+Button/colors/font_hover_color = Color(1, 1, 0.94, 1)
+Button/colors/font_pressed_color = Color(0.9, 0.95, 1, 1)
+Button/colors/font_disabled_color = Color(0.72, 0.73, 0.76, 0.75)

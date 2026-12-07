@@ -1,14 +1,12 @@
 [gd_scene load_steps=7 format=3]
 
+[ext_resource type="Theme" path="res://recursos/fonts/tema_interfaz.tres" id="tema_unificado"]
 [ext_resource type="Script" path="res://pantallas/seleccion.gd" id="1"]
 [ext_resource type="Texture2D" path="res://recursos/interfaz/rediseño/salon_limpio.webp" id="2"]
 [ext_resource type="Texture2D" path="res://recursos/interfaz/rediseño/circulo_redondo.png" id="3"]
 [ext_resource type="Texture2D" path="res://recursos/interfaz/rediseño/guia_divina_raw.png" id="4"]
 
 [ext_resource type="StyleBox" path="res://recursos/interfaz/rediseño/panel_azul.tres" id="shared_panel"]
-[ext_resource type="StyleBox" path="res://recursos/interfaz/rediseño/boton_normal.tres" id="shared_btn_normal"]
-[ext_resource type="StyleBox" path="res://recursos/interfaz/rediseño/boton_hover.tres" id="shared_btn_hover"]
-[ext_resource type="StyleBox" path="res://recursos/interfaz/rediseño/boton_foco.tres" id="shared_btn_focus"]
 [ext_resource type="StyleBox" path="res://recursos/interfaz/rediseño/panel_convocatoria.tres" id="panel_ornamental"]
 [ext_resource type="Texture2D" path="res://recursos/interfaz/rediseño/flecha_seleccion.png" id="flecha"]
 [ext_resource type="Texture2D" path="res://recursos/interfaz/rediseño/icono_hp.tres" id="icon_hp"]
@@ -22,7 +20,9 @@
 
 
 
+
 [node name="Seleccion" type="Control"]
+theme = ExtResource("tema_unificado")
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -57,17 +57,9 @@ text = "Elige un héroe · Flechas para recorrer · Intro para confirmar"
 mouse_filter = 2
 
 [node name="Volver" type="Button" parent="."]
-theme_override_styles/normal = ExtResource("shared_btn_normal")
-theme_override_styles/hover = ExtResource("shared_btn_hover")
-theme_override_styles/pressed = ExtResource("shared_btn_hover")
-theme_override_styles/focus = ExtResource("shared_btn_focus")
 layout_mode = 0
 text = "← Menú"
 [node name="Historia" type="Button" parent="."]
-theme_override_styles/normal = ExtResource("shared_btn_normal")
-theme_override_styles/hover = ExtResource("shared_btn_hover")
-theme_override_styles/pressed = ExtResource("shared_btn_hover")
-theme_override_styles/focus = ExtResource("shared_btn_focus")
 layout_mode = 0
 text = "Ver historia"
 
@@ -84,7 +76,7 @@ layout_mode = 0
 mouse_filter = 2
 [node name="Giro" type="TextureRect" parent="Escenario/Heroe01/Circulo"]
 layout_mode = 0
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("3")
 expand_mode = 1
@@ -97,7 +89,7 @@ stretch_mode = 5
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe01"]
 visible = false
 layout_mode = 0
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("flecha")
 expand_mode = 1
@@ -121,7 +113,7 @@ layout_mode = 0
 mouse_filter = 2
 [node name="Giro" type="TextureRect" parent="Escenario/Heroe02/Circulo"]
 layout_mode = 0
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("3")
 expand_mode = 1
@@ -134,7 +126,7 @@ stretch_mode = 5
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe02"]
 visible = false
 layout_mode = 0
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("flecha")
 expand_mode = 1
@@ -158,7 +150,7 @@ layout_mode = 0
 mouse_filter = 2
 [node name="Giro" type="TextureRect" parent="Escenario/Heroe03/Circulo"]
 layout_mode = 0
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("3")
 expand_mode = 1
@@ -171,7 +163,7 @@ stretch_mode = 5
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe03"]
 visible = false
 layout_mode = 0
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("flecha")
 expand_mode = 1
@@ -195,7 +187,7 @@ layout_mode = 0
 mouse_filter = 2
 [node name="Giro" type="TextureRect" parent="Escenario/Heroe04/Circulo"]
 layout_mode = 0
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("3")
 expand_mode = 1
@@ -208,7 +200,7 @@ stretch_mode = 5
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe04"]
 visible = false
 layout_mode = 0
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("flecha")
 expand_mode = 1
@@ -232,7 +224,7 @@ layout_mode = 0
 mouse_filter = 2
 [node name="Giro" type="TextureRect" parent="Escenario/Heroe05/Circulo"]
 layout_mode = 0
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("3")
 expand_mode = 1
@@ -245,7 +237,7 @@ stretch_mode = 5
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe05"]
 visible = false
 layout_mode = 0
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("flecha")
 expand_mode = 1
@@ -269,7 +261,7 @@ layout_mode = 0
 mouse_filter = 2
 [node name="Giro" type="TextureRect" parent="Escenario/Heroe06/Circulo"]
 layout_mode = 0
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("3")
 expand_mode = 1
@@ -282,7 +274,7 @@ stretch_mode = 5
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe06"]
 visible = false
 layout_mode = 0
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("flecha")
 expand_mode = 1
@@ -306,7 +298,7 @@ layout_mode = 0
 mouse_filter = 2
 [node name="Giro" type="TextureRect" parent="Escenario/Heroe07/Circulo"]
 layout_mode = 0
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("3")
 expand_mode = 1
@@ -319,7 +311,7 @@ stretch_mode = 5
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe07"]
 visible = false
 layout_mode = 0
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("flecha")
 expand_mode = 1
@@ -343,7 +335,7 @@ layout_mode = 0
 mouse_filter = 2
 [node name="Giro" type="TextureRect" parent="Escenario/Heroe08/Circulo"]
 layout_mode = 0
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("3")
 expand_mode = 1
@@ -356,7 +348,7 @@ stretch_mode = 5
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe08"]
 visible = false
 layout_mode = 0
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("flecha")
 expand_mode = 1
@@ -380,7 +372,7 @@ layout_mode = 0
 mouse_filter = 2
 [node name="Giro" type="TextureRect" parent="Escenario/Heroe09/Circulo"]
 layout_mode = 0
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("3")
 expand_mode = 1
@@ -393,7 +385,7 @@ stretch_mode = 5
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe09"]
 visible = false
 layout_mode = 0
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("flecha")
 expand_mode = 1
@@ -417,7 +409,7 @@ layout_mode = 0
 mouse_filter = 2
 [node name="Giro" type="TextureRect" parent="Escenario/Heroe10/Circulo"]
 layout_mode = 0
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("3")
 expand_mode = 1
@@ -430,7 +422,7 @@ stretch_mode = 5
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe10"]
 visible = false
 layout_mode = 0
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("flecha")
 expand_mode = 1
@@ -454,7 +446,7 @@ layout_mode = 0
 mouse_filter = 2
 [node name="Giro" type="TextureRect" parent="Escenario/Heroe11/Circulo"]
 layout_mode = 0
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("3")
 expand_mode = 1
@@ -467,7 +459,7 @@ stretch_mode = 5
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe11"]
 visible = false
 layout_mode = 0
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("flecha")
 expand_mode = 1
@@ -491,7 +483,7 @@ layout_mode = 0
 mouse_filter = 2
 [node name="Giro" type="TextureRect" parent="Escenario/Heroe12/Circulo"]
 layout_mode = 0
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("3")
 expand_mode = 1
@@ -504,7 +496,7 @@ stretch_mode = 5
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe12"]
 visible = false
 layout_mode = 0
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("flecha")
 expand_mode = 1
@@ -528,7 +520,7 @@ layout_mode = 0
 mouse_filter = 2
 [node name="Giro" type="TextureRect" parent="Escenario/Heroe13/Circulo"]
 layout_mode = 0
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("3")
 expand_mode = 1
@@ -541,7 +533,7 @@ stretch_mode = 5
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe13"]
 visible = false
 layout_mode = 0
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("flecha")
 expand_mode = 1
@@ -567,7 +559,7 @@ layout_mode = 2
 [node name="Retrato" type="TextureRect" parent="Tarjeta/VBox/Encabezado"]
 custom_minimum_size = Vector2(104, 126)
 layout_mode = 2
-texture_filter = 1
+texture_filter = 2
 expand_mode = 1
 stretch_mode = 5
 [node name="Texto" type="VBoxContainer" parent="Tarjeta/VBox/Encabezado"]
@@ -587,28 +579,16 @@ autowrap_mode = 3
 [node name="Pestanas" type="HBoxContainer" parent="Tarjeta/VBox"]
 layout_mode = 2
 [node name="Atributos" type="Button" parent="Tarjeta/VBox/Pestanas"]
-theme_override_styles/normal = ExtResource("shared_btn_normal")
-theme_override_styles/hover = ExtResource("shared_btn_hover")
-theme_override_styles/pressed = ExtResource("shared_btn_hover")
-theme_override_styles/focus = ExtResource("shared_btn_focus")
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 15
 text = "Atributos"
 [node name="Habilidad" type="Button" parent="Tarjeta/VBox/Pestanas"]
-theme_override_styles/normal = ExtResource("shared_btn_normal")
-theme_override_styles/hover = ExtResource("shared_btn_hover")
-theme_override_styles/pressed = ExtResource("shared_btn_hover")
-theme_override_styles/focus = ExtResource("shared_btn_focus")
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 15
 text = "Habilidad"
 [node name="Historia" type="Button" parent="Tarjeta/VBox/Pestanas"]
-theme_override_styles/normal = ExtResource("shared_btn_normal")
-theme_override_styles/hover = ExtResource("shared_btn_hover")
-theme_override_styles/pressed = ExtResource("shared_btn_hover")
-theme_override_styles/focus = ExtResource("shared_btn_focus")
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 15
@@ -638,7 +618,7 @@ theme_override_constants/separation = 9
 [node name="Icono" type="TextureRect" parent="Tarjeta/VBox/ScrollDetalle/Contenido/Atributos/Salud"]
 custom_minimum_size = Vector2(29, 29)
 layout_mode = 2
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("icon_hp")
 expand_mode = 1
@@ -661,7 +641,7 @@ theme_override_constants/separation = 9
 [node name="Icono" type="TextureRect" parent="Tarjeta/VBox/ScrollDetalle/Contenido/Atributos/Mana"]
 custom_minimum_size = Vector2(29, 29)
 layout_mode = 2
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("icon_mana")
 expand_mode = 1
@@ -684,7 +664,7 @@ theme_override_constants/separation = 9
 [node name="Icono" type="TextureRect" parent="Tarjeta/VBox/ScrollDetalle/Contenido/Atributos/Ataque"]
 custom_minimum_size = Vector2(29, 29)
 layout_mode = 2
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("icon_ataque")
 expand_mode = 1
@@ -707,7 +687,7 @@ theme_override_constants/separation = 9
 [node name="Icono" type="TextureRect" parent="Tarjeta/VBox/ScrollDetalle/Contenido/Atributos/Defensa"]
 custom_minimum_size = Vector2(29, 29)
 layout_mode = 2
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("icon_defensa")
 expand_mode = 1
@@ -730,7 +710,7 @@ theme_override_constants/separation = 9
 [node name="Icono" type="TextureRect" parent="Tarjeta/VBox/ScrollDetalle/Contenido/Atributos/Magia"]
 custom_minimum_size = Vector2(29, 29)
 layout_mode = 2
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("icon_magia")
 expand_mode = 1
@@ -753,7 +733,7 @@ theme_override_constants/separation = 9
 [node name="Icono" type="TextureRect" parent="Tarjeta/VBox/ScrollDetalle/Contenido/Atributos/Velocidad"]
 custom_minimum_size = Vector2(29, 29)
 layout_mode = 2
-texture_filter = 1
+texture_filter = 2
 mouse_filter = 2
 texture = ExtResource("icon_velocidad")
 expand_mode = 1
@@ -777,10 +757,6 @@ theme_override_colors/font_color = Color(1, 0.9, 0.7, 1)
 theme_override_font_sizes/font_size = 18
 autowrap_mode = 3
 [node name="Elegir" type="Button" parent="Tarjeta/VBox"]
-theme_override_styles/normal = ExtResource("shared_btn_normal")
-theme_override_styles/hover = ExtResource("shared_btn_hover")
-theme_override_styles/pressed = ExtResource("shared_btn_hover")
-theme_override_styles/focus = ExtResource("shared_btn_focus")
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 text = "Elegir"
@@ -825,10 +801,6 @@ theme_override_font_sizes/font_size = 22
 text = "Trece estrellas, trece caminos y un nuevo mundo ante vosotros. Ahora elige quién eres y comienza tu propia historia."
 autowrap_mode = 3
 [node name="Continuar" type="Button" parent="Guia/Dialogo/VBox"]
-theme_override_styles/normal = ExtResource("shared_btn_normal")
-theme_override_styles/hover = ExtResource("shared_btn_hover")
-theme_override_styles/pressed = ExtResource("shared_btn_hover")
-theme_override_styles/focus = ExtResource("shared_btn_focus")
 custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
 text = "Contemplar a los trece →"

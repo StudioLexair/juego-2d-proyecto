@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Theme" path="res://recursos/fonts/tema_interfaz.tres" id="tema_unificado"]
 [ext_resource type="Script" path="res://pantallas/llegada.gd" id="1_varaq"]
 [ext_resource type="Texture2D" path="res://recursos/interfaz/rediseño/salon_limpio.webp" id="2_str3q"]
 [ext_resource type="Texture2D" path="res://recursos/sprites/ren_idle.webp" id="3_t1a8e"]
@@ -295,7 +296,9 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
+
 [node name="Llegada" type="Control" unique_id=1874545678]
+theme = ExtResource("tema_unificado")
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -332,10 +335,6 @@ custom_minimum_size = Vector2(195, 44)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.9490196, 0.83137256, 1)
 theme_override_font_sizes/font_size = 17
-theme_override_styles/normal = SubResource("StyleBoxFlat_hrsp2")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_460gt")
-theme_override_styles/hover = SubResource("StyleBoxFlat_sft02")
-theme_override_styles/focus = SubResource("StyleBoxFlat_f8wml")
 text = "← Cambiar héroe"
 
 [node name="Label" type="Label" parent="Encabezado" unique_id=1252928359]
@@ -423,10 +422,6 @@ layout_mode = 2
 size_flags_horizontal = 0
 theme_override_colors/font_color = Color(1, 0.9490196, 0.83137256, 1)
 theme_override_font_sizes/font_size = 17
-theme_override_styles/normal = SubResource("StyleBoxFlat_2n51f")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_ls8gw")
-theme_override_styles/hover = SubResource("StyleBoxFlat_3pflc")
-theme_override_styles/focus = SubResource("StyleBoxFlat_befbx")
 text = "+ Conocer más"
 
 [node name="Info" type="Label" parent="Tarjeta/VBoxContainer" unique_id=1955537424]
@@ -445,10 +440,6 @@ custom_minimum_size = Vector2(150, 44)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.9490196, 0.83137256, 1)
 theme_override_font_sizes/font_size = 17
-theme_override_styles/normal = SubResource("StyleBoxFlat_v25du")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_c0eol")
-theme_override_styles/hover = SubResource("StyleBoxFlat_22epf")
-theme_override_styles/focus = SubResource("StyleBoxFlat_hce3o")
 text = "← Anterior"
 
 [node name="Control" type="Control" parent="Tarjeta/VBoxContainer/HBoxContainer" unique_id=1303934866]
@@ -460,8 +451,4 @@ custom_minimum_size = Vector2(180, 44)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.9490196, 0.83137256, 1)
 theme_override_font_sizes/font_size = 17
-theme_override_styles/normal = SubResource("StyleBoxFlat_eunh1")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_irp4w")
-theme_override_styles/hover = SubResource("StyleBoxFlat_cwdqs")
-theme_override_styles/focus = SubResource("StyleBoxFlat_76m6h")
 text = "Continuar →"

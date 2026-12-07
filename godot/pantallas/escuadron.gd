@@ -59,7 +59,10 @@ func _refrescar() -> void:
   var armamento: Dictionary = Catalogo.equipo["w_%s_0" % clase.weapon]
   equipo_label.text = "EQUIPO INICIAL\n%s\nArmadura de Madera" % armamento.name
  for i in range(botones.size()):
-  botones[i].add_theme_stylebox_override("normal", EstiloAurelion.caja(Color("263c52") if i == actual else Color("132139"), Color("f1d38f") if i == actual else Color("846f4d")))
+  if i == actual:
+   botones[i].add_theme_stylebox_override("normal", preload("res://recursos/interfaz/botones_v2/interfaz_selected.tres"))
+  else:
+   botones[i].remove_theme_stylebox_override("normal")
  call_deferred("_acomodar")
 
 func _programar_ajuste() -> void:

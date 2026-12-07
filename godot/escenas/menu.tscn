@@ -1,65 +1,22 @@
 [gd_scene load_steps=15 format=3]
 
+[ext_resource type="Theme" path="res://recursos/fonts/tema_interfaz.tres" id="tema_unificado"]
 [ext_resource type="Script" path="res://pantallas/menu.gd" id="1"]
 [ext_resource type="Texture2D" path="res://recursos/title.jpg" id="2"]
 [ext_resource type="Texture2D" path="res://recursos/interfaz/logo_menu.png" id="3"]
 [ext_resource type="Texture2D" path="res://recursos/interfaz/velo_menu.png" id="4"]
-[ext_resource type="Texture2D" path="res://recursos/interfaz/botones_atlas.png" id="5"]
 [ext_resource type="FontFile" path="res://recursos/fonts/Cinzel-Variable.ttf" id="6"]
 [ext_resource type="FontFile" path="res://recursos/fonts/AlegreyaSans-Bold.ttf" id="7"]
 
-[sub_resource type="AtlasTexture" id="Normal"]
-atlas = ExtResource("5")
-region = Rect2(0, 0, 600, 160)
-[sub_resource type="AtlasTexture" id="Hover"]
-atlas = ExtResource("5")
-region = Rect2(0, 160, 600, 160)
-[sub_resource type="AtlasTexture" id="Pressed"]
-atlas = ExtResource("5")
-region = Rect2(0, 320, 600, 160)
-[sub_resource type="StyleBoxTexture" id="BtnNormal"]
-texture = SubResource("Normal")
-texture_margin_left = 68.0
-texture_margin_top = 26.0
-texture_margin_right = 68.0
-texture_margin_bottom = 26.0
-content_margin_left = 50.0
-content_margin_top = 8.0
-content_margin_right = 50.0
-content_margin_bottom = 8.0
-[sub_resource type="StyleBoxTexture" id="BtnHover"]
-texture = SubResource("Hover")
-texture_margin_left = 68.0
-texture_margin_top = 26.0
-texture_margin_right = 68.0
-texture_margin_bottom = 26.0
-content_margin_left = 50.0
-content_margin_top = 8.0
-content_margin_right = 50.0
-content_margin_bottom = 8.0
-[sub_resource type="StyleBoxTexture" id="BtnPressed"]
-texture = SubResource("Pressed")
-texture_margin_left = 68.0
-texture_margin_top = 26.0
-texture_margin_right = 68.0
-texture_margin_bottom = 26.0
-content_margin_left = 50.0
-content_margin_top = 8.0
-content_margin_right = 50.0
-content_margin_bottom = 8.0
-[sub_resource type="StyleBoxFlat" id="Focus"]
-bg_color = Color(0, 0, 0, 0)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 0.88, 0.58, 0.9)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_left = 8
-corner_radius_bottom_right = 8
+[ext_resource type="StyleBox" path="res://recursos/interfaz/botones_v2/menu_normal.tres" id="menu_normal"]
+[ext_resource type="StyleBox" path="res://recursos/interfaz/botones_v2/menu_hover.tres" id="menu_hover"]
+[ext_resource type="StyleBox" path="res://recursos/interfaz/botones_v2/menu_pressed.tres" id="menu_pressed"]
+[ext_resource type="StyleBox" path="res://recursos/interfaz/botones_v2/menu_disabled.tres" id="menu_disabled"]
+[ext_resource type="StyleBox" path="res://recursos/interfaz/botones_v2/menu_focus.tres" id="menu_focus"]
+
 
 [node name="Menu" type="Control"]
+theme = ExtResource("tema_unificado")
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -146,49 +103,52 @@ text = "Trece amigos. Dos mundos. Un destino."
 horizontal_alignment = 1
 
 [node name="Continuar" type="Button" parent="Columna"]
+theme_override_styles/normal = ExtResource("menu_normal")
+theme_override_styles/hover = ExtResource("menu_hover")
+theme_override_styles/pressed = ExtResource("menu_pressed")
+theme_override_styles/disabled = ExtResource("menu_disabled")
+theme_override_styles/focus = ExtResource("menu_focus")
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(346, 65)
+custom_minimum_size = Vector2(410, 65)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 0.94, 0.80, 1)
 theme_override_colors/font_hover_color = Color(1, 0.98, 0.87, 1)
 theme_override_fonts/font = ExtResource("7")
 theme_override_font_sizes/font_size = 21
-theme_override_styles/normal = SubResource("BtnNormal")
-theme_override_styles/hover = SubResource("BtnHover")
-theme_override_styles/pressed = SubResource("BtnPressed")
-theme_override_styles/focus = SubResource("Focus")
 text = "CONTINUAR VISITA"
 
 [node name="Historia" type="Button" parent="Columna"]
+theme_override_styles/normal = ExtResource("menu_normal")
+theme_override_styles/hover = ExtResource("menu_hover")
+theme_override_styles/pressed = ExtResource("menu_pressed")
+theme_override_styles/disabled = ExtResource("menu_disabled")
+theme_override_styles/focus = ExtResource("menu_focus")
 unique_name_in_owner = true
-custom_minimum_size = Vector2(346, 65)
+custom_minimum_size = Vector2(410, 65)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 0.94, 0.80, 1)
 theme_override_colors/font_hover_color = Color(1, 0.98, 0.87, 1)
 theme_override_fonts/font = ExtResource("7")
 theme_override_font_sizes/font_size = 21
-theme_override_styles/normal = SubResource("BtnNormal")
-theme_override_styles/hover = SubResource("BtnHover")
-theme_override_styles/pressed = SubResource("BtnPressed")
-theme_override_styles/focus = SubResource("Focus")
 text = "COMENZAR LA HISTORIA"
 
 [node name="Seleccion" type="Button" parent="Columna"]
+theme_override_styles/normal = ExtResource("menu_normal")
+theme_override_styles/hover = ExtResource("menu_hover")
+theme_override_styles/pressed = ExtResource("menu_pressed")
+theme_override_styles/disabled = ExtResource("menu_disabled")
+theme_override_styles/focus = ExtResource("menu_focus")
 unique_name_in_owner = true
-custom_minimum_size = Vector2(346, 65)
+custom_minimum_size = Vector2(410, 65)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 0.94, 0.80, 1)
 theme_override_colors/font_hover_color = Color(1, 0.98, 0.87, 1)
 theme_override_fonts/font = ExtResource("7")
 theme_override_font_sizes/font_size = 21
-theme_override_styles/normal = SubResource("BtnNormal")
-theme_override_styles/hover = SubResource("BtnHover")
-theme_override_styles/pressed = SubResource("BtnPressed")
-theme_override_styles/focus = SubResource("Focus")
 text = "VER LOS HÉROES"
 
 [node name="Version" type="Label" parent="Columna"]
