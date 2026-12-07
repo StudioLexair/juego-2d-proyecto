@@ -16,3 +16,5 @@ Botones gráficos de interfaz, filtros lineales y MSAA desactivado en Compatibil
 Escenas de personajes reutilizables y filtrado individual configurable.
 Mejora de reducción: mipmaps selectivos, brillo de hover corregido y personajes más grandes.
 VFX decorativos de selección: 13 animaciones independientes de PVFX Foundry (CC0), nodos editables y licencia incluida. No son habilidades de combate.
+Selección: un héroe centrado, flechas para cambiarlo, contador y VFX separado del sprite.
+Migración de combate: estimación determinista de daño físico y mágico portada y contrastada con 192 casos web; todavía sin combate jugable.

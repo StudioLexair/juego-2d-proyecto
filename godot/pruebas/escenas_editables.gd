@@ -13,8 +13,11 @@ func comprobar() -> void:
   var raiz = recurso.instantiate()
   var total := contar(raiz) - 1
   if total < pruebas[nombre]: fallos.append("%s tiene solo %d hijos serializados" % [nombre, total])
-  if nombre == "seleccion" and raiz.get_node("Escenario").get_child_count() != 13:
-   fallos.append("La selección no tiene 13 héroes serializados")
+  if nombre == "seleccion":
+   for i in range(13):
+    if not raiz.has_node("Escenario/Heroe%02d" % (i + 1)): fallos.append("Falta héroe serializado %d" % i)
+   for nombre_boton in ["Anterior", "Siguiente"]:
+    if not raiz.has_node("Escenario/" + nombre_boton): fallos.append("Falta flecha serializada " + nombre_boton)
   if nombre == "principal" and (not raiz.has_node("Llegada/Tarjeta/VBoxContainer/Nombre") or not raiz.has_node("Ciudad/Escenario")):
    fallos.append("Las escenas hijas no están serializadas en Principal")
   print("%s: %d nodos hijos serializados" % [nombre, total])

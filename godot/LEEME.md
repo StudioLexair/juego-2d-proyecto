@@ -21,9 +21,13 @@ El editor Godot NO está incluido en este proyecto: es una herramienta independi
 - La convocatoria añade círculo giratorio, flecha flotante, respiración suave de los 13 sprites, panel ornamental independiente y atlas reutilizable de 12 iconos. Ver `documentacion/ICONOS_Y_CONVOCATORIA_ANIMADA.md`.
 
 - El salón y la calle de Aurelia son fondos independientes, sin paneles de interfaz incrustados. Los estilos, los personajes, las sombras y el círculo se colocan como nodos o recursos separados y editables.
-- Los 13 héroes se pueden seleccionar en el salón mediante zonas invisibles; una guía divina provisional los presenta. El panel lateral cambia sin recargar.
+- El salón muestra un héroe centrado cada vez. Las flechas gráficas y las teclas izquierda/derecha recorren los 13; una guía divina provisional los presenta. El panel lateral cambia sin recargar. Los efectos pixel-art se muestran en un espacio separado junto al personaje.
 - El prólogo muestra marcos de diálogo y rostros a partir de sprites disponibles; las pantallas de llegada, ciudad, escuadrón y gremio también se han ajustado.
 - Esta es una candidata, no la versión final: falta una revisión completa de las advertencias en el editor gráfico. `documentacion/INTERFAZ_POR_CAPAS.md` explica los recursos y sus límites.
+
+## Primera pieza de combate portada
+
+La estimación determinista de daño se comparó con 192 casos de la versión web; no hay combate jugable todavía. Ver `documentacion/MIGRACION_COMBATE_ESTIMACION.md`.
 
 ## Mejoras incorporadas en v0.3.3
 
