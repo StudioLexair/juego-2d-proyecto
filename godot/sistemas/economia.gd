@@ -1,8 +1,8 @@
 class_name EconomiaAurelion
 extends RefCounted
 
-# Fórmulas portadas de state.ts y TabsCity.tsx. El sistema económico global,
-# algunos suministros están conectados; el mundo económico dinámico y el equipo siguen pendientes.
+# Fórmulas portadas de state.ts y TabsCity.tsx. Suministros y equipo inicial
+# conectados; el mundo económico dinámico y rangos posteriores siguen pendientes.
 const MONEDAS_INICIALES := 750
 const INVENTARIO_INICIAL := {"pot_s": 5, "eth_s": 2, "torch": 2, "ration": 2}
 

@@ -1,0 +1,254 @@
+[gd_scene load_steps=5 format=3]
+[ext_resource type="Theme" path="res://recursos/fonts/tema_interfaz.tres" id="tema"]
+[ext_resource type="Script" path="res://pantallas/armeria.gd" id="script"]
+[ext_resource type="Texture2D" path="res://recursos/smithy.webp" id="fondo"]
+[ext_resource type="StyleBox" path="res://recursos/interfaz/rediseño/panel_gremio.tres" id="panel"]
+[node name="Armeria" type="Control"]
+theme = ExtResource("tema")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("script")
+[node name="Fondo" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("fondo")
+expand_mode = 1
+stretch_mode = 6
+[node name="Velo" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.07, 0.28)
+[node name="Barra" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 20.0
+offset_right = 1252.0
+offset_bottom = 66.0
+[node name="Volver" type="Button" parent="Barra"]
+custom_minimum_size = Vector2(145, 44)
+layout_mode = 2
+text = "← Volver"
+[node name="Encabezado" type="Label" parent="Barra"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.9, 0.7, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 23
+text = "✦  ARMERÍA  ✦"
+horizontal_alignment = 1
+[node name="Margen" type="Control" parent="Barra"]
+custom_minimum_size = Vector2(145, 44)
+layout_mode = 2
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 100.0
+offset_right = 1140.0
+offset_bottom = 600.0
+theme_override_styles/panel = ExtResource("panel")
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+[node name="Pestanas" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+[node name="Tienda" type="Button" parent="Panel/VBox/Pestanas"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+text = "Comprar equipo"
+[node name="Equipo" type="Button" parent="Panel/VBox/Pestanas"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+text = "Equipar escuadrón"
+[node name="ComprarVista" type="VBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+[node name="Saldo" type="Label" parent="Panel/VBox/ComprarVista"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.72, 1)
+theme_override_font_sizes/font_size = 22
+text = "BOLSA"
+[node name="Cuerpo" type="HBoxContainer" parent="Panel/VBox/ComprarVista"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 22
+[node name="Lista" type="GridContainer" parent="Panel/VBox/ComprarVista/Cuerpo"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 2
+[node name="Pieza1" type="Button" parent="Panel/VBox/ComprarVista/Cuerpo/Lista"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "Pieza"
+[node name="Pieza2" type="Button" parent="Panel/VBox/ComprarVista/Cuerpo/Lista"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "Pieza"
+[node name="Pieza3" type="Button" parent="Panel/VBox/ComprarVista/Cuerpo/Lista"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "Pieza"
+[node name="Pieza4" type="Button" parent="Panel/VBox/ComprarVista/Cuerpo/Lista"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "Pieza"
+[node name="Pieza5" type="Button" parent="Panel/VBox/ComprarVista/Cuerpo/Lista"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "Pieza"
+[node name="Pieza6" type="Button" parent="Panel/VBox/ComprarVista/Cuerpo/Lista"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "Pieza"
+[node name="Pieza7" type="Button" parent="Panel/VBox/ComprarVista/Cuerpo/Lista"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "Pieza"
+[node name="Pieza8" type="Button" parent="Panel/VBox/ComprarVista/Cuerpo/Lista"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "Pieza"
+[node name="Detalle" type="VBoxContainer" parent="Panel/VBox/ComprarVista/Cuerpo"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+[node name="Nombre" type="Label" parent="Panel/VBox/ComprarVista/Cuerpo/Detalle"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.84, 1)
+theme_override_font_sizes/font_size = 23
+autowrap_mode = 3
+[node name="Bonus" type="Label" parent="Panel/VBox/ComprarVista/Cuerpo/Detalle"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+[node name="Comprar" type="Button" parent="Panel/VBox/ComprarVista/Cuerpo/Detalle"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "Comprar"
+[node name="EquipoVista" type="VBoxContainer" parent="Panel/VBox"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 9
+[node name="Titulo" type="Label" parent="Panel/VBox/EquipoVista"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.72, 1)
+theme_override_font_sizes/font_size = 19
+text = "ELIGE PERSONAJE Y RANURA"
+[node name="Miembros" type="HBoxContainer" parent="Panel/VBox/EquipoVista"]
+layout_mode = 2
+[node name="Miembro1" type="Button" parent="Panel/VBox/EquipoVista/Miembros"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Miembro"
+[node name="Miembro2" type="Button" parent="Panel/VBox/EquipoVista/Miembros"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Miembro"
+[node name="Miembro3" type="Button" parent="Panel/VBox/EquipoVista/Miembros"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Miembro"
+[node name="Slots" type="HBoxContainer" parent="Panel/VBox/EquipoVista"]
+layout_mode = 2
+[node name="Arma" type="Button" parent="Panel/VBox/EquipoVista/Slots"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Arma"
+[node name="Armadura" type="Button" parent="Panel/VBox/EquipoVista/Slots"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Armadura"
+[node name="Amuleto" type="Button" parent="Panel/VBox/EquipoVista/Slots"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Amuleto"
+[node name="Actual" type="Label" parent="Panel/VBox/EquipoVista"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+autowrap_mode = 3
+[node name="Atributos" type="Label" parent="Panel/VBox/EquipoVista"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.89, 0.96, 1)
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+[node name="Acciones" type="HBoxContainer" parent="Panel/VBox/EquipoVista"]
+layout_mode = 2
+[node name="Opciones" type="OptionButton" parent="Panel/VBox/EquipoVista/Acciones"]
+custom_minimum_size = Vector2(250, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+fit_to_longest_item = false
+[node name="Equipar" type="Button" parent="Panel/VBox/EquipoVista/Acciones"]
+custom_minimum_size = Vector2(135, 44)
+layout_mode = 2
+text = "Equipar"
+[node name="Quitar" type="Button" parent="Panel/VBox/EquipoVista/Acciones"]
+custom_minimum_size = Vector2(135, 44)
+layout_mode = 2
+text = "Quitar"
+[node name="Nota" type="Label" parent="Panel/VBox/EquipoVista"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Al cambiar una pieza, la anterior vuelve a la mochila. El arma divina no se reemplaza."
+autowrap_mode = 3
+[node name="Mensaje" type="Label" parent="Panel/VBox"]
+custom_minimum_size = Vector2(1, 22)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.85, 0.65, 1)
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+[node name="Pie" type="Label" parent="Panel/VBox"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.81, 0.88, 1)
+theme_override_font_sizes/font_size = 14
+text = "Precios con economía fija de prueba · Equipo y mochila guardados · Combate pendiente"
+autowrap_mode = 3

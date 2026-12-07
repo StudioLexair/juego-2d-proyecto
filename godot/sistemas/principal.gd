@@ -1,5 +1,6 @@
 extends Control
 var pantalla: Control
+var retorno_armeria := "mercado"
 
 func _ready() -> void:
  if not Engine.is_embedded_in_editor() and DisplayServer.get_name() != "headless" and not OS.has_environment("AURELION_PRUEBA_VENTANA"):
@@ -19,6 +20,9 @@ func _ready() -> void:
  $Ciudad.gremio.connect(mostrar_gremio)
  $Ciudad.mercado.connect(mostrar_mercado)
  $Mercado.volver.connect(mostrar_ciudad)
+ $Mercado.armeria.connect(mostrar_armeria)
+ $Escuadron.gestionar_equipo.connect(mostrar_equipo)
+ $Armeria.volver.connect(volver_armeria)
  $Escuadron.volver.connect(mostrar_ciudad)
  $Gremio.volver.connect(mostrar_ciudad)
  if not Catalogo.errores.is_empty():
@@ -58,6 +62,17 @@ func mostrar_gremio() -> void:
  _cambiar($Gremio)
 func mostrar_mercado() -> void:
  _cambiar($Mercado)
+func mostrar_armeria() -> void:
+ retorno_armeria = "mercado"
+ $Armeria.modo = "comprar"
+ _cambiar($Armeria)
+func mostrar_equipo() -> void:
+ retorno_armeria = "escuadron"
+ $Armeria.modo = "equipo"
+ _cambiar($Armeria)
+func volver_armeria() -> void:
+ if retorno_armeria == "mercado": mostrar_mercado()
+ else: mostrar_escuadron()
 func _unhandled_input(event: InputEvent) -> void:
  if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F11:
   if not Engine.is_embedded_in_editor():

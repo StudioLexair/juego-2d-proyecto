@@ -1,5 +1,6 @@
 extends Control
 signal volver
+signal armeria
 const IDS := ["pot_s", "pot_m", "eth_s", "eth_m", "anti", "torch", "ration", "bomb"]
 const SELECCIONADO = preload("res://recursos/interfaz/botones_v2/interfaz_selected.tres")
 var seleccionado := "pot_s"
@@ -15,6 +16,7 @@ var seleccionado := "pot_s"
 
 func _ready() -> void:
  $Barra/Volver.pressed.connect(func(): volver.emit())
+ $Barra/Armeria.pressed.connect(func(): armeria.emit())
  for i in range(IDS.size()):
   var id: String = IDS[i]
   var boton: Button = lista.get_child(i)
