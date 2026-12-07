@@ -1,0 +1,362 @@
+[
+  {
+    "name": "Monarca de Limo",
+    "art": "slime+gold",
+    "color": "#62e89c",
+    "hp": 2.5,
+    "atk": 1.1,
+    "def": 1.2,
+    "mag": 1.2,
+    "spd": 0.7,
+    "skills": [
+      "acid",
+      "slam",
+      "apoc"
+    ]
+  },
+  {
+    "name": "Centinela Primordial",
+    "art": "golem+gold",
+    "color": "#a7a28f",
+    "hp": 2.4,
+    "atk": 1.4,
+    "def": 2.1,
+    "mag": 0.8,
+    "spd": 0.5,
+    "skills": [
+      "slam",
+      "ward",
+      "roar"
+    ]
+  },
+  {
+    "name": "Soberano Espectral",
+    "art": "wraith+void",
+    "color": "#ad83f5",
+    "hp": 1.8,
+    "atk": 0.9,
+    "def": 1.2,
+    "mag": 2,
+    "spd": 1,
+    "skills": [
+      "drainM",
+      "curse",
+      "apoc"
+    ]
+  },
+  {
+    "name": "Alfa de la Cacería",
+    "art": "wolf+horn",
+    "color": "#8a94aa",
+    "hp": 2,
+    "atk": 1.7,
+    "def": 1.2,
+    "mag": 0.8,
+    "spd": 1.5,
+    "skills": [
+      "howl",
+      "claw",
+      "roar"
+    ]
+  },
+  {
+    "name": "Coloso Excavador",
+    "art": "golem",
+    "color": "#b89565",
+    "hp": 3,
+    "atk": 1.6,
+    "def": 2.2,
+    "mag": 0.7,
+    "spd": 0.4,
+    "skills": [
+      "slam",
+      "guard",
+      "roar"
+    ]
+  },
+  {
+    "name": "Maestro de Bodega",
+    "art": "wraith",
+    "color": "#c9a38f",
+    "hp": 1.9,
+    "atk": 1.1,
+    "def": 1.1,
+    "mag": 1.8,
+    "spd": 0.8,
+    "skills": [
+      "curse",
+      "drainM",
+      "ward"
+    ]
+  },
+  {
+    "name": "Rey de la Marea",
+    "art": "drake+aqua",
+    "color": "#5c9dda",
+    "hp": 2.5,
+    "atk": 1.6,
+    "def": 1.4,
+    "mag": 1.5,
+    "spd": 1,
+    "skills": [
+      "flame",
+      "roar",
+      "slam"
+    ]
+  },
+  {
+    "name": "Capitán de las Profundidades",
+    "art": "skeleton+aqua",
+    "color": "#7e91a6",
+    "hp": 2.2,
+    "atk": 1.5,
+    "def": 1.6,
+    "mag": 1.3,
+    "spd": 0.8,
+    "skills": [
+      "pierce",
+      "curse",
+      "slam"
+    ]
+  },
+  {
+    "name": "Matriarca Tejeluz",
+    "art": "spider+void",
+    "color": "#d28ce9",
+    "hp": 2.1,
+    "atk": 1.4,
+    "def": 1.3,
+    "mag": 1.7,
+    "spd": 1.2,
+    "skills": [
+      "acid",
+      "curse",
+      "apoc"
+    ]
+  },
+  {
+    "name": "Guardián de Raíz",
+    "art": "treant+gold",
+    "color": "#77a765",
+    "hp": 2.8,
+    "atk": 1.3,
+    "def": 2,
+    "mag": 1.1,
+    "spd": 0.5,
+    "skills": [
+      "guard",
+      "slam",
+      "ward"
+    ]
+  },
+  {
+    "name": "Capataz de Hierro",
+    "art": "golem+fire",
+    "color": "#939da8",
+    "hp": 3.1,
+    "atk": 1.7,
+    "def": 2.4,
+    "mag": 0.8,
+    "spd": 0.4,
+    "skills": [
+      "slam",
+      "pierce",
+      "roar"
+    ]
+  },
+  {
+    "name": "Titán Magmático",
+    "art": "golem+fire",
+    "color": "#e27642",
+    "hp": 3,
+    "atk": 1.9,
+    "def": 1.8,
+    "mag": 1.7,
+    "spd": 0.6,
+    "skills": [
+      "flame",
+      "slam",
+      "apoc"
+    ]
+  },
+  {
+    "name": "Archivero Eterno",
+    "art": "skeleton+void",
+    "color": "#a990cc",
+    "hp": 1.9,
+    "atk": 1,
+    "def": 1.4,
+    "mag": 2.2,
+    "spd": 0.7,
+    "skills": [
+      "curse",
+      "ward",
+      "apoc"
+    ]
+  },
+  {
+    "name": "Arquitecto Cambiante",
+    "art": "demon+gold",
+    "color": "#9b5ac7",
+    "hp": 2.5,
+    "atk": 1.4,
+    "def": 1.5,
+    "mag": 2.1,
+    "spd": 1,
+    "skills": [
+      "apoc",
+      "drainM",
+      "dodge"
+    ]
+  },
+  {
+    "name": "Faraón del Mediodía",
+    "art": "skeleton+gold",
+    "color": "#e7bd5a",
+    "hp": 2.4,
+    "atk": 1.5,
+    "def": 1.8,
+    "mag": 1.6,
+    "spd": 0.8,
+    "skills": [
+      "flame",
+      "curse",
+      "slam"
+    ]
+  },
+  {
+    "name": "Escorpión Colosal",
+    "art": "scorpion+gold",
+    "color": "#d77948",
+    "hp": 2.7,
+    "atk": 1.8,
+    "def": 1.8,
+    "mag": 0.8,
+    "spd": 1,
+    "skills": [
+      "acid",
+      "slam",
+      "pierce"
+    ]
+  },
+  {
+    "name": "Khan de Hueso",
+    "art": "skeleton+horn",
+    "color": "#9c7d68",
+    "hp": 2.5,
+    "atk": 1.8,
+    "def": 1.7,
+    "mag": 0.9,
+    "spd": 1,
+    "skills": [
+      "howl",
+      "pierce",
+      "slam"
+    ]
+  },
+  {
+    "name": "Hidra de la Ciénaga",
+    "art": "hydra+aqua",
+    "color": "#6fae70",
+    "hp": 3,
+    "atk": 1.7,
+    "def": 1.5,
+    "mag": 1.8,
+    "spd": 0.7,
+    "skills": [
+      "acid",
+      "flame",
+      "roar"
+    ]
+  },
+  {
+    "name": "Kraken Abisal",
+    "art": "hydra+void",
+    "color": "#638bd1",
+    "hp": 3.2,
+    "atk": 1.8,
+    "def": 1.7,
+    "mag": 1.8,
+    "spd": 0.8,
+    "skills": [
+      "flame",
+      "drainM",
+      "roar"
+    ]
+  },
+  {
+    "name": "Reina del Velo",
+    "art": "wraith+gold",
+    "color": "#bd5fc2",
+    "hp": 2.7,
+    "atk": 1.6,
+    "def": 1.5,
+    "mag": 2,
+    "spd": 1.1,
+    "skills": [
+      "curse",
+      "apoc",
+      "dodge"
+    ]
+  },
+  {
+    "name": "Rey de la Escarcha",
+    "art": "golem+ice",
+    "color": "#9fd9f0",
+    "hp": 3.1,
+    "atk": 1.8,
+    "def": 2.1,
+    "mag": 1.5,
+    "spd": 0.5,
+    "skills": [
+      "slam",
+      "roar",
+      "ward"
+    ]
+  },
+  {
+    "name": "Reina de las Espinas",
+    "art": "treant+leaf",
+    "color": "#78ba76",
+    "hp": 2.5,
+    "atk": 1.6,
+    "def": 1.5,
+    "mag": 1.8,
+    "spd": 1,
+    "skills": [
+      "acid",
+      "curse",
+      "howl"
+    ]
+  },
+  {
+    "name": "Autómata Soberano",
+    "art": "golem+gold",
+    "color": "#d5b66d",
+    "hp": 2.9,
+    "atk": 1.8,
+    "def": 2.4,
+    "mag": 1.4,
+    "spd": 0.6,
+    "skills": [
+      "pierce",
+      "slam",
+      "ward"
+    ]
+  },
+  {
+    "name": "Dragón del Eclipse",
+    "art": "drake+void",
+    "color": "#8e4c9c",
+    "hp": 3.4,
+    "atk": 2,
+    "def": 1.8,
+    "mag": 2.2,
+    "spd": 1.1,
+    "skills": [
+      "flame",
+      "apoc",
+      "curse"
+    ]
+  }
+]

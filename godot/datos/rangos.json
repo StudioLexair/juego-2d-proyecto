@@ -1,0 +1,86 @@
+[
+  {
+    "id": "G",
+    "name": "Principiantes absolutos",
+    "desc": "Recién registrados. Misiones sencillas y entrenamiento.",
+    "color": "#9ca3af",
+    "glow": "#d1d5db"
+  },
+  {
+    "id": "F",
+    "name": "Principiantes",
+    "desc": "Primeras expediciones y encargos de bajo riesgo.",
+    "color": "#a8794a",
+    "glow": "#d9a066"
+  },
+  {
+    "id": "E",
+    "name": "Aventureros novatos",
+    "desc": "Pueden afrontar peligros menores de forma independiente.",
+    "color": "#6b9a56",
+    "glow": "#9be37f"
+  },
+  {
+    "id": "D",
+    "name": "Aventureros experimentados",
+    "desc": "Dominan expediciones y combates de dificultad moderada.",
+    "color": "#4a9fc0",
+    "glow": "#7fd8ff"
+  },
+  {
+    "id": "C",
+    "name": "Especialistas",
+    "desc": "Tienen habilidades y experiencia reconocidas.",
+    "color": "#4f6fe0",
+    "glow": "#8aa3ff"
+  },
+  {
+    "id": "B",
+    "name": "Élite regional",
+    "desc": "Destacan entre los aventureros de una región.",
+    "color": "#8a5be0",
+    "glow": "#b999ff"
+  },
+  {
+    "id": "A",
+    "name": "Grandes aventureros",
+    "desc": "Pueden afrontar amenazas extraordinarias.",
+    "color": "#d0556f",
+    "glow": "#ff8fa6"
+  },
+  {
+    "id": "AA",
+    "name": "Élite extraordinaria",
+    "desc": "Aventureros de prestigio internacional.",
+    "color": "#e07a3a",
+    "glow": "#ffb070"
+  },
+  {
+    "id": "S",
+    "name": "Leyendas excepcionales",
+    "desc": "Figuras conocidas en múltiples reinos.",
+    "color": "#e0b53a",
+    "glow": "#ffe27a"
+  },
+  {
+    "id": "SS",
+    "name": "Leyendas superiores",
+    "desc": "Poder e influencia fuera de lo común.",
+    "color": "#e8d36a",
+    "glow": "#fff4b0"
+  },
+  {
+    "id": "SSS",
+    "name": "Leyendas supremas",
+    "desc": "Individuos extraordinariamente raros.",
+    "color": "#7af0e0",
+    "glow": "#c8fff6"
+  },
+  {
+    "id": "EX",
+    "name": "Categoría excepcional",
+    "desc": "Existencias que superan los parámetros normales de clasificación.",
+    "color": "#ff5ad0",
+    "glow": "#ffd0f4"
+  }
+]

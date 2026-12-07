@@ -1,0 +1,1432 @@
+[
+  {
+    "heroe": "ren",
+    "nivel": 1,
+    "atributos": {
+      "hp": 60,
+      "mp": 20,
+      "atk": 10,
+      "def": 6,
+      "mag": 4,
+      "spd": 8
+    },
+    "arma": {
+      "stage": 1,
+      "nameWithStage": "Helios, Espada del Alba · Despertar 1",
+      "atk": 7,
+      "mag": 3,
+      "def": 3,
+      "spd": 2,
+      "hp": 18
+    },
+    "exp": 18
+  },
+  {
+    "heroe": "ren",
+    "nivel": 4,
+    "atributos": {
+      "hp": 96,
+      "mp": 32,
+      "atk": 19,
+      "def": 12,
+      "mag": 8,
+      "spd": 10
+    },
+    "arma": {
+      "stage": 2,
+      "nameWithStage": "Helios, Espada del Alba · Despertar 2",
+      "atk": 17,
+      "mag": 6,
+      "def": 7,
+      "spd": 4,
+      "hp": 45
+    },
+    "exp": 117
+  },
+  {
+    "heroe": "ren",
+    "nivel": 10,
+    "atributos": {
+      "hp": 168,
+      "mp": 56,
+      "atk": 37,
+      "def": 24,
+      "mag": 15,
+      "spd": 13
+    },
+    "arma": {
+      "stage": 3,
+      "nameWithStage": "Helios, Espada del Alba · Despertar 3",
+      "atk": 36,
+      "mag": 13,
+      "def": 14,
+      "spd": 7,
+      "hp": 99
+    },
+    "exp": 403
+  },
+  {
+    "heroe": "ren",
+    "nivel": 30,
+    "atributos": {
+      "hp": 408,
+      "mp": 136,
+      "atk": 97,
+      "def": 64,
+      "mag": 39,
+      "spd": 25
+    },
+    "arma": {
+      "stage": 8,
+      "nameWithStage": "Helios, Espada del Alba · Despertar 8",
+      "atk": 100,
+      "mag": 35,
+      "def": 38,
+      "spd": 17,
+      "hp": 279
+    },
+    "exp": 1776
+  },
+  {
+    "heroe": "ren",
+    "nivel": 60,
+    "atributos": {
+      "hp": 768,
+      "mp": 256,
+      "atk": 187,
+      "def": 124,
+      "mag": 75,
+      "spd": 43
+    },
+    "arma": {
+      "stage": 12,
+      "nameWithStage": "Helios, Espada del Alba · Despertar 12",
+      "atk": 196,
+      "mag": 68,
+      "def": 74,
+      "spd": 32,
+      "hp": 549
+    },
+    "exp": 4527
+  },
+  {
+    "heroe": "liam",
+    "nivel": 1,
+    "atributos": {
+      "hp": 85,
+      "mp": 18,
+      "atk": 8,
+      "def": 10,
+      "mag": 3,
+      "spd": 5
+    },
+    "arma": {
+      "stage": 1,
+      "nameWithStage": "Aegis Astral · Despertar 1",
+      "atk": 5,
+      "mag": 2,
+      "def": 8,
+      "spd": 1,
+      "hp": 32
+    },
+    "exp": 18
+  },
+  {
+    "heroe": "liam",
+    "nivel": 4,
+    "atributos": {
+      "hp": 133,
+      "mp": 27,
+      "atk": 15,
+      "def": 19,
+      "mag": 5,
+      "spd": 6
+    },
+    "arma": {
+      "stage": 2,
+      "nameWithStage": "Aegis Astral · Despertar 2",
+      "atk": 12,
+      "mag": 4,
+      "def": 18,
+      "spd": 2,
+      "hp": 77
+    },
+    "exp": 117
+  },
+  {
+    "heroe": "liam",
+    "nivel": 10,
+    "atributos": {
+      "hp": 229,
+      "mp": 45,
+      "atk": 30,
+      "def": 37,
+      "mag": 10,
+      "spd": 9
+    },
+    "arma": {
+      "stage": 3,
+      "nameWithStage": "Aegis Astral · Despertar 3",
+      "atk": 25,
+      "mag": 9,
+      "def": 39,
+      "spd": 4,
+      "hp": 167
+    },
+    "exp": 403
+  },
+  {
+    "heroe": "liam",
+    "nivel": 30,
+    "atributos": {
+      "hp": 549,
+      "mp": 105,
+      "atk": 78,
+      "def": 97,
+      "mag": 26,
+      "spd": 17
+    },
+    "arma": {
+      "stage": 8,
+      "nameWithStage": "Aegis Astral · Despertar 8",
+      "atk": 69,
+      "mag": 25,
+      "def": 107,
+      "spd": 10,
+      "hp": 467
+    },
+    "exp": 1776
+  },
+  {
+    "heroe": "liam",
+    "nivel": 60,
+    "atributos": {
+      "hp": 1029,
+      "mp": 195,
+      "atk": 150,
+      "def": 187,
+      "mag": 50,
+      "spd": 29
+    },
+    "arma": {
+      "stage": 12,
+      "nameWithStage": "Aegis Astral · Despertar 12",
+      "atk": 135,
+      "mag": 49,
+      "def": 209,
+      "spd": 19,
+      "hp": 917
+    },
+    "exp": 4527
+  },
+  {
+    "heroe": "kaelen",
+    "nivel": 1,
+    "atributos": {
+      "hp": 60,
+      "mp": 20,
+      "atk": 10,
+      "def": 6,
+      "mag": 4,
+      "spd": 8
+    },
+    "arma": {
+      "stage": 1,
+      "nameWithStage": "Longinus, Lanza del Horizonte · Despertar 1",
+      "atk": 8,
+      "mag": 2,
+      "def": 3,
+      "spd": 4,
+      "hp": 16
+    },
+    "exp": 18
+  },
+  {
+    "heroe": "kaelen",
+    "nivel": 4,
+    "atributos": {
+      "hp": 96,
+      "mp": 32,
+      "atk": 19,
+      "def": 12,
+      "mag": 8,
+      "spd": 10
+    },
+    "arma": {
+      "stage": 2,
+      "nameWithStage": "Longinus, Lanza del Horizonte · Despertar 2",
+      "atk": 18,
+      "mag": 5,
+      "def": 7,
+      "spd": 6,
+      "hp": 40
+    },
+    "exp": 117
+  },
+  {
+    "heroe": "kaelen",
+    "nivel": 10,
+    "atributos": {
+      "hp": 168,
+      "mp": 56,
+      "atk": 37,
+      "def": 24,
+      "mag": 15,
+      "spd": 13
+    },
+    "arma": {
+      "stage": 3,
+      "nameWithStage": "Longinus, Lanza del Horizonte · Despertar 3",
+      "atk": 38,
+      "mag": 10,
+      "def": 15,
+      "spd": 11,
+      "hp": 88
+    },
+    "exp": 403
+  },
+  {
+    "heroe": "kaelen",
+    "nivel": 30,
+    "atributos": {
+      "hp": 408,
+      "mp": 136,
+      "atk": 97,
+      "def": 64,
+      "mag": 39,
+      "spd": 25
+    },
+    "arma": {
+      "stage": 8,
+      "nameWithStage": "Longinus, Lanza del Horizonte · Despertar 8",
+      "atk": 104,
+      "mag": 28,
+      "def": 41,
+      "spd": 27,
+      "hp": 248
+    },
+    "exp": 1776
+  },
+  {
+    "heroe": "kaelen",
+    "nivel": 60,
+    "atributos": {
+      "hp": 768,
+      "mp": 256,
+      "atk": 187,
+      "def": 124,
+      "mag": 75,
+      "spd": 43
+    },
+    "arma": {
+      "stage": 12,
+      "nameWithStage": "Longinus, Lanza del Horizonte · Despertar 12",
+      "atk": 203,
+      "mag": 55,
+      "def": 80,
+      "spd": 51,
+      "hp": 488
+    },
+    "exp": 4527
+  },
+  {
+    "heroe": "dante",
+    "nivel": 1,
+    "atributos": {
+      "hp": 85,
+      "mp": 18,
+      "atk": 8,
+      "def": 10,
+      "mag": 3,
+      "spd": 5
+    },
+    "arma": {
+      "stage": 1,
+      "nameWithStage": "Ignis, Guanteletes del Titán · Despertar 1",
+      "atk": 8,
+      "mag": 2,
+      "def": 6,
+      "spd": 2,
+      "hp": 26
+    },
+    "exp": 18
+  },
+  {
+    "heroe": "dante",
+    "nivel": 4,
+    "atributos": {
+      "hp": 133,
+      "mp": 27,
+      "atk": 15,
+      "def": 19,
+      "mag": 5,
+      "spd": 6
+    },
+    "arma": {
+      "stage": 2,
+      "nameWithStage": "Ignis, Guanteletes del Titán · Despertar 2",
+      "atk": 17,
+      "mag": 4,
+      "def": 14,
+      "spd": 3,
+      "hp": 65
+    },
+    "exp": 117
+  },
+  {
+    "heroe": "dante",
+    "nivel": 10,
+    "atributos": {
+      "hp": 229,
+      "mp": 45,
+      "atk": 30,
+      "def": 37,
+      "mag": 10,
+      "spd": 9
+    },
+    "arma": {
+      "stage": 3,
+      "nameWithStage": "Ignis, Guanteletes del Titán · Despertar 3",
+      "atk": 35,
+      "mag": 9,
+      "def": 29,
+      "spd": 6,
+      "hp": 143
+    },
+    "exp": 403
+  },
+  {
+    "heroe": "dante",
+    "nivel": 30,
+    "atributos": {
+      "hp": 549,
+      "mp": 105,
+      "atk": 78,
+      "def": 97,
+      "mag": 26,
+      "spd": 17
+    },
+    "arma": {
+      "stage": 8,
+      "nameWithStage": "Ignis, Guanteletes del Titán · Despertar 8",
+      "atk": 95,
+      "mag": 25,
+      "def": 81,
+      "spd": 14,
+      "hp": 403
+    },
+    "exp": 1776
+  },
+  {
+    "heroe": "dante",
+    "nivel": 60,
+    "atributos": {
+      "hp": 1029,
+      "mp": 195,
+      "atk": 150,
+      "def": 187,
+      "mag": 50,
+      "spd": 29
+    },
+    "arma": {
+      "stage": 12,
+      "nameWithStage": "Ignis, Guanteletes del Titán · Despertar 12",
+      "atk": 185,
+      "mag": 49,
+      "def": 159,
+      "spd": 26,
+      "hp": 793
+    },
+    "exp": 4527
+  },
+  {
+    "heroe": "sora",
+    "nivel": 1,
+    "atributos": {
+      "hp": 45,
+      "mp": 50,
+      "atk": 5,
+      "def": 4,
+      "mag": 12,
+      "spd": 7
+    },
+    "arma": {
+      "stage": 1,
+      "nameWithStage": "Codex Aeterna · Despertar 1",
+      "atk": 2,
+      "mag": 10,
+      "def": 3,
+      "spd": 3,
+      "hp": 14
+    },
+    "exp": 18
+  },
+  {
+    "heroe": "sora",
+    "nivel": 4,
+    "atributos": {
+      "hp": 72,
+      "mp": 74,
+      "atk": 9,
+      "def": 8,
+      "mag": 22,
+      "spd": 9
+    },
+    "arma": {
+      "stage": 2,
+      "nameWithStage": "Codex Aeterna · Despertar 2",
+      "atk": 4,
+      "mag": 22,
+      "def": 7,
+      "spd": 5,
+      "hp": 35
+    },
+    "exp": 117
+  },
+  {
+    "heroe": "sora",
+    "nivel": 10,
+    "atributos": {
+      "hp": 126,
+      "mp": 122,
+      "atk": 16,
+      "def": 17,
+      "mag": 43,
+      "spd": 12
+    },
+    "arma": {
+      "stage": 3,
+      "nameWithStage": "Codex Aeterna · Despertar 3",
+      "atk": 9,
+      "mag": 46,
+      "def": 14,
+      "spd": 8,
+      "hp": 77
+    },
+    "exp": 403
+  },
+  {
+    "heroe": "sora",
+    "nivel": 30,
+    "atributos": {
+      "hp": 306,
+      "mp": 282,
+      "atk": 40,
+      "def": 45,
+      "mag": 111,
+      "spd": 22
+    },
+    "arma": {
+      "stage": 8,
+      "nameWithStage": "Codex Aeterna · Despertar 8",
+      "atk": 25,
+      "mag": 126,
+      "def": 38,
+      "spd": 20,
+      "hp": 217
+    },
+    "exp": 1776
+  },
+  {
+    "heroe": "sora",
+    "nivel": 60,
+    "atributos": {
+      "hp": 576,
+      "mp": 522,
+      "atk": 76,
+      "def": 87,
+      "mag": 213,
+      "spd": 37
+    },
+    "arma": {
+      "stage": 12,
+      "nameWithStage": "Codex Aeterna · Despertar 12",
+      "atk": 49,
+      "mag": 246,
+      "def": 74,
+      "spd": 38,
+      "hp": 427
+    },
+    "exp": 4527
+  },
+  {
+    "heroe": "noel",
+    "nivel": 1,
+    "atributos": {
+      "hp": 50,
+      "mp": 26,
+      "atk": 9,
+      "def": 4,
+      "mag": 5,
+      "spd": 14
+    },
+    "arma": {
+      "stage": 1,
+      "nameWithStage": "Nyx & Erebus · Despertar 1",
+      "atk": 7,
+      "mag": 3,
+      "def": 2,
+      "spd": 6,
+      "hp": 14
+    },
+    "exp": 18
+  },
+  {
+    "heroe": "noel",
+    "nivel": 4,
+    "atributos": {
+      "hp": 80,
+      "mp": 38,
+      "atk": 17,
+      "def": 8,
+      "mag": 9,
+      "spd": 17
+    },
+    "arma": {
+      "stage": 2,
+      "nameWithStage": "Nyx & Erebus · Despertar 2",
+      "atk": 16,
+      "mag": 6,
+      "def": 5,
+      "spd": 10,
+      "hp": 35
+    },
+    "exp": 117
+  },
+  {
+    "heroe": "noel",
+    "nivel": 10,
+    "atributos": {
+      "hp": 140,
+      "mp": 62,
+      "atk": 32,
+      "def": 17,
+      "mag": 16,
+      "spd": 23
+    },
+    "arma": {
+      "stage": 3,
+      "nameWithStage": "Nyx & Erebus · Despertar 3",
+      "atk": 35,
+      "mag": 13,
+      "def": 11,
+      "spd": 18,
+      "hp": 77
+    },
+    "exp": 403
+  },
+  {
+    "heroe": "noel",
+    "nivel": 30,
+    "atributos": {
+      "hp": 340,
+      "mp": 142,
+      "atk": 84,
+      "def": 45,
+      "mag": 40,
+      "spd": 43
+    },
+    "arma": {
+      "stage": 8,
+      "nameWithStage": "Nyx & Erebus · Despertar 8",
+      "atk": 97,
+      "mag": 35,
+      "def": 31,
+      "spd": 44,
+      "hp": 217
+    },
+    "exp": 1776
+  },
+  {
+    "heroe": "noel",
+    "nivel": 60,
+    "atributos": {
+      "hp": 640,
+      "mp": 262,
+      "atk": 162,
+      "def": 87,
+      "mag": 76,
+      "spd": 73
+    },
+    "arma": {
+      "stage": 12,
+      "nameWithStage": "Nyx & Erebus · Despertar 12",
+      "atk": 190,
+      "mag": 68,
+      "def": 61,
+      "spd": 83,
+      "hp": 427
+    },
+    "exp": 4527
+  },
+  {
+    "heroe": "aiden",
+    "nivel": 1,
+    "atributos": {
+      "hp": 52,
+      "mp": 28,
+      "atk": 10,
+      "def": 5,
+      "mag": 5,
+      "spd": 11
+    },
+    "arma": {
+      "stage": 1,
+      "nameWithStage": "Céfiro, Arco de las Mil Leguas · Despertar 1",
+      "atk": 8,
+      "mag": 3,
+      "def": 2,
+      "spd": 5,
+      "hp": 15
+    },
+    "exp": 18
+  },
+  {
+    "heroe": "aiden",
+    "nivel": 4,
+    "atributos": {
+      "hp": 82,
+      "mp": 43,
+      "atk": 18,
+      "def": 10,
+      "mag": 9,
+      "spd": 13
+    },
+    "arma": {
+      "stage": 2,
+      "nameWithStage": "Céfiro, Arco de las Mil Leguas · Despertar 2",
+      "atk": 18,
+      "mag": 6,
+      "def": 5,
+      "spd": 8,
+      "hp": 39
+    },
+    "exp": 117
+  },
+  {
+    "heroe": "aiden",
+    "nivel": 10,
+    "atributos": {
+      "hp": 142,
+      "mp": 73,
+      "atk": 35,
+      "def": 19,
+      "mag": 16,
+      "spd": 18
+    },
+    "arma": {
+      "stage": 3,
+      "nameWithStage": "Céfiro, Arco de las Mil Leguas · Despertar 3",
+      "atk": 37,
+      "mag": 12,
+      "def": 12,
+      "spd": 15,
+      "hp": 87
+    },
+    "exp": 403
+  },
+  {
+    "heroe": "aiden",
+    "nivel": 30,
+    "atributos": {
+      "hp": 342,
+      "mp": 173,
+      "atk": 91,
+      "def": 51,
+      "mag": 40,
+      "spd": 34
+    },
+    "arma": {
+      "stage": 8,
+      "nameWithStage": "Céfiro, Arco de las Mil Leguas · Despertar 8",
+      "atk": 101,
+      "mag": 32,
+      "def": 34,
+      "spd": 37,
+      "hp": 247
+    },
+    "exp": 1776
+  },
+  {
+    "heroe": "aiden",
+    "nivel": 60,
+    "atributos": {
+      "hp": 642,
+      "mp": 323,
+      "atk": 175,
+      "def": 99,
+      "mag": 76,
+      "spd": 58
+    },
+    "arma": {
+      "stage": 12,
+      "nameWithStage": "Céfiro, Arco de las Mil Leguas · Despertar 12",
+      "atk": 197,
+      "mag": 62,
+      "def": 67,
+      "spd": 70,
+      "hp": 487
+    },
+    "exp": 4527
+  },
+  {
+    "heroe": "aria",
+    "nivel": 1,
+    "atributos": {
+      "hp": 50,
+      "mp": 55,
+      "atk": 4,
+      "def": 5,
+      "mag": 11,
+      "spd": 8
+    },
+    "arma": {
+      "stage": 1,
+      "nameWithStage": "Lumina, Cetro de la Gracia · Despertar 1",
+      "atk": 2,
+      "mag": 10,
+      "def": 4,
+      "spd": 3,
+      "hp": 20
+    },
+    "exp": 18
+  },
+  {
+    "heroe": "aria",
+    "nivel": 4,
+    "atributos": {
+      "hp": 80,
+      "mp": 79,
+      "atk": 7,
+      "def": 10,
+      "mag": 20,
+      "spd": 10
+    },
+    "arma": {
+      "stage": 2,
+      "nameWithStage": "Lumina, Cetro de la Gracia · Despertar 2",
+      "atk": 4,
+      "mag": 21,
+      "def": 9,
+      "spd": 5,
+      "hp": 50
+    },
+    "exp": 117
+  },
+  {
+    "heroe": "aria",
+    "nivel": 10,
+    "atributos": {
+      "hp": 140,
+      "mp": 127,
+      "atk": 13,
+      "def": 19,
+      "mag": 38,
+      "spd": 13
+    },
+    "arma": {
+      "stage": 3,
+      "nameWithStage": "Lumina, Cetro de la Gracia · Despertar 3",
+      "atk": 9,
+      "mag": 44,
+      "def": 18,
+      "spd": 8,
+      "hp": 110
+    },
+    "exp": 403
+  },
+  {
+    "heroe": "aria",
+    "nivel": 30,
+    "atributos": {
+      "hp": 340,
+      "mp": 287,
+      "atk": 33,
+      "def": 51,
+      "mag": 98,
+      "spd": 23
+    },
+    "arma": {
+      "stage": 8,
+      "nameWithStage": "Lumina, Cetro de la Gracia · Despertar 8",
+      "atk": 25,
+      "mag": 120,
+      "def": 50,
+      "spd": 20,
+      "hp": 310
+    },
+    "exp": 1776
+  },
+  {
+    "heroe": "aria",
+    "nivel": 60,
+    "atributos": {
+      "hp": 640,
+      "mp": 527,
+      "atk": 63,
+      "def": 99,
+      "mag": 188,
+      "spd": 38
+    },
+    "arma": {
+      "stage": 12,
+      "nameWithStage": "Lumina, Cetro de la Gracia · Despertar 12",
+      "atk": 49,
+      "mag": 234,
+      "def": 98,
+      "spd": 38,
+      "hp": 610
+    },
+    "exp": 4527
+  },
+  {
+    "heroe": "yuki",
+    "nivel": 1,
+    "atributos": {
+      "hp": 60,
+      "mp": 20,
+      "atk": 10,
+      "def": 6,
+      "mag": 4,
+      "spd": 8
+    },
+    "arma": {
+      "stage": 1,
+      "nameWithStage": "Murakumo, Hoja de Escarcha · Despertar 1",
+      "atk": 9,
+      "mag": 3,
+      "def": 2,
+      "spd": 5,
+      "hp": 15
+    },
+    "exp": 18
+  },
+  {
+    "heroe": "yuki",
+    "nivel": 4,
+    "atributos": {
+      "hp": 96,
+      "mp": 32,
+      "atk": 19,
+      "def": 12,
+      "mag": 8,
+      "spd": 10
+    },
+    "arma": {
+      "stage": 2,
+      "nameWithStage": "Murakumo, Hoja de Escarcha · Despertar 2",
+      "atk": 20,
+      "mag": 6,
+      "def": 5,
+      "spd": 8,
+      "hp": 39
+    },
+    "exp": 117
+  },
+  {
+    "heroe": "yuki",
+    "nivel": 10,
+    "atributos": {
+      "hp": 168,
+      "mp": 56,
+      "atk": 37,
+      "def": 24,
+      "mag": 15,
+      "spd": 13
+    },
+    "arma": {
+      "stage": 3,
+      "nameWithStage": "Murakumo, Hoja de Escarcha · Despertar 3",
+      "atk": 41,
+      "mag": 12,
+      "def": 12,
+      "spd": 14,
+      "hp": 87
+    },
+    "exp": 403
+  },
+  {
+    "heroe": "yuki",
+    "nivel": 30,
+    "atributos": {
+      "hp": 408,
+      "mp": 136,
+      "atk": 97,
+      "def": 64,
+      "mag": 39,
+      "spd": 25
+    },
+    "arma": {
+      "stage": 8,
+      "nameWithStage": "Murakumo, Hoja de Escarcha · Despertar 8",
+      "atk": 111,
+      "mag": 32,
+      "def": 34,
+      "spd": 34,
+      "hp": 247
+    },
+    "exp": 1776
+  },
+  {
+    "heroe": "yuki",
+    "nivel": 60,
+    "atributos": {
+      "hp": 768,
+      "mp": 256,
+      "atk": 187,
+      "def": 124,
+      "mag": 75,
+      "spd": 43
+    },
+    "arma": {
+      "stage": 12,
+      "nameWithStage": "Murakumo, Hoja de Escarcha · Despertar 12",
+      "atk": 216,
+      "mag": 62,
+      "def": 67,
+      "spd": 64,
+      "hp": 487
+    },
+    "exp": 4527
+  },
+  {
+    "heroe": "elena",
+    "nivel": 1,
+    "atributos": {
+      "hp": 45,
+      "mp": 50,
+      "atk": 5,
+      "def": 4,
+      "mag": 12,
+      "spd": 7
+    },
+    "arma": {
+      "stage": 1,
+      "nameWithStage": "Ouroboros, Báculo Estelar · Despertar 1",
+      "atk": 2,
+      "mag": 11,
+      "def": 3,
+      "spd": 3,
+      "hp": 15
+    },
+    "exp": 18
+  },
+  {
+    "heroe": "elena",
+    "nivel": 4,
+    "atributos": {
+      "hp": 72,
+      "mp": 74,
+      "atk": 9,
+      "def": 8,
+      "mag": 22,
+      "spd": 9
+    },
+    "arma": {
+      "stage": 2,
+      "nameWithStage": "Ouroboros, Báculo Estelar · Despertar 2",
+      "atk": 4,
+      "mag": 23,
+      "def": 7,
+      "spd": 5,
+      "hp": 36
+    },
+    "exp": 117
+  },
+  {
+    "heroe": "elena",
+    "nivel": 10,
+    "atributos": {
+      "hp": 126,
+      "mp": 122,
+      "atk": 16,
+      "def": 17,
+      "mag": 43,
+      "spd": 12
+    },
+    "arma": {
+      "stage": 3,
+      "nameWithStage": "Ouroboros, Báculo Estelar · Despertar 3",
+      "atk": 8,
+      "mag": 48,
+      "def": 14,
+      "spd": 8,
+      "hp": 78
+    },
+    "exp": 403
+  },
+  {
+    "heroe": "elena",
+    "nivel": 30,
+    "atributos": {
+      "hp": 306,
+      "mp": 282,
+      "atk": 40,
+      "def": 45,
+      "mag": 111,
+      "spd": 22
+    },
+    "arma": {
+      "stage": 8,
+      "nameWithStage": "Ouroboros, Báculo Estelar · Despertar 8",
+      "atk": 22,
+      "mag": 130,
+      "def": 38,
+      "spd": 20,
+      "hp": 218
+    },
+    "exp": 1776
+  },
+  {
+    "heroe": "elena",
+    "nivel": 60,
+    "atributos": {
+      "hp": 576,
+      "mp": 522,
+      "atk": 76,
+      "def": 87,
+      "mag": 213,
+      "spd": 37
+    },
+    "arma": {
+      "stage": 12,
+      "nameWithStage": "Ouroboros, Báculo Estelar · Despertar 12",
+      "atk": 43,
+      "mag": 253,
+      "def": 74,
+      "spd": 38,
+      "hp": 428
+    },
+    "exp": 4527
+  },
+  {
+    "heroe": "chloe",
+    "nivel": 1,
+    "atributos": {
+      "hp": 50,
+      "mp": 26,
+      "atk": 9,
+      "def": 4,
+      "mag": 5,
+      "spd": 14
+    },
+    "arma": {
+      "stage": 1,
+      "nameWithStage": "Andrómeda, Cadenas de Luz · Despertar 1",
+      "atk": 7,
+      "mag": 4,
+      "def": 3,
+      "spd": 6,
+      "hp": 15
+    },
+    "exp": 18
+  },
+  {
+    "heroe": "chloe",
+    "nivel": 4,
+    "atributos": {
+      "hp": 80,
+      "mp": 38,
+      "atk": 17,
+      "def": 8,
+      "mag": 9,
+      "spd": 17
+    },
+    "arma": {
+      "stage": 2,
+      "nameWithStage": "Andrómeda, Cadenas de Luz · Despertar 2",
+      "atk": 16,
+      "mag": 8,
+      "def": 6,
+      "spd": 10,
+      "hp": 39
+    },
+    "exp": 117
+  },
+  {
+    "heroe": "chloe",
+    "nivel": 10,
+    "atributos": {
+      "hp": 140,
+      "mp": 62,
+      "atk": 32,
+      "def": 17,
+      "mag": 16,
+      "spd": 23
+    },
+    "arma": {
+      "stage": 3,
+      "nameWithStage": "Andrómeda, Cadenas de Luz · Despertar 3",
+      "atk": 33,
+      "mag": 17,
+      "def": 13,
+      "spd": 17,
+      "hp": 87
+    },
+    "exp": 403
+  },
+  {
+    "heroe": "chloe",
+    "nivel": 30,
+    "atributos": {
+      "hp": 340,
+      "mp": 142,
+      "atk": 84,
+      "def": 45,
+      "mag": 40,
+      "spd": 43
+    },
+    "arma": {
+      "stage": 8,
+      "nameWithStage": "Andrómeda, Cadenas de Luz · Despertar 8",
+      "atk": 91,
+      "mag": 45,
+      "def": 35,
+      "spd": 41,
+      "hp": 247
+    },
+    "exp": 1776
+  },
+  {
+    "heroe": "chloe",
+    "nivel": 60,
+    "atributos": {
+      "hp": 640,
+      "mp": 262,
+      "atk": 162,
+      "def": 87,
+      "mag": 76,
+      "spd": 73
+    },
+    "arma": {
+      "stage": 12,
+      "nameWithStage": "Andrómeda, Cadenas de Luz · Despertar 12",
+      "atk": 178,
+      "mag": 87,
+      "def": 68,
+      "spd": 77,
+      "hp": 487
+    },
+    "exp": 4527
+  },
+  {
+    "heroe": "mei",
+    "nivel": 1,
+    "atributos": {
+      "hp": 50,
+      "mp": 55,
+      "atk": 4,
+      "def": 5,
+      "mag": 11,
+      "spd": 8
+    },
+    "arma": {
+      "stage": 1,
+      "nameWithStage": "Orfeo, Lira del Viento Eterno · Despertar 1",
+      "atk": 3,
+      "mag": 9,
+      "def": 4,
+      "spd": 4,
+      "hp": 18
+    },
+    "exp": 18
+  },
+  {
+    "heroe": "mei",
+    "nivel": 4,
+    "atributos": {
+      "hp": 80,
+      "mp": 79,
+      "atk": 7,
+      "def": 10,
+      "mag": 20,
+      "spd": 10
+    },
+    "arma": {
+      "stage": 2,
+      "nameWithStage": "Orfeo, Lira del Viento Eterno · Despertar 2",
+      "atk": 6,
+      "mag": 20,
+      "def": 9,
+      "spd": 6,
+      "hp": 45
+    },
+    "exp": 117
+  },
+  {
+    "heroe": "mei",
+    "nivel": 10,
+    "atributos": {
+      "hp": 140,
+      "mp": 127,
+      "atk": 13,
+      "def": 19,
+      "mag": 38,
+      "spd": 13
+    },
+    "arma": {
+      "stage": 3,
+      "nameWithStage": "Orfeo, Lira del Viento Eterno · Despertar 3",
+      "atk": 11,
+      "mag": 41,
+      "def": 18,
+      "spd": 11,
+      "hp": 99
+    },
+    "exp": 403
+  },
+  {
+    "heroe": "mei",
+    "nivel": 30,
+    "atributos": {
+      "hp": 340,
+      "mp": 287,
+      "atk": 33,
+      "def": 51,
+      "mag": 98,
+      "spd": 23
+    },
+    "arma": {
+      "stage": 8,
+      "nameWithStage": "Orfeo, Lira del Viento Eterno · Despertar 8",
+      "atk": 29,
+      "mag": 113,
+      "def": 48,
+      "spd": 27,
+      "hp": 279
+    },
+    "exp": 1776
+  },
+  {
+    "heroe": "mei",
+    "nivel": 60,
+    "atributos": {
+      "hp": 640,
+      "mp": 527,
+      "atk": 63,
+      "def": 99,
+      "mag": 188,
+      "spd": 38
+    },
+    "arma": {
+      "stage": 12,
+      "nameWithStage": "Orfeo, Lira del Viento Eterno · Despertar 12",
+      "atk": 56,
+      "mag": 221,
+      "def": 93,
+      "spd": 51,
+      "hp": 549
+    },
+    "exp": 4527
+  },
+  {
+    "heroe": "valeria",
+    "nivel": 1,
+    "atributos": {
+      "hp": 60,
+      "mp": 20,
+      "atk": 10,
+      "def": 6,
+      "mag": 4,
+      "spd": 8
+    },
+    "arma": {
+      "stage": 1,
+      "nameWithStage": "Némesis, Guadaña Carmesí · Despertar 1",
+      "atk": 9,
+      "mag": 4,
+      "def": 3,
+      "spd": 4,
+      "hp": 18
+    },
+    "exp": 18
+  },
+  {
+    "heroe": "valeria",
+    "nivel": 4,
+    "atributos": {
+      "hp": 96,
+      "mp": 32,
+      "atk": 19,
+      "def": 12,
+      "mag": 8,
+      "spd": 10
+    },
+    "arma": {
+      "stage": 2,
+      "nameWithStage": "Némesis, Guadaña Carmesí · Despertar 2",
+      "atk": 19,
+      "mag": 8,
+      "def": 7,
+      "spd": 6,
+      "hp": 45
+    },
+    "exp": 117
+  },
+  {
+    "heroe": "valeria",
+    "nivel": 10,
+    "atributos": {
+      "hp": 168,
+      "mp": 56,
+      "atk": 37,
+      "def": 24,
+      "mag": 15,
+      "spd": 13
+    },
+    "arma": {
+      "stage": 3,
+      "nameWithStage": "Némesis, Guadaña Carmesí · Despertar 3",
+      "atk": 40,
+      "mag": 16,
+      "def": 14,
+      "spd": 10,
+      "hp": 99
+    },
+    "exp": 403
+  },
+  {
+    "heroe": "valeria",
+    "nivel": 30,
+    "atributos": {
+      "hp": 408,
+      "mp": 136,
+      "atk": 97,
+      "def": 64,
+      "mag": 39,
+      "spd": 25
+    },
+    "arma": {
+      "stage": 8,
+      "nameWithStage": "Némesis, Guadaña Carmesí · Despertar 8",
+      "atk": 108,
+      "mag": 42,
+      "def": 38,
+      "spd": 24,
+      "hp": 279
+    },
+    "exp": 1776
+  },
+  {
+    "heroe": "valeria",
+    "nivel": 60,
+    "atributos": {
+      "hp": 768,
+      "mp": 256,
+      "atk": 187,
+      "def": 124,
+      "mag": 75,
+      "spd": 43
+    },
+    "arma": {
+      "stage": 12,
+      "nameWithStage": "Némesis, Guadaña Carmesí · Despertar 12",
+      "atk": 210,
+      "mag": 81,
+      "def": 74,
+      "spd": 45,
+      "hp": 549
+    },
+    "exp": 4527
+  }
+]

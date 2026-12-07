@@ -1,0 +1,188 @@
+[
+  {
+    "act": "Acto I · El Camino a las Cumbres",
+    "scene": "earth_bus",
+    "speaker": "Narrador",
+    "isNarrator": true,
+    "text": "Antes de las espadas, de los gremios y de los trece luceros en el firmamento… hubo una tarde dorada en la Tierra y una guagua subiendo hacia las montañas."
+  },
+  {
+    "act": "Acto I · El Camino a las Cumbres",
+    "scene": "earth_bus",
+    "speaker": "Narrador",
+    "isNarrator": true,
+    "text": "Eran trece amigos inseparables, siete chicos y seis chicas de entre dieciocho y veintidós años. Tras meses de estudio y trabajo, por fin viajaban juntos de campamento hacia una casa de campo más allá de la cordillera."
+  },
+  {
+    "act": "Acto I · El Camino a las Cumbres",
+    "scene": "earth_bus",
+    "speaker": "Liam Vance",
+    "role": "Copiloto · 20 años",
+    "text": "¡Vamos, Ren! Admítelo: conseguir el permiso para traer la guagua entera para nosotros solos fue la jugada del siglo."
+  },
+  {
+    "act": "Acto I · El Camino a las Cumbres",
+    "scene": "earth_bus",
+    "speaker": "Ren Takahashi",
+    "role": "Al volante · 21 años",
+    "text": "Prometí devolverla sin un rasguño, así que no me distraigas ahora. Este paso de montaña se estrecha bastante y el barranco a la derecha impone respeto."
+  },
+  {
+    "act": "Acto I · El Camino a las Cumbres",
+    "scene": "earth_bus",
+    "speaker": "Aria Lindholm",
+    "role": "20 años",
+    "text": "Miren ese cielo entre las cumbres… Hacía tanto tiempo que no estábamos los trece juntos sin prisas. Mei trajo comida como para una semana entera."
+  },
+  {
+    "act": "Acto I · El Camino a las Cumbres",
+    "scene": "earth_bus",
+    "speaker": "Chloe Dubois",
+    "role": "19 años",
+    "text": "¡Elena, saca otra foto antes de que anochezca! Cuando lleguemos a la casa de campo encenderemos la fogata bajo las estrellas."
+  },
+  {
+    "act": "Acto II · El Desfiladero",
+    "scene": "ravine_crash",
+    "speaker": "Narrador",
+    "isNarrator": true,
+    "text": "La carretera serpenteaba al borde de un precipicio profundo, sin apenas muro que separara el asfalto del abismo. Nadie imaginaba que aquella risa compartida sería la última en su mundo."
+  },
+  {
+    "act": "Acto II · El Desfiladero",
+    "scene": "ravine_crash",
+    "speaker": "Aiden Cross",
+    "role": "20 años",
+    "sfx": "trap",
+    "shake": true,
+    "flash": "rgba(255,90,70,.55)",
+    "text": "¡¿Qué fue ese estallido?! ¡Ren, cuidado, la rueda delantera derecha acaba de reventar!"
+  },
+  {
+    "act": "Acto II · El Desfiladero",
+    "scene": "ravine_crash",
+    "speaker": "Ren Takahashi",
+    "role": "Al volante",
+    "sfx": "smash",
+    "shake": true,
+    "text": "¡No responde la dirección, me arrastra hacia afuera! ¡Sujétense todos, por favor, sujétense!"
+  },
+  {
+    "act": "Acto II · El Desfiladero",
+    "scene": "ravine_crash",
+    "speaker": "Valeria Solís",
+    "role": "21 años",
+    "text": "¡El contén cede…! ¡No se suelten las manos!"
+  },
+  {
+    "act": "Acto II · El Desfiladero",
+    "scene": "ravine_crash",
+    "speaker": "Narrador",
+    "isNarrator": true,
+    "sfx": "dark",
+    "flash": "rgba(0,0,0,.92)",
+    "text": "El neumático derecho reventado lanzó la guagua más allá del contén de la carretera, precipitándola al vacío del barranco. Fue rápido. Silencioso al final. En aquella montaña de la Tierra… no quedó ningún sobreviviente."
+  },
+  {
+    "act": "Acto III · Entre Dos Mundos",
+    "scene": "astral_god",
+    "speaker": "Narrador",
+    "isNarrator": true,
+    "sfx": "holy",
+    "text": "Pero la oscuridad no fue el final. Lejos del tiempo, bajo un océano sereno coronado por trece estrellas doradas, trece almas jóvenes despertaron sin dolor."
+  },
+  {
+    "act": "Acto III · Entre Dos Mundos",
+    "scene": "astral_god",
+    "speaker": "Sora Hoshino",
+    "role": "18 años",
+    "text": "¿Chicos…? ¿Están todos aquí? Recuerdo el barranco… ¿Cómo es posible que sigamos juntos?"
+  },
+  {
+    "act": "Acto III · Entre Dos Mundos",
+    "scene": "astral_god",
+    "speaker": "Aurelion, Dios del Firmamento",
+    "role": "Deidad de otro mundo",
+    "sfx": "holy",
+    "text": "«Os vi caer desde el otro lado del velo, jóvenes de la Tierra. Vuestro final fue inmerecido y cruel para corazones tan nobles… y no pude apartar la mirada.»"
+  },
+  {
+    "act": "Acto III · Entre Dos Mundos",
+    "scene": "astral_god",
+    "speaker": "Aurelion, Dios del Firmamento",
+    "role": "Deidad de otro mundo",
+    "text": "«No puedo devolveros a un destino ya quebrado en vuestro mundo. Pero puedo entregaros una nueva vida en el mío: un mundo vivo de magia, habilidades y bestias ancestrales que hoy necesita verdaderos héroes.»"
+  },
+  {
+    "act": "Acto III · Entre Dos Mundos",
+    "scene": "astral_god",
+    "speaker": "Aurelion, Dios del Firmamento",
+    "role": "Deidad de otro mundo",
+    "text": "«A cada uno de vosotros trece os confío un Arma Bendita única. Escuchad bien su ley divina: estas armas requieren un caudal inmenso de experiencia para despertar su poder. Si lucháis juntos, vuestras armas resonarán entre sí anulando vuestro crecimiento.»"
+  },
+  {
+    "act": "Acto III · Entre Dos Mundos",
+    "scene": "astral_god",
+    "speaker": "Kaelen Moreau",
+    "role": "22 años",
+    "text": "Entonces… ¿tendremos que separarnos al llegar, aunque estemos en el mismo mundo?"
+  },
+  {
+    "act": "Acto III · Entre Dos Mundos",
+    "scene": "astral_god",
+    "speaker": "Aurelion, Dios del Firmamento",
+    "role": "Deidad de otro mundo",
+    "text": "«Para fortalecer vuestras Armas Divinas deberéis recorrer caminos propios, mas no estaréis solos. En el corazón del continente ya os aguardan quienes caminarán a vuestro lado.»"
+  },
+  {
+    "act": "Acto IV · La Gran Convocatoria Central",
+    "scene": "central_summon",
+    "speaker": "Narrador",
+    "isNarrator": true,
+    "sfx": "levelup",
+    "flash": "rgba(243,201,105,.55)",
+    "text": "Un pilar de trece luces descendió sobre Aurelia, la gran capital del Reino más Central. En su salón sagrado se habían reunido por primera vez los Reyes, las Reinas y los Grandes Maestros de todos los Gremios del continente."
+  },
+  {
+    "act": "Acto IV · La Gran Convocatoria Central",
+    "scene": "central_summon",
+    "speaker": "Rey Aldric IV",
+    "role": "Soberano del Reino Central",
+    "text": "¡Bienvenidos, Portadores de las Trece Armas Benditas! Hoy las coronas y los doce gremios dejamos atrás nuestras disputas para recibiros en el corazón de Aurelion."
+  },
+  {
+    "act": "Acto IV · La Gran Convocatoria Central",
+    "scene": "central_summon",
+    "speaker": "Gran Maestra Odalys Verhart",
+    "role": "Líder del Gremio de Aventureros",
+    "text": "Conocemos la ley de vuestras Armas Divinas. Por ello, cada reino y cada gremio pondrá a vuestro lado a dos compañeros juramentados únicos: formaréis un trío equilibrado entre defensa, sanación y ataque."
+  },
+  {
+    "act": "Acto IV · La Gran Convocatoria Central",
+    "scene": "central_summon",
+    "speaker": "Archimaga Ysolde Varn",
+    "role": "Maestra del Gremio de Magos",
+    "text": "Este mundo no se detiene por nadie: los reinos comercian y combaten, las mazmorras despiertan y cada uno de vuestros doce amigos forjará su propia leyenda al mismo tiempo que vosotros."
+  },
+  {
+    "act": "Acto IV · La Gran Convocatoria Central",
+    "scene": "central_summon",
+    "speaker": "Aria Lindholm",
+    "role": "Mirando a sus doce amigos",
+    "text": "Aunque tengamos que tomar rutas distintas para hacernos fuertes… prometamos que sobreviviremos los trece y volveremos a vernos en el camino."
+  },
+  {
+    "act": "Acto IV · La Gran Convocatoria Central",
+    "scene": "central_summon",
+    "speaker": "Ren Takahashi",
+    "role": "Sonriendo al grupo",
+    "text": "Es una promesa. Nadie se queda atrás esta vez."
+  },
+  {
+    "act": "Acto IV · La Gran Convocatoria Central",
+    "scene": "central_summon",
+    "speaker": "Narrador",
+    "isNarrator": true,
+    "text": "Las puertas del Gran Salón se abren ante los trece jóvenes de la Tierra y sus nuevos escuadrones. Elige ahora: ¿quién de los trece eres tú?"
+  }
+]

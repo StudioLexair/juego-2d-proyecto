@@ -1,0 +1,37 @@
+{
+  "nat": {
+    "name": "Natural",
+    "icon": "cave",
+    "desc": "Cuevas, cavernas y abismos."
+  },
+  "ant": {
+    "name": "Antigua",
+    "icon": "pillars",
+    "desc": "Ruinas de civilizaciones desaparecidas."
+  },
+  "mag": {
+    "name": "Mágica",
+    "icon": "crystal",
+    "desc": "Afectada por energías desconocidas."
+  },
+  "sub": {
+    "name": "Subterránea",
+    "icon": "chains",
+    "desc": "Ciudades, prisiones y complejos enterrados."
+  },
+  "mon": {
+    "name": "De monstruos",
+    "icon": "monsterhead",
+    "desc": "Territorio dominado por criaturas."
+  },
+  "sel": {
+    "name": "Sellada",
+    "icon": "padlock",
+    "desc": "Acceso con condiciones especiales."
+  },
+  "inf": {
+    "name": "Infinita",
+    "icon": "infinity",
+    "desc": "Profundidad y comportamiento extraordinarios."
+  }
+}

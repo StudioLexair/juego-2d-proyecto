@@ -6,3 +6,7 @@ dist
 # masters de arte sin comprimir (los .webp optimizados sí se versionan)
 art-source/
 design_refs/
+
+# Archivos temporales de Godot
+godot/.godot/
+godot/exportados/

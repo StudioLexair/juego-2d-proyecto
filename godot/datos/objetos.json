@@ -1,0 +1,98 @@
+{
+  "pot_s": {
+    "id": "pot_s",
+    "name": "Poción menor",
+    "icon": "potion_r",
+    "desc": "Restaura 60 PS.",
+    "price": 40,
+    "heal": 60
+  },
+  "pot_m": {
+    "id": "pot_m",
+    "name": "Poción",
+    "icon": "potion_r",
+    "desc": "Restaura 200 PS.",
+    "price": 200,
+    "heal": 200
+  },
+  "pot_l": {
+    "id": "pot_l",
+    "name": "Gran Poción",
+    "icon": "potion_g",
+    "desc": "Restaura 600 PS.",
+    "price": 900,
+    "heal": 600
+  },
+  "pot_x": {
+    "id": "pot_x",
+    "name": "Elixir Vital",
+    "icon": "elixir",
+    "desc": "Restaura 2000 PS.",
+    "price": 4500,
+    "heal": 2000
+  },
+  "eth_s": {
+    "id": "eth_s",
+    "name": "Éter menor",
+    "icon": "potion_b",
+    "desc": "Restaura 30 PM.",
+    "price": 60,
+    "mp": 30
+  },
+  "eth_m": {
+    "id": "eth_m",
+    "name": "Éter",
+    "icon": "potion_b",
+    "desc": "Restaura 100 PM.",
+    "price": 320,
+    "mp": 100
+  },
+  "eth_l": {
+    "id": "eth_l",
+    "name": "Gran Éter",
+    "icon": "ether_l",
+    "desc": "Restaura 300 PM.",
+    "price": 1500,
+    "mp": 300
+  },
+  "rev": {
+    "id": "rev",
+    "name": "Pluma de Fénix",
+    "icon": "feather",
+    "desc": "Revive con 50% PS.",
+    "price": 900,
+    "revive": true
+  },
+  "anti": {
+    "id": "anti",
+    "name": "Antídoto",
+    "icon": "leaf",
+    "desc": "Cura veneno.",
+    "price": 50,
+    "cure": true
+  },
+  "torch": {
+    "id": "torch",
+    "name": "Antorcha",
+    "icon": "torch",
+    "desc": "Mazmorra: amplía la vista del grupo en el piso actual.",
+    "price": 120,
+    "field": "torch"
+  },
+  "ration": {
+    "id": "ration",
+    "name": "Ración de viaje",
+    "icon": "ration",
+    "desc": "Fuera de combate: restaura el 30% de PS del equipo.",
+    "price": 90,
+    "field": "ration"
+  },
+  "bomb": {
+    "id": "bomb",
+    "name": "Bomba Arcana",
+    "icon": "bomb",
+    "desc": "Daña a todos los enemigos.",
+    "price": 250,
+    "bomb": true
+  }
+}

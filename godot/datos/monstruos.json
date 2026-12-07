@@ -1,0 +1,1704 @@
+[
+  {
+    "id": "slime",
+    "name": "Limo Gelatinoso",
+    "art": "slime",
+    "color": "#6fd36f",
+    "hp": 0.9,
+    "atk": 0.8,
+    "def": 0.8,
+    "mag": 0.6,
+    "spd": 0.7,
+    "skills": [
+      "bite",
+      "acid"
+    ],
+    "drop": {
+      "name": "Gel viscoso",
+      "value": 6
+    },
+    "intel": 0.1,
+    "caution": 0.2,
+    "learn": 0,
+    "biomes": [
+      "forest",
+      "dungeon"
+    ]
+  },
+  {
+    "id": "wolf",
+    "name": "Lobo Sombrío",
+    "art": "wolf",
+    "color": "#7a8296",
+    "hp": 0.9,
+    "atk": 1.1,
+    "def": 0.9,
+    "mag": 0.5,
+    "spd": 1.4,
+    "skills": [
+      "bite",
+      "claw",
+      "howl"
+    ],
+    "drop": {
+      "name": "Colmillo de lobo",
+      "value": 10
+    },
+    "intel": 0.3,
+    "caution": 0.2,
+    "learn": 0,
+    "biomes": [
+      "forest"
+    ]
+  },
+  {
+    "id": "goblin",
+    "name": "Goblin Saqueador",
+    "art": "goblin",
+    "color": "#7bbf4a",
+    "hp": 0.9,
+    "atk": 1,
+    "def": 0.9,
+    "mag": 0.6,
+    "spd": 1.1,
+    "skills": [
+      "claw",
+      "slam",
+      "dodge"
+    ],
+    "drop": {
+      "name": "Oreja de goblin",
+      "value": 9
+    },
+    "intel": 0.35,
+    "caution": 0.2,
+    "learn": 0.3,
+    "biomes": [
+      "forest",
+      "dungeon",
+      "ruins"
+    ]
+  },
+  {
+    "id": "bat",
+    "name": "Murciélago Abismal",
+    "art": "bat",
+    "color": "#8a6fd0",
+    "hp": 0.7,
+    "atk": 0.9,
+    "def": 0.6,
+    "mag": 0.8,
+    "spd": 1.6,
+    "skills": [
+      "bite",
+      "drainM"
+    ],
+    "drop": {
+      "name": "Ala membranosa",
+      "value": 8
+    },
+    "intel": 0.25,
+    "caution": 0.2,
+    "learn": 0,
+    "biomes": [
+      "dungeon",
+      "abyss"
+    ]
+  },
+  {
+    "id": "skeleton",
+    "name": "Esqueleto Guerrero",
+    "art": "skeleton",
+    "color": "#e6e2d0",
+    "hp": 1,
+    "atk": 1.1,
+    "def": 1.1,
+    "mag": 0.6,
+    "spd": 0.9,
+    "skills": [
+      "claw",
+      "slam",
+      "pierce"
+    ],
+    "drop": {
+      "name": "Hueso antiguo",
+      "value": 12
+    },
+    "intel": 0.4,
+    "caution": 0.2,
+    "learn": 0.3,
+    "biomes": [
+      "ruins",
+      "dungeon",
+      "abyss"
+    ]
+  },
+  {
+    "id": "golem",
+    "name": "Gólem de Piedra",
+    "art": "golem",
+    "color": "#9a8f80",
+    "hp": 1.8,
+    "atk": 1.1,
+    "def": 1.8,
+    "mag": 0.4,
+    "spd": 0.4,
+    "skills": [
+      "slam",
+      "roar",
+      "ward"
+    ],
+    "drop": {
+      "name": "Núcleo rúnico",
+      "value": 28
+    },
+    "intel": 0.3,
+    "caution": 0.2,
+    "learn": 0,
+    "biomes": [
+      "ruins",
+      "dungeon"
+    ]
+  },
+  {
+    "id": "spider",
+    "name": "Araña Tejevenenos",
+    "art": "spider",
+    "color": "#5a3a6a",
+    "hp": 0.9,
+    "atk": 1,
+    "def": 0.8,
+    "mag": 0.9,
+    "spd": 1.2,
+    "skills": [
+      "bite",
+      "acid",
+      "curse"
+    ],
+    "drop": {
+      "name": "Seda venenosa",
+      "value": 14
+    },
+    "intel": 0.4,
+    "caution": 0.2,
+    "learn": 0,
+    "biomes": [
+      "forest",
+      "dungeon",
+      "abyss"
+    ]
+  },
+  {
+    "id": "wisp",
+    "name": "Fuego Fatuo",
+    "art": "wisp",
+    "color": "#6fd0ff",
+    "hp": 0.7,
+    "atk": 0.6,
+    "def": 0.6,
+    "mag": 1.5,
+    "spd": 1.3,
+    "skills": [
+      "flame",
+      "ward",
+      "drainM"
+    ],
+    "drop": {
+      "name": "Esencia espectral",
+      "value": 18
+    },
+    "intel": 0.5,
+    "caution": 0.2,
+    "learn": 0.4,
+    "biomes": [
+      "ruins",
+      "abyss",
+      "forest"
+    ]
+  },
+  {
+    "id": "drake",
+    "name": "Wyvern Rapaz",
+    "art": "drake",
+    "color": "#d0553f",
+    "hp": 1.4,
+    "atk": 1.3,
+    "def": 1.2,
+    "mag": 1,
+    "spd": 1.1,
+    "skills": [
+      "claw",
+      "flame",
+      "roar"
+    ],
+    "drop": {
+      "name": "Escama de wyvern",
+      "value": 40
+    },
+    "intel": 0.55,
+    "caution": 0.2,
+    "learn": 0.4,
+    "biomes": [
+      "ruins",
+      "abyss",
+      "forest"
+    ]
+  },
+  {
+    "id": "demon",
+    "name": "Demonio Menor",
+    "art": "demon",
+    "color": "#b03a5a",
+    "hp": 1.3,
+    "atk": 1.3,
+    "def": 1,
+    "mag": 1.4,
+    "spd": 1,
+    "skills": [
+      "claw",
+      "flame",
+      "curse",
+      "drainM"
+    ],
+    "drop": {
+      "name": "Cuerno infernal",
+      "value": 50
+    },
+    "intel": 0.65,
+    "caution": 0.2,
+    "learn": 0.5,
+    "biomes": [
+      "abyss",
+      "ruins"
+    ]
+  },
+  {
+    "id": "mossling",
+    "name": "Brote Musgoso",
+    "art": "mossling",
+    "color": "#7cc66a",
+    "hp": 0.8,
+    "atk": 0.8,
+    "def": 1,
+    "mag": 0.7,
+    "spd": 0.8,
+    "skills": [
+      "bite",
+      "acid"
+    ],
+    "drop": {
+      "name": "Musgo luminiscente",
+      "value": 8
+    },
+    "intel": 0.12,
+    "caution": 0.078,
+    "learn": 0.08399999999999999,
+    "biomes": [
+      "forest"
+    ]
+  },
+  {
+    "id": "thornhare",
+    "name": "Liebre Espinosa",
+    "art": "thornhare",
+    "color": "#9dbd72",
+    "hp": 0.7,
+    "atk": 1,
+    "def": 0.7,
+    "mag": 0.4,
+    "spd": 1.7,
+    "skills": [
+      "claw",
+      "dodge"
+    ],
+    "drop": {
+      "name": "Espina curva",
+      "value": 9
+    },
+    "intel": 0.18,
+    "caution": 0.11699999999999999,
+    "learn": 0.126,
+    "biomes": [
+      "forest"
+    ]
+  },
+  {
+    "id": "barkling",
+    "name": "Tronquito Andante",
+    "art": "barkling",
+    "color": "#7a9a55",
+    "hp": 1.2,
+    "atk": 0.9,
+    "def": 1.4,
+    "mag": 0.5,
+    "spd": 0.7,
+    "skills": [
+      "slam",
+      "ward"
+    ],
+    "drop": {
+      "name": "Corteza viva",
+      "value": 15
+    },
+    "intel": 0.2,
+    "caution": 0.13,
+    "learn": 0.13999999999999999,
+    "biomes": [
+      "forest",
+      "ruins"
+    ]
+  },
+  {
+    "id": "faefox",
+    "name": "Zorro Feérico",
+    "art": "faefox",
+    "color": "#e9a6d5",
+    "hp": 0.8,
+    "atk": 1,
+    "def": 0.8,
+    "mag": 1.2,
+    "spd": 1.5,
+    "skills": [
+      "claw",
+      "dodge",
+      "curse"
+    ],
+    "drop": {
+      "name": "Cola de hada",
+      "value": 22
+    },
+    "intel": 0.55,
+    "caution": 0.35750000000000004,
+    "learn": 0.385,
+    "biomes": [
+      "forest"
+    ]
+  },
+  {
+    "id": "pollenwisp",
+    "name": "Luciérnaga de Polen",
+    "art": "pollenwisp",
+    "color": "#f7dd68",
+    "hp": 0.6,
+    "atk": 0.5,
+    "def": 0.5,
+    "mag": 1.4,
+    "spd": 1.6,
+    "skills": [
+      "flame",
+      "ward"
+    ],
+    "drop": {
+      "name": "Polen dorado",
+      "value": 13
+    },
+    "intel": 0.3,
+    "caution": 0.195,
+    "learn": 0.21,
+    "biomes": [
+      "forest"
+    ]
+  },
+  {
+    "id": "miretoad",
+    "name": "Sapo de Turbera",
+    "art": "miretoad",
+    "color": "#77a86b",
+    "hp": 1.1,
+    "atk": 0.9,
+    "def": 1,
+    "mag": 0.8,
+    "spd": 0.6,
+    "skills": [
+      "bite",
+      "acid"
+    ],
+    "drop": {
+      "name": "Saco de toxina",
+      "value": 16
+    },
+    "intel": 0.24,
+    "caution": 0.156,
+    "learn": 0.16799999999999998,
+    "biomes": [
+      "forest",
+      "dungeon"
+    ]
+  },
+  {
+    "id": "reedstalker",
+    "name": "Acechajuncos",
+    "art": "reedstalker",
+    "color": "#547d61",
+    "hp": 0.9,
+    "atk": 1.1,
+    "def": 0.8,
+    "mag": 0.8,
+    "spd": 1.3,
+    "skills": [
+      "bite",
+      "acid",
+      "dodge"
+    ],
+    "drop": {
+      "name": "Fibra de junco",
+      "value": 18
+    },
+    "intel": 0.4,
+    "caution": 0.26,
+    "learn": 0.27999999999999997,
+    "biomes": [
+      "forest"
+    ]
+  },
+  {
+    "id": "moonmoth",
+    "name": "Polilla Lunar",
+    "art": "moonmoth",
+    "color": "#b49af2",
+    "hp": 0.7,
+    "atk": 0.7,
+    "def": 0.6,
+    "mag": 1.3,
+    "spd": 1.4,
+    "skills": [
+      "drainM",
+      "curse"
+    ],
+    "drop": {
+      "name": "Polvo lunar",
+      "value": 20
+    },
+    "intel": 0.5,
+    "caution": 0.325,
+    "learn": 0.35,
+    "biomes": [
+      "forest",
+      "abyss"
+    ]
+  },
+  {
+    "id": "cavecrab",
+    "name": "Cangrejo de Cueva",
+    "art": "cavecrab",
+    "color": "#c77a56",
+    "hp": 1.3,
+    "atk": 1,
+    "def": 1.5,
+    "mag": 0.4,
+    "spd": 0.6,
+    "skills": [
+      "slam",
+      "guard"
+    ],
+    "drop": {
+      "name": "Pinza pétrea",
+      "value": 21
+    },
+    "intel": 0.22,
+    "caution": 0.14300000000000002,
+    "learn": 0.154,
+    "biomes": [
+      "dungeon"
+    ]
+  },
+  {
+    "id": "dustgnat",
+    "name": "Mosca de Polvo",
+    "art": "dustgnat",
+    "color": "#c7b77f",
+    "hp": 0.6,
+    "atk": 0.7,
+    "def": 0.6,
+    "mag": 0.5,
+    "spd": 1.8,
+    "skills": [
+      "bite",
+      "dodge"
+    ],
+    "drop": {
+      "name": "Ala seca",
+      "value": 7
+    },
+    "intel": 0.15,
+    "caution": 0.0975,
+    "learn": 0.105,
+    "biomes": [
+      "dungeon",
+      "ruins"
+    ]
+  },
+  {
+    "id": "runeleech",
+    "name": "Sanguijuela Rúnica",
+    "art": "runeleech",
+    "color": "#8d54bd",
+    "hp": 0.9,
+    "atk": 0.8,
+    "def": 0.9,
+    "mag": 1.1,
+    "spd": 0.8,
+    "skills": [
+      "drainM",
+      "curse"
+    ],
+    "drop": {
+      "name": "Sangre rúnica",
+      "value": 25
+    },
+    "intel": 0.5,
+    "caution": 0.325,
+    "learn": 0.35,
+    "biomes": [
+      "dungeon",
+      "ruins"
+    ]
+  },
+  {
+    "id": "ironmite",
+    "name": "Ácaro de Hierro",
+    "art": "ironmite",
+    "color": "#788493",
+    "hp": 0.8,
+    "atk": 1,
+    "def": 0.9,
+    "mag": 0.4,
+    "spd": 1.2,
+    "skills": [
+      "bite",
+      "pierce"
+    ],
+    "drop": {
+      "name": "Quitina férrea",
+      "value": 17
+    },
+    "intel": 0.3,
+    "caution": 0.195,
+    "learn": 0.21,
+    "biomes": [
+      "dungeon"
+    ]
+  },
+  {
+    "id": "cryptknight",
+    "name": "Caballero de Cripta",
+    "art": "cryptknight",
+    "color": "#c6c2b5",
+    "hp": 1.4,
+    "atk": 1.3,
+    "def": 1.4,
+    "mag": 0.7,
+    "spd": 0.7,
+    "skills": [
+      "slam",
+      "pierce",
+      "guard"
+    ],
+    "drop": {
+      "name": "Sello funerario",
+      "value": 35
+    },
+    "intel": 0.56,
+    "caution": 0.36400000000000005,
+    "learn": 0.392,
+    "biomes": [
+      "dungeon",
+      "ruins"
+    ]
+  },
+  {
+    "id": "lanternwraith",
+    "name": "Espectro Farol",
+    "art": "lanternwraith",
+    "color": "#83dcf0",
+    "hp": 0.8,
+    "atk": 0.6,
+    "def": 0.7,
+    "mag": 1.6,
+    "spd": 1.1,
+    "skills": [
+      "drainM",
+      "curse",
+      "ward"
+    ],
+    "drop": {
+      "name": "Mecha espectral",
+      "value": 32
+    },
+    "intel": 0.62,
+    "caution": 0.403,
+    "learn": 0.434,
+    "biomes": [
+      "dungeon",
+      "ruins"
+    ]
+  },
+  {
+    "id": "mimicbud",
+    "name": "Mímico de Bronce",
+    "art": "mimicbud",
+    "color": "#c99a47",
+    "hp": 1.5,
+    "atk": 1.2,
+    "def": 1.6,
+    "mag": 0.8,
+    "spd": 0.5,
+    "skills": [
+      "slam",
+      "bite"
+    ],
+    "drop": {
+      "name": "Bisagra encantada",
+      "value": 38
+    },
+    "intel": 0.45,
+    "caution": 0.29250000000000004,
+    "learn": 0.315,
+    "biomes": [
+      "dungeon",
+      "ruins"
+    ]
+  },
+  {
+    "id": "ashcrawler",
+    "name": "Reptador de Ceniza",
+    "art": "ashcrawler",
+    "color": "#a9694f",
+    "hp": 0.9,
+    "atk": 1.2,
+    "def": 0.7,
+    "mag": 1,
+    "spd": 1.2,
+    "skills": [
+      "claw",
+      "flame"
+    ],
+    "drop": {
+      "name": "Glándula ígnea",
+      "value": 29
+    },
+    "intel": 0.35,
+    "caution": 0.22749999999999998,
+    "learn": 0.24499999999999997,
+    "biomes": [
+      "abyss",
+      "ruins"
+    ]
+  },
+  {
+    "id": "emberling",
+    "name": "Diablillo de Brasa",
+    "art": "emberling",
+    "color": "#f07848",
+    "hp": 0.8,
+    "atk": 1,
+    "def": 0.7,
+    "mag": 1.3,
+    "spd": 1.3,
+    "skills": [
+      "claw",
+      "flame"
+    ],
+    "drop": {
+      "name": "Carbón vivo",
+      "value": 24
+    },
+    "intel": 0.42,
+    "caution": 0.273,
+    "learn": 0.294,
+    "biomes": [
+      "abyss"
+    ]
+  },
+  {
+    "id": "obsidianox",
+    "name": "Búfalo de Obsidiana",
+    "art": "obsidianox",
+    "color": "#59546b",
+    "hp": 1.8,
+    "atk": 1.4,
+    "def": 1.8,
+    "mag": 0.5,
+    "spd": 0.5,
+    "skills": [
+      "slam",
+      "roar"
+    ],
+    "drop": {
+      "name": "Cuerno obsidiano",
+      "value": 44
+    },
+    "intel": 0.28,
+    "caution": 0.18200000000000002,
+    "learn": 0.196,
+    "biomes": [
+      "abyss"
+    ]
+  },
+  {
+    "id": "soulkite",
+    "name": "Cometa de Almas",
+    "art": "soulkite",
+    "color": "#8a73ee",
+    "hp": 0.7,
+    "atk": 0.7,
+    "def": 0.6,
+    "mag": 1.5,
+    "spd": 1.7,
+    "skills": [
+      "drainM",
+      "apoc"
+    ],
+    "drop": {
+      "name": "Fragmento de alma",
+      "value": 40
+    },
+    "intel": 0.72,
+    "caution": 0.46799999999999997,
+    "learn": 0.504,
+    "biomes": [
+      "abyss"
+    ]
+  },
+  {
+    "id": "voidling",
+    "name": "Cría del Vacío",
+    "art": "voidling",
+    "color": "#643b87",
+    "hp": 1,
+    "atk": 1.1,
+    "def": 0.9,
+    "mag": 1.5,
+    "spd": 1,
+    "skills": [
+      "curse",
+      "drainM"
+    ],
+    "drop": {
+      "name": "Médula umbría",
+      "value": 48
+    },
+    "intel": 0.72,
+    "caution": 0.46799999999999997,
+    "learn": 0.504,
+    "biomes": [
+      "abyss",
+      "dungeon"
+    ]
+  },
+  {
+    "id": "sandjackal",
+    "name": "Chacal de Duna",
+    "art": "sandjackal",
+    "color": "#d0a060",
+    "hp": 0.9,
+    "atk": 1.2,
+    "def": 0.8,
+    "mag": 0.4,
+    "spd": 1.5,
+    "skills": [
+      "bite",
+      "howl"
+    ],
+    "drop": {
+      "name": "Colmillo arenoso",
+      "value": 18
+    },
+    "intel": 0.3,
+    "caution": 0.195,
+    "learn": 0.21,
+    "biomes": [
+      "ruins"
+    ]
+  },
+  {
+    "id": "scarabguard",
+    "name": "Escarabajo Sepulcral",
+    "art": "scarabguard",
+    "color": "#bd9b42",
+    "hp": 1.4,
+    "atk": 1.1,
+    "def": 1.6,
+    "mag": 0.5,
+    "spd": 0.7,
+    "skills": [
+      "slam",
+      "guard"
+    ],
+    "drop": {
+      "name": "Caparazón solar",
+      "value": 28
+    },
+    "intel": 0.25,
+    "caution": 0.1625,
+    "learn": 0.175,
+    "biomes": [
+      "ruins"
+    ]
+  },
+  {
+    "id": "dustoracle",
+    "name": "Oráculo de Polvo",
+    "art": "dustoracle",
+    "color": "#d9bb83",
+    "hp": 0.8,
+    "atk": 0.6,
+    "def": 0.7,
+    "mag": 1.5,
+    "spd": 1,
+    "skills": [
+      "curse",
+      "ward",
+      "flame"
+    ],
+    "drop": {
+      "name": "Ojo de arena",
+      "value": 36
+    },
+    "intel": 0.68,
+    "caution": 0.44200000000000006,
+    "learn": 0.476,
+    "biomes": [
+      "ruins"
+    ]
+  },
+  {
+    "id": "relicsentinel",
+    "name": "Centinela de Reliquia",
+    "art": "relicsentinel",
+    "color": "#b9a879",
+    "hp": 1.5,
+    "atk": 1.2,
+    "def": 1.5,
+    "mag": 1,
+    "spd": 0.6,
+    "skills": [
+      "pierce",
+      "slam",
+      "ward"
+    ],
+    "drop": {
+      "name": "Placa antigua",
+      "value": 42
+    },
+    "intel": 0.6,
+    "caution": 0.39,
+    "learn": 0.42,
+    "biomes": [
+      "ruins"
+    ]
+  },
+  {
+    "id": "vineghoul",
+    "name": "Necrófago de Enredadera",
+    "art": "vineghoul",
+    "color": "#718e62",
+    "hp": 1.1,
+    "atk": 1.1,
+    "def": 1,
+    "mag": 0.8,
+    "spd": 0.9,
+    "skills": [
+      "claw",
+      "acid",
+      "curse"
+    ],
+    "drop": {
+      "name": "Raíz marchita",
+      "value": 25
+    },
+    "intel": 0.4,
+    "caution": 0.26,
+    "learn": 0.27999999999999997,
+    "biomes": [
+      "forest",
+      "ruins"
+    ]
+  },
+  {
+    "id": "frostkit",
+    "name": "Cachorro de Escarcha",
+    "art": "frostkit",
+    "color": "#a8d9ed",
+    "hp": 0.9,
+    "atk": 1.1,
+    "def": 0.8,
+    "mag": 0.7,
+    "spd": 1.4,
+    "skills": [
+      "bite",
+      "howl"
+    ],
+    "drop": {
+      "name": "Pelaje glacial",
+      "value": 21
+    },
+    "intel": 0.32,
+    "caution": 0.20800000000000002,
+    "learn": 0.22399999999999998,
+    "biomes": [
+      "dungeon"
+    ]
+  },
+  {
+    "id": "icewraith",
+    "name": "Aparición de Hielo",
+    "art": "icewraith",
+    "color": "#94e3f5",
+    "hp": 0.8,
+    "atk": 0.7,
+    "def": 0.8,
+    "mag": 1.4,
+    "spd": 1.1,
+    "skills": [
+      "curse",
+      "ward",
+      "drainM"
+    ],
+    "drop": {
+      "name": "Aliento helado",
+      "value": 36
+    },
+    "intel": 0.64,
+    "caution": 0.41600000000000004,
+    "learn": 0.44799999999999995,
+    "biomes": [
+      "dungeon",
+      "abyss"
+    ]
+  },
+  {
+    "id": "rimegolem",
+    "name": "Gólem de Escarcha",
+    "art": "rimegolem",
+    "color": "#8cb6d0",
+    "hp": 1.8,
+    "atk": 1.2,
+    "def": 1.9,
+    "mag": 0.8,
+    "spd": 0.4,
+    "skills": [
+      "slam",
+      "roar",
+      "ward"
+    ],
+    "drop": {
+      "name": "Núcleo de permafrost",
+      "value": 50
+    },
+    "intel": 0.36,
+    "caution": 0.23399999999999999,
+    "learn": 0.252,
+    "biomes": [
+      "dungeon"
+    ]
+  },
+  {
+    "id": "snowowl",
+    "name": "Búho de Nieve",
+    "art": "snowowl",
+    "color": "#e3edf7",
+    "hp": 0.7,
+    "atk": 0.9,
+    "def": 0.7,
+    "mag": 0.8,
+    "spd": 1.6,
+    "skills": [
+      "claw",
+      "dodge"
+    ],
+    "drop": {
+      "name": "Pluma de ventisca",
+      "value": 19
+    },
+    "intel": 0.38,
+    "caution": 0.24700000000000003,
+    "learn": 0.26599999999999996,
+    "biomes": [
+      "forest",
+      "dungeon"
+    ]
+  },
+  {
+    "id": "frostwyrm",
+    "name": "Cría de Vermis Glacial",
+    "art": "frostwyrm",
+    "color": "#78c8df",
+    "hp": 1.5,
+    "atk": 1.3,
+    "def": 1.1,
+    "mag": 1.2,
+    "spd": 1,
+    "skills": [
+      "claw",
+      "flame",
+      "roar"
+    ],
+    "drop": {
+      "name": "Escama de hielo",
+      "value": 56
+    },
+    "intel": 0.58,
+    "caution": 0.377,
+    "learn": 0.40599999999999997,
+    "biomes": [
+      "dungeon",
+      "abyss"
+    ]
+  },
+  {
+    "id": "reefling",
+    "name": "Duende Coralino",
+    "art": "reefling",
+    "color": "#56c7ba",
+    "hp": 0.9,
+    "atk": 1,
+    "def": 0.8,
+    "mag": 0.8,
+    "spd": 1.1,
+    "skills": [
+      "claw",
+      "acid"
+    ],
+    "drop": {
+      "name": "Coral rosa",
+      "value": 17
+    },
+    "intel": 0.3,
+    "caution": 0.195,
+    "learn": 0.21,
+    "biomes": [
+      "forest"
+    ]
+  },
+  {
+    "id": "tidebat",
+    "name": "Murciélago de Marea",
+    "art": "tidebat",
+    "color": "#4586bd",
+    "hp": 0.7,
+    "atk": 0.9,
+    "def": 0.6,
+    "mag": 1,
+    "spd": 1.7,
+    "skills": [
+      "bite",
+      "drainM"
+    ],
+    "drop": {
+      "name": "Membrana salina",
+      "value": 15
+    },
+    "intel": 0.32,
+    "caution": 0.20800000000000002,
+    "learn": 0.22399999999999998,
+    "biomes": [
+      "dungeon"
+    ]
+  },
+  {
+    "id": "shellback",
+    "name": "Tortuga de Nácar",
+    "art": "shellback",
+    "color": "#74b8ad",
+    "hp": 1.7,
+    "atk": 0.9,
+    "def": 1.9,
+    "mag": 0.7,
+    "spd": 0.4,
+    "skills": [
+      "guard",
+      "slam",
+      "ward"
+    ],
+    "drop": {
+      "name": "Nácar pulido",
+      "value": 40
+    },
+    "intel": 0.35,
+    "caution": 0.22749999999999998,
+    "learn": 0.24499999999999997,
+    "biomes": [
+      "dungeon"
+    ]
+  },
+  {
+    "id": "kelpstrangler",
+    "name": "Estrangulador de Kelp",
+    "art": "kelpstrangler",
+    "color": "#348b70",
+    "hp": 1.1,
+    "atk": 1.2,
+    "def": 1,
+    "mag": 0.9,
+    "spd": 0.9,
+    "skills": [
+      "acid",
+      "curse",
+      "bite"
+    ],
+    "drop": {
+      "name": "Kelp espectral",
+      "value": 28
+    },
+    "intel": 0.45,
+    "caution": 0.29250000000000004,
+    "learn": 0.315,
+    "biomes": [
+      "forest",
+      "dungeon"
+    ]
+  },
+  {
+    "id": "abyssangler",
+    "name": "Pez Linterna Abisal",
+    "art": "abyssangler",
+    "color": "#4e79bd",
+    "hp": 1,
+    "atk": 1,
+    "def": 1,
+    "mag": 1.4,
+    "spd": 0.8,
+    "skills": [
+      "flame",
+      "drainM"
+    ],
+    "drop": {
+      "name": "Cebo luminiscente",
+      "value": 38
+    },
+    "intel": 0.55,
+    "caution": 0.35750000000000004,
+    "learn": 0.385,
+    "biomes": [
+      "abyss"
+    ]
+  },
+  {
+    "id": "reefdrake",
+    "name": "Draco de Arrecife",
+    "art": "reefdrake",
+    "color": "#52bca2",
+    "hp": 1.4,
+    "atk": 1.2,
+    "def": 1.1,
+    "mag": 1,
+    "spd": 1.2,
+    "skills": [
+      "claw",
+      "flame"
+    ],
+    "drop": {
+      "name": "Escama de coral",
+      "value": 45
+    },
+    "intel": 0.48,
+    "caution": 0.312,
+    "learn": 0.33599999999999997,
+    "biomes": [
+      "forest",
+      "abyss"
+    ]
+  },
+  {
+    "id": "stormkite",
+    "name": "Cometa de Tormenta",
+    "art": "stormkite",
+    "color": "#6e8ee8",
+    "hp": 0.8,
+    "atk": 0.8,
+    "def": 0.7,
+    "mag": 1.4,
+    "spd": 1.7,
+    "skills": [
+      "bolt",
+      "dodge"
+    ],
+    "drop": {
+      "name": "Pluma tormentosa",
+      "value": 35
+    },
+    "intel": 0.58,
+    "caution": 0.377,
+    "learn": 0.40599999999999997,
+    "biomes": [
+      "abyss",
+      "ruins"
+    ]
+  },
+  {
+    "id": "highlandram",
+    "name": "Carnero de las Cumbres",
+    "art": "highlandram",
+    "color": "#b9c9d1",
+    "hp": 1.3,
+    "atk": 1.3,
+    "def": 1.2,
+    "mag": 0.4,
+    "spd": 0.9,
+    "skills": [
+      "slam",
+      "roar"
+    ],
+    "drop": {
+      "name": "Cuerno de altura",
+      "value": 32
+    },
+    "intel": 0.3,
+    "caution": 0.195,
+    "learn": 0.21,
+    "biomes": [
+      "forest",
+      "dungeon"
+    ]
+  },
+  {
+    "id": "cloudsprite",
+    "name": "Duende de Nube",
+    "art": "cloudsprite",
+    "color": "#b7e6ff",
+    "hp": 0.7,
+    "atk": 0.6,
+    "def": 0.6,
+    "mag": 1.5,
+    "spd": 1.6,
+    "skills": [
+      "bolt",
+      "ward"
+    ],
+    "drop": {
+      "name": "Hilo de nube",
+      "value": 28
+    },
+    "intel": 0.62,
+    "caution": 0.403,
+    "learn": 0.434,
+    "biomes": [
+      "forest",
+      "ruins"
+    ]
+  },
+  {
+    "id": "skyray",
+    "name": "Raya Celeste",
+    "art": "skyray",
+    "color": "#8dc4ff",
+    "hp": 1,
+    "atk": 1,
+    "def": 0.9,
+    "mag": 1.2,
+    "spd": 1.3,
+    "skills": [
+      "claw",
+      "bolt"
+    ],
+    "drop": {
+      "name": "Aleta celeste",
+      "value": 39
+    },
+    "intel": 0.45,
+    "caution": 0.29250000000000004,
+    "learn": 0.315,
+    "biomes": [
+      "abyss"
+    ]
+  },
+  {
+    "id": "stormrook",
+    "name": "Cuervo de Tempestad",
+    "art": "stormrook",
+    "color": "#596a91",
+    "hp": 0.9,
+    "atk": 1.1,
+    "def": 0.8,
+    "mag": 1,
+    "spd": 1.5,
+    "skills": [
+      "claw",
+      "bolt",
+      "howl"
+    ],
+    "drop": {
+      "name": "Pluma de trueno",
+      "value": 30
+    },
+    "intel": 0.5,
+    "caution": 0.325,
+    "learn": 0.35,
+    "biomes": [
+      "forest",
+      "ruins"
+    ]
+  },
+  {
+    "id": "sunscarab",
+    "name": "Escarabajo Solar",
+    "art": "sunscarab",
+    "color": "#e4b74b",
+    "hp": 1.2,
+    "atk": 1.1,
+    "def": 1.4,
+    "mag": 1,
+    "spd": 0.8,
+    "skills": [
+      "slam",
+      "flame",
+      "ward"
+    ],
+    "drop": {
+      "name": "Élitro solar",
+      "value": 33
+    },
+    "intel": 0.38,
+    "caution": 0.24700000000000003,
+    "learn": 0.26599999999999996,
+    "biomes": [
+      "ruins"
+    ]
+  },
+  {
+    "id": "mirrorwisp",
+    "name": "Fuego Espejo",
+    "art": "mirrorwisp",
+    "color": "#edb7fd",
+    "hp": 0.8,
+    "atk": 0.7,
+    "def": 0.7,
+    "mag": 1.6,
+    "spd": 1.2,
+    "skills": [
+      "drainM",
+      "dodge",
+      "curse"
+    ],
+    "drop": {
+      "name": "Esquirla reflectante",
+      "value": 41
+    },
+    "intel": 0.76,
+    "caution": 0.49400000000000005,
+    "learn": 0.5319999999999999,
+    "biomes": [
+      "ruins",
+      "abyss"
+    ]
+  },
+  {
+    "id": "clockworkfox",
+    "name": "Zorro Mecánico",
+    "art": "clockworkfox",
+    "color": "#cc9b55",
+    "hp": 1,
+    "atk": 1.2,
+    "def": 1.1,
+    "mag": 0.8,
+    "spd": 1.1,
+    "skills": [
+      "pierce",
+      "dodge",
+      "slam"
+    ],
+    "drop": {
+      "name": "Engranaje fino",
+      "value": 36
+    },
+    "intel": 0.5,
+    "caution": 0.325,
+    "learn": 0.35,
+    "biomes": [
+      "ruins",
+      "dungeon"
+    ]
+  },
+  {
+    "id": "boghydra",
+    "name": "Hidra de Junco",
+    "art": "boghydra",
+    "color": "#5e9a63",
+    "hp": 1.8,
+    "atk": 1.3,
+    "def": 1.1,
+    "mag": 1.2,
+    "spd": 0.7,
+    "skills": [
+      "bite",
+      "acid",
+      "flame"
+    ],
+    "drop": {
+      "name": "Escama cenagosa",
+      "value": 55
+    },
+    "intel": 0.45,
+    "caution": 0.29250000000000004,
+    "learn": 0.315,
+    "biomes": [
+      "forest",
+      "abyss"
+    ]
+  },
+  {
+    "id": "marshlantern",
+    "name": "Farol de la Ciénaga",
+    "art": "marshlantern",
+    "color": "#a3dc8a",
+    "hp": 0.8,
+    "atk": 0.7,
+    "def": 0.6,
+    "mag": 1.4,
+    "spd": 1.1,
+    "skills": [
+      "curse",
+      "drainM"
+    ],
+    "drop": {
+      "name": "Luz pantanosa",
+      "value": 27
+    },
+    "intel": 0.5,
+    "caution": 0.325,
+    "learn": 0.35,
+    "biomes": [
+      "forest"
+    ]
+  },
+  {
+    "id": "redcap",
+    "name": "Trasgo Cascarrojo",
+    "art": "redcap",
+    "color": "#bd514b",
+    "hp": 1,
+    "atk": 1.1,
+    "def": 0.9,
+    "mag": 0.6,
+    "spd": 1.1,
+    "skills": [
+      "claw",
+      "slam",
+      "howl"
+    ],
+    "drop": {
+      "name": "Gorro carmesí",
+      "value": 21
+    },
+    "intel": 0.35,
+    "caution": 0.22749999999999998,
+    "learn": 0.24499999999999997,
+    "biomes": [
+      "forest",
+      "dungeon"
+    ]
+  },
+  {
+    "id": "warboar",
+    "name": "Jabalí de Guerra",
+    "art": "warboar",
+    "color": "#946b55",
+    "hp": 1.4,
+    "atk": 1.4,
+    "def": 1,
+    "mag": 0.4,
+    "spd": 1,
+    "skills": [
+      "slam",
+      "roar"
+    ],
+    "drop": {
+      "name": "Colmillo de guerra",
+      "value": 29
+    },
+    "intel": 0.26,
+    "caution": 0.169,
+    "learn": 0.182,
+    "biomes": [
+      "forest"
+    ]
+  },
+  {
+    "id": "ironhawk",
+    "name": "Halcón de Hierro",
+    "art": "ironhawk",
+    "color": "#9cabb9",
+    "hp": 0.9,
+    "atk": 1.2,
+    "def": 0.9,
+    "mag": 0.7,
+    "spd": 1.6,
+    "skills": [
+      "claw",
+      "pierce"
+    ],
+    "drop": {
+      "name": "Garra de acero",
+      "value": 26
+    },
+    "intel": 0.4,
+    "caution": 0.26,
+    "learn": 0.27999999999999997,
+    "biomes": [
+      "ruins",
+      "forest"
+    ]
+  },
+  {
+    "id": "plagueknight",
+    "name": "Caballero de la Peste",
+    "art": "plagueknight",
+    "color": "#7c9a72",
+    "hp": 1.4,
+    "atk": 1.2,
+    "def": 1.2,
+    "mag": 1.1,
+    "spd": 0.7,
+    "skills": [
+      "pierce",
+      "curse",
+      "acid"
+    ],
+    "drop": {
+      "name": "Emblema corroído",
+      "value": 45
+    },
+    "intel": 0.7,
+    "caution": 0.45499999999999996,
+    "learn": 0.48999999999999994,
+    "biomes": [
+      "ruins",
+      "abyss"
+    ]
+  },
+  {
+    "id": "hollowmage",
+    "name": "Mago Hueco",
+    "art": "hollowmage",
+    "color": "#c0a9df",
+    "hp": 0.9,
+    "atk": 0.6,
+    "def": 0.8,
+    "mag": 1.6,
+    "spd": 0.8,
+    "skills": [
+      "apoc",
+      "ward",
+      "curse"
+    ],
+    "drop": {
+      "name": "Página maldita",
+      "value": 48
+    },
+    "intel": 0.78,
+    "caution": 0.507,
+    "learn": 0.5459999999999999,
+    "biomes": [
+      "ruins",
+      "dungeon"
+    ]
+  },
+  {
+    "id": "shardbeast",
+    "name": "Bestia de Cristal",
+    "art": "shardbeast",
+    "color": "#85d6d2",
+    "hp": 1.5,
+    "atk": 1.1,
+    "def": 1.5,
+    "mag": 1.2,
+    "spd": 0.7,
+    "skills": [
+      "slam",
+      "bolt",
+      "ward"
+    ],
+    "drop": {
+      "name": "Prisma quebrado",
+      "value": 53
+    },
+    "intel": 0.55,
+    "caution": 0.35750000000000004,
+    "learn": 0.385,
+    "biomes": [
+      "ruins",
+      "abyss"
+    ]
+  },
+  {
+    "id": "emberdrake",
+    "name": "Draco de Brasa",
+    "art": "emberdrake",
+    "color": "#e76c43",
+    "hp": 1.5,
+    "atk": 1.4,
+    "def": 1.1,
+    "mag": 1.4,
+    "spd": 1.1,
+    "skills": [
+      "flame",
+      "claw",
+      "roar"
+    ],
+    "drop": {
+      "name": "Escama incandescente",
+      "value": 62
+    },
+    "intel": 0.62,
+    "caution": 0.403,
+    "learn": 0.434,
+    "biomes": [
+      "abyss"
+    ]
+  },
+  {
+    "id": "nightmare",
+    "name": "Pesadilla Errante",
+    "art": "nightmare",
+    "color": "#7c447f",
+    "hp": 1.2,
+    "atk": 1,
+    "def": 0.9,
+    "mag": 1.5,
+    "spd": 1,
+    "skills": [
+      "curse",
+      "drainM",
+      "apoc"
+    ],
+    "drop": {
+      "name": "Crin de pesadilla",
+      "value": 58
+    },
+    "intel": 0.78,
+    "caution": 0.507,
+    "learn": 0.5459999999999999,
+    "biomes": [
+      "abyss",
+      "dungeon"
+    ]
+  },
+  {
+    "id": "starviper",
+    "name": "Víbora Estelar",
+    "art": "starviper",
+    "color": "#c28ce8",
+    "hp": 0.8,
+    "atk": 1,
+    "def": 0.7,
+    "mag": 1.5,
+    "spd": 1.5,
+    "skills": [
+      "acid",
+      "bolt",
+      "dodge"
+    ],
+    "drop": {
+      "name": "Veneno estelar",
+      "value": 47
+    },
+    "intel": 0.7,
+    "caution": 0.45499999999999996,
+    "learn": 0.48999999999999994,
+    "biomes": [
+      "abyss",
+      "ruins"
+    ]
+  }
+]

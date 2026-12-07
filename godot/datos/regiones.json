@@ -1,0 +1,1008 @@
+[
+  {
+    "id": "valtheris",
+    "name": "Valtheris",
+    "realm": "Reino de la Corona",
+    "subs": [
+      "Ducado de Eryndor"
+    ],
+    "kind": "reino",
+    "x": 48,
+    "y": 52,
+    "tier": 0,
+    "biome": "town",
+    "climate": "Templado",
+    "resources": [
+      "Trigo",
+      "Hierro",
+      "Madera"
+    ],
+    "settlements": [
+      "Aurelia (capital)",
+      "Puerto Alba",
+      "Aldea Brotes"
+    ],
+    "capital": "Aurelia",
+    "desc": "El corazón de Aurelion. Aquí está la sede central del Gremio de Aventureros.",
+    "k0": 4,
+    "dungeons": [
+      {
+        "name": "Cueva de los Limos",
+        "kind": "nat",
+        "floors": 3,
+        "boss": "Rey Limo",
+        "secret": false
+      },
+      {
+        "name": "Ruinas de Eryndor",
+        "kind": "ant",
+        "floors": 4,
+        "boss": "Centinela Olvidado",
+        "secret": false
+      },
+      {
+        "name": "Cripta Sellada de la Corona",
+        "kind": "sel",
+        "floors": 5,
+        "boss": "Rey Espectral",
+        "secret": true
+      }
+    ]
+  },
+  {
+    "id": "lumen",
+    "name": "Pradera de Lumen",
+    "realm": "Reino de Lumen",
+    "subs": [
+      "Aldeas Medianas"
+    ],
+    "kind": "reino",
+    "x": 35,
+    "y": 61,
+    "tier": 1,
+    "biome": "forest",
+    "climate": "Templado húmedo",
+    "resources": [
+      "Cereales",
+      "Hierbas",
+      "Lana"
+    ],
+    "settlements": [
+      "Hogarverde",
+      "Molino Dorado"
+    ],
+    "capital": "Hogarverde",
+    "desc": "Colinas tranquilas con aldeas de gente amable y cosechas generosas.",
+    "k0": 3,
+    "dungeons": [
+      {
+        "name": "Madriguera de Lobos",
+        "kind": "mon",
+        "floors": 3,
+        "boss": "Alfa Sombrío",
+        "secret": false
+      },
+      {
+        "name": "Túneles del Molino",
+        "kind": "sub",
+        "floors": 4,
+        "boss": "Gólem Cavador",
+        "secret": false
+      }
+    ]
+  },
+  {
+    "id": "orlen",
+    "name": "Valle Dorado",
+    "realm": "Principado de Orlen",
+    "subs": [
+      "Marca del Trigo"
+    ],
+    "kind": "reino",
+    "x": 40,
+    "y": 44,
+    "tier": 1,
+    "biome": "forest",
+    "climate": "Templado",
+    "resources": [
+      "Vino",
+      "Fruta",
+      "Cobre"
+    ],
+    "settlements": [
+      "Orlenburg",
+      "Viñedos Altos"
+    ],
+    "capital": "Orlenburg",
+    "desc": "Tierra fértil gobernada por príncipes mercaderes.",
+    "k0": 3,
+    "dungeons": [
+      {
+        "name": "Bodegas Malditas",
+        "kind": "sub",
+        "floors": 3,
+        "boss": "Sumiller Fantasma",
+        "secret": false
+      },
+      {
+        "name": "Gruta del Eco",
+        "kind": "nat",
+        "floors": 4,
+        "boss": "Murciélago Rey",
+        "secret": false
+      }
+    ]
+  },
+  {
+    "id": "marisma",
+    "name": "Costa Marisma",
+    "realm": "Ciudades Libres del Mar",
+    "subs": [
+      "Liga de Puertos"
+    ],
+    "kind": "ciudades libres",
+    "x": 18,
+    "y": 70,
+    "tier": 2,
+    "biome": "forest",
+    "climate": "Marítimo",
+    "resources": [
+      "Pescado",
+      "Sal",
+      "Perlas"
+    ],
+    "settlements": [
+      "Puerto Bruma",
+      "Isla Faro"
+    ],
+    "capital": "Puerto Bruma",
+    "desc": "Puertos libres, piratas, y el comercio marítimo más activo.",
+    "k0": 2,
+    "dungeons": [
+      {
+        "name": "Cuevas de los Contrabandistas",
+        "kind": "nat",
+        "floors": 4,
+        "boss": "Capitán Cangrejo",
+        "secret": false
+      },
+      {
+        "name": "Galeón Hundido",
+        "kind": "ant",
+        "floors": 5,
+        "boss": "Almirante Ahogado",
+        "secret": false
+      }
+    ]
+  },
+  {
+    "id": "sylvaris",
+    "name": "Sylvaris",
+    "realm": "Reino del Bosque",
+    "subs": [
+      "Territorios Élficos"
+    ],
+    "kind": "reino",
+    "x": 25,
+    "y": 38,
+    "tier": 3,
+    "biome": "forest",
+    "climate": "Bosque templado",
+    "resources": [
+      "Madera élfica",
+      "Hierbas raras",
+      "Savia"
+    ],
+    "settlements": [
+      "Lunaria",
+      "Raíz Antigua"
+    ],
+    "capital": "Lunaria",
+    "desc": "Bosques milenarios guardados por elfos y espíritus.",
+    "k0": 2,
+    "dungeons": [
+      {
+        "name": "Corazón del Árbol Madre",
+        "kind": "mag",
+        "floors": 5,
+        "boss": "Dríade Corrupta",
+        "secret": false
+      },
+      {
+        "name": "Nido de Arañas Lunares",
+        "kind": "mon",
+        "floors": 5,
+        "boss": "Reina Tejeluz",
+        "secret": false
+      },
+      {
+        "name": "Santuario Sellado de Sylvaris",
+        "kind": "sel",
+        "floors": 6,
+        "boss": "Guardián Ancestral",
+        "secret": true
+      }
+    ]
+  },
+  {
+    "id": "kharzun",
+    "name": "Montes Ferrum",
+    "realm": "Reino de Kharzun",
+    "subs": [
+      "Clanes Enanos"
+    ],
+    "kind": "reino",
+    "x": 62,
+    "y": 40,
+    "tier": 4,
+    "biome": "dungeon",
+    "climate": "Montañoso",
+    "resources": [
+      "Mithril",
+      "Carbón",
+      "Gemas"
+    ],
+    "settlements": [
+      "Forjahondo",
+      "Puesto Yunque"
+    ],
+    "capital": "Forjahondo",
+    "desc": "Reino enano de forjas y túneles infinitos.",
+    "k0": 2,
+    "dungeons": [
+      {
+        "name": "Minas Abandonadas de Kharzun",
+        "kind": "sub",
+        "floors": 5,
+        "boss": "Capataz Autómata",
+        "secret": false
+      },
+      {
+        "name": "Foso de la Forja Eterna",
+        "kind": "mag",
+        "floors": 6,
+        "boss": "Coloso de Magma",
+        "secret": false
+      }
+    ]
+  },
+  {
+    "id": "arcanum",
+    "name": "Arcanum",
+    "realm": "Reino Arcano",
+    "subs": [
+      "Ciudad de los Magos"
+    ],
+    "kind": "orden",
+    "x": 72,
+    "y": 30,
+    "tier": 5,
+    "biome": "ruins",
+    "climate": "Alta energía mágica",
+    "resources": [
+      "Cristales de maná",
+      "Tomos",
+      "Reactivos"
+    ],
+    "settlements": [
+      "Torre Prisma",
+      "Biblioteca Hueca"
+    ],
+    "capital": "Torre Prisma",
+    "desc": "Ciudad de magos donde los experimentos a veces escapan.",
+    "k0": 1,
+    "dungeons": [
+      {
+        "name": "Laboratorio Colapsado",
+        "kind": "mag",
+        "floors": 6,
+        "boss": "Homúnculo Furioso",
+        "secret": false
+      },
+      {
+        "name": "Biblioteca Prohibida",
+        "kind": "sel",
+        "floors": 7,
+        "boss": "Bibliotecario Eterno",
+        "secret": true
+      },
+      {
+        "name": "Torre Cambiante",
+        "kind": "inf",
+        "floors": 14,
+        "boss": "Arquitecto del Caos",
+        "secret": false
+      }
+    ]
+  },
+  {
+    "id": "qadresh",
+    "name": "Qadresh",
+    "realm": "Imperio del Desierto",
+    "subs": [
+      "Ciudades Comerciales"
+    ],
+    "kind": "imperio",
+    "x": 78,
+    "y": 70,
+    "tier": 4,
+    "biome": "ruins",
+    "climate": "Desértico",
+    "resources": [
+      "Especias",
+      "Seda",
+      "Oro"
+    ],
+    "settlements": [
+      "Sahir",
+      "Oasis Zafiro"
+    ],
+    "capital": "Sahir",
+    "desc": "Imperio de caravanas y bazares, nacido entre dunas.",
+    "k0": 2,
+    "dungeons": [
+      {
+        "name": "Tumbas del Faraón Solar",
+        "kind": "ant",
+        "floors": 6,
+        "boss": "Faraón Solar",
+        "secret": false
+      },
+      {
+        "name": "Nido de Escorpiones",
+        "kind": "mon",
+        "floors": 5,
+        "boss": "Escorpión Colosal",
+        "secret": false
+      }
+    ]
+  },
+  {
+    "id": "estepa",
+    "name": "Estepa de Zhorak",
+    "realm": "Hordas Nómadas",
+    "subs": [],
+    "kind": "sin gobierno",
+    "x": 66,
+    "y": 56,
+    "tier": 4,
+    "biome": "forest",
+    "climate": "Estepa fría",
+    "resources": [
+      "Caballos",
+      "Cuero",
+      "Cobre"
+    ],
+    "settlements": [
+      "Campamento Zhorak"
+    ],
+    "capital": "Campamento Zhorak",
+    "desc": "Llanuras sin ley donde las hordas cazan monstruos y caravanas.",
+    "k0": 2,
+    "dungeons": [
+      {
+        "name": "Fosa de los Huesos",
+        "kind": "mon",
+        "floors": 5,
+        "boss": "Jefe Orco",
+        "secret": false
+      },
+      {
+        "name": "Túmulo del Khan",
+        "kind": "ant",
+        "floors": 6,
+        "boss": "Khan Eterno",
+        "secret": false
+      }
+    ]
+  },
+  {
+    "id": "pantano",
+    "name": "Pantano Mirthal",
+    "realm": "Sin gobierno",
+    "subs": [],
+    "kind": "sin gobierno",
+    "x": 38,
+    "y": 80,
+    "tier": 3,
+    "biome": "forest",
+    "climate": "Pantanoso",
+    "resources": [
+      "Hierbas venenosas",
+      "Ámbar",
+      "Turba"
+    ],
+    "settlements": [
+      "Poblado Palafito"
+    ],
+    "capital": "Poblado Palafito",
+    "desc": "Tierra de nadie plagada de nieblas y criaturas venenosas.",
+    "k0": 2,
+    "dungeons": [
+      {
+        "name": "Ciénaga Hundida",
+        "kind": "nat",
+        "floors": 4,
+        "boss": "Hidra Fangosa",
+        "secret": false
+      },
+      {
+        "name": "Templo Anegado",
+        "kind": "ant",
+        "floors": 5,
+        "boss": "Sacerdote Anfibio",
+        "secret": false
+      }
+    ]
+  },
+  {
+    "id": "thalassia",
+    "name": "Thalassia",
+    "realm": "Reino de las Mareas",
+    "subs": [
+      "Archipiélago Coral"
+    ],
+    "kind": "reino",
+    "x": 20,
+    "y": 86,
+    "tier": 5,
+    "biome": "forest",
+    "climate": "Tropical",
+    "resources": [
+      "Coral",
+      "Perlas",
+      "Aceite"
+    ],
+    "settlements": [
+      "Arrecife Real",
+      "Isla Concha"
+    ],
+    "capital": "Arrecife Real",
+    "desc": "Reino costero de navegantes y sirenas.",
+    "k0": 1,
+    "dungeons": [
+      {
+        "name": "Gruta Marina",
+        "kind": "nat",
+        "floors": 5,
+        "boss": "Kraken Joven",
+        "secret": false
+      },
+      {
+        "name": "Ciudad Sumergida",
+        "kind": "sub",
+        "floors": 6,
+        "boss": "Reina Abisal",
+        "secret": false
+      }
+    ]
+  },
+  {
+    "id": "marcas",
+    "name": "Marcas del Oeste",
+    "realm": "Fronteras Disputadas",
+    "subs": [
+      "Fuerte Roble",
+      "Fuerte Cuervo"
+    ],
+    "kind": "disputado",
+    "x": 8,
+    "y": 54,
+    "tier": 3,
+    "biome": "ruins",
+    "climate": "Estepa seca",
+    "resources": [
+      "Hierro",
+      "Armas",
+      "Madera"
+    ],
+    "settlements": [
+      "Fuerte Roble",
+      "Fuerte Cuervo"
+    ],
+    "capital": "Fuerte Roble",
+    "desc": "Territorio en disputa permanente entre varios señores.",
+    "k0": 2,
+    "dungeons": [
+      {
+        "name": "Campo de Batalla Maldito",
+        "kind": "mon",
+        "floors": 5,
+        "boss": "General Revenant",
+        "secret": false
+      },
+      {
+        "name": "Catacumbas del Fuerte",
+        "kind": "sub",
+        "floors": 4,
+        "boss": "Carcelero Eterno",
+        "secret": false
+      }
+    ]
+  },
+  {
+    "id": "nordheim",
+    "name": "Nórdheim",
+    "realm": "Reino de los Clanes",
+    "subs": [
+      "Territorio de Hielo"
+    ],
+    "kind": "reino",
+    "x": 50,
+    "y": 12,
+    "tier": 6,
+    "biome": "dungeon",
+    "climate": "Glacial",
+    "resources": [
+      "Pieles",
+      "Hierro frío",
+      "Hielo eterno"
+    ],
+    "settlements": [
+      "Skaldholm",
+      "Puerto Escarcha"
+    ],
+    "capital": "Skaldholm",
+    "desc": "Clanes guerreros que desafían el hielo y los gigantes.",
+    "k0": 1,
+    "dungeons": [
+      {
+        "name": "Caverna del Gigante de Hielo",
+        "kind": "nat",
+        "floors": 6,
+        "boss": "Gigante de Escarcha",
+        "secret": false
+      },
+      {
+        "name": "Salón de los Caídos",
+        "kind": "ant",
+        "floors": 7,
+        "boss": "Rey Draugr",
+        "secret": false
+      },
+      {
+        "name": "Glaciar Infinito",
+        "kind": "inf",
+        "floors": 16,
+        "boss": "Eco del Invierno",
+        "secret": false
+      }
+    ]
+  },
+  {
+    "id": "ambar",
+    "name": "Jardín de Ámbar",
+    "realm": "Reino de las Hadas",
+    "subs": [
+      "Corte de Verano"
+    ],
+    "kind": "reino",
+    "x": 52,
+    "y": 28,
+    "tier": 5,
+    "biome": "forest",
+    "climate": "Primavera eterna",
+    "resources": [
+      "Polvo de hada",
+      "Ámbar",
+      "Néctar"
+    ],
+    "settlements": [
+      "Corte Brillante"
+    ],
+    "capital": "Corte Brillante",
+    "desc": "Un jardín donde el tiempo se curva y las promesas atan.",
+    "k0": 1,
+    "dungeons": [
+      {
+        "name": "Laberinto de Espinas",
+        "kind": "mag",
+        "floors": 6,
+        "boss": "Reina de las Espinas",
+        "secret": false
+      },
+      {
+        "name": "Claro del Anochecer",
+        "kind": "sel",
+        "floors": 6,
+        "boss": "Rey del Crepúsculo",
+        "secret": true
+      }
+    ]
+  },
+  {
+    "id": "aethra",
+    "name": "Ruinas de Aethra",
+    "realm": "Tierras Disputadas",
+    "subs": [
+      "Orden de los Excavadores"
+    ],
+    "kind": "disputado",
+    "x": 56,
+    "y": 68,
+    "tier": 6,
+    "biome": "ruins",
+    "climate": "Árido",
+    "resources": [
+      "Reliquias",
+      "Metal antiguo",
+      "Rúnas"
+    ],
+    "settlements": [
+      "Campamento Excavador"
+    ],
+    "capital": "Campamento Excavador",
+    "desc": "Restos de una civilización que dominó el cielo.",
+    "k0": 1,
+    "dungeons": [
+      {
+        "name": "Ciudadela de Aethra",
+        "kind": "ant",
+        "floors": 7,
+        "boss": "Autómata Soberano",
+        "secret": false
+      },
+      {
+        "name": "Cámara del Núcleo",
+        "kind": "sel",
+        "floors": 8,
+        "boss": "Guardián del Cielo",
+        "secret": true
+      }
+    ]
+  },
+  {
+    "id": "ashkar",
+    "name": "Ashkar",
+    "realm": "Imperio de la Ceniza",
+    "subs": [
+      "Casas Volcánicas"
+    ],
+    "kind": "imperio",
+    "x": 88,
+    "y": 48,
+    "tier": 7,
+    "biome": "abyss",
+    "climate": "Volcánico",
+    "resources": [
+      "Obsidiana",
+      "Azufre",
+      "Fuego líquido"
+    ],
+    "settlements": [
+      "Forja Negra",
+      "Cráter Alto"
+    ],
+    "capital": "Forja Negra",
+    "desc": "Imperio volcánico de forjadores y guerreros de brasas.",
+    "k0": 1,
+    "dungeons": [
+      {
+        "name": "Cráter del Dragón Rojo",
+        "kind": "mon",
+        "floors": 7,
+        "boss": "Dragón de Ceniza",
+        "secret": false
+      },
+      {
+        "name": "Fundición Abandonada",
+        "kind": "sub",
+        "floors": 7,
+        "boss": "Titán Fundido",
+        "secret": false
+      }
+    ]
+  },
+  {
+    "id": "dracovar",
+    "name": "Dracovar",
+    "realm": "Reino Dracónico",
+    "subs": [
+      "Jinetes de Wyverns"
+    ],
+    "kind": "reino",
+    "x": 91,
+    "y": 31,
+    "tier": 8,
+    "biome": "abyss",
+    "climate": "Picos tormentosos",
+    "resources": [
+      "Escamas",
+      "Hueso de dragón",
+      "Acero"
+    ],
+    "settlements": [
+      "Nido Alto"
+    ],
+    "capital": "Nido Alto",
+    "desc": "Reino de jinetes de dragón entre picos eternamente tormentosos.",
+    "k0": 1,
+    "dungeons": [
+      {
+        "name": "Nidos de Wyverns",
+        "kind": "mon",
+        "floors": 7,
+        "boss": "Madre Wyvern",
+        "secret": false
+      },
+      {
+        "name": "Corazón de la Tormenta",
+        "kind": "mag",
+        "floors": 8,
+        "boss": "Dragón Tempestad",
+        "secret": false
+      }
+    ]
+  },
+  {
+    "id": "tundra",
+    "name": "Tundra Espectral",
+    "realm": "Sin gobierno",
+    "subs": [],
+    "kind": "sin gobierno",
+    "x": 74,
+    "y": 8,
+    "tier": 8,
+    "biome": "abyss",
+    "climate": "Tundra sobrenatural",
+    "resources": [
+      "Hielo espectral",
+      "Ectoplasma"
+    ],
+    "settlements": [
+      "Refugio Gélido"
+    ],
+    "capital": "Refugio Gélido",
+    "desc": "Fantasmas vagan por una tundra bajo auroras eternas.",
+    "k0": 0,
+    "dungeons": [
+      {
+        "name": "Cripta del Invierno",
+        "kind": "ant",
+        "floors": 8,
+        "boss": "Reina Lich",
+        "secret": false
+      },
+      {
+        "name": "Abismo Congelado",
+        "kind": "nat",
+        "floors": 8,
+        "boss": "Wendigo",
+        "secret": false
+      }
+    ]
+  },
+  {
+    "id": "silente",
+    "name": "Bosque Silente",
+    "realm": "Territorio sin cartografiar",
+    "subs": [],
+    "kind": "oculto",
+    "x": 14,
+    "y": 30,
+    "tier": 7,
+    "biome": "forest",
+    "climate": "Niebla perpetua",
+    "resources": [
+      "Madera negra",
+      "Hongos raros"
+    ],
+    "settlements": [],
+    "capital": "—",
+    "desc": "Nadie ha regresado de su interior. Dicen que el bosque escucha.",
+    "k0": 0,
+    "dungeons": [
+      {
+        "name": "Raíces del Silencio",
+        "kind": "inf",
+        "floors": 15,
+        "boss": "El Que Escucha",
+        "secret": true
+      },
+      {
+        "name": "Claro Sin Retorno",
+        "kind": "mag",
+        "floors": 8,
+        "boss": "Ente Silente",
+        "secret": false
+      }
+    ]
+  },
+  {
+    "id": "velada",
+    "name": "Isla Velada",
+    "realm": "Archipiélago desconocido",
+    "subs": [],
+    "kind": "oculto",
+    "x": 6,
+    "y": 16,
+    "tier": 8,
+    "biome": "ruins",
+    "climate": "Subtropical",
+    "resources": [
+      "Reliquias",
+      "Especias raras"
+    ],
+    "settlements": [],
+    "capital": "—",
+    "desc": "Una isla que no figura en los mapas comerciales.",
+    "k0": 0,
+    "dungeons": [
+      {
+        "name": "Templo del Faro Fantasma",
+        "kind": "ant",
+        "floors": 8,
+        "boss": "Vigía Eterno",
+        "secret": false
+      },
+      {
+        "name": "Cámara de las Mareas",
+        "kind": "sel",
+        "floors": 9,
+        "boss": "Leviatán Dormido",
+        "secret": true
+      }
+    ]
+  },
+  {
+    "id": "cumbres",
+    "name": "Cumbres Ocultas",
+    "realm": "Civilización Oculta",
+    "subs": [
+      "Monasterio de Nubes"
+    ],
+    "kind": "oculto",
+    "x": 62,
+    "y": 20,
+    "tier": 9,
+    "biome": "dungeon",
+    "climate": "Alta montaña",
+    "resources": [
+      "Jade",
+      "Elixires",
+      "Pergaminos"
+    ],
+    "settlements": [
+      "Monasterio de Nubes"
+    ],
+    "capital": "Monasterio de Nubes",
+    "desc": "Una civilización entera oculta tras montañas imposibles.",
+    "k0": 0,
+    "dungeons": [
+      {
+        "name": "Sendero de las Mil Pruebas",
+        "kind": "inf",
+        "floors": 18,
+        "boss": "Maestro del Cielo",
+        "secret": true
+      },
+      {
+        "name": "Templo de la Nube",
+        "kind": "ant",
+        "floors": 9,
+        "boss": "Monje Ascendido",
+        "secret": false
+      }
+    ]
+  },
+  {
+    "id": "celeste",
+    "name": "Torre Celeste",
+    "realm": "Orden de los Cielos",
+    "subs": [
+      "Islas Flotantes"
+    ],
+    "kind": "orden",
+    "x": 30,
+    "y": 12,
+    "tier": 9,
+    "biome": "ruins",
+    "climate": "Cielo abierto",
+    "resources": [
+      "Cristal del cielo",
+      "Plumas"
+    ],
+    "settlements": [
+      "Torre Celeste"
+    ],
+    "capital": "Torre Celeste",
+    "desc": "Islas flotantes y una orden que observa a la humanidad.",
+    "k0": 0,
+    "dungeons": [
+      {
+        "name": "Jardines Flotantes",
+        "kind": "mag",
+        "floors": 9,
+        "boss": "Serafín Caído",
+        "secret": false
+      },
+      {
+        "name": "Trono del Cielo",
+        "kind": "sel",
+        "floors": 10,
+        "boss": "Arcángel Centinela",
+        "secret": true
+      }
+    ]
+  },
+  {
+    "id": "vorn",
+    "name": "Abismo de Vorn",
+    "realm": "Ciudad subterránea de Vorn",
+    "subs": [
+      "Gran Fosa"
+    ],
+    "kind": "oculto",
+    "x": 46,
+    "y": 93,
+    "tier": 10,
+    "biome": "abyss",
+    "climate": "Subterráneo profundo",
+    "resources": [
+      "Cristal negro",
+      "Reliquias oscuras"
+    ],
+    "settlements": [
+      "Vorn"
+    ],
+    "capital": "Vorn",
+    "desc": "Una ciudad enterrada desde antes de los reinos.",
+    "k0": 0,
+    "dungeons": [
+      {
+        "name": "Fosa sin Fondo",
+        "kind": "inf",
+        "floors": 20,
+        "boss": "Primer Habitante",
+        "secret": false
+      },
+      {
+        "name": "Prisión de Vorn",
+        "kind": "sub",
+        "floors": 10,
+        "boss": "Carcelero Eterno",
+        "secret": false
+      }
+    ]
+  },
+  {
+    "id": "eclipsia",
+    "name": "Eclipsia",
+    "realm": "Tierras Corruptas",
+    "subs": [
+      "Zonas Prohibidas"
+    ],
+    "kind": "oculto",
+    "x": 92,
+    "y": 12,
+    "tier": 11,
+    "biome": "abyss",
+    "climate": "Eclipse perpetuo",
+    "resources": [
+      "Esencia corrupta",
+      "Fragmentos de estrella"
+    ],
+    "settlements": [
+      "Ciudad Eclipse (ruinas)"
+    ],
+    "capital": "Ciudad Eclipse",
+    "desc": "Tierras prohibidas bajo un eclipse que nunca termina.",
+    "k0": 0,
+    "dungeons": [
+      {
+        "name": "Catedral del Eclipse",
+        "kind": "ant",
+        "floors": 10,
+        "boss": "Heraldo del Eclipse",
+        "secret": false
+      },
+      {
+        "name": "Trono Vacío",
+        "kind": "sel",
+        "floors": 12,
+        "boss": "El Rey Sin Nombre",
+        "secret": true
+      }
+    ]
+  }
+]

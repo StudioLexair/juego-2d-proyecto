@@ -1,0 +1,336 @@
+{
+  "blade": {
+    "id": "blade",
+    "name": "Espadachín",
+    "icon": "sword",
+    "desc": "Equilibrado. Daño físico y apoyo ofensivo.",
+    "weapon": "blade",
+    "base": {
+      "hp": 60,
+      "mp": 20,
+      "atk": 10,
+      "def": 6,
+      "mag": 4,
+      "spd": 8
+    },
+    "grow": {
+      "hp": 12,
+      "mp": 4,
+      "atk": 3,
+      "def": 2,
+      "mag": 1.2,
+      "spd": 0.6
+    },
+    "kit": [
+      [
+        1,
+        "atk"
+      ],
+      [
+        1,
+        "slash2"
+      ],
+      [
+        3,
+        "heavy"
+      ],
+      [
+        5,
+        "warcry"
+      ],
+      [
+        10,
+        "crescent"
+      ],
+      [
+        14,
+        "whirl"
+      ],
+      [
+        20,
+        "ultBlade"
+      ],
+      [
+        30,
+        "bladestorm"
+      ]
+    ]
+  },
+  "mage": {
+    "id": "mage",
+    "name": "Mago",
+    "icon": "staff",
+    "desc": "Gran magia de área, frágil en defensa.",
+    "weapon": "staff",
+    "base": {
+      "hp": 45,
+      "mp": 50,
+      "atk": 5,
+      "def": 4,
+      "mag": 12,
+      "spd": 7
+    },
+    "grow": {
+      "hp": 9,
+      "mp": 8,
+      "atk": 1.2,
+      "def": 1.4,
+      "mag": 3.4,
+      "spd": 0.5
+    },
+    "kit": [
+      [
+        1,
+        "atk"
+      ],
+      [
+        1,
+        "fire"
+      ],
+      [
+        3,
+        "bolt"
+      ],
+      [
+        5,
+        "barrier"
+      ],
+      [
+        8,
+        "storm"
+      ],
+      [
+        12,
+        "frost"
+      ],
+      [
+        18,
+        "nova"
+      ],
+      [
+        28,
+        "meteor"
+      ]
+    ]
+  },
+  "archer": {
+    "id": "archer",
+    "name": "Arquero",
+    "icon": "bow",
+    "desc": "Ataque a distancia y venenos.",
+    "weapon": "bow",
+    "base": {
+      "hp": 52,
+      "mp": 28,
+      "atk": 10,
+      "def": 5,
+      "mag": 5,
+      "spd": 11
+    },
+    "grow": {
+      "hp": 10,
+      "mp": 5,
+      "atk": 2.8,
+      "def": 1.6,
+      "mag": 1.2,
+      "spd": 0.8
+    },
+    "kit": [
+      [
+        1,
+        "atk"
+      ],
+      [
+        1,
+        "aimed"
+      ],
+      [
+        4,
+        "rain"
+      ],
+      [
+        6,
+        "parrow"
+      ],
+      [
+        12,
+        "snipe"
+      ],
+      [
+        16,
+        "multishot"
+      ],
+      [
+        22,
+        "hawk"
+      ]
+    ]
+  },
+  "rogue": {
+    "id": "rogue",
+    "name": "Pícaro",
+    "icon": "dagger",
+    "desc": "Veloz, venenos y golpes críticos.",
+    "weapon": "dagger",
+    "base": {
+      "hp": 50,
+      "mp": 26,
+      "atk": 9,
+      "def": 4,
+      "mag": 5,
+      "spd": 14
+    },
+    "grow": {
+      "hp": 10,
+      "mp": 4,
+      "atk": 2.6,
+      "def": 1.4,
+      "mag": 1.2,
+      "spd": 1
+    },
+    "kit": [
+      [
+        1,
+        "atk"
+      ],
+      [
+        1,
+        "quick"
+      ],
+      [
+        3,
+        "pblade"
+      ],
+      [
+        5,
+        "smoke"
+      ],
+      [
+        8,
+        "backstab"
+      ],
+      [
+        14,
+        "dance"
+      ],
+      [
+        18,
+        "shadow"
+      ],
+      [
+        26,
+        "execute"
+      ]
+    ]
+  },
+  "healer": {
+    "id": "healer",
+    "name": "Sanador",
+    "icon": "heal",
+    "desc": "Cura, escudos y luz sagrada.",
+    "weapon": "staff",
+    "base": {
+      "hp": 50,
+      "mp": 55,
+      "atk": 4,
+      "def": 5,
+      "mag": 11,
+      "spd": 8
+    },
+    "grow": {
+      "hp": 10,
+      "mp": 8,
+      "atk": 1,
+      "def": 1.6,
+      "mag": 3,
+      "spd": 0.5
+    },
+    "kit": [
+      [
+        1,
+        "atk"
+      ],
+      [
+        1,
+        "heal"
+      ],
+      [
+        2,
+        "shield"
+      ],
+      [
+        3,
+        "holy"
+      ],
+      [
+        4,
+        "healAll"
+      ],
+      [
+        10,
+        "revive"
+      ],
+      [
+        14,
+        "bless"
+      ],
+      [
+        24,
+        "divine"
+      ]
+    ]
+  },
+  "tank": {
+    "id": "tank",
+    "name": "Guardián",
+    "icon": "shield",
+    "desc": "Resistente. Provoca y aturde.",
+    "weapon": "blade",
+    "base": {
+      "hp": 85,
+      "mp": 18,
+      "atk": 8,
+      "def": 10,
+      "mag": 3,
+      "spd": 5
+    },
+    "grow": {
+      "hp": 16,
+      "mp": 3,
+      "atk": 2.4,
+      "def": 3,
+      "mag": 0.8,
+      "spd": 0.4
+    },
+    "kit": [
+      [
+        1,
+        "atk"
+      ],
+      [
+        1,
+        "bash"
+      ],
+      [
+        2,
+        "taunt"
+      ],
+      [
+        4,
+        "heavy"
+      ],
+      [
+        6,
+        "guard"
+      ],
+      [
+        12,
+        "quake"
+      ],
+      [
+        20,
+        "fortress"
+      ]
+    ]
+  }
+}
