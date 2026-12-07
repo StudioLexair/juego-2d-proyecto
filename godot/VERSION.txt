@@ -1,6 +1,6 @@
-Aurelion para Godot — v0.2.0
+Aurelion para Godot — v0.3.0
 
-Pantalla adaptable y ventana independiente a pantalla completa.
-Retratos de selección más claros conservando los diseños originales.
-Presentación de los compañeros tras elegir un héroe.
-Combate y aventura todavía en migración.
+Visita de prueba de la ciudad de Aurelia.
+Consulta del escuadrón y visita al Gremio de Aventureros.
+Continuar visita recuerda solo la elección del héroe en este dispositivo.
+Las misiones, el combate y el guardado completo siguen en migración.

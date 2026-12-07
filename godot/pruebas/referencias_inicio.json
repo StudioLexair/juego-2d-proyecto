@@ -1,0 +1,470 @@
+[
+  {
+    "heroe": "ren",
+    "miembro": "ren",
+    "atributos": {
+      "hp": 88,
+      "mp": 20,
+      "atk": 17,
+      "def": 12,
+      "mag": 9,
+      "spd": 11
+    }
+  },
+  {
+    "heroe": "ren",
+    "miembro": "comp_01_caelum",
+    "atributos": {
+      "hp": 85,
+      "mp": 18,
+      "atk": 12,
+      "def": 13,
+      "mag": 3,
+      "spd": 5
+    }
+  },
+  {
+    "heroe": "ren",
+    "miembro": "comp_02_lyra",
+    "atributos": {
+      "hp": 50,
+      "mp": 55,
+      "atk": 4,
+      "def": 8,
+      "mag": 16,
+      "spd": 8
+    }
+  },
+  {
+    "heroe": "liam",
+    "miembro": "liam",
+    "atributos": {
+      "hp": 127,
+      "mp": 18,
+      "atk": 14,
+      "def": 21,
+      "mag": 7,
+      "spd": 7
+    }
+  },
+  {
+    "heroe": "liam",
+    "miembro": "comp_03_soren",
+    "atributos": {
+      "hp": 50,
+      "mp": 55,
+      "atk": 4,
+      "def": 8,
+      "mag": 16,
+      "spd": 8
+    }
+  },
+  {
+    "heroe": "liam",
+    "miembro": "comp_04_astrid",
+    "atributos": {
+      "hp": 52,
+      "mp": 28,
+      "atk": 15,
+      "def": 8,
+      "mag": 5,
+      "spd": 12
+    }
+  },
+  {
+    "heroe": "kaelen",
+    "miembro": "kaelen",
+    "atributos": {
+      "hp": 86,
+      "mp": 20,
+      "atk": 18,
+      "def": 12,
+      "mag": 8,
+      "spd": 13
+    }
+  },
+  {
+    "heroe": "kaelen",
+    "miembro": "comp_05_darian",
+    "atributos": {
+      "hp": 85,
+      "mp": 18,
+      "atk": 12,
+      "def": 13,
+      "mag": 3,
+      "spd": 5
+    }
+  },
+  {
+    "heroe": "kaelen",
+    "miembro": "comp_06_nessa",
+    "atributos": {
+      "hp": 50,
+      "mp": 55,
+      "atk": 4,
+      "def": 8,
+      "mag": 16,
+      "spd": 8
+    }
+  },
+  {
+    "heroe": "dante",
+    "miembro": "dante",
+    "atributos": {
+      "hp": 133,
+      "mp": 18,
+      "atk": 16,
+      "def": 21,
+      "mag": 7,
+      "spd": 8
+    }
+  },
+  {
+    "heroe": "dante",
+    "miembro": "comp_07_rhea",
+    "atributos": {
+      "hp": 55,
+      "mp": 55,
+      "atk": 4,
+      "def": 9,
+      "mag": 16,
+      "spd": 8
+    }
+  },
+  {
+    "heroe": "dante",
+    "miembro": "comp_08_mina",
+    "atributos": {
+      "hp": 50,
+      "mp": 50,
+      "atk": 5,
+      "def": 8,
+      "mag": 17,
+      "spd": 7
+    }
+  },
+  {
+    "heroe": "sora",
+    "miembro": "sora",
+    "atributos": {
+      "hp": 69,
+      "mp": 57,
+      "atk": 7,
+      "def": 10,
+      "mag": 24,
+      "spd": 11
+    }
+  },
+  {
+    "heroe": "sora",
+    "miembro": "comp_09_orin",
+    "atributos": {
+      "hp": 85,
+      "mp": 21,
+      "atk": 12,
+      "def": 13,
+      "mag": 3,
+      "spd": 5
+    }
+  },
+  {
+    "heroe": "sora",
+    "miembro": "comp_10_sylvi",
+    "atributos": {
+      "hp": 50,
+      "mp": 63,
+      "atk": 4,
+      "def": 8,
+      "mag": 16,
+      "spd": 8
+    }
+  },
+  {
+    "heroe": "noel",
+    "miembro": "noel",
+    "atributos": {
+      "hp": 74,
+      "mp": 26,
+      "atk": 16,
+      "def": 9,
+      "mag": 10,
+      "spd": 21
+    }
+  },
+  {
+    "heroe": "noel",
+    "miembro": "comp_11_garran",
+    "atributos": {
+      "hp": 85,
+      "mp": 18,
+      "atk": 12,
+      "def": 13,
+      "mag": 3,
+      "spd": 5
+    }
+  },
+  {
+    "heroe": "noel",
+    "miembro": "comp_12_vela",
+    "atributos": {
+      "hp": 50,
+      "mp": 55,
+      "atk": 4,
+      "def": 8,
+      "mag": 16,
+      "spd": 8
+    }
+  },
+  {
+    "heroe": "aiden",
+    "miembro": "aiden",
+    "atributos": {
+      "hp": 77,
+      "mp": 28,
+      "atk": 18,
+      "def": 10,
+      "mag": 10,
+      "spd": 17
+    }
+  },
+  {
+    "heroe": "aiden",
+    "miembro": "comp_13_thalor",
+    "atributos": {
+      "hp": 85,
+      "mp": 18,
+      "atk": 12,
+      "def": 13,
+      "mag": 3,
+      "spd": 5
+    }
+  },
+  {
+    "heroe": "aiden",
+    "miembro": "comp_14_liriel",
+    "atributos": {
+      "hp": 50,
+      "mp": 55,
+      "atk": 4,
+      "def": 8,
+      "mag": 16,
+      "spd": 8
+    }
+  },
+  {
+    "heroe": "aria",
+    "miembro": "aria",
+    "atributos": {
+      "hp": 80,
+      "mp": 55,
+      "atk": 6,
+      "def": 12,
+      "mag": 23,
+      "spd": 12
+    }
+  },
+  {
+    "heroe": "aria",
+    "miembro": "comp_15_roland",
+    "atributos": {
+      "hp": 85,
+      "mp": 18,
+      "atk": 12,
+      "def": 13,
+      "mag": 3,
+      "spd": 5
+    }
+  },
+  {
+    "heroe": "aria",
+    "miembro": "comp_16_theo",
+    "atributos": {
+      "hp": 52,
+      "mp": 28,
+      "atk": 14,
+      "def": 8,
+      "mag": 5,
+      "spd": 12
+    }
+  },
+  {
+    "heroe": "yuki",
+    "miembro": "yuki",
+    "atributos": {
+      "hp": 85,
+      "mp": 20,
+      "atk": 19,
+      "def": 11,
+      "mag": 9,
+      "spd": 14
+    }
+  },
+  {
+    "heroe": "yuki",
+    "miembro": "comp_17_garrick",
+    "atributos": {
+      "hp": 85,
+      "mp": 18,
+      "atk": 12,
+      "def": 13,
+      "mag": 3,
+      "spd": 5
+    }
+  },
+  {
+    "heroe": "yuki",
+    "miembro": "comp_18_sela",
+    "atributos": {
+      "hp": 50,
+      "mp": 55,
+      "atk": 4,
+      "def": 8,
+      "mag": 16,
+      "spd": 8
+    }
+  },
+  {
+    "heroe": "elena",
+    "miembro": "elena",
+    "atributos": {
+      "hp": 70,
+      "mp": 50,
+      "atk": 7,
+      "def": 10,
+      "mag": 25,
+      "spd": 11
+    }
+  },
+  {
+    "heroe": "elena",
+    "miembro": "comp_19_rashid",
+    "atributos": {
+      "hp": 85,
+      "mp": 18,
+      "atk": 12,
+      "def": 13,
+      "mag": 3,
+      "spd": 5
+    }
+  },
+  {
+    "heroe": "elena",
+    "miembro": "comp_20_nadia",
+    "atributos": {
+      "hp": 50,
+      "mp": 55,
+      "atk": 4,
+      "def": 8,
+      "mag": 16,
+      "spd": 8
+    }
+  },
+  {
+    "heroe": "chloe",
+    "miembro": "chloe",
+    "atributos": {
+      "hp": 75,
+      "mp": 26,
+      "atk": 16,
+      "def": 10,
+      "mag": 11,
+      "spd": 21
+    }
+  },
+  {
+    "heroe": "chloe",
+    "miembro": "comp_21_neron",
+    "atributos": {
+      "hp": 85,
+      "mp": 18,
+      "atk": 12,
+      "def": 13,
+      "mag": 3,
+      "spd": 5
+    }
+  },
+  {
+    "heroe": "chloe",
+    "miembro": "comp_22_marina",
+    "atributos": {
+      "hp": 50,
+      "mp": 55,
+      "atk": 4,
+      "def": 8,
+      "mag": 16,
+      "spd": 8
+    }
+  },
+  {
+    "heroe": "mei",
+    "miembro": "mei",
+    "atributos": {
+      "hp": 78,
+      "mp": 55,
+      "atk": 7,
+      "def": 12,
+      "mag": 22,
+      "spd": 13
+    }
+  },
+  {
+    "heroe": "mei",
+    "miembro": "comp_23_fiora",
+    "atributos": {
+      "hp": 85,
+      "mp": 18,
+      "atk": 12,
+      "def": 13,
+      "mag": 3,
+      "spd": 5
+    }
+  },
+  {
+    "heroe": "mei",
+    "miembro": "comp_24_puck",
+    "atributos": {
+      "hp": 50,
+      "mp": 26,
+      "atk": 12,
+      "def": 7,
+      "mag": 5,
+      "spd": 15
+    }
+  },
+  {
+    "heroe": "valeria",
+    "miembro": "valeria",
+    "atributos": {
+      "hp": 88,
+      "mp": 20,
+      "atk": 19,
+      "def": 12,
+      "mag": 10,
+      "spd": 13
+    }
+  },
+  {
+    "heroe": "valeria",
+    "miembro": "comp_25_seraph",
+    "atributos": {
+      "hp": 85,
+      "mp": 18,
+      "atk": 12,
+      "def": 13,
+      "mag": 3,
+      "spd": 5
+    }
+  },
+  {
+    "heroe": "valeria",
+    "miembro": "comp_26_cassia",
+    "atributos": {
+      "hp": 50,
+      "mp": 55,
+      "atk": 4,
+      "def": 8,
+      "mag": 16,
+      "spd": 8
+    }
+  }
+]

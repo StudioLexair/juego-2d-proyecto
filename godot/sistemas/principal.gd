@@ -4,6 +4,9 @@ const MENU = preload("res://escenas/menu.tscn")
 const PROLOGO = preload("res://escenas/prologo.tscn")
 const SELECCION = preload("res://escenas/seleccion.tscn")
 const LLEGADA = preload("res://escenas/llegada.tscn")
+const CIUDAD = preload("res://escenas/ciudad.tscn")
+const ESCUADRON = preload("res://escenas/escuadron.tscn")
+const GREMIO = preload("res://escenas/gremio.tscn")
 var pantalla: Control
 
 func _ready() -> void:
@@ -32,6 +35,7 @@ func mostrar_menu() -> void:
  var p := _cambiar(MENU)
  p.connect("historia", mostrar_prologo)
  p.connect("seleccion", mostrar_seleccion)
+ p.connect("continuar", continuar_visita)
 
 func mostrar_prologo() -> void:
  var p := _cambiar(PROLOGO)
@@ -47,6 +51,7 @@ func mostrar_seleccion() -> void:
 func mostrar_llegada(id: String) -> void:
  var p := _cambiar(LLEGADA)
  p.connect("volver", mostrar_seleccion)
+ p.connect("entrar", iniciar_visita)
  p.call("presentar", id)
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -55,3 +60,26 @@ func _unhandled_input(event: InputEvent) -> void:
    var ventana := get_window()
    ventana.mode = Window.MODE_WINDOWED if ventana.mode in [Window.MODE_FULLSCREEN, Window.MODE_EXCLUSIVE_FULLSCREEN] else Window.MODE_FULLSCREEN
   get_viewport().set_input_as_handled()
+
+func iniciar_visita(id: String) -> void:
+ if Sesion.iniciar(id): mostrar_ciudad()
+
+func continuar_visita() -> void:
+ if Sesion.cargar(): mostrar_ciudad()
+
+func mostrar_ciudad() -> void:
+ if Sesion.elegido().is_empty():
+  mostrar_seleccion()
+  return
+ var p := _cambiar(CIUDAD)
+ p.connect("salir", mostrar_menu)
+ p.connect("equipo", mostrar_escuadron)
+ p.connect("gremio", mostrar_gremio)
+
+func mostrar_escuadron() -> void:
+ var p := _cambiar(ESCUADRON)
+ p.connect("volver", mostrar_ciudad)
+
+func mostrar_gremio() -> void:
+ var p := _cambiar(GREMIO)
+ p.connect("volver", mostrar_ciudad)

@@ -31,3 +31,18 @@ static func prioridad_formacion(clase_id: String, arma_tipo: String) -> int:
  if clase_id == "healer": return 3
  if clase_id in ["archer", "mage"] or arma_tipo in ["bow", "staff", "book"]: return 2
  return 1
+
+# Atributos del equipo de inicio según las reglas del proyecto anterior.
+static func atributos_inicio(clase: Dictionary, arma_divina: Dictionary, equipo: Dictionary, gremios: Array) -> Dictionary:
+ var base := atributos_clase(clase, 1)
+ if not arma_divina.is_empty():
+  var bonus := bonus_arma(arma_divina, 1)
+  for clave in ["hp", "atk", "def", "mag", "spd"]: base[clave] += bonus[clave]
+ for pieza in equipo.values():
+  for clave in ["hp", "atk", "def", "mag", "spd"]: base[clave] += int(pieza.get(clave, 0))
+ if "magos" in gremios: base.mp = roundi(base.mp * 1.15)
+ if "mercenarios" in gremios: base.atk = roundi(base.atk * 1.08)
+ if "artesanos" in gremios:
+  base.def = roundi(base.def * 1.1)
+  base.hp = roundi(base.hp * 1.1)
+ return base

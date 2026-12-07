@@ -7,6 +7,8 @@ var regiones: Array = []
 var gremios: Array = []
 var clases: Dictionary = {}
 var habilidades: Dictionary = {}
+var equipo: Dictionary = {}
+var objetos: Dictionary = {}
 var errores: Array[String] = []
 
 func _ready() -> void:
@@ -17,6 +19,8 @@ func _ready() -> void:
  gremios = _leer("gremios", [])
  clases = _leer("clases", {})
  habilidades = _leer("habilidades", {})
+ equipo = _leer("equipo", {})
+ objetos = _leer("objetos", {})
  _validar()
 
 func _leer(nombre: String, alternativo: Variant) -> Variant:
@@ -44,6 +48,8 @@ func _validar() -> void:
  if cantidad_companeros != 26: errores.append("Deben existir 26 compañeros")
 
 func _validar_personaje(id: String) -> void:
+ var retrato := "res://recursos/retratos/%s.webp" % id
+ if not ResourceLoader.exists(retrato): errores.append("Falta: %s" % retrato)
  for pose in ["idle", "attack", "ko"]:
   var path := "res://recursos/sprites/%s_%s.webp" % [id, pose]
   if not ResourceLoader.exists(path): errores.append("Falta: %s" % path)
@@ -51,4 +57,9 @@ func _validar_personaje(id: String) -> void:
 func heroe(id: String) -> Dictionary:
  for h in heroes:
   if h.id == id: return h
+ return {}
+
+func gremio(id: String) -> Dictionary:
+ for g in gremios:
+  if g.id == id: return g
  return {}

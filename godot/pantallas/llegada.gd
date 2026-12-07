@@ -1,5 +1,6 @@
 extends Control
 signal volver
+signal entrar(id: String)
 
 var heroe: Dictionary = {}
 var paso := 0
@@ -96,7 +97,7 @@ func _acomodar() -> void:
 
 func _avanzar() -> void:
  if paso >= 3:
-  volver.emit()
+  entrar.emit(heroe.id)
   return
  paso += 1
  detalles = false
@@ -110,7 +111,7 @@ func _refrescar() -> void:
  ver_mas.visible = con_companero
  info.text = ""
  anterior.disabled = paso == 0
- siguiente.text = "Volver a la selección" if paso == 3 else "Continuar →"
+ siguiente.text = "Entrar en la ciudad" if paso == 3 else "Continuar →"
  if paso == 0:
   etiqueta.text = "NARRADOR   ·   1 / 3"
   nombre.text = "El comienzo de tu viaje"
@@ -125,8 +126,8 @@ func _refrescar() -> void:
   if detalles: info.text = "%s · %d años · %s\n\n%s" % [c.trinityRole, int(c.age), c.roleTitle, c.bio]
  else:
   etiqueta.text = "MIGRACIÓN EN CURSO"
-  nombre.text = "La aventura continúa pronto"
-  linea.text = "Ya has conocido a tus compañeros. La ciudad, las misiones y el combate todavía se están trasladando a Godot."
-  info.text = "Puedes volver a elegir otro héroe y conocer a sus compañeros."
+  nombre.text = "Un nuevo comienzo"
+  linea.text = "Ya has conocido a tus compañeros. Ahora puedes visitar la ciudad y consultar a tu escuadrón."
+  info.text = "Vista de prueba: las misiones y el combate aún se están trasladando a Godot."
 
  call_deferred("_acomodar")

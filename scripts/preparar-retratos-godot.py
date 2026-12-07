@@ -8,7 +8,9 @@ import json
 proyecto = Path('godot')
 destino = proyecto / 'recursos' / 'retratos'
 destino.mkdir(parents=True, exist_ok=True)
-for heroe in json.loads((proyecto / 'datos' / 'heroes.json').read_text(encoding='utf-8')):
+heroes = json.loads((proyecto / 'datos' / 'heroes.json').read_text(encoding='utf-8'))
+personajes = [p for heroe in heroes for p in [heroe, *heroe['companions']]]
+for heroe in personajes:
     original = Image.open(proyecto / 'recursos' / 'sprites' / f'{heroe["id"]}_idle.webp').convert('RGBA')
     limites = original.getchannel('A').point(lambda alpha: 255 if alpha > 5 else 0).getbbox()
     if not limites:
