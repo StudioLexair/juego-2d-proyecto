@@ -3,9 +3,12 @@ extends Control
 const MENU = preload("res://escenas/menu.tscn")
 const PROLOGO = preload("res://escenas/prologo.tscn")
 const SELECCION = preload("res://escenas/seleccion.tscn")
+const LLEGADA = preload("res://escenas/llegada.tscn")
 var pantalla: Control
 
 func _ready() -> void:
+ if not Engine.is_embedded_in_editor() and DisplayServer.get_name() != "headless" and not OS.has_environment("AURELION_PRUEBA_VENTANA"):
+  get_window().mode = Window.MODE_FULLSCREEN
  if not Catalogo.errores.is_empty():
   var aviso := Label.new()
   aviso.text = "No se puede abrir la prueba: faltan recursos.\n" + "\n".join(Catalogo.errores)
@@ -39,3 +42,16 @@ func mostrar_seleccion() -> void:
  var p := _cambiar(SELECCION)
  p.connect("volver", mostrar_menu)
  p.connect("historia", mostrar_prologo)
+ p.connect("elegido", mostrar_llegada)
+
+func mostrar_llegada(id: String) -> void:
+ var p := _cambiar(LLEGADA)
+ p.connect("volver", mostrar_seleccion)
+ p.call("presentar", id)
+
+func _unhandled_input(event: InputEvent) -> void:
+ if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F11:
+  if not Engine.is_embedded_in_editor():
+   var ventana := get_window()
+   ventana.mode = Window.MODE_WINDOWED if ventana.mode in [Window.MODE_FULLSCREEN, Window.MODE_EXCLUSIVE_FULLSCREEN] else Window.MODE_FULLSCREEN
+  get_viewport().set_input_as_handled()

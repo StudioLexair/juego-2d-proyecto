@@ -8,6 +8,8 @@ var acto: Label
 var hablante: Label
 var texto: Label
 var contador: Label
+var superior: HBoxContainer
+var panel: PanelContainer
 const IMAGENES = {
  "earth_bus": "res://recursos/prologo_guagua.webp",
  "ravine_crash": "res://recursos/prologo_desfiladero.webp",
@@ -18,7 +20,7 @@ const IMAGENES = {
 func _ready() -> void:
  EstiloAurelion.fondo(self, IMAGENES.earth_bus, 0.30)
  fondo_rect = get_child(0)
- var superior := HBoxContainer.new()
+ superior = HBoxContainer.new()
  superior.position = Vector2(35, 25)
  superior.size = Vector2(1210, 45)
  add_child(superior)
@@ -31,7 +33,7 @@ func _ready() -> void:
  var saltar := EstiloAurelion.boton("Elegir héroe →", Vector2(190, 42))
  saltar.pressed.connect(func(): terminado.emit())
  superior.add_child(saltar)
- var panel := PanelContainer.new()
+ panel = PanelContainer.new()
  panel.position = Vector2(74, 410)
  panel.size = Vector2(1132, 260)
  panel.add_theme_stylebox_override("panel", EstiloAurelion.caja(Color(0.035, 0.055, 0.105, 0.94), Color("c3a467")))
@@ -55,7 +57,15 @@ func _ready() -> void:
  var siguiente := EstiloAurelion.boton("Continuar →", Vector2(170, 42))
  siguiente.pressed.connect(func(): _mover(1))
  row.add_child(siguiente)
+ resized.connect(_acomodar)
+ call_deferred("_acomodar")
  _refrescar()
+
+func _acomodar() -> void:
+ if not is_instance_valid(panel): return
+ superior.size = Vector2(size.x - 70, 45)
+ panel.position = Vector2(74, size.y - 310)
+ panel.size = Vector2(size.x - 148, 260)
 
 func _mover(paso: int) -> void:
  if indice + paso >= Catalogo.prologo.size():

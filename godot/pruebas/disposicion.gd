@@ -30,7 +30,7 @@ func _run() -> void:
   vista.indice = i
   vista._refrescar()
   await process_frame
-  if vista.texto.get_global_rect().end.y > 611:
+  if vista.texto.get_global_rect().end.y > vista.panel.get_global_rect().end.y - 45:
    print("TEXTO EXCESIVO: ", i, " ", vista.texto.get_global_rect().end.y)
    errores += 1
  print("Disposiciones revisadas: 39 fichas y 25 diálogos; errores: ", errores)

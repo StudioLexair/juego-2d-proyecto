@@ -1,6 +1,7 @@
 extends Control
 signal volver
 signal historia
+signal elegido(id: String)
 
 var indice := 0
 var pestana := "atributos"
@@ -11,11 +12,15 @@ var detalle: Label
 var elegir: Button
 var indicador: Label
 var retratos: Array[Button] = []
-var aviso: AcceptDialog
+var barra: HBoxContainer
+var escenario: PanelContainer
+var tarjeta: PanelContainer
+var leyenda: Label
+var scroll: ScrollContainer
 
 func _ready() -> void:
  EstiloAurelion.fondo(self, "res://recursos/salon_convocatoria.webp", 0.72)
- var barra := HBoxContainer.new()
+ barra = HBoxContainer.new()
  barra.position = Vector2(32, 22)
  barra.size = Vector2(1216, 46)
  add_child(barra)
@@ -28,7 +33,7 @@ func _ready() -> void:
  var historia_btn := EstiloAurelion.boton("Ver historia", Vector2(160, 44))
  historia_btn.pressed.connect(func(): historia.emit())
  barra.add_child(historia_btn)
- var escenario := PanelContainer.new()
+ escenario = PanelContainer.new()
  escenario.position = Vector2(34, 90)
  escenario.size = Vector2(610, 410)
  escenario.add_theme_stylebox_override("panel", EstiloAurelion.caja(Color(0.035, 0.075, 0.12, 0.83), Color("b69a61")))
@@ -42,7 +47,7 @@ func _ready() -> void:
  escena_box.add_child(retrato)
  indicador = EstiloAurelion.texto("", 20, Color("f5dcaa"), true)
  escena_box.add_child(indicador)
- var tarjeta := PanelContainer.new()
+ tarjeta = PanelContainer.new()
  tarjeta.position = Vector2(664, 90)
  tarjeta.size = Vector2(582, 410)
  tarjeta.add_theme_stylebox_override("panel", EstiloAurelion.caja(Color(0.035, 0.055, 0.105, 0.94), Color("b69a61")))
@@ -68,13 +73,13 @@ func _ready() -> void:
  detalle.size_flags_vertical = Control.SIZE_EXPAND_FILL
  tarjeta_box.add_child(detalle)
  elegir = EstiloAurelion.boton("Elegir", Vector2(300, 46))
- elegir.pressed.connect(_mostrar_aviso)
+ elegir.pressed.connect(func(): elegido.emit(Catalogo.heroes[indice].id))
  tarjeta_box.add_child(elegir)
- var leyenda := EstiloAurelion.texto("ELIGE TU DESTINO  ·  Los trece héroes", 14, Color("efcf88"))
+ leyenda = EstiloAurelion.texto("ELIGE TU DESTINO  ·  Los trece héroes", 14, Color("efcf88"))
  leyenda.position = Vector2(39, 550)
  leyenda.size = Vector2(700, 24)
  add_child(leyenda)
- var scroll := ScrollContainer.new()
+ scroll = ScrollContainer.new()
  scroll.position = Vector2(35, 575)
  scroll.size = Vector2(1210, 135)
  scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -94,18 +99,32 @@ func _ready() -> void:
   contenido.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
   contenido.mouse_filter = Control.MOUSE_FILTER_IGNORE
   b.add_child(contenido)
-  var img := EstiloAurelion.imagen("res://recursos/sprites/%s_idle.webp" % h.id, Vector2(65, 88))
+  var img := EstiloAurelion.imagen("res://recursos/retratos/%s.webp" % h.id, Vector2(77, 94))
   img.mouse_filter = Control.MOUSE_FILTER_IGNORE
   contenido.add_child(img)
   var nombre := EstiloAurelion.texto(h.name.split(" ")[0], 12, Color("fff2d4"), true)
   nombre.mouse_filter = Control.MOUSE_FILTER_IGNORE
   contenido.add_child(nombre)
- aviso = AcceptDialog.new()
- aviso.title = "Migración en curso"
- aviso.dialog_text = "Has elegido a tu héroe. La aventura, la llegada y el combate aún se están trasladando a Godot. No se iniciará una partida incompleta."
- aviso.ok_button_text = "Entendido"
- add_child(aviso)
+ resized.connect(_acomodar)
+ call_deferred("_acomodar")
  _refrescar()
+
+func _acomodar() -> void:
+ if not is_instance_valid(barra): return
+ var w := size.x
+ var h := size.y
+ var margen := 34.0
+ barra.position = Vector2(margen, 22)
+ barra.size = Vector2(w - 2.0 * margen, 46)
+ var alto_cuerpo := maxf(410.0, h - 310.0)
+ var ancho := (w - 3.0 * margen) / 2.0
+ escenario.position = Vector2(margen, 90)
+ escenario.size = Vector2(ancho, alto_cuerpo)
+ tarjeta.position = Vector2(2.0 * margen + ancho, 90)
+ tarjeta.size = Vector2(ancho, alto_cuerpo)
+ leyenda.position = Vector2(margen + 4.0, h - 170.0)
+ scroll.position = Vector2(margen, h - 145.0)
+ scroll.size = Vector2(w - 2.0 * margen, 135)
 
 func _seleccionar(i: int) -> void:
  indice = i
@@ -115,9 +134,6 @@ func _seleccionar(i: int) -> void:
 func _pestana(clave: String) -> void:
  pestana = clave
  _refrescar()
-
-func _mostrar_aviso() -> void:
- aviso.popup_centered(Vector2i(550, 180))
 
 func _refrescar() -> void:
  var h: Dictionary = Catalogo.heroes[indice]

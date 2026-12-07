@@ -1,0 +1,6 @@
+Aurelion para Godot — v0.2.0
+
+Pantalla adaptable y ventana independiente a pantalla completa.
+Retratos de selección más claros conservando los diseños originales.
+Presentación de los compañeros tras elegir un héroe.
+Combate y aventura todavía en migración.
