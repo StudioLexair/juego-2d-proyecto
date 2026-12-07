@@ -3,7 +3,7 @@ var fallos: Array[String] = []
 func _initialize() -> void:
  call_deferred("comprobar")
 func comprobar() -> void:
- var pruebas = {"principal": 8, "menu": 10, "prologo": 10, "seleccion": 55, "llegada": 15, "ciudad": 25, "escuadron": 20, "gremio": 17}
+ var pruebas = {"carga": 8, "principal": 8, "menu": 10, "prologo": 10, "seleccion": 55, "llegada": 15, "ciudad": 25, "escuadron": 20, "gremio": 17}
  for nombre in pruebas:
   var recurso = load("res://escenas/%s.tscn" % nombre)
   if recurso == null:
@@ -19,7 +19,7 @@ func comprobar() -> void:
    fallos.append("Las escenas hijas no están serializadas en Principal")
   print("%s: %d nodos hijos serializados" % [nombre, total])
   raiz.free()
- for archivo in ["menu", "prologo", "seleccion", "llegada", "ciudad", "escuadron", "gremio"]:
+ for archivo in ["carga", "menu", "prologo", "seleccion", "llegada", "ciudad", "escuadron", "gremio"]:
   revisar_codigo("res://pantallas/%s.gd" % archivo)
  revisar_codigo("res://sistemas/principal.gd")
  if fallos.is_empty(): print("OK: jerarquías existentes antes de ejecutar y sin creación de nodos en scripts de pantallas.")

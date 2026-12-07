@@ -1,6 +1,6 @@
 # Aurelion: Las Trece Estrellas — Godot
 
-**Versión 0.3.2 de la migración**, desarrollada y probada con Godot 4.7.2 estable. Es una prueba parcial y no sustituye todavía el juego web.
+**Versión 0.3.3 de la migración**, desarrollada y probada con Godot 4.7.2 estable. Es una prueba parcial y no sustituye todavía el juego web.
 
 ## Cómo abrirla
 
@@ -12,7 +12,13 @@
 
 El editor Godot NO está incluido en este proyecto: es una herramienta independiente.
 
-## Correcciones de esta versión
+## Novedades de esta versión
+
+- Pantalla de carga que muestra el progreso real de la carga en segundo plano de la escena principal.
+- Menú renovado, con botones dibujados desde una hoja de sprites con estados y foco de teclado.
+- Cinzel para títulos y Alegreya Sans para interfaz; fuentes incluidas localmente con sus licencias. Consulta `documentacion/FUENTES_Y_PRESENTACION.md`.
+
+## Correcciones anteriores
 
 - Se retiraron los fondos blancos atrapados entre los mechones de Fiora, en guardia y ataque, conservando el lazo y la armadura.
 - Se portaron y contrastaron fórmulas de economía con la versión web; todavía no están conectadas a una tienda jugable.
@@ -32,7 +38,7 @@ Las miniaturas se han preparado desde los sprites originales sin cambiar sus dis
 
 ## Organización
 
-- `escenas/`: escenas de Godot para menú, prólogo, selección, llegada, ciudad, escuadrón y gremio. Sus controles y jerarquías están serializados en las escenas para editarlos en Godot.
+- `escenas/`: escenas de Godot para carga, menú, prólogo, selección, llegada, ciudad, escuadrón y gremio. Sus controles y jerarquías están serializados en las escenas para editarlos en Godot.
 - `pantallas/`: lógica de cada pantalla y referencias a sus nodos serializados.
 - `sistemas/`: navegación, catálogo, sesión de prueba, estilos y reglas portadas.
 - `datos/`: datos extraídos de la versión anterior; son información, no mecánicas de juego ya integradas.
@@ -56,6 +62,7 @@ Después de la primera importación en el editor, desde la carpeta del proyecto:
 godot --headless --path . --script res://pruebas/verificacion.gd
 godot --headless --path . --script res://pruebas/economia.gd
 godot --headless --path . --script res://pruebas/transparencia_fiora.gd
+godot --headless --path . --script res://pruebas/carga_real.gd
 ```
 
 Para las pruebas que escriben una elección ficticia, activa la variable `AURELION_PRUEBA_GUARDADO=1`; así se utiliza un archivo de prueba separado. `guardado.gd` y `flujo_y_pantalla.gd` se niegan a ejecutarse sin esa protección. El flujo visual requiere una sesión gráfica o pantalla virtual. Las pruebas no sustituyen los sistemas pendientes.
