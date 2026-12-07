@@ -1,4 +1,4 @@
-Aurelion para Godot — v0.3.3
+Aurelion para Godot — v0.4.0 — candidata en desarrollo
 
 Visita de prueba de la ciudad de Aurelia.
 Consulta del escuadrón y visita al Gremio de Aventureros.
@@ -8,3 +8,6 @@ Las misiones, el combate y el guardado completo siguen en migración.
 Corrección de recortes NPC y jerarquías de escenas editables.
 Fondo atrapado de Fiora corregido; fórmulas de economía portadas sin interfaz de tienda todavía.
 Menú renovado, fuentes locales, botones en atlas y carga asíncrona real.
+
+Rediseño por capas: salón y ciudad limpios, interfaz separada y escenas editables.
+Pendiente de revisión gráfica completa de advertencias en el editor.

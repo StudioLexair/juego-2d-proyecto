@@ -41,6 +41,7 @@ visible = false
 visible = false
 
 [node name="AvisoRecursos" type="Label" parent="."]
+custom_minimum_size = Vector2(1, 0)
 visible = false
 offset_left = 40.0
 offset_top = 40.0

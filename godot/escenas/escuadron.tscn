@@ -1,8 +1,11 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://pantallas/escuadron.gd" id="1_ms8yq"]
-[ext_resource type="Texture2D" path="res://recursos/town.jpg" id="2_aadra"]
+[ext_resource type="Texture2D" path="res://recursos/interfaz/rediseño/aurelia_calle.webp" id="2_aadra"]
 [ext_resource type="Texture2D" path="res://recursos/sprites/ren_idle.webp" id="3_178rd"]
+
+[ext_resource type="StyleBox" path="res://recursos/interfaz/rediseño/escenario_velo.tres" id="compartido_escenario"]
+[ext_resource type="StyleBox" path="res://recursos/interfaz/rediseño/panel_azul.tres" id="compartido_panel"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5dtmr"]
 content_margin_left = 16.0
@@ -315,7 +318,7 @@ layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-color = Color(0.02, 0.035, 0.08, 0.73)
+color = Color(0.02, 0.035, 0.08, 0.28)
 
 [node name="Barra" type="HBoxContainer" parent="." unique_id=1736574975]
 layout_mode = 0
@@ -336,6 +339,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_hnlc8")
 text = "← Ciudad"
 
 [node name="Label" type="Label" parent="Barra" unique_id=1556232997]
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.9529412, 0.8235294, 0.54901963, 1)
@@ -359,13 +363,14 @@ theme_override_constants/separation = 20
 [node name="Visual" type="PanelContainer" parent="Contenido" unique_id=719464166]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_pkpbk")
+theme_override_styles/panel = ExtResource("compartido_escenario")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Contenido/Visual" unique_id=2005109020]
 layout_mode = 2
 theme_override_constants/separation = 6
 
 [node name="Label" type="Label" parent="Contenido/Visual/VBoxContainer" unique_id=1140387688]
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.83137256, 0.7137255, 0.4745098, 1)
 theme_override_font_sizes/font_size = 15
@@ -425,13 +430,14 @@ text = "Lyra"
 [node name="Tarjeta" type="PanelContainer" parent="Contenido" unique_id=924389621]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_gr7xs")
+theme_override_styles/panel = ExtResource("compartido_panel")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Contenido/Tarjeta" unique_id=2108895933]
 layout_mode = 2
 theme_override_constants/separation = 14
 
 [node name="Label" type="Label" parent="Contenido/Tarjeta/VBoxContainer" unique_id=1285608055]
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.83137256, 0.7137255, 0.4745098, 1)
 theme_override_font_sizes/font_size = 15
@@ -439,6 +445,7 @@ text = "MIEMBRO SELECCIONADO"
 autowrap_mode = 3
 
 [node name="Nombre" type="Label" parent="Contenido/Tarjeta/VBoxContainer" unique_id=705965601]
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.94509804, 0.8156863, 1)
 theme_override_font_sizes/font_size = 30
@@ -446,6 +453,7 @@ text = "Ren Takahashi"
 autowrap_mode = 3
 
 [node name="Subtitulo" type="Label" parent="Contenido/Tarjeta/VBoxContainer" unique_id=353557315]
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7411765, 0.80784315, 0.87058824, 1)
 theme_override_font_sizes/font_size = 17
@@ -454,6 +462,7 @@ Portador de la Espada Solar"
 autowrap_mode = 3
 
 [node name="Estadisticas" type="Label" parent="Contenido/Tarjeta/VBoxContainer" unique_id=1911554766]
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9647059, 0.93333334, 0.8627451, 1)
 theme_override_font_sizes/font_size = 20
@@ -464,6 +473,7 @@ MAGIA  9       VELOCIDAD  11"
 autowrap_mode = 3
 
 [node name="EquipoLabel" type="Label" parent="Contenido/Tarjeta/VBoxContainer" unique_id=1954522649]
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.9019608, 0.8352941, 0.6745098, 1)
@@ -475,6 +485,7 @@ Armadura de Madera · Amuleto de Madera"
 autowrap_mode = 3
 
 [node name="Label2" type="Label" parent="Contenido/Tarjeta/VBoxContainer" unique_id=1281673940]
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.68235296, 0.74509805, 0.8156863, 1)
 theme_override_font_sizes/font_size = 14

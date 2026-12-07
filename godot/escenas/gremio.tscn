@@ -4,6 +4,9 @@
 [ext_resource type="Texture2D" path="res://recursos/guild.jpg" id="2_3jfh7"]
 [ext_resource type="Texture2D" path="res://recursos/sprites/npc_odalys_idle.webp" id="3_j122d"]
 
+[ext_resource type="StyleBox" path="res://recursos/interfaz/rediseño/escenario_velo.tres" id="compartido_escenario"]
+[ext_resource type="StyleBox" path="res://recursos/interfaz/rediseño/panel_azul.tres" id="compartido_panel"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sli4v"]
 content_margin_left = 16.0
 content_margin_top = 12.0
@@ -123,7 +126,7 @@ layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-color = Color(0.02, 0.035, 0.08, 0.65)
+color = Color(0.02, 0.035, 0.08, 0.38)
 
 [node name="Barra" type="HBoxContainer" parent="." unique_id=396958017]
 layout_mode = 0
@@ -144,6 +147,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_8mjes")
 text = "← Ciudad"
 
 [node name="Label" type="Label" parent="Barra" unique_id=718453799]
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.9529412, 0.8235294, 0.54901963, 1)
@@ -167,12 +171,13 @@ theme_override_constants/separation = 20
 [node name="PanelContainer" type="PanelContainer" parent="Contenido" unique_id=793662426]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_3h07c")
+theme_override_styles/panel = ExtResource("compartido_escenario")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Contenido/PanelContainer" unique_id=861982704]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="Contenido/PanelContainer/VBoxContainer" unique_id=1160401669]
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.83137256, 0.7137255, 0.4745098, 1)
 theme_override_font_sizes/font_size = 15
@@ -190,6 +195,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Label2" type="Label" parent="Contenido/PanelContainer/VBoxContainer" unique_id=931381249]
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.94509804, 0.8156863, 1)
 theme_override_font_sizes/font_size = 24
@@ -200,13 +206,14 @@ autowrap_mode = 3
 [node name="PanelContainer2" type="PanelContainer" parent="Contenido" unique_id=1456128304]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_3larr")
+theme_override_styles/panel = ExtResource("compartido_panel")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Contenido/PanelContainer2" unique_id=1779949393]
 layout_mode = 2
 theme_override_constants/separation = 14
 
 [node name="Label" type="Label" parent="Contenido/PanelContainer2/VBoxContainer" unique_id=1973538222]
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.83137256, 0.7137255, 0.4745098, 1)
 theme_override_font_sizes/font_size = 15
@@ -214,6 +221,7 @@ text = "BIENVENIDO AL GREMIO"
 autowrap_mode = 3
 
 [node name="Label2" type="Label" parent="Contenido/PanelContainer2/VBoxContainer" unique_id=166538284]
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.94509804, 0.8156863, 1)
 theme_override_font_sizes/font_size = 28
@@ -221,6 +229,7 @@ text = "Gremio de Aventureros"
 autowrap_mode = 3
 
 [node name="Label3" type="Label" parent="Contenido/PanelContainer2/VBoxContainer" unique_id=15698510]
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9647059, 0.93333334, 0.8627451, 1)
 theme_override_font_sizes/font_size = 18
@@ -228,6 +237,7 @@ text = "Explorar mazmorras, eliminar monstruos, investigar ruinas, rescatar pers
 autowrap_mode = 3
 
 [node name="Label4" type="Label" parent="Contenido/PanelContainer2/VBoxContainer" unique_id=133521867]
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9098039, 0.8392157, 0.6666667, 1)
 theme_override_font_sizes/font_size = 17
@@ -236,6 +246,7 @@ Caza, escolta, rescate, mazmorras"
 autowrap_mode = 3
 
 [node name="Label5" type="Label" parent="Contenido/PanelContainer2/VBoxContainer" unique_id=1342890977]
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.79607844, 0.84705883, 0.8980392, 1)
 theme_override_font_sizes/font_size = 16
@@ -250,6 +261,7 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="Label6" type="Label" parent="Contenido/PanelContainer2/VBoxContainer" unique_id=275097812]
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.72156864, 0.78039217, 0.84705883, 1)
 theme_override_font_sizes/font_size = 14

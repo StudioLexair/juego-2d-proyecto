@@ -3,7 +3,7 @@ var fallos: Array[String] = []
 func _initialize() -> void:
  call_deferred("comprobar")
 func comprobar() -> void:
- var pruebas = {"carga": 8, "principal": 8, "menu": 10, "prologo": 10, "seleccion": 55, "llegada": 15, "ciudad": 25, "escuadron": 20, "gremio": 17}
+ var pruebas = {"carga": 8, "principal": 8, "menu": 10, "prologo": 10, "seleccion": 45, "llegada": 15, "ciudad": 25, "escuadron": 20, "gremio": 17}
  for nombre in pruebas:
   var recurso = load("res://escenas/%s.tscn" % nombre)
   if recurso == null:
@@ -13,9 +13,9 @@ func comprobar() -> void:
   var raiz = recurso.instantiate()
   var total := contar(raiz) - 1
   if total < pruebas[nombre]: fallos.append("%s tiene solo %d hijos serializados" % [nombre, total])
-  if nombre == "seleccion" and raiz.get_node("Scroll/HBoxContainer").get_child_count() != 13:
-   fallos.append("La selección no tiene 13 retratos serializados")
-  if nombre == "principal" and (not raiz.has_node("Llegada/Tarjeta/VBoxContainer/Nombre") or not raiz.has_node("Ciudad/Tarjetas")):
+  if nombre == "seleccion" and raiz.get_node("Escenario").get_child_count() != 13:
+   fallos.append("La selección no tiene 13 héroes serializados")
+  if nombre == "principal" and (not raiz.has_node("Llegada/Tarjeta/VBoxContainer/Nombre") or not raiz.has_node("Ciudad/Escenario")):
    fallos.append("Las escenas hijas no están serializadas en Principal")
   print("%s: %d nodos hijos serializados" % [nombre, total])
   raiz.free()

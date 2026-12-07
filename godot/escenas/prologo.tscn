@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://pantallas/prologo.gd" id="1_ayihq"]
 [ext_resource type="Texture2D" path="res://recursos/prologo_guagua.webp" id="2_i1fpd"]
 
+[ext_resource type="Texture2D" path="res://recursos/interfaz/rediseño/panel_base.png" id="marco_narrativo"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f3ep1"]
 content_margin_left = 16.0
 content_margin_top = 12.0
@@ -319,6 +321,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_ppeb8")
 text = "← Menú"
 
 [node name="Acto" type="Label" parent="Superior" unique_id=106586403]
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.9490196, 0.8235294, 0.5686275, 1)
@@ -328,7 +331,7 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="Button2" type="Button" parent="Superior" unique_id=1600817992]
-custom_minimum_size = Vector2(190, 42)
+custom_minimum_size = Vector2(150, 36)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.9490196, 0.83137256, 1)
 theme_override_font_sizes/font_size = 17
@@ -337,6 +340,19 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_b2ulj")
 theme_override_styles/hover = SubResource("StyleBoxFlat_dl6km")
 theme_override_styles/focus = SubResource("StyleBoxFlat_3c20l")
 text = "Elegir héroe →"
+
+[node name="MarcoNarrativo" type="TextureRect" parent="."]
+layout_mode = 0
+mouse_filter = 2
+texture = ExtResource("marco_narrativo")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Rostro" type="TextureRect" parent="."]
+layout_mode = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Panel" type="PanelContainer" parent="." unique_id=1560653656]
 layout_mode = 0
@@ -351,6 +367,7 @@ layout_mode = 2
 theme_override_constants/separation = 12
 
 [node name="Hablante" type="Label" parent="Panel/VBoxContainer" unique_id=1102493912]
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9607843, 0.827451, 0.5529412, 1)
 theme_override_font_sizes/font_size = 24
@@ -358,6 +375,7 @@ text = "Narrador"
 autowrap_mode = 3
 
 [node name="Texto" type="Label" parent="Panel/VBoxContainer" unique_id=897753134]
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.9647059, 0.93333334, 0.8627451, 1)
@@ -369,7 +387,7 @@ autowrap_mode = 3
 layout_mode = 2
 
 [node name="Button" type="Button" parent="Panel/VBoxContainer/HBoxContainer" unique_id=1762636017]
-custom_minimum_size = Vector2(150, 42)
+custom_minimum_size = Vector2(112, 36)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.9490196, 0.83137256, 1)
 theme_override_font_sizes/font_size = 17
@@ -380,6 +398,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_6gnef")
 text = "← Anterior"
 
 [node name="Contador" type="Label" parent="Panel/VBoxContainer/HBoxContainer" unique_id=1268499950]
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.7647059, 0.8, 0.8627451, 1)
@@ -389,7 +408,7 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="Button2" type="Button" parent="Panel/VBoxContainer/HBoxContainer" unique_id=841507063]
-custom_minimum_size = Vector2(170, 42)
+custom_minimum_size = Vector2(130, 36)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.9490196, 0.83137256, 1)
 theme_override_font_sizes/font_size = 17

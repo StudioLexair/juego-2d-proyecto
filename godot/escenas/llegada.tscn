@@ -1,8 +1,11 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://pantallas/llegada.gd" id="1_varaq"]
-[ext_resource type="Texture2D" path="res://recursos/salon_convocatoria.webp" id="2_str3q"]
+[ext_resource type="Texture2D" path="res://recursos/interfaz/rediseño/salon_limpio.webp" id="2_str3q"]
 [ext_resource type="Texture2D" path="res://recursos/sprites/ren_idle.webp" id="3_t1a8e"]
+
+[ext_resource type="StyleBox" path="res://recursos/interfaz/rediseño/escenario_velo.tres" id="compartido_escenario"]
+[ext_resource type="StyleBox" path="res://recursos/interfaz/rediseño/panel_azul.tres" id="compartido_panel"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hrsp2"]
 content_margin_left = 16.0
@@ -315,7 +318,7 @@ layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-color = Color(0.02, 0.035, 0.08, 0.69)
+color = Color(0.02, 0.035, 0.08, 0.28)
 
 [node name="Encabezado" type="HBoxContainer" parent="." unique_id=194015548]
 layout_mode = 0
@@ -336,6 +339,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_f8wml")
 text = "← Cambiar héroe"
 
 [node name="Label" type="Label" parent="Encabezado" unique_id=1252928359]
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.9490196, 0.81960785, 0.5529412, 1)
@@ -354,13 +358,14 @@ offset_left = 34.0
 offset_top = 90.0
 offset_right = 623.0
 offset_bottom = 1230.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_k7e4s")
+theme_override_styles/panel = ExtResource("compartido_escenario")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Escenario" unique_id=1553550194]
 layout_mode = 2
 alignment = 1
 
 [node name="Marca" type="Label" parent="Escenario/VBoxContainer" unique_id=1350882180]
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9411765, 0.827451, 0.5921569, 1)
 theme_override_font_sizes/font_size = 28
@@ -385,25 +390,28 @@ offset_left = 657.0
 offset_top = 90.0
 offset_right = 1246.0
 offset_bottom = 1230.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_y3tcn")
+theme_override_styles/panel = ExtResource("compartido_panel")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Tarjeta" unique_id=1604673370]
 layout_mode = 2
 theme_override_constants/separation = 12
 
 [node name="Etiqueta" type="Label" parent="Tarjeta/VBoxContainer" unique_id=582182400]
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.8235294, 0.7137255, 0.48235294, 1)
 theme_override_font_sizes/font_size = 14
 autowrap_mode = 3
 
 [node name="Nombre" type="Label" parent="Tarjeta/VBoxContainer" unique_id=1737305987]
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.9490196, 0.8392157, 1)
 theme_override_font_sizes/font_size = 27
 autowrap_mode = 3
 
 [node name="Linea" type="Label" parent="Tarjeta/VBoxContainer" unique_id=1625059064]
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9647059, 0.93333334, 0.8627451, 1)
 theme_override_font_sizes/font_size = 20
@@ -422,6 +430,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_befbx")
 text = "+ Conocer más"
 
 [node name="Info" type="Label" parent="Tarjeta/VBoxContainer" unique_id=1955537424]
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.7411765, 0.80784315, 0.8784314, 1)

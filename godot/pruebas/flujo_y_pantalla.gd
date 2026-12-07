@@ -18,17 +18,22 @@ func _run() -> void:
  await process_frame
  await process_frame
  var vista = principal.pantalla
- comprobar(vista.retratos.size() == 13, "No aparecen las 13 miniaturas")
+ comprobar(vista.retratos.size() == 13, "No aparecen los 13 héroes")
  var nom := OS.get_environment("AURELION_CAPTURA")
- if not nom.is_empty(): root.get_texture().get_image().save_png(nom + "_seleccion.png")
+ if not nom.is_empty():
+  vista.get_node("Guia").hide()
+  await process_frame
+  await RenderingServer.frame_post_draw
+  root.get_texture().get_image().save_png(nom + "_seleccion.png")
  for i in range(13):
   vista._seleccionar(i)
+  vista.get_node("Guia").hide()
   for pestana in ["atributos", "habilidad", "historia"]:
    vista._pestana(pestana)
    await process_frame
-   comprobar(vista.tarjeta.get_global_rect().end.y <= vista.scroll.get_global_rect().position.y, "Ficha solapada: %d %s" % [i, pestana])
+   comprobar(vista.escenario.get_global_rect().end.x <= vista.tarjeta.get_global_rect().position.x, "Ficha solapada: %d %s" % [i, pestana])
    comprobar(vista.escenario.get_global_rect().position.x >= 0 and vista.tarjeta.get_global_rect().end.x <= vista.size.x + 1, "Paneles fuera de pantalla")
-  comprobar(vista.retratos[i].get_child_count() > 0, "Miniatura vacía")
+  comprobar(vista.retratos[i].get_child_count() > 0, "Héroe vacío")
   var id: String = root.get_node("Catalogo").heroes[i].id
   vista.elegir.pressed.emit()
   await process_frame
@@ -58,8 +63,8 @@ func _run() -> void:
   var sesion = root.get_node("Sesion")
   comprobar(ciudad.has_signal("equipo") and sesion.heroe_id == id, "No entró a la ciudad: " + id)
   await process_frame
-  comprobar(ciudad.tarjetas.get_global_rect().end.y <= ciudad.size.y + 1, "Ciudad fuera de pantalla: " + id)
-  comprobar(ciudad.barra.get_global_rect().end.y <= ciudad.tarjetas.get_global_rect().position.y, "Cabecera de ciudad solapada: " + id)
+  comprobar(ciudad.destinos.get_global_rect().end.y <= ciudad.size.y + 1, "Ciudad fuera de pantalla: " + id)
+  comprobar(ciudad.barra.get_global_rect().end.y <= ciudad.destinos.get_global_rect().position.y, "Cabecera de ciudad solapada: " + id)
   if i == 0 and not nom.is_empty(): root.get_texture().get_image().save_png(nom + "_ciudad.png")
   ciudad.equipo.emit()
   await process_frame

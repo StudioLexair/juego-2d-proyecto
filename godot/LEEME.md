@@ -1,6 +1,6 @@
 # Aurelion: Las Trece Estrellas — Godot
 
-**Versión 0.3.3 de la migración**, desarrollada y probada con Godot 4.7.2 estable. Es una prueba parcial y no sustituye todavía el juego web.
+**Candidata en desarrollo 0.4.0 de la migración**, desarrollada y probada con Godot 4.7.2 estable. Es una prueba parcial y no sustituye todavía el juego web.
 
 ## Cómo abrirla
 
@@ -12,7 +12,14 @@
 
 El editor Godot NO está incluido en este proyecto: es una herramienta independiente.
 
-## Novedades de esta versión
+## Candidata de interfaz por capas
+
+- El salón y la calle de Aurelia son fondos independientes, sin paneles de interfaz incrustados. Los estilos, los personajes, las sombras y el círculo se colocan como nodos o recursos separados y editables.
+- Los 13 héroes se pueden seleccionar en el salón mediante zonas invisibles; una guía divina provisional los presenta. El panel lateral cambia sin recargar.
+- El prólogo muestra marcos de diálogo y rostros a partir de sprites disponibles; las pantallas de llegada, ciudad, escuadrón y gremio también se han ajustado.
+- Esta es una candidata, no la versión final: falta una revisión completa de las advertencias en el editor gráfico. `documentacion/INTERFAZ_POR_CAPAS.md` explica los recursos y sus límites.
+
+## Mejoras incorporadas en v0.3.3
 
 - Pantalla de carga que muestra el progreso real de la carga en segundo plano de la escena principal.
 - Menú renovado, con botones dibujados desde una hoja de sprites con estados y foco de teclado.
@@ -34,7 +41,7 @@ El editor Godot NO está incluido en este proyecto: es una herramienta independi
 - Atributos iniciales de los 39 personajes, calculados a partir de la clase, el arma divina o inicial, la armadura, el amuleto del héroe y los efectos del gremio patrocinador. Se han comparado con el código de la versión web.
 - «Continuar visita» recuerda **únicamente el héroe elegido** en este dispositivo. No es una partida completa ni importa el guardado del navegador. Elegir otro héroe y entrar en la ciudad reemplaza esa elección de prueba.
 
-Las miniaturas se han preparado desde los sprites originales sin cambiar sus diseños. La interfaz se ha probado en varias proporciones de pantalla. El prólogo no incorpora aún música, efectos ni todas las transiciones originales.
+Los personajes de selección utilizan los sprites originales sin cambiar sus diseños. La interfaz se ha probado en varias proporciones de pantalla. El prólogo no incorpora aún música, efectos ni todas las transiciones originales.
 
 ## Organización
 
