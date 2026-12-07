@@ -3,6 +3,8 @@ signal salir
 signal equipo
 signal gremio
 
+var tiempo_idle := 0.0
+
 @onready var barra: HBoxContainer = $Barra
 @onready var escenario: Control = $Escenario
 @onready var destinos: PanelContainer = $PanelDestino
@@ -41,20 +43,33 @@ func _acomodar() -> void:
  destinos.size = Vector2(ancho_panel, h - 106)
  escenario.position = Vector2(margen, 82)
  escenario.size = Vector2(w - ancho_panel - 3 * margen, h - 176)
- var tam := minf(escenario.size.x * 0.31, escenario.size.y * 0.67)
- var suelo := escenario.size.y * 0.89
+ # Formación en profundidad, sin fila: personaje principal delante y
+ # compañeros a diferentes distancias. No altera sus imágenes originales.
+ var base := minf(escenario.size.x * 0.225, escenario.size.y * 0.39)
+ var centros := [0.31, 0.54, 0.77]
+ var suelos := [0.97, 0.76, 0.90]
+ var tamanos := [1.0, 0.78, 0.88]
  for i in range(3):
   var figura: Control = escenario.get_child(i)
-  figura.size = Vector2(tam, tam + 25)
-  figura.position = Vector2(escenario.size.x * (0.25 + i * 0.25) - tam * 0.5, suelo - tam)
-  var sprite = figura.get_node("Sprite")
+  var tam: float = base * float(tamanos[i])
+  figura.size = Vector2(tam, tam + 24)
+  figura.position = Vector2(escenario.size.x * centros[i] - tam * 0.5, escenario.size.y * suelos[i] - tam)
+  var sprite: Control = figura.get_node("Sprite")
   sprite.position = Vector2.ZERO
   sprite.size = Vector2(tam, tam)
+  sprite.pivot_offset = Vector2(tam * 0.5, tam * 0.96)
   var sombra: TextureRect = figura.get_node("Sombra")
   sombra.position = Vector2(tam * 0.17, tam * 0.91)
   sombra.size = Vector2(tam * 0.66, tam * 0.12)
   var nombre: Label = figura.get_node("Nombre")
   nombre.position = Vector2(0, tam + 1)
-  nombre.size = Vector2(tam, 24)
+  nombre.size = Vector2(tam, 22)
  pie.position = Vector2(margen, h - 80)
  pie.size = Vector2(escenario.size.x, 56)
+
+func _process(delta: float) -> void:
+ if not is_visible_in_tree(): return
+ tiempo_idle += delta
+ for i in range(3):
+  var vista: Control = escenario.get_child(i).get_node("Sprite")
+  MovimientoIdle.aplicar(vista, tiempo_idle, i * 1.6)

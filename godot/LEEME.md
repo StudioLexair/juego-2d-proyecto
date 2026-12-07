@@ -22,7 +22,7 @@ El editor Godot NO está incluido en este proyecto: es una herramienta independi
 
 - El salón y la calle de Aurelia son fondos independientes, sin paneles de interfaz incrustados. Los estilos, los personajes, las sombras y el círculo se colocan como nodos o recursos separados y editables.
 - El salón muestra un héroe centrado cada vez. Las flechas gráficas y las teclas izquierda/derecha recorren los 13; una guía divina provisional los presenta. El panel lateral cambia sin recargar. Los efectos pixel-art se muestran en un espacio separado junto al personaje.
-- El prólogo muestra marcos de diálogo y rostros a partir de sprites disponibles; las pantallas de llegada, ciudad, escuadrón y gremio también se han ajustado.
+- El prólogo muestra marcos de diálogo y rostros a partir de sprites disponibles. Llegada y ciudad presentan personajes más pequeños con reposo por transformación; la ciudad los distribuye en profundidad. El gremio incluye consultas de datos del catálogo. Ver `documentacion/CIUDAD_Y_GREMIO.md`.
 - Esta es una candidata, no la versión final: falta una revisión completa de las advertencias en el editor gráfico. `documentacion/INTERFAZ_POR_CAPAS.md` explica los recursos y sus límites.
 
 ## Primera pieza de combate portada

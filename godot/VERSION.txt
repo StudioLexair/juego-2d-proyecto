@@ -18,3 +18,4 @@ Mejora de reducción: mipmaps selectivos, brillo de hover corregido y personajes
 VFX decorativos de selección: 13 animaciones independientes de PVFX Foundry (CC0), nodos editables y licencia incluida. No son habilidades de combate.
 Selección: un héroe centrado, flechas para cambiarlo, contador y VFX separado del sprite.
 Migración de combate: estimación determinista de daño físico y mágico portada y contrastada con 192 casos web; todavía sin combate jugable.
+Llegada, ciudad y gremio: sprites reducidos con reposo por transformación, formación en profundidad y panel del gremio con consultas de catálogo; misiones y ascensos pendientes.

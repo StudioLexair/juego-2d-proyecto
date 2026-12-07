@@ -5,10 +5,11 @@ signal entrar(id: String)
 var heroe: Dictionary = {}
 var paso := 0
 var detalles := false
+var tiempo_idle := 0.0
 @onready var encabezado: HBoxContainer = $Encabezado
 @onready var escenario: PanelContainer = $Escenario
 @onready var tarjeta: PanelContainer = $Tarjeta
-@onready var imagen = $Escenario/VBoxContainer/Imagen
+@onready var imagen = $Escenario/VBoxContainer/Vitrina/Imagen
 @onready var marca: Label = $Escenario/VBoxContainer/Marca
 @onready var etiqueta: Label = $Tarjeta/VBoxContainer/Etiqueta
 @onready var nombre: Label = $Tarjeta/VBoxContainer/Nombre
@@ -58,8 +59,10 @@ func _avanzar() -> void:
 func _refrescar() -> void:
  if heroe.is_empty(): return
  var con_companero := paso == 1 or paso == 2
- imagen.visible = con_companero
- marca.visible = not con_companero
+ imagen.visible = true
+ marca.visible = true
+ marca.text = "TU COMPAÑERO" if con_companero else "TU HÉROE"
+ if not con_companero: imagen.texture = load("res://recursos/sprites/%s_idle.webp" % heroe.id)
  ver_mas.visible = con_companero
  info.text = ""
  anterior.disabled = paso == 0
@@ -83,3 +86,8 @@ func _refrescar() -> void:
   info.text = "Vista de prueba: las misiones y el combate aún se están trasladando a Godot."
 
  call_deferred("_acomodar")
+
+func _process(delta: float) -> void:
+ if not is_visible_in_tree() or not imagen.visible: return
+ tiempo_idle += delta
+ MovimientoIdle.aplicar(imagen, tiempo_idle)

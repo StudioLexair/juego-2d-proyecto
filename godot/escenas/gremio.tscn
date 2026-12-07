@@ -1,267 +1,197 @@
-[gd_scene format=3]
+[gd_scene load_steps=8 format=3]
 
-[ext_resource type="Theme" path="res://recursos/fonts/tema_interfaz.tres" id="tema_unificado"]
-[ext_resource type="Script" path="res://pantallas/gremio.gd" id="1_noaji"]
-[ext_resource type="Texture2D" path="res://recursos/guild.jpg" id="2_3jfh7"]
-[ext_resource type="Texture2D" path="res://recursos/sprites/npc_odalys_idle.webp" id="3_j122d"]
+[ext_resource type="Theme" path="res://recursos/fonts/tema_interfaz.tres" id="tema"]
+[ext_resource type="Script" path="res://pantallas/gremio.gd" id="script"]
+[ext_resource type="Texture2D" path="res://recursos/guild.jpg" id="fondo"]
+[ext_resource type="Texture2D" path="res://recursos/sprites/npc_odalys_idle.webp" id="odalys"]
+[ext_resource type="PackedScene" path="res://escenas/personajes/personaje_vista.tscn" id="vista"]
+[ext_resource type="StyleBox" path="res://recursos/interfaz/rediseño/panel_gremio.tres" id="ornamento"]
+[ext_resource type="Texture2D" path="res://recursos/interfaz/rediseño/sombra.png" id="sombra"]
+[sub_resource type="StyleBoxEmpty" id="transparente"]
 
-[ext_resource type="StyleBox" path="res://recursos/interfaz/rediseño/escenario_velo.tres" id="compartido_escenario"]
-[ext_resource type="StyleBox" path="res://recursos/interfaz/rediseño/panel_azul.tres" id="compartido_panel"]
-
-[ext_resource type="PackedScene" path="res://escenas/personajes/personaje_vista.tscn" id="vista_personaje"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sli4v"]
-content_margin_left = 16.0
-content_margin_top = 12.0
-content_margin_right = 16.0
-content_margin_bottom = 12.0
-bg_color = Color(0.07450981, 0.12941177, 0.22352941, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.6627451, 0.54509807, 0.32941177, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qvbyj"]
-content_margin_left = 16.0
-content_margin_top = 12.0
-content_margin_right = 16.0
-content_margin_bottom = 12.0
-bg_color = Color(0.20392157, 0.27450982, 0.3647059, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.95686275, 0.84705883, 0.58431375, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_llnu2"]
-content_margin_left = 16.0
-content_margin_top = 12.0
-content_margin_right = 16.0
-content_margin_bottom = 12.0
-bg_color = Color(0.14117648, 0.23137255, 0.33333334, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.95686275, 0.84705883, 0.58431375, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8mjes"]
-content_margin_left = 16.0
-content_margin_top = 12.0
-content_margin_right = 16.0
-content_margin_bottom = 12.0
-bg_color = Color(0.16078432, 0.21568628, 0.2784314, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.9607843, 0.827451, 0.54509807, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3h07c"]
-content_margin_left = 16.0
-content_margin_top = 12.0
-content_margin_right = 16.0
-content_margin_bottom = 12.0
-bg_color = Color(0.035, 0.055, 0.105, 0.94)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.7137255, 0.6039216, 0.38039216, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3larr"]
-content_margin_left = 16.0
-content_margin_top = 12.0
-content_margin_right = 16.0
-content_margin_bottom = 12.0
-bg_color = Color(0.035, 0.055, 0.105, 0.94)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.7137255, 0.6039216, 0.38039216, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-
-[node name="Gremio" type="Control" unique_id=1948354296]
-theme = ExtResource("tema_unificado")
+[node name="Gremio" type="Control"]
+theme = ExtResource("tema")
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_noaji")
+script = ExtResource("script")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=661805609]
-layout_mode = 0
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("2_3jfh7")
+texture = ExtResource("fondo")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=863982696]
-layout_mode = 0
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
-color = Color(0.02, 0.035, 0.08, 0.38)
+color = Color(0.02, 0.025, 0.06, 0.22)
 
-[node name="Barra" type="HBoxContainer" parent="." unique_id=396958017]
+[node name="Barra" type="HBoxContainer" parent="."]
 layout_mode = 0
 offset_left = 34.0
 offset_top = 22.0
 offset_right = 1246.0
-offset_bottom = 789.0
-
-[node name="Button" type="Button" parent="Barra" unique_id=668095322]
-custom_minimum_size = Vector2(150, 48)
+offset_bottom = 70.0
+[node name="Button" type="Button" parent="Barra"]
+custom_minimum_size = Vector2(145, 44)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.9490196, 0.83137256, 1)
-theme_override_font_sizes/font_size = 17
 text = "← Ciudad"
-
-[node name="Label" type="Label" parent="Barra" unique_id=718453799]
-custom_minimum_size = Vector2(1, 0)
+[node name="Label" type="Label" parent="Barra"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.9529412, 0.8235294, 0.54901963, 1)
+theme_override_colors/font_color = Color(1, 0.9, 0.7, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
 theme_override_font_sizes/font_size = 23
 text = "✦  GREMIO DE AVENTUREROS  ✦"
 horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="Control" type="Control" parent="Barra" unique_id=1587467334]
-custom_minimum_size = Vector2(150, 48)
+[node name="Control" type="Control" parent="Barra"]
+custom_minimum_size = Vector2(145, 44)
 layout_mode = 2
 
-[node name="Contenido" type="HBoxContainer" parent="." unique_id=2112535950]
+[node name="Contenido" type="HBoxContainer" parent="."]
 layout_mode = 0
 offset_left = 34.0
 offset_top = 90.0
 offset_right = 1246.0
-offset_bottom = 10289.0
-theme_override_constants/separation = 20
+offset_bottom = 685.0
+theme_override_constants/separation = 18
 
-[node name="PanelContainer" type="PanelContainer" parent="Contenido" unique_id=793662426]
+[node name="PanelContainer" type="PanelContainer" parent="Contenido"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/panel = ExtResource("compartido_escenario")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Contenido/PanelContainer" unique_id=861982704]
+size_flags_stretch_ratio = 1.05
+theme_override_styles/panel = SubResource("transparente")
+[node name="VBoxContainer" type="VBoxContainer" parent="Contenido/PanelContainer"]
 layout_mode = 2
-
-[node name="Label" type="Label" parent="Contenido/PanelContainer/VBoxContainer" unique_id=1160401669]
-custom_minimum_size = Vector2(1, 0)
+[node name="Espacio" type="Control" parent="Contenido/PanelContainer/VBoxContainer"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.83137256, 0.7137255, 0.4745098, 1)
+size_flags_vertical = 3
+[node name="Label" type="Label" parent="Contenido/PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.64, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
 theme_override_font_sizes/font_size = 15
 text = "GRAN MAESTRA"
 horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="TextureRect" parent="Contenido/PanelContainer/VBoxContainer" instance=ExtResource("vista_personaje")]
-custom_minimum_size = Vector2(300, 300)
+[node name="Vitrina" type="Control" parent="Contenido/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(255, 255)
 layout_mode = 2
-size_flags_vertical = 3
-texture = ExtResource("3_j122d")
-
-[node name="Label2" type="Label" parent="Contenido/PanelContainer/VBoxContainer" unique_id=931381249]
-custom_minimum_size = Vector2(1, 0)
+size_flags_horizontal = 4
+mouse_filter = 2
+[node name="Sombra" type="TextureRect" parent="Contenido/PanelContainer/VBoxContainer/Vitrina"]
+layout_mode = 1
+anchor_left = 0.15
+anchor_top = 0.9
+anchor_right = 0.85
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("sombra")
+expand_mode = 1
+[node name="TextureRect" parent="Contenido/PanelContainer/VBoxContainer/Vitrina" instance=ExtResource("vista")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("odalys")
+[node name="Label2" type="Label" parent="Contenido/PanelContainer/VBoxContainer"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.94509804, 0.8156863, 1)
-theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.95, 0.82, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 20
 text = "Odalys Verhart"
 horizontal_alignment = 1
-autowrap_mode = 3
+[node name="Pie" type="Control" parent="Contenido/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
 
-[node name="PanelContainer2" type="PanelContainer" parent="Contenido" unique_id=1456128304]
+[node name="PanelContainer2" type="PanelContainer" parent="Contenido"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/panel = ExtResource("compartido_panel")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Contenido/PanelContainer2" unique_id=1779949393]
+size_flags_stretch_ratio = 1.0
+theme_override_styles/panel = ExtResource("ornamento")
+[node name="VBoxContainer" type="VBoxContainer" parent="Contenido/PanelContainer2"]
 layout_mode = 2
-theme_override_constants/separation = 14
-
-[node name="Label" type="Label" parent="Contenido/PanelContainer2/VBoxContainer" unique_id=1973538222]
+theme_override_constants/separation = 8
+[node name="Label" type="Label" parent="Contenido/PanelContainer2/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.76, 0.47, 1)
+theme_override_font_sizes/font_size = 14
+text = "✦  SEDE DE AURELIA"
+[node name="Label2" type="Label" parent="Contenido/PanelContainer2/VBoxContainer"]
 custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.83137256, 0.7137255, 0.4745098, 1)
-theme_override_font_sizes/font_size = 15
-text = "BIENVENIDO AL GREMIO"
-autowrap_mode = 3
-
-[node name="Label2" type="Label" parent="Contenido/PanelContainer2/VBoxContainer" unique_id=166538284]
-custom_minimum_size = Vector2(1, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.94509804, 0.8156863, 1)
-theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 0.95, 0.84, 1)
+theme_override_font_sizes/font_size = 25
 text = "Gremio de Aventureros"
 autowrap_mode = 3
-
-[node name="Label3" type="Label" parent="Contenido/PanelContainer2/VBoxContainer" unique_id=15698510]
-custom_minimum_size = Vector2(1, 0)
+[node name="Pestanas" type="HBoxContainer" parent="Contenido/PanelContainer2/VBoxContainer"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.9647059, 0.93333334, 0.8627451, 1)
-theme_override_font_sizes/font_size = 18
-text = "Explorar mazmorras, eliminar monstruos, investigar ruinas, rescatar personas, escoltar viajeros y proteger inocentes."
-autowrap_mode = 3
-
-[node name="Label4" type="Label" parent="Contenido/PanelContainer2/VBoxContainer" unique_id=133521867]
-custom_minimum_size = Vector2(1, 0)
+theme_override_constants/separation = 5
+[node name="Resumen" type="Button" parent="Contenido/PanelContainer2/VBoxContainer/Pestanas"]
+custom_minimum_size = Vector2(0, 39)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.9098039, 0.8392157, 0.6666667, 1)
-theme_override_font_sizes/font_size = 17
-text = "ACTIVIDADES
-Caza, escolta, rescate, mazmorras"
-autowrap_mode = 3
-
-[node name="Label5" type="Label" parent="Contenido/PanelContainer2/VBoxContainer" unique_id=1342890977]
-custom_minimum_size = Vector2(1, 0)
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "Gremio"
+[node name="Personas" type="Button" parent="Contenido/PanelContainer2/VBoxContainer/Pestanas"]
+custom_minimum_size = Vector2(0, 39)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.79607844, 0.84705883, 0.8980392, 1)
-theme_override_font_sizes/font_size = 16
-text = "NORMAS
-• Neutral ante guerras entre reinos.
-• Acepta contratos civiles aun en guerra.
-• Interviene si hay amenaza directa a miembros, sedes o población."
-autowrap_mode = 3
-
-[node name="Control" type="Control" parent="Contenido/PanelContainer2/VBoxContainer" unique_id=1041973637]
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "Personas"
+[node name="Sucursales" type="Button" parent="Contenido/PanelContainer2/VBoxContainer/Pestanas"]
+custom_minimum_size = Vector2(0, 39)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "Sucursales"
+[node name="Scroll" type="ScrollContainer" parent="Contenido/PanelContainer2/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
-
-[node name="Label6" type="Label" parent="Contenido/PanelContainer2/VBoxContainer" unique_id=275097812]
+horizontal_scroll_mode = 0
+[node name="Texto" type="VBoxContainer" parent="Contenido/PanelContainer2/VBoxContainer/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+[node name="Descripcion" type="Label" parent="Contenido/PanelContainer2/VBoxContainer/Scroll/Texto"]
 custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.72156864, 0.78039217, 0.84705883, 1)
+theme_override_colors/font_color = Color(0.97, 0.94, 0.87, 1)
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+[node name="Detalles" type="Label" parent="Contenido/PanelContainer2/VBoxContainer/Scroll/Texto"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.88, 0.92, 1)
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+[node name="Aviso" type="Label" parent="Contenido/PanelContainer2/VBoxContainer"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.77, 0.8, 0.84, 1)
 theme_override_font_sizes/font_size = 14
-text = "El tablón de misiones y los ascensos están en desarrollo."
+text = "Tablón de misiones y ascensos: en desarrollo."
 autowrap_mode = 3
