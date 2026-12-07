@@ -1,0 +1,2190 @@
+{
+  "casos": [
+    {
+      "estabilidad": 55,
+      "mercado": 1,
+      "fama": 0,
+      "guerra": false,
+      "gremios": [],
+      "compra": 1,
+      "venta": 1,
+      "objetos": [
+        {
+          "id": "pot_s",
+          "precio": 40,
+          "disponible": true
+        },
+        {
+          "id": "pot_m",
+          "precio": 200,
+          "disponible": true
+        },
+        {
+          "id": "pot_l",
+          "precio": 900,
+          "disponible": false
+        },
+        {
+          "id": "pot_x",
+          "precio": 4500,
+          "disponible": false
+        },
+        {
+          "id": "eth_s",
+          "precio": 60,
+          "disponible": true
+        },
+        {
+          "id": "eth_m",
+          "precio": 320,
+          "disponible": true
+        },
+        {
+          "id": "eth_l",
+          "precio": 1500,
+          "disponible": false
+        },
+        {
+          "id": "rev",
+          "precio": 900,
+          "disponible": false
+        },
+        {
+          "id": "anti",
+          "precio": 50,
+          "disponible": true
+        },
+        {
+          "id": "torch",
+          "precio": 120,
+          "disponible": true
+        },
+        {
+          "id": "ration",
+          "precio": 90,
+          "disponible": true
+        },
+        {
+          "id": "bomb",
+          "precio": 250,
+          "disponible": true
+        }
+      ],
+      "equipos": [
+        {
+          "id": "w_blade_0",
+          "precio": 150
+        },
+        {
+          "id": "a_0",
+          "precio": 180
+        },
+        {
+          "id": "c_0",
+          "precio": 140
+        }
+      ],
+      "valorMateriales": 1234,
+      "precioVenta": 740
+    },
+    {
+      "estabilidad": 55,
+      "mercado": 1,
+      "fama": 0,
+      "guerra": false,
+      "gremios": [
+        "comerciantes"
+      ],
+      "compra": 0.9,
+      "venta": 1.1,
+      "objetos": [
+        {
+          "id": "pot_s",
+          "precio": 36,
+          "disponible": true
+        },
+        {
+          "id": "pot_m",
+          "precio": 180,
+          "disponible": true
+        },
+        {
+          "id": "pot_l",
+          "precio": 810,
+          "disponible": false
+        },
+        {
+          "id": "pot_x",
+          "precio": 4050,
+          "disponible": false
+        },
+        {
+          "id": "eth_s",
+          "precio": 54,
+          "disponible": true
+        },
+        {
+          "id": "eth_m",
+          "precio": 288,
+          "disponible": true
+        },
+        {
+          "id": "eth_l",
+          "precio": 1350,
+          "disponible": false
+        },
+        {
+          "id": "rev",
+          "precio": 810,
+          "disponible": false
+        },
+        {
+          "id": "anti",
+          "precio": 45,
+          "disponible": true
+        },
+        {
+          "id": "torch",
+          "precio": 108,
+          "disponible": true
+        },
+        {
+          "id": "ration",
+          "precio": 81,
+          "disponible": true
+        },
+        {
+          "id": "bomb",
+          "precio": 225,
+          "disponible": true
+        }
+      ],
+      "equipos": [
+        {
+          "id": "w_blade_0",
+          "precio": 135
+        },
+        {
+          "id": "a_0",
+          "precio": 162
+        },
+        {
+          "id": "c_0",
+          "precio": 126
+        }
+      ],
+      "valorMateriales": 1234,
+      "precioVenta": 814
+    },
+    {
+      "estabilidad": 55,
+      "mercado": 1,
+      "fama": 0,
+      "guerra": false,
+      "gremios": [
+        "ladrones"
+      ],
+      "compra": 0.95,
+      "venta": 1,
+      "objetos": [
+        {
+          "id": "pot_s",
+          "precio": 38,
+          "disponible": true
+        },
+        {
+          "id": "pot_m",
+          "precio": 190,
+          "disponible": true
+        },
+        {
+          "id": "pot_l",
+          "precio": 855,
+          "disponible": false
+        },
+        {
+          "id": "pot_x",
+          "precio": 4275,
+          "disponible": false
+        },
+        {
+          "id": "eth_s",
+          "precio": 57,
+          "disponible": true
+        },
+        {
+          "id": "eth_m",
+          "precio": 304,
+          "disponible": true
+        },
+        {
+          "id": "eth_l",
+          "precio": 1425,
+          "disponible": false
+        },
+        {
+          "id": "rev",
+          "precio": 855,
+          "disponible": false
+        },
+        {
+          "id": "anti",
+          "precio": 48,
+          "disponible": true
+        },
+        {
+          "id": "torch",
+          "precio": 114,
+          "disponible": true
+        },
+        {
+          "id": "ration",
+          "precio": 86,
+          "disponible": true
+        },
+        {
+          "id": "bomb",
+          "precio": 238,
+          "disponible": true
+        }
+      ],
+      "equipos": [
+        {
+          "id": "w_blade_0",
+          "precio": 143
+        },
+        {
+          "id": "a_0",
+          "precio": 171
+        },
+        {
+          "id": "c_0",
+          "precio": 133
+        }
+      ],
+      "valorMateriales": 1234,
+      "precioVenta": 740
+    },
+    {
+      "estabilidad": 55,
+      "mercado": 1,
+      "fama": 0,
+      "guerra": false,
+      "gremios": [
+        "alquimistas"
+      ],
+      "compra": 1,
+      "venta": 1,
+      "objetos": [
+        {
+          "id": "pot_s",
+          "precio": 32,
+          "disponible": true
+        },
+        {
+          "id": "pot_m",
+          "precio": 160,
+          "disponible": true
+        },
+        {
+          "id": "pot_l",
+          "precio": 720,
+          "disponible": false
+        },
+        {
+          "id": "pot_x",
+          "precio": 3600,
+          "disponible": false
+        },
+        {
+          "id": "eth_s",
+          "precio": 48,
+          "disponible": true
+        },
+        {
+          "id": "eth_m",
+          "precio": 256,
+          "disponible": true
+        },
+        {
+          "id": "eth_l",
+          "precio": 1200,
+          "disponible": false
+        },
+        {
+          "id": "rev",
+          "precio": 900,
+          "disponible": false
+        },
+        {
+          "id": "anti",
+          "precio": 50,
+          "disponible": true
+        },
+        {
+          "id": "torch",
+          "precio": 120,
+          "disponible": true
+        },
+        {
+          "id": "ration",
+          "precio": 90,
+          "disponible": true
+        },
+        {
+          "id": "bomb",
+          "precio": 250,
+          "disponible": true
+        }
+      ],
+      "equipos": [
+        {
+          "id": "w_blade_0",
+          "precio": 150
+        },
+        {
+          "id": "a_0",
+          "precio": 180
+        },
+        {
+          "id": "c_0",
+          "precio": 140
+        }
+      ],
+      "valorMateriales": 1234,
+      "precioVenta": 740
+    },
+    {
+      "estabilidad": 55,
+      "mercado": 1,
+      "fama": 0,
+      "guerra": false,
+      "gremios": [
+        "artesanos"
+      ],
+      "compra": 1,
+      "venta": 1,
+      "objetos": [
+        {
+          "id": "pot_s",
+          "precio": 40,
+          "disponible": true
+        },
+        {
+          "id": "pot_m",
+          "precio": 200,
+          "disponible": true
+        },
+        {
+          "id": "pot_l",
+          "precio": 900,
+          "disponible": false
+        },
+        {
+          "id": "pot_x",
+          "precio": 4500,
+          "disponible": false
+        },
+        {
+          "id": "eth_s",
+          "precio": 60,
+          "disponible": true
+        },
+        {
+          "id": "eth_m",
+          "precio": 320,
+          "disponible": true
+        },
+        {
+          "id": "eth_l",
+          "precio": 1500,
+          "disponible": false
+        },
+        {
+          "id": "rev",
+          "precio": 900,
+          "disponible": false
+        },
+        {
+          "id": "anti",
+          "precio": 50,
+          "disponible": true
+        },
+        {
+          "id": "torch",
+          "precio": 120,
+          "disponible": true
+        },
+        {
+          "id": "ration",
+          "precio": 90,
+          "disponible": true
+        },
+        {
+          "id": "bomb",
+          "precio": 250,
+          "disponible": true
+        }
+      ],
+      "equipos": [
+        {
+          "id": "w_blade_0",
+          "precio": 128
+        },
+        {
+          "id": "a_0",
+          "precio": 153
+        },
+        {
+          "id": "c_0",
+          "precio": 119
+        }
+      ],
+      "valorMateriales": 1234,
+      "precioVenta": 740
+    },
+    {
+      "estabilidad": 55,
+      "mercado": 1,
+      "fama": 0,
+      "guerra": false,
+      "gremios": [
+        "comerciantes",
+        "ladrones",
+        "alquimistas",
+        "artesanos"
+      ],
+      "compra": 0.855,
+      "venta": 1.1,
+      "objetos": [
+        {
+          "id": "pot_s",
+          "precio": 27,
+          "disponible": true
+        },
+        {
+          "id": "pot_m",
+          "precio": 137,
+          "disponible": true
+        },
+        {
+          "id": "pot_l",
+          "precio": 616,
+          "disponible": false
+        },
+        {
+          "id": "pot_x",
+          "precio": 3078,
+          "disponible": false
+        },
+        {
+          "id": "eth_s",
+          "precio": 41,
+          "disponible": true
+        },
+        {
+          "id": "eth_m",
+          "precio": 219,
+          "disponible": true
+        },
+        {
+          "id": "eth_l",
+          "precio": 1026,
+          "disponible": false
+        },
+        {
+          "id": "rev",
+          "precio": 770,
+          "disponible": false
+        },
+        {
+          "id": "anti",
+          "precio": 43,
+          "disponible": true
+        },
+        {
+          "id": "torch",
+          "precio": 103,
+          "disponible": true
+        },
+        {
+          "id": "ration",
+          "precio": 77,
+          "disponible": true
+        },
+        {
+          "id": "bomb",
+          "precio": 214,
+          "disponible": true
+        }
+      ],
+      "equipos": [
+        {
+          "id": "w_blade_0",
+          "precio": 109
+        },
+        {
+          "id": "a_0",
+          "precio": 131
+        },
+        {
+          "id": "c_0",
+          "precio": 102
+        }
+      ],
+      "valorMateriales": 1234,
+      "precioVenta": 814
+    },
+    {
+      "estabilidad": 20,
+      "mercado": 1.2,
+      "fama": 20,
+      "guerra": true,
+      "gremios": [],
+      "compra": 1.674909090909091,
+      "venta": 1.674909090909091,
+      "objetos": [
+        {
+          "id": "pot_s",
+          "precio": 67,
+          "disponible": true
+        },
+        {
+          "id": "pot_m",
+          "precio": 335,
+          "disponible": true
+        },
+        {
+          "id": "pot_l",
+          "precio": 1507,
+          "disponible": false
+        },
+        {
+          "id": "pot_x",
+          "precio": 7537,
+          "disponible": false
+        },
+        {
+          "id": "eth_s",
+          "precio": 100,
+          "disponible": true
+        },
+        {
+          "id": "eth_m",
+          "precio": 536,
+          "disponible": true
+        },
+        {
+          "id": "eth_l",
+          "precio": 2512,
+          "disponible": false
+        },
+        {
+          "id": "rev",
+          "precio": 1507,
+          "disponible": false
+        },
+        {
+          "id": "anti",
+          "precio": 84,
+          "disponible": true
+        },
+        {
+          "id": "torch",
+          "precio": 201,
+          "disponible": true
+        },
+        {
+          "id": "ration",
+          "precio": 151,
+          "disponible": true
+        },
+        {
+          "id": "bomb",
+          "precio": 419,
+          "disponible": true
+        }
+      ],
+      "equipos": [
+        {
+          "id": "w_blade_0",
+          "precio": 251
+        },
+        {
+          "id": "a_0",
+          "precio": 301
+        },
+        {
+          "id": "c_0",
+          "precio": 234
+        }
+      ],
+      "valorMateriales": 1234,
+      "precioVenta": 1240
+    },
+    {
+      "estabilidad": 20,
+      "mercado": 1.2,
+      "fama": 20,
+      "guerra": true,
+      "gremios": [
+        "comerciantes"
+      ],
+      "compra": 1.5074181818181818,
+      "venta": 1.8424,
+      "objetos": [
+        {
+          "id": "pot_s",
+          "precio": 60,
+          "disponible": true
+        },
+        {
+          "id": "pot_m",
+          "precio": 301,
+          "disponible": true
+        },
+        {
+          "id": "pot_l",
+          "precio": 1357,
+          "disponible": false
+        },
+        {
+          "id": "pot_x",
+          "precio": 6783,
+          "disponible": false
+        },
+        {
+          "id": "eth_s",
+          "precio": 90,
+          "disponible": true
+        },
+        {
+          "id": "eth_m",
+          "precio": 482,
+          "disponible": true
+        },
+        {
+          "id": "eth_l",
+          "precio": 2261,
+          "disponible": false
+        },
+        {
+          "id": "rev",
+          "precio": 1357,
+          "disponible": false
+        },
+        {
+          "id": "anti",
+          "precio": 75,
+          "disponible": true
+        },
+        {
+          "id": "torch",
+          "precio": 181,
+          "disponible": true
+        },
+        {
+          "id": "ration",
+          "precio": 136,
+          "disponible": true
+        },
+        {
+          "id": "bomb",
+          "precio": 377,
+          "disponible": true
+        }
+      ],
+      "equipos": [
+        {
+          "id": "w_blade_0",
+          "precio": 226
+        },
+        {
+          "id": "a_0",
+          "precio": 271
+        },
+        {
+          "id": "c_0",
+          "precio": 211
+        }
+      ],
+      "valorMateriales": 1234,
+      "precioVenta": 1364
+    },
+    {
+      "estabilidad": 20,
+      "mercado": 1.2,
+      "fama": 20,
+      "guerra": true,
+      "gremios": [
+        "ladrones"
+      ],
+      "compra": 1.5911636363636363,
+      "venta": 1.674909090909091,
+      "objetos": [
+        {
+          "id": "pot_s",
+          "precio": 64,
+          "disponible": true
+        },
+        {
+          "id": "pot_m",
+          "precio": 318,
+          "disponible": true
+        },
+        {
+          "id": "pot_l",
+          "precio": 1432,
+          "disponible": false
+        },
+        {
+          "id": "pot_x",
+          "precio": 7160,
+          "disponible": false
+        },
+        {
+          "id": "eth_s",
+          "precio": 95,
+          "disponible": true
+        },
+        {
+          "id": "eth_m",
+          "precio": 509,
+          "disponible": true
+        },
+        {
+          "id": "eth_l",
+          "precio": 2387,
+          "disponible": false
+        },
+        {
+          "id": "rev",
+          "precio": 1432,
+          "disponible": false
+        },
+        {
+          "id": "anti",
+          "precio": 80,
+          "disponible": true
+        },
+        {
+          "id": "torch",
+          "precio": 191,
+          "disponible": true
+        },
+        {
+          "id": "ration",
+          "precio": 143,
+          "disponible": true
+        },
+        {
+          "id": "bomb",
+          "precio": 398,
+          "disponible": true
+        }
+      ],
+      "equipos": [
+        {
+          "id": "w_blade_0",
+          "precio": 239
+        },
+        {
+          "id": "a_0",
+          "precio": 286
+        },
+        {
+          "id": "c_0",
+          "precio": 223
+        }
+      ],
+      "valorMateriales": 1234,
+      "precioVenta": 1240
+    },
+    {
+      "estabilidad": 20,
+      "mercado": 1.2,
+      "fama": 20,
+      "guerra": true,
+      "gremios": [
+        "alquimistas"
+      ],
+      "compra": 1.674909090909091,
+      "venta": 1.674909090909091,
+      "objetos": [
+        {
+          "id": "pot_s",
+          "precio": 54,
+          "disponible": true
+        },
+        {
+          "id": "pot_m",
+          "precio": 268,
+          "disponible": true
+        },
+        {
+          "id": "pot_l",
+          "precio": 1206,
+          "disponible": false
+        },
+        {
+          "id": "pot_x",
+          "precio": 6030,
+          "disponible": false
+        },
+        {
+          "id": "eth_s",
+          "precio": 80,
+          "disponible": true
+        },
+        {
+          "id": "eth_m",
+          "precio": 429,
+          "disponible": true
+        },
+        {
+          "id": "eth_l",
+          "precio": 2010,
+          "disponible": false
+        },
+        {
+          "id": "rev",
+          "precio": 1507,
+          "disponible": false
+        },
+        {
+          "id": "anti",
+          "precio": 84,
+          "disponible": true
+        },
+        {
+          "id": "torch",
+          "precio": 201,
+          "disponible": true
+        },
+        {
+          "id": "ration",
+          "precio": 151,
+          "disponible": true
+        },
+        {
+          "id": "bomb",
+          "precio": 419,
+          "disponible": true
+        }
+      ],
+      "equipos": [
+        {
+          "id": "w_blade_0",
+          "precio": 251
+        },
+        {
+          "id": "a_0",
+          "precio": 301
+        },
+        {
+          "id": "c_0",
+          "precio": 234
+        }
+      ],
+      "valorMateriales": 1234,
+      "precioVenta": 1240
+    },
+    {
+      "estabilidad": 20,
+      "mercado": 1.2,
+      "fama": 20,
+      "guerra": true,
+      "gremios": [
+        "artesanos"
+      ],
+      "compra": 1.674909090909091,
+      "venta": 1.674909090909091,
+      "objetos": [
+        {
+          "id": "pot_s",
+          "precio": 67,
+          "disponible": true
+        },
+        {
+          "id": "pot_m",
+          "precio": 335,
+          "disponible": true
+        },
+        {
+          "id": "pot_l",
+          "precio": 1507,
+          "disponible": false
+        },
+        {
+          "id": "pot_x",
+          "precio": 7537,
+          "disponible": false
+        },
+        {
+          "id": "eth_s",
+          "precio": 100,
+          "disponible": true
+        },
+        {
+          "id": "eth_m",
+          "precio": 536,
+          "disponible": true
+        },
+        {
+          "id": "eth_l",
+          "precio": 2512,
+          "disponible": false
+        },
+        {
+          "id": "rev",
+          "precio": 1507,
+          "disponible": false
+        },
+        {
+          "id": "anti",
+          "precio": 84,
+          "disponible": true
+        },
+        {
+          "id": "torch",
+          "precio": 201,
+          "disponible": true
+        },
+        {
+          "id": "ration",
+          "precio": 151,
+          "disponible": true
+        },
+        {
+          "id": "bomb",
+          "precio": 419,
+          "disponible": true
+        }
+      ],
+      "equipos": [
+        {
+          "id": "w_blade_0",
+          "precio": 214
+        },
+        {
+          "id": "a_0",
+          "precio": 256
+        },
+        {
+          "id": "c_0",
+          "precio": 199
+        }
+      ],
+      "valorMateriales": 1234,
+      "precioVenta": 1240
+    },
+    {
+      "estabilidad": 20,
+      "mercado": 1.2,
+      "fama": 20,
+      "guerra": true,
+      "gremios": [
+        "comerciantes",
+        "ladrones",
+        "alquimistas",
+        "artesanos"
+      ],
+      "compra": 1.4320472727272726,
+      "venta": 1.8424,
+      "objetos": [
+        {
+          "id": "pot_s",
+          "precio": 46,
+          "disponible": true
+        },
+        {
+          "id": "pot_m",
+          "precio": 229,
+          "disponible": true
+        },
+        {
+          "id": "pot_l",
+          "precio": 1031,
+          "disponible": false
+        },
+        {
+          "id": "pot_x",
+          "precio": 5155,
+          "disponible": false
+        },
+        {
+          "id": "eth_s",
+          "precio": 69,
+          "disponible": true
+        },
+        {
+          "id": "eth_m",
+          "precio": 367,
+          "disponible": true
+        },
+        {
+          "id": "eth_l",
+          "precio": 1718,
+          "disponible": false
+        },
+        {
+          "id": "rev",
+          "precio": 1289,
+          "disponible": false
+        },
+        {
+          "id": "anti",
+          "precio": 72,
+          "disponible": true
+        },
+        {
+          "id": "torch",
+          "precio": 172,
+          "disponible": true
+        },
+        {
+          "id": "ration",
+          "precio": 129,
+          "disponible": true
+        },
+        {
+          "id": "bomb",
+          "precio": 358,
+          "disponible": true
+        }
+      ],
+      "equipos": [
+        {
+          "id": "w_blade_0",
+          "precio": 183
+        },
+        {
+          "id": "a_0",
+          "precio": 219
+        },
+        {
+          "id": "c_0",
+          "precio": 170
+        }
+      ],
+      "valorMateriales": 1234,
+      "precioVenta": 1364
+    },
+    {
+      "estabilidad": 90,
+      "mercado": 0.8,
+      "fama": 95,
+      "guerra": false,
+      "gremios": [],
+      "compra": 0.6,
+      "venta": 0.6,
+      "objetos": [
+        {
+          "id": "pot_s",
+          "precio": 24,
+          "disponible": true
+        },
+        {
+          "id": "pot_m",
+          "precio": 120,
+          "disponible": true
+        },
+        {
+          "id": "pot_l",
+          "precio": 540,
+          "disponible": false
+        },
+        {
+          "id": "pot_x",
+          "precio": 2700,
+          "disponible": false
+        },
+        {
+          "id": "eth_s",
+          "precio": 36,
+          "disponible": true
+        },
+        {
+          "id": "eth_m",
+          "precio": 192,
+          "disponible": true
+        },
+        {
+          "id": "eth_l",
+          "precio": 900,
+          "disponible": false
+        },
+        {
+          "id": "rev",
+          "precio": 540,
+          "disponible": false
+        },
+        {
+          "id": "anti",
+          "precio": 30,
+          "disponible": true
+        },
+        {
+          "id": "torch",
+          "precio": 72,
+          "disponible": true
+        },
+        {
+          "id": "ration",
+          "precio": 54,
+          "disponible": true
+        },
+        {
+          "id": "bomb",
+          "precio": 150,
+          "disponible": true
+        }
+      ],
+      "equipos": [
+        {
+          "id": "w_blade_0",
+          "precio": 90
+        },
+        {
+          "id": "a_0",
+          "precio": 108
+        },
+        {
+          "id": "c_0",
+          "precio": 84
+        }
+      ],
+      "valorMateriales": 1234,
+      "precioVenta": 444
+    },
+    {
+      "estabilidad": 90,
+      "mercado": 0.8,
+      "fama": 95,
+      "guerra": false,
+      "gremios": [
+        "comerciantes"
+      ],
+      "compra": 0.6,
+      "venta": 0.6564000000000002,
+      "objetos": [
+        {
+          "id": "pot_s",
+          "precio": 24,
+          "disponible": true
+        },
+        {
+          "id": "pot_m",
+          "precio": 120,
+          "disponible": true
+        },
+        {
+          "id": "pot_l",
+          "precio": 540,
+          "disponible": false
+        },
+        {
+          "id": "pot_x",
+          "precio": 2700,
+          "disponible": false
+        },
+        {
+          "id": "eth_s",
+          "precio": 36,
+          "disponible": true
+        },
+        {
+          "id": "eth_m",
+          "precio": 192,
+          "disponible": true
+        },
+        {
+          "id": "eth_l",
+          "precio": 900,
+          "disponible": false
+        },
+        {
+          "id": "rev",
+          "precio": 540,
+          "disponible": false
+        },
+        {
+          "id": "anti",
+          "precio": 30,
+          "disponible": true
+        },
+        {
+          "id": "torch",
+          "precio": 72,
+          "disponible": true
+        },
+        {
+          "id": "ration",
+          "precio": 54,
+          "disponible": true
+        },
+        {
+          "id": "bomb",
+          "precio": 150,
+          "disponible": true
+        }
+      ],
+      "equipos": [
+        {
+          "id": "w_blade_0",
+          "precio": 90
+        },
+        {
+          "id": "a_0",
+          "precio": 108
+        },
+        {
+          "id": "c_0",
+          "precio": 84
+        }
+      ],
+      "valorMateriales": 1234,
+      "precioVenta": 486
+    },
+    {
+      "estabilidad": 90,
+      "mercado": 0.8,
+      "fama": 95,
+      "guerra": false,
+      "gremios": [
+        "ladrones"
+      ],
+      "compra": 0.6,
+      "venta": 0.6,
+      "objetos": [
+        {
+          "id": "pot_s",
+          "precio": 24,
+          "disponible": true
+        },
+        {
+          "id": "pot_m",
+          "precio": 120,
+          "disponible": true
+        },
+        {
+          "id": "pot_l",
+          "precio": 540,
+          "disponible": false
+        },
+        {
+          "id": "pot_x",
+          "precio": 2700,
+          "disponible": false
+        },
+        {
+          "id": "eth_s",
+          "precio": 36,
+          "disponible": true
+        },
+        {
+          "id": "eth_m",
+          "precio": 192,
+          "disponible": true
+        },
+        {
+          "id": "eth_l",
+          "precio": 900,
+          "disponible": false
+        },
+        {
+          "id": "rev",
+          "precio": 540,
+          "disponible": false
+        },
+        {
+          "id": "anti",
+          "precio": 30,
+          "disponible": true
+        },
+        {
+          "id": "torch",
+          "precio": 72,
+          "disponible": true
+        },
+        {
+          "id": "ration",
+          "precio": 54,
+          "disponible": true
+        },
+        {
+          "id": "bomb",
+          "precio": 150,
+          "disponible": true
+        }
+      ],
+      "equipos": [
+        {
+          "id": "w_blade_0",
+          "precio": 90
+        },
+        {
+          "id": "a_0",
+          "precio": 108
+        },
+        {
+          "id": "c_0",
+          "precio": 84
+        }
+      ],
+      "valorMateriales": 1234,
+      "precioVenta": 444
+    },
+    {
+      "estabilidad": 90,
+      "mercado": 0.8,
+      "fama": 95,
+      "guerra": false,
+      "gremios": [
+        "alquimistas"
+      ],
+      "compra": 0.6,
+      "venta": 0.6,
+      "objetos": [
+        {
+          "id": "pot_s",
+          "precio": 19,
+          "disponible": true
+        },
+        {
+          "id": "pot_m",
+          "precio": 96,
+          "disponible": true
+        },
+        {
+          "id": "pot_l",
+          "precio": 432,
+          "disponible": false
+        },
+        {
+          "id": "pot_x",
+          "precio": 2160,
+          "disponible": false
+        },
+        {
+          "id": "eth_s",
+          "precio": 29,
+          "disponible": true
+        },
+        {
+          "id": "eth_m",
+          "precio": 154,
+          "disponible": true
+        },
+        {
+          "id": "eth_l",
+          "precio": 720,
+          "disponible": false
+        },
+        {
+          "id": "rev",
+          "precio": 540,
+          "disponible": false
+        },
+        {
+          "id": "anti",
+          "precio": 30,
+          "disponible": true
+        },
+        {
+          "id": "torch",
+          "precio": 72,
+          "disponible": true
+        },
+        {
+          "id": "ration",
+          "precio": 54,
+          "disponible": true
+        },
+        {
+          "id": "bomb",
+          "precio": 150,
+          "disponible": true
+        }
+      ],
+      "equipos": [
+        {
+          "id": "w_blade_0",
+          "precio": 90
+        },
+        {
+          "id": "a_0",
+          "precio": 108
+        },
+        {
+          "id": "c_0",
+          "precio": 84
+        }
+      ],
+      "valorMateriales": 1234,
+      "precioVenta": 444
+    },
+    {
+      "estabilidad": 90,
+      "mercado": 0.8,
+      "fama": 95,
+      "guerra": false,
+      "gremios": [
+        "artesanos"
+      ],
+      "compra": 0.6,
+      "venta": 0.6,
+      "objetos": [
+        {
+          "id": "pot_s",
+          "precio": 24,
+          "disponible": true
+        },
+        {
+          "id": "pot_m",
+          "precio": 120,
+          "disponible": true
+        },
+        {
+          "id": "pot_l",
+          "precio": 540,
+          "disponible": false
+        },
+        {
+          "id": "pot_x",
+          "precio": 2700,
+          "disponible": false
+        },
+        {
+          "id": "eth_s",
+          "precio": 36,
+          "disponible": true
+        },
+        {
+          "id": "eth_m",
+          "precio": 192,
+          "disponible": true
+        },
+        {
+          "id": "eth_l",
+          "precio": 900,
+          "disponible": false
+        },
+        {
+          "id": "rev",
+          "precio": 540,
+          "disponible": false
+        },
+        {
+          "id": "anti",
+          "precio": 30,
+          "disponible": true
+        },
+        {
+          "id": "torch",
+          "precio": 72,
+          "disponible": true
+        },
+        {
+          "id": "ration",
+          "precio": 54,
+          "disponible": true
+        },
+        {
+          "id": "bomb",
+          "precio": 150,
+          "disponible": true
+        }
+      ],
+      "equipos": [
+        {
+          "id": "w_blade_0",
+          "precio": 77
+        },
+        {
+          "id": "a_0",
+          "precio": 92
+        },
+        {
+          "id": "c_0",
+          "precio": 71
+        }
+      ],
+      "valorMateriales": 1234,
+      "precioVenta": 444
+    },
+    {
+      "estabilidad": 90,
+      "mercado": 0.8,
+      "fama": 95,
+      "guerra": false,
+      "gremios": [
+        "comerciantes",
+        "ladrones",
+        "alquimistas",
+        "artesanos"
+      ],
+      "compra": 0.6,
+      "venta": 0.6564000000000002,
+      "objetos": [
+        {
+          "id": "pot_s",
+          "precio": 19,
+          "disponible": true
+        },
+        {
+          "id": "pot_m",
+          "precio": 96,
+          "disponible": true
+        },
+        {
+          "id": "pot_l",
+          "precio": 432,
+          "disponible": false
+        },
+        {
+          "id": "pot_x",
+          "precio": 2160,
+          "disponible": false
+        },
+        {
+          "id": "eth_s",
+          "precio": 29,
+          "disponible": true
+        },
+        {
+          "id": "eth_m",
+          "precio": 154,
+          "disponible": true
+        },
+        {
+          "id": "eth_l",
+          "precio": 720,
+          "disponible": false
+        },
+        {
+          "id": "rev",
+          "precio": 540,
+          "disponible": false
+        },
+        {
+          "id": "anti",
+          "precio": 30,
+          "disponible": true
+        },
+        {
+          "id": "torch",
+          "precio": 72,
+          "disponible": true
+        },
+        {
+          "id": "ration",
+          "precio": 54,
+          "disponible": true
+        },
+        {
+          "id": "bomb",
+          "precio": 150,
+          "disponible": true
+        }
+      ],
+      "equipos": [
+        {
+          "id": "w_blade_0",
+          "precio": 77
+        },
+        {
+          "id": "a_0",
+          "precio": 92
+        },
+        {
+          "id": "c_0",
+          "precio": 71
+        }
+      ],
+      "valorMateriales": 1234,
+      "precioVenta": 486
+    },
+    {
+      "estabilidad": 0,
+      "mercado": 2,
+      "fama": -20,
+      "guerra": true,
+      "gremios": [],
+      "compra": 2.2,
+      "venta": 2.2,
+      "objetos": [
+        {
+          "id": "pot_s",
+          "precio": 88,
+          "disponible": true
+        },
+        {
+          "id": "pot_m",
+          "precio": 440,
+          "disponible": true
+        },
+        {
+          "id": "pot_l",
+          "precio": 1980,
+          "disponible": false
+        },
+        {
+          "id": "pot_x",
+          "precio": 9900,
+          "disponible": false
+        },
+        {
+          "id": "eth_s",
+          "precio": 132,
+          "disponible": true
+        },
+        {
+          "id": "eth_m",
+          "precio": 704,
+          "disponible": true
+        },
+        {
+          "id": "eth_l",
+          "precio": 3300,
+          "disponible": false
+        },
+        {
+          "id": "rev",
+          "precio": 1980,
+          "disponible": false
+        },
+        {
+          "id": "anti",
+          "precio": 110,
+          "disponible": true
+        },
+        {
+          "id": "torch",
+          "precio": 264,
+          "disponible": true
+        },
+        {
+          "id": "ration",
+          "precio": 198,
+          "disponible": true
+        },
+        {
+          "id": "bomb",
+          "precio": 550,
+          "disponible": true
+        }
+      ],
+      "equipos": [
+        {
+          "id": "w_blade_0",
+          "precio": 330
+        },
+        {
+          "id": "a_0",
+          "precio": 396
+        },
+        {
+          "id": "c_0",
+          "precio": 308
+        }
+      ],
+      "valorMateriales": 1234,
+      "precioVenta": 1629
+    },
+    {
+      "estabilidad": 0,
+      "mercado": 2,
+      "fama": -20,
+      "guerra": true,
+      "gremios": [
+        "comerciantes"
+      ],
+      "compra": 2.2,
+      "venta": 2.2,
+      "objetos": [
+        {
+          "id": "pot_s",
+          "precio": 88,
+          "disponible": true
+        },
+        {
+          "id": "pot_m",
+          "precio": 440,
+          "disponible": true
+        },
+        {
+          "id": "pot_l",
+          "precio": 1980,
+          "disponible": false
+        },
+        {
+          "id": "pot_x",
+          "precio": 9900,
+          "disponible": false
+        },
+        {
+          "id": "eth_s",
+          "precio": 132,
+          "disponible": true
+        },
+        {
+          "id": "eth_m",
+          "precio": 704,
+          "disponible": true
+        },
+        {
+          "id": "eth_l",
+          "precio": 3300,
+          "disponible": false
+        },
+        {
+          "id": "rev",
+          "precio": 1980,
+          "disponible": false
+        },
+        {
+          "id": "anti",
+          "precio": 110,
+          "disponible": true
+        },
+        {
+          "id": "torch",
+          "precio": 264,
+          "disponible": true
+        },
+        {
+          "id": "ration",
+          "precio": 198,
+          "disponible": true
+        },
+        {
+          "id": "bomb",
+          "precio": 550,
+          "disponible": true
+        }
+      ],
+      "equipos": [
+        {
+          "id": "w_blade_0",
+          "precio": 330
+        },
+        {
+          "id": "a_0",
+          "precio": 396
+        },
+        {
+          "id": "c_0",
+          "precio": 308
+        }
+      ],
+      "valorMateriales": 1234,
+      "precioVenta": 1629
+    },
+    {
+      "estabilidad": 0,
+      "mercado": 2,
+      "fama": -20,
+      "guerra": true,
+      "gremios": [
+        "ladrones"
+      ],
+      "compra": 2.2,
+      "venta": 2.2,
+      "objetos": [
+        {
+          "id": "pot_s",
+          "precio": 88,
+          "disponible": true
+        },
+        {
+          "id": "pot_m",
+          "precio": 440,
+          "disponible": true
+        },
+        {
+          "id": "pot_l",
+          "precio": 1980,
+          "disponible": false
+        },
+        {
+          "id": "pot_x",
+          "precio": 9900,
+          "disponible": false
+        },
+        {
+          "id": "eth_s",
+          "precio": 132,
+          "disponible": true
+        },
+        {
+          "id": "eth_m",
+          "precio": 704,
+          "disponible": true
+        },
+        {
+          "id": "eth_l",
+          "precio": 3300,
+          "disponible": false
+        },
+        {
+          "id": "rev",
+          "precio": 1980,
+          "disponible": false
+        },
+        {
+          "id": "anti",
+          "precio": 110,
+          "disponible": true
+        },
+        {
+          "id": "torch",
+          "precio": 264,
+          "disponible": true
+        },
+        {
+          "id": "ration",
+          "precio": 198,
+          "disponible": true
+        },
+        {
+          "id": "bomb",
+          "precio": 550,
+          "disponible": true
+        }
+      ],
+      "equipos": [
+        {
+          "id": "w_blade_0",
+          "precio": 330
+        },
+        {
+          "id": "a_0",
+          "precio": 396
+        },
+        {
+          "id": "c_0",
+          "precio": 308
+        }
+      ],
+      "valorMateriales": 1234,
+      "precioVenta": 1629
+    },
+    {
+      "estabilidad": 0,
+      "mercado": 2,
+      "fama": -20,
+      "guerra": true,
+      "gremios": [
+        "alquimistas"
+      ],
+      "compra": 2.2,
+      "venta": 2.2,
+      "objetos": [
+        {
+          "id": "pot_s",
+          "precio": 70,
+          "disponible": true
+        },
+        {
+          "id": "pot_m",
+          "precio": 352,
+          "disponible": true
+        },
+        {
+          "id": "pot_l",
+          "precio": 1584,
+          "disponible": false
+        },
+        {
+          "id": "pot_x",
+          "precio": 7920,
+          "disponible": false
+        },
+        {
+          "id": "eth_s",
+          "precio": 106,
+          "disponible": true
+        },
+        {
+          "id": "eth_m",
+          "precio": 563,
+          "disponible": true
+        },
+        {
+          "id": "eth_l",
+          "precio": 2640,
+          "disponible": false
+        },
+        {
+          "id": "rev",
+          "precio": 1980,
+          "disponible": false
+        },
+        {
+          "id": "anti",
+          "precio": 110,
+          "disponible": true
+        },
+        {
+          "id": "torch",
+          "precio": 264,
+          "disponible": true
+        },
+        {
+          "id": "ration",
+          "precio": 198,
+          "disponible": true
+        },
+        {
+          "id": "bomb",
+          "precio": 550,
+          "disponible": true
+        }
+      ],
+      "equipos": [
+        {
+          "id": "w_blade_0",
+          "precio": 330
+        },
+        {
+          "id": "a_0",
+          "precio": 396
+        },
+        {
+          "id": "c_0",
+          "precio": 308
+        }
+      ],
+      "valorMateriales": 1234,
+      "precioVenta": 1629
+    },
+    {
+      "estabilidad": 0,
+      "mercado": 2,
+      "fama": -20,
+      "guerra": true,
+      "gremios": [
+        "artesanos"
+      ],
+      "compra": 2.2,
+      "venta": 2.2,
+      "objetos": [
+        {
+          "id": "pot_s",
+          "precio": 88,
+          "disponible": true
+        },
+        {
+          "id": "pot_m",
+          "precio": 440,
+          "disponible": true
+        },
+        {
+          "id": "pot_l",
+          "precio": 1980,
+          "disponible": false
+        },
+        {
+          "id": "pot_x",
+          "precio": 9900,
+          "disponible": false
+        },
+        {
+          "id": "eth_s",
+          "precio": 132,
+          "disponible": true
+        },
+        {
+          "id": "eth_m",
+          "precio": 704,
+          "disponible": true
+        },
+        {
+          "id": "eth_l",
+          "precio": 3300,
+          "disponible": false
+        },
+        {
+          "id": "rev",
+          "precio": 1980,
+          "disponible": false
+        },
+        {
+          "id": "anti",
+          "precio": 110,
+          "disponible": true
+        },
+        {
+          "id": "torch",
+          "precio": 264,
+          "disponible": true
+        },
+        {
+          "id": "ration",
+          "precio": 198,
+          "disponible": true
+        },
+        {
+          "id": "bomb",
+          "precio": 550,
+          "disponible": true
+        }
+      ],
+      "equipos": [
+        {
+          "id": "w_blade_0",
+          "precio": 281
+        },
+        {
+          "id": "a_0",
+          "precio": 337
+        },
+        {
+          "id": "c_0",
+          "precio": 262
+        }
+      ],
+      "valorMateriales": 1234,
+      "precioVenta": 1629
+    },
+    {
+      "estabilidad": 0,
+      "mercado": 2,
+      "fama": -20,
+      "guerra": true,
+      "gremios": [
+        "comerciantes",
+        "ladrones",
+        "alquimistas",
+        "artesanos"
+      ],
+      "compra": 2.2,
+      "venta": 2.2,
+      "objetos": [
+        {
+          "id": "pot_s",
+          "precio": 70,
+          "disponible": true
+        },
+        {
+          "id": "pot_m",
+          "precio": 352,
+          "disponible": true
+        },
+        {
+          "id": "pot_l",
+          "precio": 1584,
+          "disponible": false
+        },
+        {
+          "id": "pot_x",
+          "precio": 7920,
+          "disponible": false
+        },
+        {
+          "id": "eth_s",
+          "precio": 106,
+          "disponible": true
+        },
+        {
+          "id": "eth_m",
+          "precio": 563,
+          "disponible": true
+        },
+        {
+          "id": "eth_l",
+          "precio": 2640,
+          "disponible": false
+        },
+        {
+          "id": "rev",
+          "precio": 1980,
+          "disponible": false
+        },
+        {
+          "id": "anti",
+          "precio": 110,
+          "disponible": true
+        },
+        {
+          "id": "torch",
+          "precio": 264,
+          "disponible": true
+        },
+        {
+          "id": "ration",
+          "precio": 198,
+          "disponible": true
+        },
+        {
+          "id": "bomb",
+          "precio": 550,
+          "disponible": true
+        }
+      ],
+      "equipos": [
+        {
+          "id": "w_blade_0",
+          "precio": 281
+        },
+        {
+          "id": "a_0",
+          "precio": 337
+        },
+        {
+          "id": "c_0",
+          "precio": 262
+        }
+      ],
+      "valorMateriales": 1234,
+      "precioVenta": 1629
+    }
+  ],
+  "dinero": [
+    {
+      "n": 0,
+      "texto": "0 Cu"
+    },
+    {
+      "n": 1,
+      "texto": "1 Cu"
+    },
+    {
+      "n": 99,
+      "texto": "99 Cu"
+    },
+    {
+      "n": 100,
+      "texto": "1 Ag"
+    },
+    {
+      "n": 750,
+      "texto": "7 Ag 50 Cu"
+    },
+    {
+      "n": 9999,
+      "texto": "99 Ag 99 Cu"
+    },
+    {
+      "n": 10000,
+      "texto": "1 Au"
+    },
+    {
+      "n": 10101,
+      "texto": "1 Au 1 Ag 1 Cu"
+    },
+    {
+      "n": 1000000,
+      "texto": "1 Pt"
+    },
+    {
+      "n": 1234567,
+      "texto": "1 Pt 23 Au 45 Ag"
+    },
+    {
+      "n": -10,
+      "texto": "0 Cu"
+    }
+  ]
+}

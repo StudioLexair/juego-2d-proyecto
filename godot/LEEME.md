@@ -1,6 +1,6 @@
 # Aurelion: Las Trece Estrellas — Godot
 
-**Versión 0.3.1 de la migración**, desarrollada y probada con Godot 4.7.2 estable. Es una prueba parcial y no sustituye todavía el juego web.
+**Versión 0.3.2 de la migración**, desarrollada y probada con Godot 4.7.2 estable. Es una prueba parcial y no sustituye todavía el juego web.
 
 ## Cómo abrirla
 
@@ -14,8 +14,10 @@ El editor Godot NO está incluido en este proyecto: es una herramienta independi
 
 ## Correcciones de esta versión
 
+- Se retiraron los fondos blancos atrapados entre los mechones de Fiora, en guardia y ataque, conservando el lazo y la armadura.
+- Se portaron y contrastaron fórmulas de economía con la versión web; todavía no están conectadas a una tienda jugable.
 - Las siete pantallas y la escena principal tienen sus nodos serializados y visibles en el árbol del editor.
-- Revisión de las 90 poses de compañeros y líderes; restauración de recortes y proporciones detectados, incluidas las guardias de Roland, Theo, Fiora y Puck. Los sprites de la web no se han modificado.
+- Revisión de 90 poses de compañeros y líderes y restauración de recortes y proporciones detectados (esto no garantiza ausencia de errores visuales), incluidas las guardias de Roland, Theo, Fiora y Puck. Los sprites de la web no se han modificado.
 - Es una corrección de la prueba existente, no una versión completa: misiones y combate siguen pendientes.
 
 ## Lo que puedes probar
@@ -52,6 +54,8 @@ Después de la primera importación en el editor, desde la carpeta del proyecto:
 
 ```sh
 godot --headless --path . --script res://pruebas/verificacion.gd
+godot --headless --path . --script res://pruebas/economia.gd
+godot --headless --path . --script res://pruebas/transparencia_fiora.gd
 ```
 
 Para las pruebas que escriben una elección ficticia, activa la variable `AURELION_PRUEBA_GUARDADO=1`; así se utiliza un archivo de prueba separado. `guardado.gd` y `flujo_y_pantalla.gd` se niegan a ejecutarse sin esa protección. El flujo visual requiere una sesión gráfica o pantalla virtual. Las pruebas no sustituyen los sistemas pendientes.

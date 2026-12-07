@@ -15,7 +15,7 @@ func _run() -> void:
  root.add_child(principal)
  await process_frame
  await process_frame
- var buscados := ["comp_04_astrid", "comp_16_theo", "comp_13_thalor"]
+ var buscados := ["comp_04_astrid", "comp_16_theo", "comp_13_thalor", "comp_23_fiora"]
  var encontrados: Array[String] = []
  for heroe in root.get_node("Catalogo").heroes:
   principal.mostrar_llegada(heroe.id)
@@ -38,5 +38,5 @@ func _run() -> void:
   printerr("Faltan capturas: ", encontrados)
   quit(1)
   return
- print("OK: tres guardias capturadas en llegada.")
+ print("OK: cuatro guardias capturadas en llegada.")
  quit()

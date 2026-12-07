@@ -22,3 +22,7 @@ Esta revisión **no está terminada** y no constituye una nueva versión publica
 1. El farol del KO de Rhea se trató separando el fondo blanco y conservando el reflejo cálido como transparencia. Los originales aprobados no se sustituyeron por otros diseños.
 2. El editor del proyecto completo fue interrumpido por límites de memoria de este entorno; la revisión interactiva se realizó en una copia ligera con escenas idénticas. La prueba automatizada revisa todas las jerarquías.
 3. Misiones, combate y guardado completo siguen sin migrar. La revisión visual reduce defectos conocidos, pero no garantiza ausencia absoluta de problemas en cada píxel o resolución.
+
+## Corrección posterior señalada por el usuario y siguiente migración
+- La captura del usuario mostró fondo blanco dentro de la coleta de Fiora en v0.3.1. Se repararon esas zonas en guardia y ataque, y se regeneró el retrato. Se comprobó la guardia en la escena de llegada y se añadió `pruebas/transparencia_fiora.gd`. Este fallo demuestra que el repaso anterior no garantizaba ausencia de defectos.
+- `sistemas/economia.gd` porta fórmulas de moneda, inventario inicial, modificadores de precio y descuentos de la tienda. `pruebas/economia.gd` contrasta 733 resultados contra fixtures generados desde la web en 24 escenarios. Estas funciones todavía no están conectadas a pagos, inventario persistente ni una tienda jugable.

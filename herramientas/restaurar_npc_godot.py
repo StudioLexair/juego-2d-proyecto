@@ -71,6 +71,14 @@ for nombre, fuente in fuentes.items():
         quitar.update((int(componentes[400, 750]), int(componentes[700, 690])))
     if nombre == 'comp_04_astrid_attack':
         quitar.add(int(componentes[761, 486]))  # fondo entre las piernas
+    if nombre in ('comp_23_fiora_idle', 'comp_23_fiora_attack'):
+        # Fondo entre mechones y entre coleta y escudo; conservar el lazo.
+        semillas = [(332,320), (448,388)]
+        if nombre == 'comp_23_fiora_idle': semillas.append((463,387))
+        for x,y in semillas:
+            semilla = int(componentes[y,x])
+            if semilla == 0: raise ValueError('Semilla de Fiora inválida')
+            quitar.add(semilla)
     if nombre == 'comp_07_rhea_ko':
         for x,y in [(247,699), (166,546)]:
             semilla = int(componentes[y,x])
