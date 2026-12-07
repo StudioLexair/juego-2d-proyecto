@@ -2,11 +2,11 @@ Aurelion para Godot — v0.4.0 — candidata en desarrollo
 
 Visita de prueba de la ciudad de Aurelia.
 Consulta del escuadrón y visita al Gremio de Aventureros.
-Continuar visita recuerda solo la elección del héroe en este dispositivo.
+Continuar visita recuerda héroe, monedas e inventario de suministros en este dispositivo.
 Las misiones, el combate y el guardado completo siguen en migración.
 
 Corrección de recortes NPC y jerarquías de escenas editables.
-Fondo atrapado de Fiora corregido; fórmulas de economía portadas sin interfaz de tienda todavía.
+Fondo atrapado de Fiora corregido; fórmulas de economía portadas y conectadas parcialmente al mercado.
 Menú renovado, fuentes locales, botones en atlas y carga asíncrona real.
 
 Rediseño por capas: salón y ciudad limpios, interfaz separada y escenas editables.
@@ -19,3 +19,5 @@ VFX decorativos de selección: 13 animaciones independientes de PVFX Foundry (CC
 Selección: un héroe centrado, flechas para cambiarlo, contador y VFX separado del sprite.
 Migración de combate: estimación determinista de daño físico y mágico portada y contrastada con 192 casos web; todavía sin combate jugable.
 Llegada, ciudad y gremio: sprites reducidos con reposo por transformación, formación en profundidad y panel del gremio con consultas de catálogo; misiones y ascensos pendientes.
+
+Mercado de suministros: compra y guardado local con economía fija de prueba; equipo y uso de objetos pendientes.

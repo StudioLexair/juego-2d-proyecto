@@ -3,7 +3,7 @@ var fallos: Array[String] = []
 func _initialize() -> void:
  call_deferred("comprobar")
 func comprobar() -> void:
- var pruebas = {"carga": 8, "principal": 8, "menu": 10, "prologo": 10, "seleccion": 45, "llegada": 15, "ciudad": 25, "escuadron": 20, "gremio": 17}
+ var pruebas = {"carga": 8, "principal": 8, "menu": 10, "prologo": 10, "seleccion": 45, "llegada": 15, "ciudad": 25, "escuadron": 20, "gremio": 17, "mercado": 20}
  for nombre in pruebas:
   var recurso = load("res://escenas/%s.tscn" % nombre)
   if recurso == null:
@@ -18,11 +18,11 @@ func comprobar() -> void:
     if not raiz.has_node("Escenario/Heroe%02d" % (i + 1)): fallos.append("Falta héroe serializado %d" % i)
    for nombre_boton in ["Anterior", "Siguiente"]:
     if not raiz.has_node("Escenario/" + nombre_boton): fallos.append("Falta flecha serializada " + nombre_boton)
-  if nombre == "principal" and (not raiz.has_node("Llegada/Tarjeta/VBoxContainer/Nombre") or not raiz.has_node("Ciudad/Escenario")):
+  if nombre == "principal" and (not raiz.has_node("Llegada/Tarjeta/VBoxContainer/Nombre") or not raiz.has_node("Ciudad/Escenario") or not raiz.has_node("Mercado/Panel/VBox/Cuerpo/Lista/PocionMenor")):
    fallos.append("Las escenas hijas no están serializadas en Principal")
   print("%s: %d nodos hijos serializados" % [nombre, total])
   raiz.free()
- for archivo in ["carga", "menu", "prologo", "seleccion", "llegada", "ciudad", "escuadron", "gremio"]:
+ for archivo in ["carga", "menu", "prologo", "seleccion", "llegada", "ciudad", "escuadron", "gremio", "mercado"]:
   revisar_codigo("res://pantallas/%s.gd" % archivo)
  revisar_codigo("res://sistemas/principal.gd")
  if fallos.is_empty(): print("OK: jerarquías existentes antes de ejecutar y sin creación de nodos en scripts de pantallas.")

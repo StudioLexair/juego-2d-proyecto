@@ -38,8 +38,8 @@ La estimación determinista de daño se comparó con 192 casos de la versión we
 ## Correcciones anteriores
 
 - Se retiraron los fondos blancos atrapados entre los mechones de Fiora, en guardia y ataque, conservando el lazo y la armadura.
-- Se portaron y contrastaron fórmulas de economía con la versión web; todavía no están conectadas a una tienda jugable.
-- Las siete pantallas y la escena principal tienen sus nodos serializados y visibles en el árbol del editor.
+- Se portaron y contrastaron fórmulas de economía con la versión web; una parte se usa en la tienda de suministros.
+- Las pantallas y la escena principal tienen sus nodos serializados y visibles en el árbol del editor.
 - Revisión de 90 poses de compañeros y líderes y restauración de recortes y proporciones detectados (esto no garantiza ausencia de errores visuales), incluidas las guardias de Roland, Theo, Fiora y Puck. Los sprites de la web no se han modificado.
 - Es una corrección de la prueba existente, no una versión completa: misiones y combate siguen pendientes.
 
@@ -49,13 +49,14 @@ La estimación determinista de daño se comparó con 192 casos de la versión we
 - Presentación de los dos compañeros correspondientes al héroe elegido, uno a uno y con datos opcionales.
 - Visita de prueba de la ciudad de Aurelia, consulta de los tres miembros del escuadrón y visita al Gremio de Aventureros.
 - Atributos iniciales de los 39 personajes, calculados a partir de la clase, el arma divina o inicial, la armadura, el amuleto del héroe y los efectos del gremio patrocinador. Se han comparado con el código de la versión web.
-- «Continuar visita» recuerda **únicamente el héroe elegido** en este dispositivo. No es una partida completa ni importa el guardado del navegador. Elegir otro héroe y entrar en la ciudad reemplaza esa elección de prueba.
+- «Continuar visita» recuerda el héroe, las monedas y el inventario de suministros en este dispositivo. No es una partida completa ni importa el guardado del navegador. Elegir otro héroe y entrar en la ciudad reinicia y reemplaza esta visita de prueba.
+- Mercado: ocho suministros iniciales, compra y guardado persistente. La tienda usa las fórmulas web con condiciones económicas fijas de prueba; el uso de objetos y el equipo aún no funcionan. Ver `documentacion/MERCADO_SUMINISTROS.md`.
 
 Los personajes de selección utilizan los sprites originales sin cambiar sus diseños. La interfaz se ha probado en varias proporciones de pantalla. El prólogo no incorpora aún música, efectos ni todas las transiciones originales.
 
 ## Organización
 
-- `escenas/`: escenas de Godot para carga, menú, prólogo, selección, llegada, ciudad, escuadrón y gremio. Sus controles y jerarquías están serializados en las escenas para editarlos en Godot.
+- `escenas/`: escenas de Godot para carga, menú, prólogo, selección, llegada, ciudad, escuadrón, gremio y mercado. Sus controles y jerarquías están serializados en las escenas para editarlos en Godot.
 - `pantallas/`: lógica de cada pantalla y referencias a sus nodos serializados.
 - `sistemas/`: navegación, catálogo, sesión de prueba, estilos y reglas portadas.
 - `datos/`: datos extraídos de la versión anterior; son información, no mecánicas de juego ya integradas.
@@ -65,7 +66,7 @@ Los personajes de selección utilizan los sprites originales sin cambiar sus dis
 
 ## Pendiente de migración
 
-Exploración jugable, mercado, posada, tablón, misiones y ascensos; guardado completo e importación de partidas web; mundo, economía, mazmorras y combate. La forma de maná, las habilidades y sus animaciones siguen pendientes: la presencia de sus datos o recursos no implica mecánicas jugables. La versión web conserva referencias históricas a propuestas de habilidades que después se modificaron; no son la especificación visual definitiva.
+Exploración jugable, venta de equipo y uso de objetos, posada, tablón, misiones y ascensos; guardado completo e importación de partidas web; mundo y economía dinámicos, mazmorras y combate. La forma de maná, las habilidades y sus animaciones siguen pendientes: la presencia de sus datos o recursos no implica mecánicas jugables. La versión web conserva referencias históricas a propuestas de habilidades que después se modificaron; no son la especificación visual definitiva.
 
 Quedan por reparar y validar los recortes y las poses de maná de Noel, Aria, Yuki y Elena; la carga de Sora y otras; y los efectos móviles de Ren y Aiden. Conservar las versiones de Mei, Dante y Valeria que gustaron; integrar la barrera grande de Liam y el tamaño revisado. Los originales de maná respaldados permanecen en el repositorio principal, en `respaldo/formas-mana-originales/`; no están integrados todavía aquí para no tratar recortes defectuosos como definitivos.
 
@@ -82,4 +83,4 @@ godot --headless --path . --script res://pruebas/transparencia_fiora.gd
 godot --headless --path . --script res://pruebas/carga_real.gd
 ```
 
-Para las pruebas que escriben una elección ficticia, activa la variable `AURELION_PRUEBA_GUARDADO=1`; así se utiliza un archivo de prueba separado. `guardado.gd` y `flujo_y_pantalla.gd` se niegan a ejecutarse sin esa protección. El flujo visual requiere una sesión gráfica o pantalla virtual. Las pruebas no sustituyen los sistemas pendientes.
+Para las pruebas que escriben una elección ficticia, activa la variable `AURELION_PRUEBA_GUARDADO=1`; así se utiliza un archivo de prueba separado. `guardado.gd`, `mercado.gd` y `flujo_y_pantalla.gd` se niegan a ejecutarse sin esa protección. Ejecuta las pruebas que usan ese guardado **secuencialmente**, nunca en paralelo. El flujo visual requiere una sesión gráfica o pantalla virtual. Las pruebas no sustituyen los sistemas pendientes.

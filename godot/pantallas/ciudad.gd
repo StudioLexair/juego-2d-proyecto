@@ -2,6 +2,7 @@ extends Control
 signal salir
 signal equipo
 signal gremio
+signal mercado
 
 var tiempo_idle := 0.0
 
@@ -14,6 +15,7 @@ func _ready() -> void:
  $Barra/Menu.pressed.connect(func(): salir.emit())
  $PanelDestino/VBox/Gremio.pressed.connect(func(): gremio.emit())
  $PanelDestino/VBox/Equipo.pressed.connect(func(): equipo.emit())
+ $PanelDestino/VBox/Mercado.pressed.connect(func(): mercado.emit())
  resized.connect(_acomodar)
  call_deferred("_acomodar")
 

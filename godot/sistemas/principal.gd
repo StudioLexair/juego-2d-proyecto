@@ -17,6 +17,8 @@ func _ready() -> void:
  $Ciudad.salir.connect(mostrar_menu)
  $Ciudad.equipo.connect(mostrar_escuadron)
  $Ciudad.gremio.connect(mostrar_gremio)
+ $Ciudad.mercado.connect(mostrar_mercado)
+ $Mercado.volver.connect(mostrar_ciudad)
  $Escuadron.volver.connect(mostrar_ciudad)
  $Gremio.volver.connect(mostrar_ciudad)
  if not Catalogo.errores.is_empty():
@@ -54,6 +56,8 @@ func mostrar_escuadron() -> void:
  _cambiar($Escuadron)
 func mostrar_gremio() -> void:
  _cambiar($Gremio)
+func mostrar_mercado() -> void:
+ _cambiar($Mercado)
 func _unhandled_input(event: InputEvent) -> void:
  if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F11:
   if not Engine.is_embedded_in_editor():

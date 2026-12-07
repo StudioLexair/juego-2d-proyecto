@@ -2,7 +2,7 @@ class_name EconomiaAurelion
 extends RefCounted
 
 # Fórmulas portadas de state.ts y TabsCity.tsx. El sistema económico global,
-# los pagos y el mercado de la interfaz aún no están conectados al juego.
+# algunos suministros están conectados; el mundo económico dinámico y el equipo siguen pendientes.
 const MONEDAS_INICIALES := 750
 const INVENTARIO_INICIAL := {"pot_s": 5, "eth_s": 2, "torch": 2, "ration": 2}
 
