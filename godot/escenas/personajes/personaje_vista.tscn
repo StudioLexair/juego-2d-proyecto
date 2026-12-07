@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://sistemas/personajes/personaje_vista.gd" id="script"]
+[ext_resource type="PackedScene" path="res://escenas/personajes/personaje_base.tscn" id="base"]
+[ext_resource type="Texture2D" path="res://recursos/sprites/ren_idle.webp" id="ejemplo"]
+
+[node name="PersonajeVista" type="Control"]
+offset_right = 160.0
+offset_bottom = 160.0
+mouse_filter = 2
+script = ExtResource("script")
+texture = ExtResource("ejemplo")
+
+[node name="PersonajeBase" parent="." instance=ExtResource("base")]

@@ -8,6 +8,8 @@
 [ext_resource type="StyleBox" path="res://recursos/interfaz/rediseño/escenario_velo.tres" id="compartido_escenario"]
 [ext_resource type="StyleBox" path="res://recursos/interfaz/rediseño/panel_azul.tres" id="compartido_panel"]
 
+[ext_resource type="PackedScene" path="res://escenas/personajes/personaje_vista.tscn" id="vista_personaje"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hrsp2"]
 content_margin_left = 16.0
 content_margin_top = 12.0
@@ -373,15 +375,12 @@ UN NUEVO COMIENZO"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Imagen" type="TextureRect" parent="Escenario/VBoxContainer" unique_id=722376854]
+[node name="Imagen" parent="Escenario/VBoxContainer" instance=ExtResource("vista_personaje")]
 visible = false
-texture_filter = 4
 custom_minimum_size = Vector2(340, 320)
 layout_mode = 2
 size_flags_vertical = 3
 texture = ExtResource("3_t1a8e")
-expand_mode = 1
-stretch_mode = 5
 
 [node name="Tarjeta" type="PanelContainer" parent="." unique_id=1702606298]
 layout_mode = 0

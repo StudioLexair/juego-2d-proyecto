@@ -15,7 +15,7 @@ var tiempo := 0.0
 @onready var atributos: VBoxContainer = $Tarjeta/VBox/ScrollDetalle/Contenido/Atributos
 @onready var arma_label: Label = $Tarjeta/VBox/ScrollDetalle/Contenido/Arma
 @onready var elegir: Button = $Tarjeta/VBox/Elegir
-@onready var retrato: TextureRect = $Tarjeta/VBox/Encabezado/Retrato
+@onready var retrato = $Tarjeta/VBox/Encabezado/Retrato
 
 func _ready() -> void:
  $Volver.pressed.connect(func(): volver.emit())
@@ -80,7 +80,7 @@ func _acomodar() -> void:
   var fig: Control = retratos[i]
   fig.position = Vector2((col + (0.5 if row == 0 else 0.0)) * cell_w, baseline - sprite_dim)
   fig.size = Vector2(cell_w, sprite_dim)
-  var sprite: TextureRect = fig.get_node("Sprite")
+  var sprite = fig.get_node("Sprite")
   sprite.position = Vector2((cell_w - sprite_dim) * 0.5, 0)
   sprite.size = Vector2(sprite_dim, sprite_dim)
   sprite.pivot_offset = Vector2(sprite_dim * 0.5, sprite_dim * 0.96)
@@ -110,7 +110,7 @@ func _process(delta: float) -> void:
  if not is_visible_in_tree(): return
  tiempo += delta
  for i in range(retratos.size()):
-  var sprite: TextureRect = retratos[i].get_node("Sprite")
+  var sprite = retratos[i].get_node("Sprite")
   var respirar := sin(tiempo * 2.0 + i * 0.38)
   sprite.scale = Vector2(1.0 - 0.012 * respirar, 1.0 + 0.024 * respirar)
  if retratos.size() == 13:

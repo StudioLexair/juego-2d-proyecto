@@ -8,6 +8,8 @@
 [ext_resource type="StyleBox" path="res://recursos/interfaz/rediseño/escenario_velo.tres" id="compartido_escenario"]
 [ext_resource type="StyleBox" path="res://recursos/interfaz/rediseño/panel_azul.tres" id="compartido_panel"]
 
+[ext_resource type="PackedScene" path="res://escenas/personajes/personaje_vista.tscn" id="vista_personaje"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sli4v"]
 content_margin_left = 16.0
 content_margin_top = 12.0
@@ -184,14 +186,11 @@ text = "GRAN MAESTRA"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="TextureRect" type="TextureRect" parent="Contenido/PanelContainer/VBoxContainer" unique_id=404609467]
-texture_filter = 4
+[node name="TextureRect" parent="Contenido/PanelContainer/VBoxContainer" instance=ExtResource("vista_personaje")]
 custom_minimum_size = Vector2(300, 300)
 layout_mode = 2
 size_flags_vertical = 3
 texture = ExtResource("3_j122d")
-expand_mode = 1
-stretch_mode = 5
 
 [node name="Label2" type="Label" parent="Contenido/PanelContainer/VBoxContainer" unique_id=931381249]
 custom_minimum_size = Vector2(1, 0)

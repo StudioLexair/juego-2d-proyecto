@@ -1,0 +1,42 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://sistemas/personajes/personaje_base.gd" id="script"]
+[ext_resource type="Texture2D" path="res://recursos/sprites/ren_idle.webp" id="ejemplo"]
+
+[sub_resource type="CapsuleShape2D" id="capsula"]
+radius = 26.0
+height = 80.0
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="PersonajeBase" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("script")
+textura = ExtResource("ejemplo")
+animaciones = SubResource("frames")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("ejemplo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+visible = false
+texture_filter = 1
+sprite_frames = SubResource("frames")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 195)
+shape = SubResource("capsula")
+disabled = true
+
+[node name="PuntoEfectos" type="Marker2D" parent="."]
+
+[node name="PuntoSuelo" type="Marker2D" parent="."]
+position = Vector2(0, 232)

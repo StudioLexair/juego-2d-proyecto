@@ -14,7 +14,7 @@ func comprobar() -> void:
  for i in range(13):
   vista._seleccionar(i)
   vista._pestana("atributos")
-  var sprite: TextureRect = vista.retratos[i].get_node("Sprite")
+  var sprite: Control = vista.retratos[i].get_node("Sprite")
   var circulo: Control = vista.retratos[i].get_node("Circulo")
   var giro: TextureRect = circulo.get_node("Giro")
   var flecha: TextureRect = vista.retratos[i].get_node("Flecha")

@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://escenas/personajes/personaje_base.tscn" id="base"]
+[ext_resource type="Texture2D" path="res://recursos/sprites/goblin_idle.webp" id="textura"]
+
+[node name="Enemigo" instance=ExtResource("base")]
+categoria = 2
+textura = ExtResource("textura")

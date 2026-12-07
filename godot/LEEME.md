@@ -14,6 +14,8 @@ El editor Godot NO está incluido en este proyecto: es una herramienta independi
 
 ## Candidata de interfaz por capas
 
+- Escena de personaje reutilizable para jugador, NPC, enemigo y jefe; `Nearest` en los sprites de personajes. Consulta `documentacion/PERSONAJES_Y_FILTROS.md`.
+
 - Botones gráficos generados con cinco estados en las pantallas, filtros revisados y MSAA 2D desactivado en Compatibility. Consulta `documentacion/TEXTURAS_Y_BOTONES.md`.
 
 - La convocatoria añade círculo giratorio, flecha flotante, respiración suave de los 13 sprites, panel ornamental independiente y atlas reutilizable de 12 iconos. Ver `documentacion/ICONOS_Y_CONVOCATORIA_ANIMADA.md`.

@@ -47,7 +47,7 @@ func _acomodar() -> void:
   var figura: Control = escenario.get_child(i)
   figura.size = Vector2(tam, tam + 25)
   figura.position = Vector2(escenario.size.x * (0.25 + i * 0.25) - tam * 0.5, suelo - tam)
-  var sprite: TextureRect = figura.get_node("Sprite")
+  var sprite = figura.get_node("Sprite")
   sprite.position = Vector2.ZERO
   sprite.size = Vector2(tam, tam)
   var sombra: TextureRect = figura.get_node("Sombra")

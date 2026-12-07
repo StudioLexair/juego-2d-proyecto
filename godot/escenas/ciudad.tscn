@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" path="res://recursos/interfaz/rediseño/aurelia_calle.webp" id="2"]
 [ext_resource type="Texture2D" path="res://recursos/interfaz/rediseño/sombra.png" id="3"]
 [ext_resource type="StyleBox" path="res://recursos/interfaz/rediseño/panel_azul.tres" id="shared_panel"]
+[ext_resource type="PackedScene" path="res://escenas/personajes/personaje_vista.tscn" id="vista_personaje"]
+
 [sub_resource type="StyleBoxFlat" id="panel"]
 bg_color = Color(0.018, 0.036, 0.085, 0.91)
 border_color = Color(0.74, 0.60, 0.34, 1)
@@ -93,12 +95,8 @@ mouse_filter = 2
 texture = ExtResource("3")
 expand_mode = 1
 stretch_mode = 0
-[node name="Sprite" type="TextureRect" parent="Escenario/Miembro1"]
+[node name="Sprite" parent="Escenario/Miembro1" instance=ExtResource("vista_personaje")]
 layout_mode = 0
-texture_filter = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
 [node name="Nombre" type="Label" parent="Escenario/Miembro1"]
 layout_mode = 0
 mouse_filter = 2
@@ -118,12 +116,8 @@ mouse_filter = 2
 texture = ExtResource("3")
 expand_mode = 1
 stretch_mode = 0
-[node name="Sprite" type="TextureRect" parent="Escenario/Miembro2"]
+[node name="Sprite" parent="Escenario/Miembro2" instance=ExtResource("vista_personaje")]
 layout_mode = 0
-texture_filter = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
 [node name="Nombre" type="Label" parent="Escenario/Miembro2"]
 layout_mode = 0
 mouse_filter = 2
@@ -143,12 +137,8 @@ mouse_filter = 2
 texture = ExtResource("3")
 expand_mode = 1
 stretch_mode = 0
-[node name="Sprite" type="TextureRect" parent="Escenario/Miembro3"]
+[node name="Sprite" parent="Escenario/Miembro3" instance=ExtResource("vista_personaje")]
 layout_mode = 0
-texture_filter = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
 [node name="Nombre" type="Label" parent="Escenario/Miembro3"]
 layout_mode = 0
 mouse_filter = 2

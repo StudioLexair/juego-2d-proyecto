@@ -8,6 +8,8 @@
 [ext_resource type="StyleBox" path="res://recursos/interfaz/rediseño/escenario_velo.tres" id="compartido_escenario"]
 [ext_resource type="StyleBox" path="res://recursos/interfaz/rediseño/panel_azul.tres" id="compartido_panel"]
 
+[ext_resource type="PackedScene" path="res://escenas/personajes/personaje_vista.tscn" id="vista_personaje"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5dtmr"]
 content_margin_left = 16.0
 content_margin_top = 12.0
@@ -377,14 +379,11 @@ text = "COMPAÑEROS DE VIAJE"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Imagen" type="TextureRect" parent="Contenido/Visual/VBoxContainer" unique_id=1530349759]
-texture_filter = 4
+[node name="Imagen" parent="Contenido/Visual/VBoxContainer" instance=ExtResource("vista_personaje")]
 custom_minimum_size = Vector2(320, 300)
 layout_mode = 2
 size_flags_vertical = 3
 texture = ExtResource("3_178rd")
-expand_mode = 1
-stretch_mode = 5
 
 [node name="Botonera" type="HBoxContainer" parent="Contenido/Visual/VBoxContainer" unique_id=1664752908]
 layout_mode = 2
