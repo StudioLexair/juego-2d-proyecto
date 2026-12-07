@@ -95,6 +95,11 @@ func _acomodar() -> void:
   var flecha: TextureRect = fig.get_node("Flecha")
   flecha.size = Vector2(cell_w * 0.38, cell_w * 0.38)
   flecha.position = Vector2((cell_w - flecha.size.x) * 0.5, -flecha.size.y * 0.88)
+  var efecto: Sprite2D = fig.get_node("Efecto")
+  efecto.position = Vector2(cell_w * 0.93, sprite_dim * 0.27)
+  var frame_size := efecto.texture.get_size() / Vector2(efecto.hframes, efecto.vframes)
+  var efecto_dim := minf(cell_w * 0.48, sprite_dim * 0.34)
+  efecto.scale = Vector2.ONE * efecto_dim / maxf(frame_size.x, frame_size.y)
   var zone: Button = fig.get_node("Zona")
   zone.position = Vector2(0, 0)
   zone.size = Vector2(cell_w, sprite_dim)
@@ -140,6 +145,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
   get_viewport().set_input_as_handled()
 
 func _seleccionar(i: int) -> void:
+ if i != indice: retratos[i].get_node("Efecto").reiniciar()
  indice = i
  pestana = "atributos"
  _refrescar()
@@ -160,6 +166,7 @@ func _refrescar() -> void:
  for i in range(13):
   retratos[i].get_node("Circulo").visible = i == indice
   retratos[i].get_node("Flecha").visible = i == indice
+  retratos[i].get_node("Efecto").visible = i == indice
  atributos.visible = pestana == "atributos"
  arma_label.visible = pestana == "atributos"
  for i in range(3):

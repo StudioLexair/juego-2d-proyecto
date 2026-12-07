@@ -15,3 +15,4 @@ Convocatoria: círculo giratorio, flecha flotante, respiración y atlas de 12 ic
 Botones gráficos de interfaz, filtros lineales y MSAA desactivado en Compatibility.
 Escenas de personajes reutilizables y filtrado individual configurable.
 Mejora de reducción: mipmaps selectivos, brillo de hover corregido y personajes más grandes.
+VFX decorativos de selección: 13 animaciones independientes de PVFX Foundry (CC0), nodos editables y licencia incluida. No son habilidades de combate.

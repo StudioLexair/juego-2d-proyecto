@@ -1,5 +1,20 @@
 [gd_scene load_steps=7 format=3]
 
+[ext_resource type="Script" path="res://sistemas/vfx/efecto_seleccion.gd" id="script_vfx"]
+[ext_resource type="Texture2D" path="res://recursos/vfx/pvfx_foundry/holy_halo-crown.png" id="vfx_01"]
+[ext_resource type="Texture2D" path="res://recursos/vfx/pvfx_foundry/arcane_mana-shield.png" id="vfx_02"]
+[ext_resource type="Texture2D" path="res://recursos/vfx/pvfx_foundry/status_electrified.png" id="vfx_03"]
+[ext_resource type="Texture2D" path="res://recursos/vfx/pvfx_foundry/fire_fire-tornado.png" id="vfx_04"]
+[ext_resource type="Texture2D" path="res://recursos/vfx/pvfx_foundry/ambient_magic-motes.png" id="vfx_05"]
+[ext_resource type="Texture2D" path="res://recursos/vfx/pvfx_foundry/shadow_void-rift.png" id="vfx_06"]
+[ext_resource type="Texture2D" path="res://recursos/vfx/pvfx_foundry/wind_whirlwind.png" id="vfx_07"]
+[ext_resource type="Texture2D" path="res://recursos/vfx/pvfx_foundry/holy_regen-aura.png" id="vfx_08"]
+[ext_resource type="Texture2D" path="res://recursos/vfx/pvfx_foundry/ice_blizzard.png" id="vfx_09"]
+[ext_resource type="Texture2D" path="res://recursos/vfx/pvfx_foundry/ambient_rising-embers.png" id="vfx_10"]
+[ext_resource type="Texture2D" path="res://recursos/vfx/pvfx_foundry/shadow_spectral-chains.png" id="vfx_11"]
+[ext_resource type="Texture2D" path="res://recursos/vfx/pvfx_foundry/emotes_music-notes.png" id="vfx_12"]
+[ext_resource type="Texture2D" path="res://recursos/vfx/pvfx_foundry/shadow_crimson-mist.png" id="vfx_13"]
+
 [ext_resource type="Theme" path="res://recursos/fonts/tema_interfaz.tres" id="tema_unificado"]
 [ext_resource type="Script" path="res://pantallas/seleccion.gd" id="1"]
 [ext_resource type="Texture2D" path="res://recursos/interfaz/rediseño/salon_limpio.webp" id="2"]
@@ -112,6 +127,19 @@ offset_left = -31.353
 offset_right = 149.668
 offset_bottom = 181.021
 texture = ExtResource("heroe_01")
+[node name="Efecto" type="Sprite2D" parent="Escenario/Heroe01"]
+visible = false
+z_index = 5
+texture_filter = 1
+modulate = Color(1, 1, 1, 0.88)
+texture = ExtResource("vfx_01")
+hframes = 8
+vframes = 3
+script = ExtResource("script_vfx")
+numero_fotogramas = 24
+duracion_fotograma = 0.08
+pausa_entre_ciclos = 0.0
+
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe01"]
 visible = false
 layout_mode = 0
@@ -154,6 +182,19 @@ offset_left = -31.353
 offset_right = 149.668
 offset_bottom = 181.021
 texture = ExtResource("heroe_02")
+[node name="Efecto" type="Sprite2D" parent="Escenario/Heroe02"]
+visible = false
+z_index = 5
+texture_filter = 1
+modulate = Color(1, 1, 1, 0.88)
+texture = ExtResource("vfx_02")
+hframes = 8
+vframes = 3
+script = ExtResource("script_vfx")
+numero_fotogramas = 20
+duracion_fotograma = 0.07
+pausa_entre_ciclos = 0.0
+
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe02"]
 visible = false
 layout_mode = 0
@@ -196,6 +237,19 @@ offset_left = -31.353
 offset_right = 149.668
 offset_bottom = 181.021
 texture = ExtResource("heroe_03")
+[node name="Efecto" type="Sprite2D" parent="Escenario/Heroe03"]
+visible = false
+z_index = 5
+texture_filter = 1
+modulate = Color(1, 1, 1, 0.88)
+texture = ExtResource("vfx_03")
+hframes = 8
+vframes = 2
+script = ExtResource("script_vfx")
+numero_fotogramas = 14
+duracion_fotograma = 0.065
+pausa_entre_ciclos = 0.0
+
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe03"]
 visible = false
 layout_mode = 0
@@ -238,6 +292,19 @@ offset_left = -31.353
 offset_right = 149.668
 offset_bottom = 181.021
 texture = ExtResource("heroe_04")
+[node name="Efecto" type="Sprite2D" parent="Escenario/Heroe04"]
+visible = false
+z_index = 5
+texture_filter = 1
+modulate = Color(1, 1, 1, 0.88)
+texture = ExtResource("vfx_04")
+hframes = 8
+vframes = 2
+script = ExtResource("script_vfx")
+numero_fotogramas = 16
+duracion_fotograma = 0.07
+pausa_entre_ciclos = 0.0
+
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe04"]
 visible = false
 layout_mode = 0
@@ -280,6 +347,19 @@ offset_left = -31.353
 offset_right = 149.668
 offset_bottom = 181.021
 texture = ExtResource("heroe_05")
+[node name="Efecto" type="Sprite2D" parent="Escenario/Heroe05"]
+visible = false
+z_index = 5
+texture_filter = 1
+modulate = Color(1, 1, 1, 0.88)
+texture = ExtResource("vfx_05")
+hframes = 8
+vframes = 3
+script = ExtResource("script_vfx")
+numero_fotogramas = 24
+duracion_fotograma = 0.08
+pausa_entre_ciclos = 0.0
+
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe05"]
 visible = false
 layout_mode = 0
@@ -322,6 +402,19 @@ offset_left = -31.353
 offset_right = 149.668
 offset_bottom = 181.021
 texture = ExtResource("heroe_06")
+[node name="Efecto" type="Sprite2D" parent="Escenario/Heroe06"]
+visible = false
+z_index = 5
+texture_filter = 1
+modulate = Color(1, 1, 1, 0.88)
+texture = ExtResource("vfx_06")
+hframes = 8
+vframes = 3
+script = ExtResource("script_vfx")
+numero_fotogramas = 24
+duracion_fotograma = 0.08
+pausa_entre_ciclos = 0.0
+
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe06"]
 visible = false
 layout_mode = 0
@@ -364,6 +457,19 @@ offset_left = -31.353
 offset_right = 149.668
 offset_bottom = 181.021
 texture = ExtResource("heroe_07")
+[node name="Efecto" type="Sprite2D" parent="Escenario/Heroe07"]
+visible = false
+z_index = 5
+texture_filter = 1
+modulate = Color(1, 1, 1, 0.88)
+texture = ExtResource("vfx_07")
+hframes = 8
+vframes = 2
+script = ExtResource("script_vfx")
+numero_fotogramas = 14
+duracion_fotograma = 0.065
+pausa_entre_ciclos = 0.0
+
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe07"]
 visible = false
 layout_mode = 0
@@ -406,6 +512,19 @@ offset_left = -31.353
 offset_right = 149.668
 offset_bottom = 181.021
 texture = ExtResource("heroe_08")
+[node name="Efecto" type="Sprite2D" parent="Escenario/Heroe08"]
+visible = false
+z_index = 5
+texture_filter = 1
+modulate = Color(1, 1, 1, 0.88)
+texture = ExtResource("vfx_08")
+hframes = 8
+vframes = 2
+script = ExtResource("script_vfx")
+numero_fotogramas = 16
+duracion_fotograma = 0.08
+pausa_entre_ciclos = 0.0
+
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe08"]
 visible = false
 layout_mode = 0
@@ -448,6 +567,19 @@ offset_left = -31.353
 offset_right = 149.668
 offset_bottom = 181.021
 texture = ExtResource("heroe_09")
+[node name="Efecto" type="Sprite2D" parent="Escenario/Heroe09"]
+visible = false
+z_index = 5
+texture_filter = 1
+modulate = Color(1, 1, 1, 0.88)
+texture = ExtResource("vfx_09")
+hframes = 8
+vframes = 2
+script = ExtResource("script_vfx")
+numero_fotogramas = 16
+duracion_fotograma = 0.07
+pausa_entre_ciclos = 0.0
+
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe09"]
 visible = false
 layout_mode = 0
@@ -490,6 +622,19 @@ offset_left = -31.353
 offset_right = 149.668
 offset_bottom = 181.021
 texture = ExtResource("heroe_10")
+[node name="Efecto" type="Sprite2D" parent="Escenario/Heroe10"]
+visible = false
+z_index = 5
+texture_filter = 1
+modulate = Color(1, 1, 1, 0.88)
+texture = ExtResource("vfx_10")
+hframes = 8
+vframes = 4
+script = ExtResource("script_vfx")
+numero_fotogramas = 30
+duracion_fotograma = 0.08
+pausa_entre_ciclos = 0.0
+
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe10"]
 visible = false
 layout_mode = 0
@@ -532,6 +677,19 @@ offset_left = -31.353
 offset_right = 149.668
 offset_bottom = 181.021
 texture = ExtResource("heroe_11")
+[node name="Efecto" type="Sprite2D" parent="Escenario/Heroe11"]
+visible = false
+z_index = 5
+texture_filter = 1
+modulate = Color(1, 1, 1, 0.88)
+texture = ExtResource("vfx_11")
+hframes = 8
+vframes = 3
+script = ExtResource("script_vfx")
+numero_fotogramas = 17
+duracion_fotograma = 0.07
+pausa_entre_ciclos = 0.5
+
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe11"]
 visible = false
 layout_mode = 0
@@ -574,6 +732,19 @@ offset_left = -31.353
 offset_right = 149.668
 offset_bottom = 181.021
 texture = ExtResource("heroe_12")
+[node name="Efecto" type="Sprite2D" parent="Escenario/Heroe12"]
+visible = false
+z_index = 5
+texture_filter = 1
+modulate = Color(1, 1, 1, 0.88)
+texture = ExtResource("vfx_12")
+hframes = 8
+vframes = 3
+script = ExtResource("script_vfx")
+numero_fotogramas = 24
+duracion_fotograma = 0.08
+pausa_entre_ciclos = 0.0
+
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe12"]
 visible = false
 layout_mode = 0
@@ -616,6 +787,19 @@ offset_left = -31.353
 offset_right = 149.668
 offset_bottom = 181.021
 texture = ExtResource("heroe_13")
+[node name="Efecto" type="Sprite2D" parent="Escenario/Heroe13"]
+visible = false
+z_index = 5
+texture_filter = 1
+modulate = Color(1, 1, 1, 0.88)
+texture = ExtResource("vfx_13")
+hframes = 8
+vframes = 5
+script = ExtResource("script_vfx")
+numero_fotogramas = 36
+duracion_fotograma = 0.08
+pausa_entre_ciclos = 0.0
+
 [node name="Flecha" type="TextureRect" parent="Escenario/Heroe13"]
 visible = false
 layout_mode = 0
