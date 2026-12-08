@@ -7,7 +7,7 @@
 1. Descomprime el ZIP en una carpeta nueva. En el gestor de proyectos de Godot pulsa «Importar» y selecciona `project.godot`.
 2. Espera a que se importen las imágenes y pulsa F5 para ejecutar el proyecto.
 3. Recorre el prólogo o ve directamente a elegir uno de los 13 héroes. Conoce a sus compañeros y continúa hasta la ciudad de prueba.
-4. En la ciudad puedes consultar el escuadrón, comprar suministros y equipo, y visitar el Gremio de Aventureros. Hay entrenamiento y un encuentro persistente inicial en el bosque; las misiones y el combate completo aún no están disponibles.
+4. En la ciudad puedes consultar el escuadrón, comprar suministros y equipo, y visitar el Gremio de Aventureros. Hay entrenamiento, un encuentro persistente en el bosque y misiones iniciales desde el tablón del gremio; el combate y la campaña completos aún no están disponibles.
 5. La versión intenta abrirse a pantalla completa al ejecutarse como ventana independiente. F11 alterna entre pantalla completa y ventana. En Godot, si aparece la barra del juego incrustado, abre el menú de tres puntos de esa barra y desactiva «Incrustar juego en la próxima ejecución» («Embed Game on Next Play»); vuelve a pulsar F5. La ejecución incrustada no permite cambiar el modo de ventana. Si prefieres mantenerla incrustada, selecciona «Ajustar para llenar» («Stretch to Fit») en ese menú.
 
 El editor Godot NO está incluido en este proyecto: es una herramienta independiente.
@@ -41,7 +41,7 @@ La estimación determinista de daño se comparó con 192 casos de la versión we
 - Se portaron y contrastaron fórmulas de economía con la versión web; una parte se usa en la tienda de suministros y armería.
 - Las pantallas y la escena principal tienen sus nodos serializados y visibles en el árbol del editor.
 - Revisión de 90 poses de compañeros y líderes y restauración de recortes y proporciones detectados (esto no garantiza ausencia de errores visuales), incluidas las guardias de Roland, Theo, Fiora y Puck. Los sprites de la web no se han modificado.
-- Es una corrección de la prueba existente, no una versión completa: misiones y combate completo siguen pendientes.
+- Es una corrección de la prueba existente, no una versión completa: el combate y la campaña completos siguen pendientes.
 
 ## Lo que puedes probar
 
@@ -70,7 +70,7 @@ Los personajes de selección utilizan los sprites originales sin cambiar sus dis
 
 ## Pendiente de migración
 
-Exploración jugable, venta de equipo y materiales, objetos y estados conectados a campaña, objetos de mazmorra, posada completa con avance del mundo, tablón, misiones y ascensos; guardado completo e importación de partidas web; mundo y economía dinámicos, mazmorras y combate completo. La forma de maná y las animaciones definitivas siguen pendientes; las habilidades por nivel y divinas están conectadas al entrenamiento y al encuentro inicial, no al resto de la campaña: la presencia de sus datos o recursos no implica mecánicas jugables. La versión web conserva referencias históricas a propuestas de habilidades que después se modificaron; no son la especificación visual definitiva.
+Exploración jugable, venta de equipo y materiales, objetos y estados conectados a campaña, objetos de mazmorra, posada completa con avance del mundo, misiones fuera de Aurelia y ascensos; guardado completo e importación de partidas web; mundo y economía dinámicos, mazmorras y combate completo. La forma de maná y las animaciones definitivas siguen pendientes; las habilidades por nivel y divinas están conectadas al entrenamiento y al encuentro inicial, no al resto de la campaña: la presencia de sus datos o recursos no implica mecánicas jugables. La versión web conserva referencias históricas a propuestas de habilidades que después se modificaron; no son la especificación visual definitiva.
 
 Quedan por reparar y validar los recortes y las poses de maná de Noel, Aria, Yuki y Elena; la carga de Sora y otras; y los efectos móviles de Ren y Aiden. Conservar las versiones de Mei, Dante y Valeria que gustaron; integrar la barrera grande de Liam y el tamaño revisado. Los originales de maná respaldados permanecen en el repositorio principal, en `respaldo/formas-mana-originales/`; no están integrados todavía aquí para no tratar recortes defectuosos como definitivos.
 
@@ -89,4 +89,8 @@ godot --headless --path . --script res://pruebas/carga_real.gd
 
 Para las pruebas que escriben una elección ficticia, activa la variable `AURELION_PRUEBA_GUARDADO=1`; así se utiliza un archivo de prueba separado. `guardado.gd`, `mercado.gd`, `armeria.gd`, `mochila.gd`, `entrenamiento.gd` y `flujo_y_pantalla.gd` se niegan a ejecutarse sin esa protección. Ejecuta las pruebas que usan ese guardado **secuencialmente**, nunca en paralelo. El flujo visual requiere una sesión gráfica o pantalla virtual. Las pruebas no sustituyen los sistemas pendientes.
 
-**Compatibilidad del guardado:** las visitas v1 se leen y se actualizan a v2 al guardar; una versión antigua no puede continuar v2 y una partida nueva antigua podría sobrescribirla. Ver `documentacion/ENCUENTRO_PERSISTENTE.md`.
+**Compatibilidad del guardado:** las visitas v1 y v2 se leen y se actualizan a v3 al guardar; una versión antigua puede no continuar v3 y una partida nueva antigua podría sobrescribirla. Ver `documentacion/ENCUENTRO_PERSISTENTE.md`.
+
+## Tablón inicial y oleadas
+
+El gremio da acceso al tablón de Aurelia y a misiones persistentes de una o dos oleadas. Son un subconjunto del juego: el mundo dinámico, los rumores y las mejoras de conocimiento no están implementados. Ver `documentacion/MISIONES_AURELIA.md`.

@@ -32,6 +32,9 @@ func _ready() -> void:
  $Armeria.volver.connect(volver_armeria)
  $Escuadron.volver.connect(mostrar_ciudad)
  $Gremio.volver.connect(mostrar_ciudad)
+ $Gremio.tablon.connect(mostrar_tablon)
+ $Tablon.volver.connect(mostrar_gremio)
+ $Tablon.combatir.connect(mostrar_encuentro)
  if not Catalogo.errores.is_empty():
   $Menu.visible = false
   $AvisoRecursos.text = "No se puede abrir la prueba: faltan recursos.\n" + "\n".join(Catalogo.errores)
@@ -69,6 +72,8 @@ func mostrar_escuadron() -> void:
  _cambiar($Escuadron)
 func mostrar_gremio() -> void:
  _cambiar($Gremio)
+func mostrar_tablon() -> void:
+ _cambiar($Tablon)
 func mostrar_mercado() -> void:
  _cambiar($Mercado)
 func mostrar_entrenamiento() -> void:

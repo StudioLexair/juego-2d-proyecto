@@ -34,6 +34,23 @@ func probar() -> void:
  incompleto.store_string('{"version":2,"heroe_id":"ren"}')
  incompleto.close()
  comprobar(not s.cargar(), "Aceptó v2 incompleto")
+ # Un v2 real sin misiones debe conservar su progreso; v3 incompleto no.
+ comprobar(s.iniciar("ren"), "No inició visita para migración v2")
+ var ruta_migracion := "user://prueba_visita_test.json"
+ var previo := FileAccess.open(ruta_migracion, FileAccess.READ)
+ var datos: Dictionary = JSON.parse_string(previo.get_as_text())
+ previo.close()
+ datos.version = 2
+ datos.combate.erase("misiones")
+ var salida := FileAccess.open(ruta_migracion, FileAccess.WRITE)
+ salida.store_string(JSON.stringify(datos))
+ salida.close()
+ comprobar(s.cargar() and s.misiones.dia == 4 and s.misiones.fama == 5, "No migró v2 a estado inicial de misiones")
+ datos.version = 3
+ salida = FileAccess.open(ruta_migracion, FileAccess.WRITE)
+ salida.store_string(JSON.stringify(datos))
+ salida.close()
+ comprobar(not s.cargar(), "Aceptó v3 sin misiones")
  comprobar(s.iniciar("ren"), "No inició visita")
  var e := resultado_forzado(s, "victoria")
  comprobar(not e.is_empty() and s.guardar_encuentro(e), "Victoria inyectada no guardada")

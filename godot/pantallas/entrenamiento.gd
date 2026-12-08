@@ -93,10 +93,7 @@ func activar() -> void:
    if enemigo.id == "slime": limo = enemigo
    if enemigo.id in ["wolf", "goblin"] and extras.size() < cantidad - 1: extras.append(enemigo)
   batalla.iniciar(Sesion.miembros(), atributos, limo, -1, Catalogo.clases, Catalogo.habilidades, Catalogo.objetos, Sesion.inventario, extras, niveles, nivel)
- seleccionar_enemigo.clear()
- for i in range(3, batalla.luchadores.size()):
-  seleccionar_enemigo.add_item("Rival: " + batalla.luchadores[i].name)
-  seleccionar_enemigo.set_item_metadata(seleccionar_enemigo.item_count - 1, i)
+ _poblar_rivales()
  objetivo.clear()
  item_objetivo.clear()
  for m in Sesion.miembros():
@@ -105,6 +102,12 @@ func activar() -> void:
  _refrescar()
  _programar_ajuste()
  if not fallo_guardado: _avanzar(secuencia)
+
+func _poblar_rivales() -> void:
+ seleccionar_enemigo.clear()
+ for i in range(3, batalla.luchadores.size()):
+  seleccionar_enemigo.add_item("Rival: " + batalla.luchadores[i].name)
+  seleccionar_enemigo.set_item_metadata(seleccionar_enemigo.item_count - 1, i)
 
 func _persistir_y_resolver() -> bool:
  if not encuentro_real: return true
@@ -121,6 +124,11 @@ func _persistir_y_resolver() -> bool:
    batalla.mensaje = r.mensaje
    $Barra/Preparar/Reiniciar.visible = true
    return false
+  if r.get("continuar", false):
+   batalla = r.batalla
+   _poblar_rivales()
+   _programar_ajuste()
+   return true
   batalla.mensaje = r.mensaje
   # Los ascensos pueden recuperar PS o cambiar máximos: reflejar lo que se guardó.
   for i in range(3):
@@ -152,10 +160,11 @@ func _acomodar() -> void:
  acciones.position = Vector2(30, size.y - 259)
  acciones.size = Vector2(size.x - 60, 240)
  var varios: bool = batalla != null and batalla.luchadores.size() > 4
- var tam := minf(145.0 if varios else 175.0, campo.size.y * (.52 if varios else .58))
- var centros := [0.10, 0.25, 0.40, 0.62, 0.76, 0.90] if varios else [0.13, 0.28, 0.43, 0.79, .85, .95]
- var profundidades := [0.68, 0.87, 0.60, 0.72, 0.62, 0.88]
- for i in range(6):
+ var cuatro: bool = batalla != null and batalla.luchadores.size() > 6
+ var tam := minf(120.0 if cuatro else (145.0 if varios else 175.0), campo.size.y * (.48 if cuatro else (.52 if varios else .58)))
+ var centros := [0.08, 0.22, 0.35, 0.55, 0.68, 0.81, 0.94] if cuatro else ([0.10, 0.25, 0.40, 0.62, 0.76, 0.90, .95] if varios else [0.13, 0.28, 0.43, 0.79, .85, .95, .98])
+ var profundidades := [0.68, 0.87, 0.60, 0.72, 0.62, 0.88, 0.67]
+ for i in range(7):
   var figura: Control = campo.get_child(i)
   figura.size = Vector2(tam + 30, tam + 86)
   figura.position = Vector2(campo.size.x * centros[i] - figura.size.x * .5, minf(campo.size.y * profundidades[i] - figura.size.y * .65, campo.size.y - figura.size.y - 4.0))
@@ -169,7 +178,7 @@ func _acomodar() -> void:
 
 func _refrescar() -> void:
  if batalla == null: return
- for i in range(6):
+ for i in range(7):
   var figura: Control = campo.get_child(i)
   figura.visible = i < batalla.luchadores.size()
   if not figura.visible: continue
@@ -195,6 +204,10 @@ func _refrescar() -> void:
   figura.get_node("Salud").text = "PS %d/%d   PM %d/%d%s" % [f.hp, f.maxHp, f.mp, f.maxMp, "\n" + ", ".join(efectos) if not efectos.is_empty() else ""]
   figura.get_node("BarraPS").max_value = f.maxHp
   figura.get_node("BarraPS").value = f.hp
+ if encuentro_real and not Sesion.misiones.activa.is_empty():
+  var a: Dictionary = Sesion.misiones.activa
+  $Barra/Encabezado.text = "✦  MISIÓN · OLEADA %d/%d  ✦" % [int(a.ola) + 1, a.oleadas.size()]
+ elif encuentro_real: $Barra/Encabezado.text = "✦  ENCUENTRO EN EL BOSQUE  ✦"
  estado.text = "RONDA %d  ·  %s" % [batalla.ronda, {"victoria": "VICTORIA", "derrota": "DERROTA", "huida": "HUIDA"}.get(batalla.resultado, "") if batalla.resultado != "" else "TURNO DE " + str(batalla.luchadores[batalla.turno].name).to_upper()]
  mensaje.text = batalla.mensaje
  atacar.disabled = ocupado or fallo_guardado or batalla.resultado != "" or batalla.turno < 0 or batalla.luchadores[batalla.turno].team != "ally"

@@ -1,0 +1,144 @@
+[gd_scene load_steps=5 format=3]
+[ext_resource type="Theme" path="res://recursos/fonts/tema_interfaz.tres" id="tema"]
+[ext_resource type="Script" path="res://pantallas/tablon.gd" id="script"]
+[ext_resource type="Texture2D" path="res://recursos/guild.jpg" id="fondo"]
+[ext_resource type="StyleBox" path="res://recursos/interfaz/rediseño/panel_gremio.tres" id="panel"]
+[node name="Tablon" type="Control"]
+theme = ExtResource("tema")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("script")
+[node name="Fondo" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("fondo")
+expand_mode = 1
+stretch_mode = 6
+[node name="Velo" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.07, 0.42)
+[node name="Barra" type="HBoxContainer" parent="."]
+layout_mode = 0
+[node name="Volver" type="Button" parent="Barra"]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+text = "← Gremio"
+[node name="Titulo" type="Label" parent="Barra"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.91, 0.7, 1)
+theme_override_font_sizes/font_size = 23
+text = "✦  TABLÓN DE MISIONES  ✦"
+horizontal_alignment = 1
+[node name="Margen" type="Control" parent="Barra"]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 0
+theme_override_styles/panel = ExtResource("panel")
+[node name="Contenido" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+[node name="Estado" type="Label" parent="Panel/Contenido"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.68, 1)
+theme_override_font_sizes/font_size = 18
+text = "Día 4 · Reputación 0 · Aurelia"
+[node name="Cuerpo" type="HBoxContainer" parent="Panel/Contenido"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+[node name="Lista" type="VBoxContainer" parent="Panel/Contenido/Cuerpo"]
+custom_minimum_size = Vector2(430, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 5
+[node name="Mision1" type="Button" parent="Panel/Contenido/Cuerpo/Lista"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "Misión"
+[node name="Mision2" type="Button" parent="Panel/Contenido/Cuerpo/Lista"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "Misión"
+[node name="Mision3" type="Button" parent="Panel/Contenido/Cuerpo/Lista"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "Misión"
+[node name="Mision4" type="Button" parent="Panel/Contenido/Cuerpo/Lista"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "Misión"
+[node name="Mision5" type="Button" parent="Panel/Contenido/Cuerpo/Lista"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "Misión"
+[node name="Mision6" type="Button" parent="Panel/Contenido/Cuerpo/Lista"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "Misión"
+[node name="Detalle" type="VBoxContainer" parent="Panel/Contenido/Cuerpo"]
+custom_minimum_size = Vector2(390, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+[node name="Nombre" type="Label" parent="Panel/Contenido/Cuerpo/Detalle"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.75, 1)
+theme_override_font_sizes/font_size = 23
+text = "Selecciona una misión"
+autowrap_mode = 3
+[node name="Descripcion" type="Label" parent="Panel/Contenido/Cuerpo/Detalle"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+[node name="Recompensa" type="Label" parent="Panel/Contenido/Cuerpo/Detalle"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.89, 0.78, 1)
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+[node name="Espacio" type="Control" parent="Panel/Contenido/Cuerpo/Detalle"]
+layout_mode = 2
+size_flags_vertical = 3
+[node name="Aceptar" type="Button" parent="Panel/Contenido/Cuerpo/Detalle"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Aceptar misión"
+[node name="Aviso" type="Label" parent="Panel/Contenido"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.81, 0.88, 1)
+theme_override_font_sizes/font_size = 14
+text = "Misiones iniciales de Aurelia · El mundo dinámico y los rumores aún no están disponibles."
+autowrap_mode = 3
