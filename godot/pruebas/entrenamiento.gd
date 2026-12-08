@@ -23,7 +23,7 @@ func probar() -> void:
   for m in s.miembros(): valores[m.id] = s.atributos(m)
   var antes := JSON.stringify({"saldo":s.monedas,"inv":s.inventario,"equipo":s.equipo_personajes,"vitales":s.vitales})
   var b := DueloEntrenamiento.new()
-  b.iniciar(s.miembros(), valores, limo, 21)
+  b.iniciar(s.miembros(), valores, limo, 21, catalogo.clases, catalogo.habilidades)
   for k in refs.slime: verificar(b.luchadores.back()[k] == refs.slime[k], "Atributo de limo distinto de web " + k)
   var pasos := 0
   while b.resultado == "" and pasos < 300:
@@ -37,7 +37,7 @@ func probar() -> void:
  var datos := {}
  for m in s.miembros(): datos[m.id] = s.atributos(m)
  var b := DueloEntrenamiento.new()
- b.iniciar(s.miembros(), datos, limo, 1)
+ b.iniciar(s.miembros(), datos, limo, 1, catalogo.clases, catalogo.habilidades)
  b.turno = 0
  b.cola = [1]
  b.luchadores[0].mp = 0

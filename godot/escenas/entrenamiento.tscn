@@ -218,6 +218,16 @@ text = "Atacar"
 custom_minimum_size = Vector2(180, 44)
 layout_mode = 2
 text = "Defender"
+[node name="Habilidad" type="Button" parent="Acciones/VBox/Botones"]
+custom_minimum_size = Vector2(230, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Habilidad"
+[node name="Objetivo" type="OptionButton" parent="Acciones/VBox/Botones"]
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+fit_to_longest_item = false
 [node name="Nota" type="Label" parent="Acciones/VBox/Botones"]
 custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
@@ -225,5 +235,5 @@ size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.75, 0.81, 0.88, 1)
 theme_override_font_sizes/font_size = 14
 text = "  Práctica aislada: PS/PM máximos; sin premios ni cambios en la partida.
-  Habilidades, objetos, IA y efectos completos: pendientes."
+  Divinas, objetos, IA y efectos completos: pendientes."
 autowrap_mode = 3

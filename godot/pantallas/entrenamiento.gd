@@ -9,6 +9,8 @@ var ajustes := 0
 @onready var barra: HBoxContainer = $Barra
 @onready var acciones: PanelContainer = $Acciones
 @onready var atacar: Button = $Acciones/VBox/Botones/Atacar
+@onready var habilidad_btn: Button = $Acciones/VBox/Botones/Habilidad
+@onready var objetivo: OptionButton = $Acciones/VBox/Botones/Objetivo
 @onready var defender: Button = $Acciones/VBox/Botones/Defender
 @onready var estado: Label = $Acciones/VBox/Estado
 @onready var mensaje: Label = $Acciones/VBox/Mensaje
@@ -17,6 +19,7 @@ func _ready() -> void:
  $Barra/Volver.pressed.connect(_volver)
  atacar.pressed.connect(func(): _accion("atacar"))
  defender.pressed.connect(func(): _accion("defender"))
+ habilidad_btn.pressed.connect(func(): _accion("habilidad"))
  resized.connect(_programar_ajuste)
 
 func activar() -> void:
@@ -28,7 +31,9 @@ func activar() -> void:
  var limo: Dictionary = {}
  for enemigo in Catalogo.monstruos:
   if enemigo.id == "slime": limo = enemigo
- batalla.iniciar(Sesion.miembros(), atributos, limo)
+ batalla.iniciar(Sesion.miembros(), atributos, limo, -1, Catalogo.clases, Catalogo.habilidades)
+ objetivo.clear()
+ for m in Sesion.miembros(): objetivo.add_item("Curar: " + m.name.split(" ")[0])
  _refrescar()
  _programar_ajuste()
  _avanzar(secuencia)
@@ -82,15 +87,34 @@ func _refrescar() -> void:
  mensaje.text = batalla.mensaje
  atacar.disabled = ocupado or batalla.resultado != "" or batalla.turno < 0 or batalla.luchadores[batalla.turno].team != "ally"
  defender.disabled = atacar.disabled
+ for i in range(3): objetivo.set_item_disabled(i, batalla.luchadores[i].hp <= 0)
+ if objetivo.selected >= 0 and batalla.luchadores[objetivo.selected].hp <= 0:
+  for i in range(3):
+   if batalla.luchadores[i].hp > 0:
+    objetivo.select(i)
+    break
+ var es_aliado: bool = batalla.resultado == "" and batalla.turno >= 0 and batalla.luchadores[batalla.turno].team == "ally"
+ var datos_habilidad: Dictionary = {}
+ if es_aliado: datos_habilidad = Catalogo.habilidades.get(batalla.luchadores[batalla.turno].habilidad, {})
+ habilidad_btn.text = "%s · %d PM" % [datos_habilidad.name, datos_habilidad.mp] if not datos_habilidad.is_empty() else "Habilidad de clase"
+ habilidad_btn.disabled = atacar.disabled or datos_habilidad.is_empty() or (es_aliado and batalla.luchadores[batalla.turno].mp < datos_habilidad.get("mp", 0))
+ objetivo.disabled = habilidad_btn.disabled or datos_habilidad.get("target", "") != "ally"
+ objetivo.tooltip_text = "Elige el aliado para la curación"
+ habilidad_btn.tooltip_text = datos_habilidad.get("desc", "")
 
 func _accion(accion: String) -> void:
  if ocupado or batalla == null or batalla.turno < 0: return
  var indice := batalla.turno
  var id_secuencia := secuencia
- if not batalla.actuar(accion): return
+ var era_curacion := false
+ if accion == "habilidad":
+  var actor: Dictionary = batalla.luchadores[indice]
+  era_curacion = Catalogo.habilidades[actor.habilidad].kind == "heal"
+  if not batalla.usar_habilidad(objetivo.selected): return
+ elif not batalla.actuar(accion): return
  ocupado = true
  _refrescar()
- if accion == "atacar":
+ if accion == "atacar" or (accion == "habilidad" and not era_curacion):
   var sprite = campo.get_child(indice).get_node("Sprite")
   var id: String = batalla.luchadores[indice].id
   var ataque := "res://recursos/sprites/%s_attack.webp" % id
