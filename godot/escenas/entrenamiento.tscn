@@ -65,9 +65,20 @@ theme_override_constants/shadow_offset_y = 2
 theme_override_font_sizes/font_size = 23
 text = "✦  ENTRENAMIENTO DE COMBATE  ✦"
 horizontal_alignment = 1
-[node name="Margen" type="Control" parent="Barra"]
-custom_minimum_size = Vector2(165, 44)
+[node name="Preparar" type="HBoxContainer" parent="Barra"]
 layout_mode = 2
+[node name="Nivel" type="OptionButton" parent="Barra/Preparar"]
+custom_minimum_size = Vector2(110, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+[node name="Cantidad" type="OptionButton" parent="Barra/Preparar"]
+custom_minimum_size = Vector2(120, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+[node name="Reiniciar" type="Button" parent="Barra/Preparar"]
+custom_minimum_size = Vector2(105, 44)
+layout_mode = 2
+text = "Reiniciar"
 [node name="Campo" type="Control" parent="."]
 layout_mode = 0
 mouse_filter = 2
@@ -187,6 +198,64 @@ mouse_filter = 2
 theme_override_styles/background = SubResource("vida_fondo")
 theme_override_styles/fill = SubResource("vida_llena")
 show_percentage = false
+[node name="Luchador5" type="Control" parent="Campo"]
+layout_mode = 0
+mouse_filter = 2
+[node name="Nombre" type="Label" parent="Campo/Luchador5"]
+layout_mode = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.8, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+[node name="Sprite" parent="Campo/Luchador5" instance=ExtResource("vista")]
+layout_mode = 0
+[node name="Salud" type="Label" parent="Campo/Luchador5"]
+layout_mode = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+[node name="BarraPS" type="ProgressBar" parent="Campo/Luchador5"]
+layout_mode = 0
+mouse_filter = 2
+theme_override_styles/background = SubResource("vida_fondo")
+theme_override_styles/fill = SubResource("vida_llena")
+show_percentage = false
+[node name="Luchador6" type="Control" parent="Campo"]
+layout_mode = 0
+mouse_filter = 2
+[node name="Nombre" type="Label" parent="Campo/Luchador6"]
+layout_mode = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.8, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+[node name="Sprite" parent="Campo/Luchador6" instance=ExtResource("vista")]
+layout_mode = 0
+[node name="Salud" type="Label" parent="Campo/Luchador6"]
+layout_mode = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+[node name="BarraPS" type="ProgressBar" parent="Campo/Luchador6"]
+layout_mode = 0
+mouse_filter = 2
+theme_override_styles/background = SubResource("vida_fondo")
+theme_override_styles/fill = SubResource("vida_llena")
+show_percentage = false
 [node name="Acciones" type="PanelContainer" parent="."]
 layout_mode = 0
 offset_left = 30.0
@@ -253,7 +322,19 @@ text = "Usar objeto"
 custom_minimum_size = Vector2(125, 44)
 layout_mode = 2
 text = "Huir"
-[node name="Nota" type="Label" parent="Acciones/VBox/Extra"]
+[node name="Opciones" type="HBoxContainer" parent="Acciones/VBox"]
+layout_mode = 2
+[node name="Habilidades" type="OptionButton" parent="Acciones/VBox/Opciones"]
+custom_minimum_size = Vector2(320, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+fit_to_longest_item = false
+[node name="Enemigo" type="OptionButton" parent="Acciones/VBox/Opciones"]
+custom_minimum_size = Vector2(250, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+fit_to_longest_item = false
+[node name="Nota" type="Label" parent="Acciones/VBox/Opciones"]
 custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 size_flags_horizontal = 3

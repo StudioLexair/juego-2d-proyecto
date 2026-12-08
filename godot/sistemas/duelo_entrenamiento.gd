@@ -14,23 +14,30 @@ var clases: Dictionary = {}
 var habilidades: Dictionary = {}
 var objetos: Dictionary = {}
 var inventario: Dictionary = {}
+var patrones := {"heavy": 0.0, "magic": 0.0, "ranged": 0.0, "light": 0.0, "defend": 0.0, "item": 0.0, "total": 0.0}
 
 static func crear() -> DueloEntrenamiento:
  return DueloEntrenamiento.new()
 
-func iniciar(miembros: Array, valores: Dictionary, plantilla: Dictionary, semilla: int = -1, datos_clases: Dictionary = {}, datos_habilidades: Dictionary = {}, datos_objetos: Dictionary = {}, bolsa: Dictionary = {}) -> void:
+func iniciar(miembros: Array, valores: Dictionary, plantilla: Dictionary, semilla: int = -1, datos_clases: Dictionary = {}, datos_habilidades: Dictionary = {}, datos_objetos: Dictionary = {}, bolsa: Dictionary = {}, enemigos_adicionales: Array = [], niveles: Dictionary = {}, nivel_enemigos: int = 1) -> void:
  clases = datos_clases
  habilidades = datos_habilidades
  objetos = datos_objetos
  inventario = bolsa.duplicate(true)
+ patrones = {"heavy": 0.0, "magic": 0.0, "ranged": 0.0, "light": 0.0, "defend": 0.0, "item": 0.0, "total": 0.0}
  if semilla < 0: azar.randomize()
  else: azar.seed = semilla
  luchadores = []
  for m in miembros:
   var s: Dictionary = valores[m.id]
-  luchadores.append({"id": m.id, "name": m.name, "team": "ally", "hp": int(s.hp), "maxHp": int(s.hp), "mp": int(s.mp), "maxMp": int(s.mp), "atk": int(s.atk), "def": int(s.def), "mag": int(s.mag), "spd": int(s.spd), "cls": m.cls, "habilidad": _habilidad_clase(m.cls), "divina": m.get("divineWeapon", {}).get("skillId", ""), "st": _estado()})
- var lv := 1
- luchadores.append({"id": "e0", "name": plantilla.name, "art": plantilla.art, "team": "enemy", "hp": roundi((26 + lv * 15) * float(plantilla.hp) * 1.15), "maxHp": roundi((26 + lv * 15) * float(plantilla.hp) * 1.15), "mp": 44, "maxMp": 44, "atk": roundi((7 + lv * 2.7) * float(plantilla.atk)), "def": roundi((4 + lv * 1.8) * float(plantilla.def)), "mag": roundi((6 + lv * 2.6) * float(plantilla.mag)), "spd": roundi((7 + lv * 0.55) * float(plantilla.spd)), "skills": plantilla.skills.duplicate(), "intel": plantilla.intel, "caution": plantilla.caution, "st": _estado()})
+  var nivel := int(niveles.get(m.id, 1))
+  var disponibles: Array = Combatientes.habilidades_clase(clases[m.cls], nivel) if clases.has(m.cls) else []
+  var divina: String = m.get("divineWeapon", {}).get("skillId", "")
+  if divina != "" and not disponibles.has(divina): disponibles.append(divina)
+  luchadores.append({"id": m.id, "name": m.name, "team": "ally", "level": nivel, "hp": int(s.hp), "maxHp": int(s.hp), "mp": int(s.mp), "maxMp": int(s.mp), "atk": int(s.atk), "def": int(s.def), "mag": int(s.mag), "spd": int(s.spd), "cls": m.cls, "skills": disponibles, "habilidad": _habilidad_clase(m.cls), "divina": divina, "st": _estado()})
+ luchadores.append(Combatientes.monstruo(plantilla, nivel_enemigos, 0))
+ for i in range(enemigos_adicionales.size()):
+  luchadores.append(Combatientes.monstruo(enemigos_adicionales[i], nivel_enemigos, i + 1))
  cola = []
  ronda = 0
  turno = -1
@@ -39,7 +46,7 @@ func iniciar(miembros: Array, valores: Dictionary, plantilla: Dictionary, semill
  siguiente()
 
 func _estado() -> Dictionary:
- return {"guard": false, "stun": 0, "poison": 0, "atkUp": 0, "barrier": 0, "slow": 0, "dodge": false, "taunt": 0, "ward": 0}
+ return Combatientes.estado_inicial()
 
 func _habilidad_clase(clase: String) -> String:
  if not clases.has(clase): return ""
@@ -81,7 +88,7 @@ func siguiente() -> void:
   turno = indice
   return
 
-func actuar(accion: String) -> bool:
+func actuar(accion: String, objetivo_indice: int = -1) -> bool:
  if resultado != "" or turno < 0 or not accion in ["atacar", "defender"]: return false
  var actor: Dictionary = luchadores[turno]
  if actor.team != "ally": return false
@@ -89,34 +96,53 @@ func actuar(accion: String) -> bool:
   actor.st.guard = true
   actor.mp = mini(actor.maxMp, int(actor.mp) + ceili(float(actor.maxMp) * .08))
   mensaje = actor.name + " adopta guardia."
+  IACombate.registrar(patrones, "defend")
  else:
-  if habilidades.has("atk"): _ejecutar("atk", turno, luchadores.size() - 1)
+  if objetivo_indice < 0: objetivo_indice = _primer_enemigo()
+  if objetivo_indice >= luchadores.size() or luchadores[objetivo_indice].team != "enemy" or luchadores[objetivo_indice].hp <= 0: return false
+  if habilidades.has("atk"): _ejecutar("atk", turno, objetivo_indice)
   else:
-   var objetivo: Dictionary = luchadores.back()
+   var objetivo: Dictionary = luchadores[objetivo_indice]
    var dano := _golpear(actor, objetivo)
    mensaje = "%s ataca: %s pierde %d PS%s." % [actor.name, objetivo.name, dano.valor, " (crítico)" if dano.critico else ""]
+  if habilidades.has("atk"): IACombate.registrar(patrones, habilidades.atk.cat)
  siguiente()
  return true
 
+func _primer_enemigo() -> int:
+ for i in range(luchadores.size()):
+  if luchadores[i].team == "enemy" and luchadores[i].hp > 0: return i
+ return -1
+
 func usar_habilidad(objetivo_indice: int) -> bool:
  if turno < 0: return false
- return _usar_habilidad(luchadores[turno].get("habilidad", ""), objetivo_indice)
+ var id: String = luchadores[turno].get("habilidad", "")
+ if habilidades.has(id) and habilidades[id].target == "enemy": objetivo_indice = _primer_enemigo()
+ return _usar_habilidad(id, objetivo_indice)
 
 func usar_divina(objetivo_indice: int = 0) -> bool:
  if turno < 0: return false
- return _usar_habilidad(luchadores[turno].get("divina", ""), objetivo_indice)
+ var id: String = luchadores[turno].get("divina", "")
+ if habilidades.has(id) and habilidades[id].target == "enemy": objetivo_indice = _primer_enemigo()
+ return _usar_habilidad(id, objetivo_indice)
+
+func usar_habilidad_id(id: String, objetivo_indice: int) -> bool:
+ return _usar_habilidad(id, objetivo_indice)
 
 func _usar_habilidad(id: String, objetivo_indice: int) -> bool:
  if resultado != "" or turno < 0 or not habilidades.has(id): return false
  var actor: Dictionary = luchadores[turno]
- if actor.team != "ally": return false
+ if actor.team != "ally" or not id in actor.skills: return false
  var habilidad: Dictionary = habilidades[id]
  if int(actor.mp) < int(habilidad.mp): return false
+ if habilidad.target == "enemy":
+  if objetivo_indice < 0 or objetivo_indice >= luchadores.size() or luchadores[objetivo_indice].team != "enemy" or luchadores[objetivo_indice].hp <= 0: return false
  if habilidad.target in ["ally", "deadAlly"]:
   if objetivo_indice < 0 or objetivo_indice >= luchadores.size(): return false
   var t: Dictionary = luchadores[objetivo_indice]
   if t.team != actor.team or (habilidad.target == "ally" and t.hp <= 0) or (habilidad.target == "deadAlly" and t.hp > 0): return false
  _ejecutar(id, turno, objetivo_indice)
+ IACombate.registrar(patrones, habilidad.cat)
  siguiente()
  return true
 
@@ -130,7 +156,8 @@ func usar_objeto(id: String, objetivo_indice: int) -> bool:
   var t: Dictionary = luchadores[objetivo_indice]
   if t.team != "ally" or (item.get("revive", false) and t.hp > 0) or (not item.get("revive", false) and t.hp <= 0): return false
  var actor: Dictionary = luchadores[turno]
- var r := AccionesCombate.objeto(luchadores, turno, item, objetivo_indice, inventario)
+ var r := AccionesCombate.objeto(luchadores, turno, item, objetivo_indice, inventario, int(luchadores[0].level))
+ IACombate.registrar(patrones, "item")
  var resumen := _resumen(r.sucesos)
  mensaje = "%s usa %s%s." % [actor.name, item.name, ": " + resumen if resumen != "" else ""]
  siguiente()
@@ -185,45 +212,21 @@ func enemigo_actuar() -> bool:
  if resultado != "" or turno < 0 or luchadores[turno].team != "enemy": return false
  var actor: Dictionary = luchadores[turno]
  # El limo usa la puntuación de aiChoose para sus dos habilidades y guardia.
- var decision := decidir_ia_limo(luchadores, turno, habilidades, azar.randf)
+ var decision := IACombate.elegir(luchadores, turno, habilidades, patrones, azar.randf)
  if decision.kind == "defend":
   actor.st.guard = true
   actor.mp = mini(int(actor.maxMp), int(actor.mp) + ceili(float(actor.maxMp) * .08))
   mensaje = actor.name + " adopta guardia."
  else:
   _ejecutar(decision.skill, turno, decision.target)
+ if not decision.note.is_empty(): mensaje += " " + decision.note
  siguiente()
  return true
 
 static func decidir_ia_limo(fighters: Array, idx: int, skills: Dictionary, random: Callable) -> Dictionary:
- var a: Dictionary = fighters[idx]
- var foes: Array = []
- var taunter := -1
- for i in range(fighters.size()):
-  if fighters[i].team != a.team and fighters[i].hp > 0:
-   foes.append(i)
-   if taunter < 0 and fighters[i].st.taunt > 0: taunter = i
- var mejor := {"score": -999.0, "kind": "defend", "target": -1, "skill": ""}
- var hp_pct := float(a.hp) / float(a.maxHp)
- var ruido := (1.0 - float(a.intel)) * 6.0
- for sid in a.skills:
-  var sk: Dictionary = skills[sid]
-  if int(sk.mp) > int(a.mp): continue
-  for i in foes:
-   var t: Dictionary = fighters[i]
-   if taunter >= 0 and i != taunter and float(random.call()) < .8: continue
-   var estimado := EstimacionCombate.estimar(a, t, sk)
-   var sc := 10.0 * minf(estimado / float(t.hp), 1.2) + (6.0 if estimado >= float(t.hp) else 0.0) + (1.0 - float(t.hp) / float(t.maxHp)) * 3.0 * float(a.intel)
-   if t.get("cls", "") in ["healer", "mage"]: sc += 1.8 * float(a.intel)
-   if sk.get("effect", "") == "stun" and not t.st.stun: sc += 3.0
-   if sk.get("effect", "") == "poison" and not t.st.poison and float(t.hp) > estimado * 2.0: sc += 2.5
-   if sk.get("effect", "") == "pierce" and float(t.def) > float(a.atk) * .5: sc += 2.0
-   if hp_pct < .3: sc -= float(a.caution) * 5.0
-   sc = sc - float(sk.mp) * .04 + float(random.call()) * ruido
-   if sc > mejor.score: mejor = {"score": sc, "kind": "skill", "skill": sid, "target": i}
- var defensa := 1.0 + (float(a.caution) * 9.0 + float(a.intel) * 2.0 if hp_pct < .35 else 0.0) + float(random.call()) * ruido
- if defensa > mejor.score: mejor = {"score": defensa, "kind": "defend", "target": -1, "skill": ""}
- return mejor
+ var actor: Dictionary = fighters[idx]
+ if not actor.has("learn"): actor["learn"] = 0.0
+ return IACombate.elegir(fighters, idx, skills, {"heavy": 0.0, "magic": 0.0, "ranged": 0.0, "light": 0.0, "defend": 0.0, "item": 0.0, "total": 0.0}, random)
 
 func _golpear(actor: Dictionary, objetivo: Dictionary) -> Dictionary:
  var dato := resolver_dano(actor, objetivo, azar.randf(), azar.randf())
@@ -251,7 +254,11 @@ func _terminado() -> bool:
  if vivos == 0:
   resultado = "derrota"
   mensaje = "Entrenamiento terminado: derrota. Tu partida no cambia."
- elif luchadores.back().hp <= 0:
-  resultado = "victoria"
-  mensaje = "Entrenamiento terminado: victoria. Sin premios ni cambios en la partida."
+ else:
+  var enemigos_vivos := 0
+  for f in luchadores:
+   if f.team == "enemy" and f.hp > 0: enemigos_vivos += 1
+  if enemigos_vivos == 0:
+   resultado = "victoria"
+   mensaje = "Entrenamiento terminado: victoria. Sin premios ni cambios en la partida."
  return resultado != ""

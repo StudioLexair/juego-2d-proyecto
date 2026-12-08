@@ -250,14 +250,20 @@ func atributos(miembro: Dictionary) -> Dictionary:
  if h.is_empty(): return {}
  return _atributos_con_equipo(h, miembro, equipo_personajes)
 
-func _atributos_con_equipo(h: Dictionary, miembro: Dictionary, equipados: Dictionary) -> Dictionary:
+# Atributos de prueba a nivel indicado; no cambia la progresión guardada.
+func atributos_nivel(miembro: Dictionary, nivel: int) -> Dictionary:
+ var h := elegido()
+ if h.is_empty(): return {}
+ return _atributos_con_equipo(h, miembro, equipo_personajes, clampi(nivel, 1, 99))
+
+func _atributos_con_equipo(h: Dictionary, miembro: Dictionary, equipados: Dictionary, nivel: int = 1) -> Dictionary:
  var clase: Dictionary = Catalogo.clases[miembro.cls]
  var arma: Dictionary = h.divineWeapon if miembro.id == h.id else {}
  var piezas := {}
  var ids: Dictionary = equipados.get(miembro.id, _equipo_inicial(h.id).get(miembro.id, {}))
  for slot in ids:
   piezas[slot] = Catalogo.equipo[ids[slot]]
- return ReglasAurelion.atributos_inicio(clase, arma, piezas, ["aventureros", h.sponsorGuild])
+ return ReglasAurelion.atributos_inicio(clase, arma, piezas, ["aventureros", h.sponsorGuild], nivel)
 
 # Fuera de combate: reproduce las ramas de PartyTab.useItem. A diferencia
 # de la web, se evita gastar suministros si no tendrían ningún efecto.

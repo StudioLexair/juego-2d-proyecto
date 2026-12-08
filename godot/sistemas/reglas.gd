@@ -33,10 +33,10 @@ static func prioridad_formacion(clase_id: String, arma_tipo: String) -> int:
  return 1
 
 # Atributos del equipo de inicio según las reglas del proyecto anterior.
-static func atributos_inicio(clase: Dictionary, arma_divina: Dictionary, equipo: Dictionary, gremios: Array) -> Dictionary:
- var base := atributos_clase(clase, 1)
+static func atributos_inicio(clase: Dictionary, arma_divina: Dictionary, equipo: Dictionary, gremios: Array, nivel: int = 1) -> Dictionary:
+ var base := atributos_clase(clase, nivel)
  if not arma_divina.is_empty():
-  var bonus := bonus_arma(arma_divina, 1)
+  var bonus := bonus_arma(arma_divina, nivel)
   for clave in ["hp", "atk", "def", "mag", "spd"]: base[clave] += bonus[clave]
  for pieza in equipo.values():
   for clave in ["hp", "atk", "def", "mag", "spd"]: base[clave] += int(pieza.get(clave, 0))

@@ -5,9 +5,14 @@ var ocupado := false
 var secuencia := 0
 var tiempo := 0.0
 var ajustes := 0
+var ultimo_actor := ""
 @onready var campo: Control = $Campo
 @onready var barra: HBoxContainer = $Barra
 @onready var acciones: PanelContainer = $Acciones
+@onready var nivel_ui: OptionButton = $Barra/Preparar/Nivel
+@onready var cantidad_ui: OptionButton = $Barra/Preparar/Cantidad
+@onready var seleccionar_habilidad: OptionButton = $Acciones/VBox/Opciones/Habilidades
+@onready var seleccionar_enemigo: OptionButton = $Acciones/VBox/Opciones/Enemigo
 @onready var atacar: Button = $Acciones/VBox/Botones/Atacar
 @onready var divina_btn: Button = $Acciones/VBox/Botones/Divina
 @onready var item_ui: OptionButton = $Acciones/VBox/Extra/Objeto
@@ -22,6 +27,14 @@ var ajustes := 0
 
 func _ready() -> void:
  $Barra/Volver.pressed.connect(_volver)
+ for n in [1, 3, 5, 10, 20, 30]:
+  nivel_ui.add_item("Nivel %d" % n)
+  nivel_ui.set_item_metadata(nivel_ui.item_count - 1, n)
+ for n in [1, 2, 3]:
+  cantidad_ui.add_item("%d rival%s" % [n, "es" if n > 1 else ""])
+  cantidad_ui.set_item_metadata(cantidad_ui.item_count - 1, n)
+ $Barra/Preparar/Reiniciar.pressed.connect(activar)
+ seleccionar_habilidad.item_selected.connect(func(_i): _refrescar())
  atacar.pressed.connect(func(): _accion("atacar"))
  defender.pressed.connect(func(): _accion("defender"))
  habilidad_btn.pressed.connect(func(): _accion("habilidad"))
@@ -35,16 +48,28 @@ func activar() -> void:
  secuencia += 1
  ocupado = false
  batalla = DueloEntrenamiento.crear()
+ ultimo_actor = ""
  var atributos := {}
- for m in Sesion.miembros(): atributos[m.id] = Sesion.atributos(m)
+ var niveles := {}
+ var nivel: int = nivel_ui.get_item_metadata(nivel_ui.selected)
+ var cantidad: int = cantidad_ui.get_item_metadata(cantidad_ui.selected)
+ for m in Sesion.miembros():
+  atributos[m.id] = Sesion.atributos_nivel(m, nivel)
+  niveles[m.id] = nivel
  var limo: Dictionary = {}
+ var extras: Array = []
  for enemigo in Catalogo.monstruos:
   if enemigo.id == "slime": limo = enemigo
- batalla.iniciar(Sesion.miembros(), atributos, limo, -1, Catalogo.clases, Catalogo.habilidades, Catalogo.objetos, Sesion.inventario)
+  if enemigo.id in ["wolf", "goblin"] and extras.size() < cantidad - 1: extras.append(enemigo)
+ batalla.iniciar(Sesion.miembros(), atributos, limo, -1, Catalogo.clases, Catalogo.habilidades, Catalogo.objetos, Sesion.inventario, extras, niveles, nivel)
+ seleccionar_enemigo.clear()
+ for i in range(3, batalla.luchadores.size()):
+  seleccionar_enemigo.add_item("Rival: " + batalla.luchadores[i].name)
+  seleccionar_enemigo.set_item_metadata(seleccionar_enemigo.item_count - 1, i)
  objetivo.clear()
  item_objetivo.clear()
  for m in Sesion.miembros():
-  objetivo.add_item("Curar: " + m.name.split(" ")[0])
+  objetivo.add_item("Aliado: " + m.name.split(" ")[0])
   item_objetivo.add_item("Para: " + m.name.split(" ")[0])
  _refrescar()
  _programar_ajuste()
@@ -61,13 +86,14 @@ func _acomodar() -> void:
  barra.position = Vector2(28, 18)
  barra.size = Vector2(size.x - 56, 45)
  campo.position = Vector2(30, 75)
- campo.size = Vector2(size.x - 60, size.y - 300)
- acciones.position = Vector2(30, size.y - 219)
- acciones.size = Vector2(size.x - 60, 200)
- var tam := minf(175.0, campo.size.y * .58)
- var centros := [0.13, 0.28, 0.43, 0.79]
- var profundidades := [0.67, 0.83, 0.61, 0.73]
- for i in range(4):
+ campo.size = Vector2(size.x - 60, size.y - 340)
+ acciones.position = Vector2(30, size.y - 259)
+ acciones.size = Vector2(size.x - 60, 240)
+ var varios: bool = batalla != null and batalla.luchadores.size() > 4
+ var tam := minf(145.0 if varios else 175.0, campo.size.y * (.52 if varios else .58))
+ var centros := [0.10, 0.25, 0.40, 0.62, 0.76, 0.90] if varios else [0.13, 0.28, 0.43, 0.79, .85, .95]
+ var profundidades := [0.68, 0.87, 0.60, 0.72, 0.62, 0.88]
+ for i in range(6):
   var figura: Control = campo.get_child(i)
   figura.size = Vector2(tam + 30, tam + 86)
   figura.position = Vector2(campo.size.x * centros[i] - figura.size.x * .5, minf(campo.size.y * profundidades[i] - figura.size.y * .65, campo.size.y - figura.size.y - 4.0))
@@ -81,9 +107,11 @@ func _acomodar() -> void:
 
 func _refrescar() -> void:
  if batalla == null: return
- for i in range(4):
-  var f: Dictionary = batalla.luchadores[i]
+ for i in range(6):
   var figura: Control = campo.get_child(i)
+  figura.visible = i < batalla.luchadores.size()
+  if not figura.visible: continue
+  var f: Dictionary = batalla.luchadores[i]
   var sprite = figura.get_node("Sprite")
   var ruta: String = "res://recursos/sprites/%s_idle.webp" % (f.id if i < 3 else f.art)
   if f.hp <= 0:
@@ -109,20 +137,50 @@ func _refrescar() -> void:
  mensaje.text = batalla.mensaje
  atacar.disabled = ocupado or batalla.resultado != "" or batalla.turno < 0 or batalla.luchadores[batalla.turno].team != "ally"
  defender.disabled = atacar.disabled
- for i in range(3): objetivo.set_item_disabled(i, batalla.luchadores[i].hp <= 0)
- if objetivo.selected >= 0 and batalla.luchadores[objetivo.selected].hp <= 0:
-  for i in range(3):
-   if batalla.luchadores[i].hp > 0:
-    objetivo.select(i)
-    break
  var es_aliado: bool = batalla.resultado == "" and batalla.turno >= 0 and batalla.luchadores[batalla.turno].team == "ally"
- var datos_habilidad: Dictionary = {}
- if es_aliado: datos_habilidad = Catalogo.habilidades.get(batalla.luchadores[batalla.turno].habilidad, {})
+ var seleccionado_habilidad: String = seleccionar_habilidad.get_item_metadata(seleccionar_habilidad.selected) if seleccionar_habilidad.selected >= 0 and seleccionar_habilidad.get_item_metadata(seleccionar_habilidad.selected) != null else ""
+ var actor_id: String = batalla.luchadores[batalla.turno].id if es_aliado else ""
+ if actor_id != ultimo_actor: seleccionado_habilidad = ""
+ ultimo_actor = actor_id
+ seleccionar_habilidad.clear()
+ if es_aliado:
+  var actor: Dictionary = batalla.luchadores[batalla.turno]
+  for id in actor.skills:
+   if id == "atk" or id == actor.divina or not Catalogo.habilidades.has(id): continue
+   var skill: Dictionary = Catalogo.habilidades[id]
+   seleccionar_habilidad.add_item("%s · %d PM" % [skill.name, skill.mp])
+   seleccionar_habilidad.set_item_metadata(seleccionar_habilidad.item_count - 1, id)
+   if id == seleccionado_habilidad: seleccionar_habilidad.select(seleccionar_habilidad.item_count - 1)
+ if seleccionar_habilidad.item_count == 0: seleccionar_habilidad.add_item("Sin habilidades")
+ var habilidad_elegida: String = seleccionar_habilidad.get_item_metadata(seleccionar_habilidad.selected) if seleccionar_habilidad.selected >= 0 and seleccionar_habilidad.get_item_metadata(seleccionar_habilidad.selected) != null else ""
+ var datos_habilidad: Dictionary = Catalogo.habilidades.get(habilidad_elegida, {})
  habilidad_btn.text = "%s · %d PM" % [datos_habilidad.name, datos_habilidad.mp] if not datos_habilidad.is_empty() else "Habilidad de clase"
  habilidad_btn.disabled = atacar.disabled or datos_habilidad.is_empty() or (es_aliado and batalla.luchadores[batalla.turno].mp < datos_habilidad.get("mp", 0))
- objetivo.disabled = habilidad_btn.disabled or datos_habilidad.get("target", "") != "ally"
- objetivo.tooltip_text = "Elige el aliado para la curación"
+ seleccionar_habilidad.disabled = atacar.disabled or datos_habilidad.is_empty()
+ var objetivo_caido: bool = datos_habilidad.get("target", "") == "deadAlly"
+ var objetivo_disponible := false
+ for i in range(3):
+  var valido: bool = batalla.luchadores[i].hp <= 0 if objetivo_caido else batalla.luchadores[i].hp > 0
+  objetivo.set_item_disabled(i, not valido)
+  if valido: objetivo_disponible = true
+ if objetivo_disponible and (objetivo.selected < 0 or objetivo.is_item_disabled(objetivo.selected)):
+  for i in range(3):
+   if not objetivo.is_item_disabled(i):
+    objetivo.select(i)
+    break
+ if datos_habilidad.get("target", "") in ["ally", "deadAlly"] and not objetivo_disponible: habilidad_btn.disabled = true
+ objetivo.disabled = habilidad_btn.disabled or not datos_habilidad.get("target", "") in ["ally", "deadAlly"]
+ objetivo.tooltip_text = "Elige el aliado que recibe la habilidad"
  habilidad_btn.tooltip_text = datos_habilidad.get("desc", "")
+ for i in range(seleccionar_enemigo.item_count):
+  var idx: int = seleccionar_enemigo.get_item_metadata(i)
+  seleccionar_enemigo.set_item_disabled(i, batalla.luchadores[idx].hp <= 0)
+ if seleccionar_enemigo.selected >= 0 and seleccionar_enemigo.is_item_disabled(seleccionar_enemigo.selected):
+  for i in range(seleccionar_enemigo.item_count):
+   if not seleccionar_enemigo.is_item_disabled(i):
+    seleccionar_enemigo.select(i)
+    break
+ seleccionar_enemigo.disabled = atacar.disabled or seleccionar_enemigo.item_count < 2
  var divina: Dictionary = {}
  if es_aliado: divina = Catalogo.habilidades.get(batalla.luchadores[batalla.turno].divina, {})
  divina_btn.text = "%s · %d PM" % [divina.name, divina.mp] if not divina.is_empty() else "Sin arma divina"
@@ -161,16 +219,16 @@ func _accion(accion: String) -> void:
  var era_curacion := false
  if accion in ["habilidad", "divina"]:
   var actor: Dictionary = batalla.luchadores[indice]
-  var id_habilidad: String = actor.habilidad if accion == "habilidad" else actor.divina
+  var id_habilidad: String = seleccionar_habilidad.get_item_metadata(seleccionar_habilidad.selected) if accion == "habilidad" else actor.divina
   era_curacion = Catalogo.habilidades[id_habilidad].kind not in ["phys", "mag"]
-  if accion == "habilidad" and not batalla.usar_habilidad(objetivo.selected): return
-  if accion == "divina" and not batalla.usar_divina(objetivo.selected): return
+  var target: int = int(seleccionar_enemigo.get_item_metadata(seleccionar_enemigo.selected)) if Catalogo.habilidades[id_habilidad].target == "enemy" else objetivo.selected
+  if not batalla.usar_habilidad_id(id_habilidad, target): return
  elif accion == "objeto":
   if item_ui.selected < 0 or item_ui.get_item_metadata(item_ui.selected) == null: return
   if not batalla.usar_objeto(item_ui.get_item_metadata(item_ui.selected), item_objetivo.selected): return
  elif accion == "huir":
   if not batalla.huir(): return
- elif not batalla.actuar(accion): return
+ elif not batalla.actuar(accion, int(seleccionar_enemigo.get_item_metadata(seleccionar_enemigo.selected))): return
  ocupado = true
  _refrescar()
  if accion == "atacar" or (accion in ["habilidad", "divina"] and not era_curacion):
@@ -201,5 +259,5 @@ func _process(delta: float) -> void:
  if ajustes > 0:
   _acomodar()
   ajustes -= 1
- for i in range(4):
+ for i in range(batalla.luchadores.size()):
   if batalla.luchadores[i].hp > 0: MovimientoIdle.aplicar(campo.get_child(i).get_node("Sprite"), tiempo, i * 1.7)
