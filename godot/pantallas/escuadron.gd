@@ -55,7 +55,11 @@ func _refrescar() -> void:
  var h: Dictionary = Sesion.elegido()
  imagen.texture = load("res://recursos/sprites/%s_idle.webp" % miembro.id)
  nombre.text = miembro.name
- subtitulo.text = "%s · Nivel 1\n%s" % [clase.name, miembro.get("roleTitle", h.title if miembro.id == h.id else "")]
+ var progreso: Dictionary = Sesion.progreso[miembro.id]
+ var nivel: int = int(progreso.level)
+ var necesidad := roundi(ReglasAurelion.experiencia_necesaria(nivel) * (1.25 if miembro.id == h.id else 1.0))
+ var exp_texto := "MAX" if nivel >= 99 else "%d/%d" % [progreso.exp, necesidad]
+ subtitulo.text = "%s · Nivel %d · EXP %s\n%s" % [clase.name, nivel, exp_texto, miembro.get("roleTitle", h.title if miembro.id == h.id else "")]
  var v: Dictionary = Sesion.vitales[miembro.id]
  estadisticas.text = "SALUD  %d/%d    MANÁ  %d/%d\n\nATAQUE  %d    DEFENSA  %d\nMAGIA  %d       VELOCIDAD  %d" % [v.hp, stats.hp, v.mp, stats.mp, stats.atk, stats.def, stats.mag, stats.spd]
  var piezas: Dictionary = Sesion.equipo_personajes.get(miembro.id, {})

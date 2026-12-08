@@ -1,5 +1,8 @@
 extends Control
 signal volver
+signal pausar
+@export var encuentro_real := false
+var fallo_guardado := false
 var batalla: DueloEntrenamiento
 var ocupado := false
 var secuencia := 0
@@ -34,6 +37,14 @@ func _ready() -> void:
   cantidad_ui.add_item("%d rival%s" % [n, "es" if n > 1 else ""])
   cantidad_ui.set_item_metadata(cantidad_ui.item_count - 1, n)
  $Barra/Preparar/Reiniciar.pressed.connect(activar)
+ if encuentro_real:
+  $Barra/Encabezado.text = "✦  ENCUENTRO EN EL BOSQUE  ✦"
+  $Barra/Volver.text = "Guardar y salir"
+  $Barra/Preparar/Nivel.visible = false
+  $Barra/Preparar/Cantidad.visible = false
+  $Barra/Preparar/Reiniciar.text = "Reintentar"
+  $Barra/Preparar/Reiniciar.visible = false
+  $Acciones/VBox/Opciones/Nota.text = "Encuentro con consecuencias: vida, objetos y recompensas se guardan."
  seleccionar_habilidad.item_selected.connect(func(_i): _refrescar())
  atacar.pressed.connect(func(): _accion("atacar"))
  defender.pressed.connect(func(): _accion("defender"))
@@ -47,21 +58,41 @@ func _ready() -> void:
 func activar() -> void:
  secuencia += 1
  ocupado = false
- batalla = DueloEntrenamiento.crear()
+ fallo_guardado = false
  ultimo_actor = ""
- var atributos := {}
- var niveles := {}
- var nivel: int = nivel_ui.get_item_metadata(nivel_ui.selected)
- var cantidad: int = cantidad_ui.get_item_metadata(cantidad_ui.selected)
- for m in Sesion.miembros():
-  atributos[m.id] = Sesion.atributos_nivel(m, nivel)
-  niveles[m.id] = nivel
- var limo: Dictionary = {}
- var extras: Array = []
- for enemigo in Catalogo.monstruos:
-  if enemigo.id == "slime": limo = enemigo
-  if enemigo.id in ["wolf", "goblin"] and extras.size() < cantidad - 1: extras.append(enemigo)
- batalla.iniciar(Sesion.miembros(), atributos, limo, -1, Catalogo.clases, Catalogo.habilidades, Catalogo.objetos, Sesion.inventario, extras, niveles, nivel)
+ if encuentro_real:
+  $Barra/Volver.text = "Guardar y salir"
+  $Barra/Preparar/Reiniciar.visible = false
+  var r: Dictionary = Sesion.iniciar_encuentro()
+  if not r.ok:
+   batalla = null
+   estado.text = "ENCUENTRO NO DISPONIBLE"
+   mensaje.text = r.get("mensaje", "No se ha podido preparar el encuentro.")
+   atacar.disabled = true
+   defender.disabled = true
+   habilidad_btn.disabled = true
+   divina_btn.disabled = true
+   item_usar.disabled = true
+   huir_btn.disabled = true
+   $Barra/Volver.text = "← Ciudad"
+   return
+  batalla = r.batalla
+  if batalla.resultado != "": _persistir_y_resolver()
+ else:
+  batalla = DueloEntrenamiento.crear()
+  var atributos := {}
+  var niveles := {}
+  var nivel: int = nivel_ui.get_item_metadata(nivel_ui.selected)
+  var cantidad: int = cantidad_ui.get_item_metadata(cantidad_ui.selected)
+  for m in Sesion.miembros():
+   atributos[m.id] = Sesion.atributos_nivel(m, nivel)
+   niveles[m.id] = nivel
+  var limo: Dictionary = {}
+  var extras: Array = []
+  for enemigo in Catalogo.monstruos:
+   if enemigo.id == "slime": limo = enemigo
+   if enemigo.id in ["wolf", "goblin"] and extras.size() < cantidad - 1: extras.append(enemigo)
+  batalla.iniciar(Sesion.miembros(), atributos, limo, -1, Catalogo.clases, Catalogo.habilidades, Catalogo.objetos, Sesion.inventario, extras, niveles, nivel)
  seleccionar_enemigo.clear()
  for i in range(3, batalla.luchadores.size()):
   seleccionar_enemigo.add_item("Rival: " + batalla.luchadores[i].name)
@@ -73,11 +104,42 @@ func activar() -> void:
   item_objetivo.add_item("Para: " + m.name.split(" ")[0])
  _refrescar()
  _programar_ajuste()
- _avanzar(secuencia)
+ if not fallo_guardado: _avanzar(secuencia)
+
+func _persistir_y_resolver() -> bool:
+ if not encuentro_real: return true
+ if not Sesion.guardar_encuentro(batalla.instantanea()):
+  batalla.restaurar(Sesion.encuentro_guardado, Catalogo.clases, Catalogo.habilidades, Catalogo.objetos)
+  fallo_guardado = true
+  batalla.mensaje = "No se pudo guardar el turno. Se ha restaurado el último turno guardado; reintenta o sal."
+  $Barra/Preparar/Reiniciar.visible = true
+  return false
+ if batalla.resultado != "":
+  var r: Dictionary = Sesion.resolver_encuentro()
+  if not r.ok:
+   fallo_guardado = true
+   batalla.mensaje = r.mensaje
+   $Barra/Preparar/Reiniciar.visible = true
+   return false
+  batalla.mensaje = r.mensaje
+  # Los ascensos pueden recuperar PS o cambiar máximos: reflejar lo que se guardó.
+  for i in range(3):
+   var f: Dictionary = batalla.luchadores[i]
+   var def: Dictionary = Sesion.miembros()[i]
+   var stats: Dictionary = Sesion.atributos(def)
+   f.hp = Sesion.vitales[f.id].hp
+   f.mp = Sesion.vitales[f.id].mp
+   f.maxHp = stats.hp
+   f.maxMp = stats.mp
+   f.level = Sesion.progreso[f.id].level
+   f.st = Combatientes.estado_inicial()
+  $Barra/Volver.text = "← Ciudad"
+ return true
 
 func _volver() -> void:
  secuencia += 1
- volver.emit()
+ if encuentro_real and not Sesion.encuentro_guardado.is_empty(): pausar.emit()
+ else: volver.emit()
 
 func _programar_ajuste() -> void:
  ajustes = 12
@@ -121,21 +183,21 @@ func _refrescar() -> void:
   if ResourceLoader.exists(ruta): sprite.texture = load(ruta)
   figura.get_node("Nombre").text = f.name.split(" ")[0] + (" ✦" if batalla.turno == i and batalla.resultado == "" else "")
   var efectos: Array[String] = []
-  if f.st.guard: efectos.append("GUARDIA")
-  if f.st.poison > 0: efectos.append("VENENO")
-  if f.st.stun > 0: efectos.append("ATURDIDO")
-  if f.st.slow > 0: efectos.append("LENTO")
-  if f.st.atkUp > 0: efectos.append("ATAQUE ↑")
-  if f.st.barrier > 0: efectos.append("BARRERA")
-  if f.st.taunt > 0: efectos.append("PROVOCA")
-  if f.st.dodge: efectos.append("EVASIÓN")
-  if f.st.ward > 0: efectos.append("CONTRAMAGIA")
+  if f.hp > 0 and f.st.guard: efectos.append("GUARDIA")
+  if f.hp > 0 and f.st.poison > 0: efectos.append("VENENO")
+  if f.hp > 0 and f.st.stun > 0: efectos.append("ATURDIDO")
+  if f.hp > 0 and f.st.slow > 0: efectos.append("LENTO")
+  if f.hp > 0 and f.st.atkUp > 0: efectos.append("ATAQUE ↑")
+  if f.hp > 0 and f.st.barrier > 0: efectos.append("BARRERA")
+  if f.hp > 0 and f.st.taunt > 0: efectos.append("PROVOCA")
+  if f.hp > 0 and f.st.dodge: efectos.append("EVASIÓN")
+  if f.hp > 0 and f.st.ward > 0: efectos.append("CONTRAMAGIA")
   figura.get_node("Salud").text = "PS %d/%d   PM %d/%d%s" % [f.hp, f.maxHp, f.mp, f.maxMp, "\n" + ", ".join(efectos) if not efectos.is_empty() else ""]
   figura.get_node("BarraPS").max_value = f.maxHp
   figura.get_node("BarraPS").value = f.hp
  estado.text = "RONDA %d  ·  %s" % [batalla.ronda, {"victoria": "VICTORIA", "derrota": "DERROTA", "huida": "HUIDA"}.get(batalla.resultado, "") if batalla.resultado != "" else "TURNO DE " + str(batalla.luchadores[batalla.turno].name).to_upper()]
  mensaje.text = batalla.mensaje
- atacar.disabled = ocupado or batalla.resultado != "" or batalla.turno < 0 or batalla.luchadores[batalla.turno].team != "ally"
+ atacar.disabled = ocupado or fallo_guardado or batalla.resultado != "" or batalla.turno < 0 or batalla.luchadores[batalla.turno].team != "ally"
  defender.disabled = atacar.disabled
  var es_aliado: bool = batalla.resultado == "" and batalla.turno >= 0 and batalla.luchadores[batalla.turno].team == "ally"
  var seleccionado_habilidad: String = seleccionar_habilidad.get_item_metadata(seleccionar_habilidad.selected) if seleccionar_habilidad.selected >= 0 and seleccionar_habilidad.get_item_metadata(seleccionar_habilidad.selected) != null else ""
@@ -213,7 +275,7 @@ func _refrescar() -> void:
  item_usar.disabled = item_ui.disabled or (not item.get("bomb", false) and not disponible)
 
 func _accion(accion: String) -> void:
- if ocupado or batalla == null or batalla.turno < 0: return
+ if ocupado or fallo_guardado or batalla == null or batalla.turno < 0: return
  var indice := batalla.turno
  var id_secuencia := secuencia
  var era_curacion := false
@@ -229,6 +291,9 @@ func _accion(accion: String) -> void:
  elif accion == "huir":
   if not batalla.huir(): return
  elif not batalla.actuar(accion, int(seleccionar_enemigo.get_item_metadata(seleccionar_enemigo.selected))): return
+ if encuentro_real and not _persistir_y_resolver():
+  _refrescar()
+  return
  ocupado = true
  _refrescar()
  if accion == "atacar" or (accion in ["habilidad", "divina"] and not era_curacion):
@@ -250,6 +315,10 @@ func _avanzar(id: int) -> void:
   await get_tree().create_timer(.4).timeout
   if id != secuencia or not is_visible_in_tree(): return
   batalla.enemigo_actuar()
+  if encuentro_real and not _persistir_y_resolver():
+   ocupado = false
+   _refrescar()
+   return
   ocupado = false
   _refrescar()
 

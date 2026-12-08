@@ -13,3 +13,5 @@ Al comprar se escribe un temporal contiguo, se vacía y cierra y se intenta reem
 ## Prueba
 
 Tras importar el proyecto, ejecutar secuencialmente con `AURELION_PRUEBA_GUARDADO=1 godot --headless --path godot --script res://pruebas/mercado.gd`. Usa un archivo de prueba independiente del guardado real, pero compartido con otras pruebas: no ejecutarlas simultáneamente. También se ha comprobado con clics reales y capturas en 1280×720, 1280×920 y 1600×675. La prueba `mercado_reinicio.gd` también verifica una compra en dos procesos independientes (fases `AURELION_MERCADO_FASE=escribir` y `leer`, siempre con `AURELION_PRUEBA_GUARDADO=1`). La escena `mercado.tscn` contiene los controles serializados y editables.
+
+> Nota posterior: la visita ahora se guarda como v2 y sigue leyendo v1. Consulta `ENCUENTRO_PERSISTENTE.md` antes de usar una versión antigua.

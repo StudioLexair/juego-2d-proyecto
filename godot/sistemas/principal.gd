@@ -20,6 +20,9 @@ func _ready() -> void:
  $Ciudad.gremio.connect(mostrar_gremio)
  $Ciudad.mercado.connect(mostrar_mercado)
  $Ciudad.entrenamiento.connect(mostrar_entrenamiento)
+ $Ciudad.encuentro.connect(mostrar_encuentro)
+ $Encuentro.volver.connect(mostrar_ciudad)
+ $Encuentro.pausar.connect(mostrar_menu)
  $Entrenamiento.volver.connect(mostrar_ciudad)
  $Mercado.volver.connect(mostrar_ciudad)
  $Mercado.armeria.connect(mostrar_armeria)
@@ -54,7 +57,9 @@ func mostrar_llegada(id: String) -> void:
 func iniciar_visita(id: String) -> void:
  if Sesion.iniciar(id): mostrar_ciudad()
 func continuar_visita() -> void:
- if Sesion.cargar(): mostrar_ciudad()
+ if Sesion.cargar():
+  if not Sesion.encuentro_guardado.is_empty(): mostrar_encuentro()
+  else: mostrar_ciudad()
 func mostrar_ciudad() -> void:
  if Sesion.elegido().is_empty():
   mostrar_seleccion()
@@ -68,6 +73,8 @@ func mostrar_mercado() -> void:
  _cambiar($Mercado)
 func mostrar_entrenamiento() -> void:
  _cambiar($Entrenamiento)
+func mostrar_encuentro() -> void:
+ _cambiar($Encuentro)
 func mostrar_mochila() -> void:
  _cambiar($Mochila)
 func mostrar_armeria() -> void:

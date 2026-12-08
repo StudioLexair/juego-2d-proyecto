@@ -7,7 +7,7 @@
 1. Descomprime el ZIP en una carpeta nueva. En el gestor de proyectos de Godot pulsa «Importar» y selecciona `project.godot`.
 2. Espera a que se importen las imágenes y pulsa F5 para ejecutar el proyecto.
 3. Recorre el prólogo o ve directamente a elegir uno de los 13 héroes. Conoce a sus compañeros y continúa hasta la ciudad de prueba.
-4. En la ciudad puedes consultar el escuadrón, comprar suministros y equipo, y visitar el Gremio de Aventureros. Hay un combate de entrenamiento limitado; las misiones y el combate completo aún no están disponibles.
+4. En la ciudad puedes consultar el escuadrón, comprar suministros y equipo, y visitar el Gremio de Aventureros. Hay entrenamiento y un encuentro persistente inicial en el bosque; las misiones y el combate completo aún no están disponibles.
 5. La versión intenta abrirse a pantalla completa al ejecutarse como ventana independiente. F11 alterna entre pantalla completa y ventana. En Godot, si aparece la barra del juego incrustado, abre el menú de tres puntos de esa barra y desactiva «Incrustar juego en la próxima ejecución» («Embed Game on Next Play»); vuelve a pulsar F5. La ejecución incrustada no permite cambiar el modo de ventana. Si prefieres mantenerla incrustada, selecciona «Ajustar para llenar» («Stretch to Fit») en ese menú.
 
 El editor Godot NO está incluido en este proyecto: es una herramienta independiente.
@@ -52,6 +52,7 @@ La estimación determinista de daño se comparó con 192 casos de la versión we
 - «Continuar visita» recuerda el héroe, las monedas, los suministros, la mochila de equipo, las piezas equipadas y los PS/PM actuales en este dispositivo. No es una partida completa ni importa el guardado del navegador. Elegir otro héroe y entrar en la ciudad reinicia y reemplaza esta visita de prueba.
 - Mercado: ocho suministros iniciales, compra y guardado persistente. La tienda usa las fórmulas web con condiciones económicas fijas de prueba; se pueden usar determinados suministros fuera de combate. Ver `documentacion/MERCADO_SUMINISTROS.md`.
 - Entrenamiento: práctica aislada configurable de uno a tres rivales, con habilidades de clase por nivel simulado, divinas, objetos copiados, estados, huida e IA general; no otorga premios ni modifica la visita. Ver `documentacion/ENTRENAMIENTO_COMBATE.md`.
+- Encuentro inicial: un combate con tres enemigos, progreso y consecuencias guardadas; posada parcial. No es una misión ni una mazmorra. Ver `documentacion/ENCUENTRO_PERSISTENTE.md`.
 - Mochila: pociones, éteres y raciones restauran PS/PM fuera de combate; las plumas reviven si se consiguen en el futuro. Los objetos sin efecto no se gastan. El entrenamiento no altera estos valores guardados. Ver `documentacion/MOCHILA_Y_VITALES.md`.
 - Armería: compra de equipo inicial de madera y hierro, y gestión de armas compatibles, armaduras y amuletos para los tres miembros. Se recalculan los atributos y se conserva la mochila. El arma divina permanece ligada al héroe. Ver `documentacion/ARMERIA_Y_EQUIPO.md`.
 
@@ -69,7 +70,7 @@ Los personajes de selección utilizan los sprites originales sin cambiar sus dis
 
 ## Pendiente de migración
 
-Exploración jugable, venta de equipo y materiales, objetos de combate y estados conectados a campaña, objetos de mazmorra, posada, tablón, misiones y ascensos; guardado completo e importación de partidas web; mundo y economía dinámicos, mazmorras y combate completo. La forma de maná y las animaciones definitivas siguen pendientes; las habilidades por nivel y divinas solo se han conectado al entrenamiento simulado: la presencia de sus datos o recursos no implica mecánicas jugables. La versión web conserva referencias históricas a propuestas de habilidades que después se modificaron; no son la especificación visual definitiva.
+Exploración jugable, venta de equipo y materiales, objetos y estados conectados a campaña, objetos de mazmorra, posada completa con avance del mundo, tablón, misiones y ascensos; guardado completo e importación de partidas web; mundo y economía dinámicos, mazmorras y combate completo. La forma de maná y las animaciones definitivas siguen pendientes; las habilidades por nivel y divinas están conectadas al entrenamiento y al encuentro inicial, no al resto de la campaña: la presencia de sus datos o recursos no implica mecánicas jugables. La versión web conserva referencias históricas a propuestas de habilidades que después se modificaron; no son la especificación visual definitiva.
 
 Quedan por reparar y validar los recortes y las poses de maná de Noel, Aria, Yuki y Elena; la carga de Sora y otras; y los efectos móviles de Ren y Aiden. Conservar las versiones de Mei, Dante y Valeria que gustaron; integrar la barrera grande de Liam y el tamaño revisado. Los originales de maná respaldados permanecen en el repositorio principal, en `respaldo/formas-mana-originales/`; no están integrados todavía aquí para no tratar recortes defectuosos como definitivos.
 
@@ -87,3 +88,5 @@ godot --headless --path . --script res://pruebas/carga_real.gd
 ```
 
 Para las pruebas que escriben una elección ficticia, activa la variable `AURELION_PRUEBA_GUARDADO=1`; así se utiliza un archivo de prueba separado. `guardado.gd`, `mercado.gd`, `armeria.gd`, `mochila.gd`, `entrenamiento.gd` y `flujo_y_pantalla.gd` se niegan a ejecutarse sin esa protección. Ejecuta las pruebas que usan ese guardado **secuencialmente**, nunca en paralelo. El flujo visual requiere una sesión gráfica o pantalla virtual. Las pruebas no sustituyen los sistemas pendientes.
+
+**Compatibilidad del guardado:** las visitas v1 se leen y se actualizan a v2 al guardar; una versión antigua no puede continuar v2 y una partida nueva antigua podría sobrescribirla. Ver `documentacion/ENCUENTRO_PERSISTENTE.md`.

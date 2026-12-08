@@ -4,6 +4,7 @@ signal equipo
 signal gremio
 signal mercado
 signal entrenamiento
+signal encuentro
 
 var tiempo_idle := 0.0
 
@@ -18,6 +19,8 @@ func _ready() -> void:
  $PanelDestino/VBox/Equipo.pressed.connect(func(): equipo.emit())
  $PanelDestino/VBox/Mercado.pressed.connect(func(): mercado.emit())
  $PanelDestino/VBox/Entrenamiento.pressed.connect(func(): entrenamiento.emit())
+ $PanelDestino/VBox/Encuentro.pressed.connect(func(): encuentro.emit())
+ $PanelDestino/VBox/Posada.pressed.connect(_descansar)
  resized.connect(_acomodar)
  call_deferred("_acomodar")
 
@@ -30,10 +33,15 @@ func activar() -> void:
   var miembro: Dictionary = miembros[i]
   figura.get_node("Sprite").texture = load("res://recursos/sprites/%s_idle.webp" % miembro.id)
   figura.get_node("Nombre").text = miembro.name.split(" ")[0]
- var aviso := "%s y sus compañeros llegan al Reino Central. Prueba de entrenamiento disponible; misiones pendientes." % heroe.name
+ $PanelDestino/VBox/Posada.text = "✦  Posada · %s" % EconomiaAurelion.dinero(Sesion.precio_descanso())
+ var aviso := "%s y sus compañeros llegan al Reino Central. Encuentro del bosque disponible; misiones pendientes." % heroe.name
  if not Sesion.error_guardado.is_empty(): aviso += "\n" + Sesion.error_guardado
  $Pie/Texto.text = aviso
  call_deferred("_acomodar")
+
+func _descansar() -> void:
+ var resultado := Sesion.descansar_posada()
+ $Pie/Texto.text = resultado.mensaje
 
 func _acomodar() -> void:
  if not is_instance_valid(escenario): return

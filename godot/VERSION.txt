@@ -28,3 +28,5 @@ Entrenamiento aislado contra un limo: ataque, guardia y habilidad inicial de cad
 Práctica ampliada: habilidades divinas, estados, objetos aislados, huida e IA del limo. Motor de acciones contrastado con 66 habilidades; campaña y combate completo pendientes.
 
 Entrenamiento configurable de uno a tres rivales y nivel simulado; IA general con patrones, objetivos y kits por nivel. Fórmulas de progreso y botín contrastadas, todavía sin conexión a partida real.
+
+Encuentro inicial de bosque: turno reanudable, niveles, experiencia, botín y consumibles persistentes; posada parcial. Guardado Godot v2 lee visitas v1. Las misiones, mazmorras y el mundo siguen pendientes.

@@ -44,6 +44,13 @@ func _refrescar() -> void:
   b.text = "%s ×%d" % [Catalogo.objetos[id].name, int(Sesion.inventario.get(id, 0))]
   if elegido == id: b.add_theme_stylebox_override("normal", SELECCIONADO)
   else: b.remove_theme_stylebox_override("normal")
+ var lista_materiales: Array[String] = []
+ for material in Sesion.materiales:
+  if Sesion.materiales[material] > 0: lista_materiales.append("%s ×%d" % [material, Sesion.materiales[material]])
+ var resumen := ", ".join(lista_materiales.slice(0, 3)) if not lista_materiales.is_empty() else "ninguno"
+ if lista_materiales.size() > 3: resumen += " y %d más" % (lista_materiales.size() - 3)
+ $Panel/VBox/Pie.text = "Materiales: " + resumen + " · Sin efecto no se consume."
+ $Panel/VBox/Pie.tooltip_text = ", ".join(lista_materiales)
  var m: Dictionary = Sesion.miembros()[miembro]
  for i in range(3):
   var b: Button = miembros_ui.get_child(i)

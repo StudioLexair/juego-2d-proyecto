@@ -3,6 +3,7 @@ extends RefCounted
 
 # Subconjunto ejecutable de combat.ts para entrenamiento sin recompensas.
 # Acciones, estados y habilidades en práctica aislada; no es la campaña completa.
+var id_encuentro := 0
 var luchadores: Array = []
 var cola: Array = []
 var turno: int = -1
@@ -19,12 +20,13 @@ var patrones := {"heavy": 0.0, "magic": 0.0, "ranged": 0.0, "light": 0.0, "defen
 static func crear() -> DueloEntrenamiento:
  return DueloEntrenamiento.new()
 
-func iniciar(miembros: Array, valores: Dictionary, plantilla: Dictionary, semilla: int = -1, datos_clases: Dictionary = {}, datos_habilidades: Dictionary = {}, datos_objetos: Dictionary = {}, bolsa: Dictionary = {}, enemigos_adicionales: Array = [], niveles: Dictionary = {}, nivel_enemigos: int = 1) -> void:
+func iniciar(miembros: Array, valores: Dictionary, plantilla: Dictionary, semilla: int = -1, datos_clases: Dictionary = {}, datos_habilidades: Dictionary = {}, datos_objetos: Dictionary = {}, bolsa: Dictionary = {}, enemigos_adicionales: Array = [], niveles: Dictionary = {}, nivel_enemigos: int = 1, salud_inicial: Dictionary = {}, patrones_iniciales: Dictionary = {}, niveles_rivales: Array = []) -> void:
  clases = datos_clases
  habilidades = datos_habilidades
  objetos = datos_objetos
  inventario = bolsa.duplicate(true)
  patrones = {"heavy": 0.0, "magic": 0.0, "ranged": 0.0, "light": 0.0, "defend": 0.0, "item": 0.0, "total": 0.0}
+ if not patrones_iniciales.is_empty(): patrones = patrones_iniciales.duplicate(true)
  if semilla < 0: azar.randomize()
  else: azar.seed = semilla
  luchadores = []
@@ -34,10 +36,11 @@ func iniciar(miembros: Array, valores: Dictionary, plantilla: Dictionary, semill
   var disponibles: Array = Combatientes.habilidades_clase(clases[m.cls], nivel) if clases.has(m.cls) else []
   var divina: String = m.get("divineWeapon", {}).get("skillId", "")
   if divina != "" and not disponibles.has(divina): disponibles.append(divina)
-  luchadores.append({"id": m.id, "name": m.name, "team": "ally", "level": nivel, "hp": int(s.hp), "maxHp": int(s.hp), "mp": int(s.mp), "maxMp": int(s.mp), "atk": int(s.atk), "def": int(s.def), "mag": int(s.mag), "spd": int(s.spd), "cls": m.cls, "skills": disponibles, "habilidad": _habilidad_clase(m.cls), "divina": divina, "st": _estado()})
- luchadores.append(Combatientes.monstruo(plantilla, nivel_enemigos, 0))
+  var vital: Dictionary = salud_inicial.get(m.id, {"hp": s.hp, "mp": s.mp})
+  luchadores.append({"id": m.id, "name": m.name, "team": "ally", "level": nivel, "hp": mini(int(vital.hp), int(s.hp)), "maxHp": int(s.hp), "mp": mini(int(vital.mp), int(s.mp)), "maxMp": int(s.mp), "atk": int(s.atk), "def": int(s.def), "mag": int(s.mag), "spd": int(s.spd), "cls": m.cls, "skills": disponibles, "habilidad": _habilidad_clase(m.cls), "divina": divina, "st": _estado()})
+ luchadores.append(Combatientes.monstruo(plantilla, int(niveles_rivales[0]) if niveles_rivales.size() > 0 else nivel_enemigos, 0))
  for i in range(enemigos_adicionales.size()):
-  luchadores.append(Combatientes.monstruo(enemigos_adicionales[i], nivel_enemigos, i + 1))
+  luchadores.append(Combatientes.monstruo(enemigos_adicionales[i], int(niveles_rivales[i + 1]) if niveles_rivales.size() > i + 1 else nivel_enemigos, i + 1))
  cola = []
  ronda = 0
  turno = -1
@@ -262,3 +265,21 @@ func _terminado() -> bool:
    resultado = "victoria"
    mensaje = "Entrenamiento terminado: victoria. Sin premios ni cambios en la partida."
  return resultado != ""
+
+func instantanea() -> Dictionary:
+ return {"version": 1, "id": id_encuentro, "luchadores": luchadores.duplicate(true), "cola": cola.duplicate(), "turno": turno, "ronda": ronda, "resultado": resultado, "mensaje": mensaje, "azar": str(azar.state), "inventario": inventario.duplicate(true), "patrones": patrones.duplicate(true)}
+
+func restaurar(datos: Dictionary, datos_clases: Dictionary, datos_habilidades: Dictionary, datos_objetos: Dictionary) -> void:
+ clases = datos_clases
+ habilidades = datos_habilidades
+ objetos = datos_objetos
+ id_encuentro = int(datos.id)
+ luchadores = datos.luchadores.duplicate(true)
+ cola = datos.cola.duplicate()
+ turno = int(datos.turno)
+ ronda = int(datos.ronda)
+ resultado = datos.resultado
+ mensaje = datos.mensaje
+ azar.state = int(datos.azar)
+ inventario = datos.inventario.duplicate(true)
+ patrones = datos.patrones.duplicate(true)

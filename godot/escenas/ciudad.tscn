@@ -209,6 +209,14 @@ autowrap_mode = 3
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 text = "✦  Entrenamiento  →"
+[node name="Encuentro" type="Button" parent="PanelDestino/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "⚔  Encuentro en el bosque  →"
+[node name="Posada" type="Button" parent="PanelDestino/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "✦  Descansar en la posada"
 [node name="Espacio" type="Control" parent="PanelDestino/VBox"]
 layout_mode = 2
 size_flags_vertical = 3
@@ -217,7 +225,7 @@ custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.76, 0.63, 1)
 theme_override_font_sizes/font_size = 14
-text = "Práctica aislada; misiones y exploración pendientes."
+text = "El encuentro guarda sus consecuencias; misiones y exploración pendientes."
 autowrap_mode = 3
 
 [node name="Pie" type="PanelContainer" parent="."]
