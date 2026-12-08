@@ -42,13 +42,13 @@ func _elegir(indice: int) -> void:
  _refrescar()
 
 func _refrescar() -> void:
- $Panel/Contenido/Estado.text = "AURELIA  ·  DÍA %d  ·  REPUTACIÓN %d  ·  FAMA %d" % [Sesion.misiones.dia, Sesion.misiones.rep, Sesion.misiones.fama]
+ $Panel/Contenido/Estado.text = "AURELIA  ·  RANGO %s  ·  DÍA %d  ·  REPUTACIÓN %d  ·  FAMA %d" % [RangosAurelion.IDS[int(Sesion.misiones.rango)], Sesion.misiones.dia, Sesion.misiones.rep, Sesion.misiones.fama]
  for i in range(6):
   var boton: Button = lista.get_child(i)
   boton.visible = i < quests.size()
   if not boton.visible: continue
   var q: Dictionary = quests[i]
-  boton.text = "%s · %d ola%s" % [q.title, q.battles, "s" if q.battles != 1 else ""]
+  boton.text = "%s · Nv %d+ · %d ola%s" % [q.title, 4 + int(q.tier) * 5, q.battles, "s" if q.battles != 1 else ""]
   if i == elegido: boton.add_theme_stylebox_override("normal", preload("res://recursos/interfaz/botones_v2/interfaz_selected.tres"))
   else: boton.remove_theme_stylebox_override("normal")
  if elegido < 0 or elegido >= quests.size():

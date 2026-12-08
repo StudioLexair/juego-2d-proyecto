@@ -1,6 +1,7 @@
 extends Control
 signal volver
 signal tablon
+signal ascenso
 
 @onready var barra: HBoxContainer = $Barra
 @onready var contenido: HBoxContainer = $Contenido
@@ -16,6 +17,7 @@ var datos: Dictionary = {}
 func _ready() -> void:
  $Barra/Button.pressed.connect(func(): volver.emit())
  $Contenido/PanelContainer2/VBoxContainer/Tablon.pressed.connect(func(): tablon.emit())
+ $Contenido/PanelContainer2/VBoxContainer/Ascenso.pressed.connect(func(): ascenso.emit())
  for nombre in ["Resumen", "Personas", "Sucursales"]:
   var boton: Button = caja.get_node("Pestanas/" + nombre)
   boton.pressed.connect(func(): _cambiar_pestana(nombre))

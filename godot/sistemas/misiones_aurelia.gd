@@ -1,7 +1,7 @@
 class_name MisionesAurelia
 extends RefCounted
 
-# Plantillas originales de state.ts; la sede inicial es Valtheris, rango G.
+# Plantillas originales de state.ts; la sede disponible es Valtheris.
 const PLANTILLAS := {
  "aventureros": [
   {"title": "Exterminar monstruos cerca de {s}", "desc": "Los aldeanos de {s} piden ayuda contra las criaturas que atacan los campos.", "kind": "hunt"},
@@ -23,22 +23,22 @@ const PLANTILLAS := {
 
 # Las fórmulas y el orden de tiradas de refreshBoard son los originales.
 # Los identificadores son contadores persistidos, no Math.random().toString(36).
-static func generar(dia: int, gremios: Array, asentamientos: Array, siguiente: int, azar: Callable) -> Dictionary:
+static func generar(dia: int, gremios: Array, asentamientos: Array, siguiente: int, azar: Callable, rango: int = 0) -> Dictionary:
  var cantidad := mini(6, 3 + gremios.size())
  var quests: Array = []
  for i in range(cantidad):
   var gremio: String = "aventureros" if i == 0 else gremios[mini(gremios.size() - 1, floori(float(azar.call()) * gremios.size()))]
   var plantillas: Array = PLANTILLAS.get(gremio, PLANTILLAS.aventureros)
   var t: Dictionary = plantillas[mini(plantillas.size() - 1, floori(float(azar.call()) * plantillas.size()))]
-  # Rango G limita a tier 0, pero la web aún consume la tirada de tier.
-  azar.call()
+  # Valtheris es tier 0. A partir de F, las tiradas más altas pueden dar tier 1.
+  var tier := mini(clampi(floori(float(azar.call()) * 1.4 - .6 + .5), 0, 11), 0 if rango == 0 else rango + 1)
   var batallas := 1 + floori(float(azar.call()) * 2.0)
   var asentamiento: String = asentamientos[mini(asentamientos.size() - 1, floori(float(azar.call()) * asentamientos.size()))].split(" (")[0]
   var multiplicador := 1.6 if gremio == "ladrones" else 1.0
-  var dinero := roundi(80.0 * (1.0 + batallas * .7) * (.9 + float(azar.call()) * .4) * multiplicador)
+  var dinero := roundi(80.0 * pow(2.15, tier) * (1.0 + batallas * .7) * (.9 + float(azar.call()) * .4) * multiplicador)
   azar.call() # Identificador de la web, sustituido por contador estable.
   var expiracion := dia + 6 + floori(float(azar.call()) * 9.0)
-  var q := {"id": "q%d" % siguiente, "guild": gremio, "title": t.title.replace("{s}", asentamiento), "desc": t.desc.replace("{s}", asentamiento), "kind": t.kind, "region": "valtheris", "tier": 0, "battles": batallas, "copper": dinero, "rep": 6 + batallas * 3, "exp": roundi(36.0 * batallas * .9), "expires": expiracion}
+  var q := {"id": "q%d" % siguiente, "guild": gremio, "title": t.title.replace("{s}", asentamiento), "desc": t.desc.replace("{s}", asentamiento), "kind": t.kind, "region": "valtheris", "tier": tier, "battles": batallas, "copper": dinero, "rep": 6 + tier * 4 + batallas * 3, "exp": roundi((8 + (4 + tier * 5) * 7) * batallas * .9), "expires": expiracion}
   if t.has("effect"): q.effect = t.effect
   quests.append(q)
   siguiente += 1

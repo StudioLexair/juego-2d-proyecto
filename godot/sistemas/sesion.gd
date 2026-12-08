@@ -14,7 +14,7 @@ var patrones_combate: Dictionary = {}
 var encuentro_guardado: Dictionary = {}
 var contador_encuentros := 0
 var misiones: Dictionary = {}
-const VERSION := 3
+const VERSION := 4
 
 func _ruta() -> String:
  return "user://prueba_visita_test.json" if OS.has_environment("AURELION_PRUEBA_GUARDADO") else "user://visita_godot.json"
@@ -71,7 +71,7 @@ func cargar() -> bool:
  if resultado != OK: return false
  var datos: Variant = parser.data
  if typeof(datos) != TYPE_DICTIONARY: return false
- if (datos.get("version") != 1 and datos.get("version") != 2 and datos.get("version") != VERSION) or typeof(datos.get("heroe_id")) != TYPE_STRING: return false
+ if (datos.get("version") != 1 and datos.get("version") != 2 and datos.get("version") != 3 and datos.get("version") != VERSION) or typeof(datos.get("heroe_id")) != TYPE_STRING: return false
  if datos.get("version") != 1 and not datos.has("combate"): return false
  if Catalogo.heroe(datos.heroe_id).is_empty(): return false
  # Los guardados v1 anteriores solo contenían heroe_id: se conservan y
@@ -111,8 +111,11 @@ func cargar() -> bool:
   var cargado: Dictionary = datos.combate.duplicate(true)
   if not cargado.has("contador"): cargado.contador = 0
   if not cargado.has("misiones"):
-   if datos.version == VERSION: return false
+   if datos.version >= 3: return false
    cargado.misiones = _misiones_iniciales(datos.heroe_id)
+  if datos.version < 4 and typeof(cargado.misiones) == TYPE_DICTIONARY:
+   if not cargado.misiones.has("rango"): cargado.misiones.rango = 0
+   if not cargado.misiones.has("examen"): cargado.misiones.examen = {}
   if not _combate_valido(datos.heroe_id, cargado): return false
   combate = cargado
  heroe_id = datos.heroe_id
@@ -151,11 +154,17 @@ func _misiones_iniciales(id: String) -> Dictionary:
  if h.is_empty(): return {}
  var unidos := {"aventureros": 0}
  unidos[h.sponsorGuild] = 0
- return {"dia": 4, "rep": 0, "fama": 5, "unidos": unidos, "tablon": {"day": 0, "quests": []}, "siguiente": 1, "activa": {}}
+ return {"dia": 4, "rep": 0, "fama": 5, "unidos": unidos, "tablon": {"day": 0, "quests": []}, "siguiente": 1, "activa": {}, "rango": 0, "examen": {}}
 
 func _misiones_validas(id: String, dato: Variant, encuentro: Dictionary) -> bool:
  if typeof(dato) != TYPE_DICTIONARY: return false
  var m: Dictionary = dato
+ if not _entero_no_negativo(m.get("rango"), 11) or typeof(m.get("examen")) != TYPE_DICTIONARY or typeof(m.get("activa")) != TYPE_DICTIONARY: return false
+ if not m.examen.is_empty():
+  if not m.activa.is_empty() or encuentro.is_empty() or m.rango >= 11 or not _entero_no_negativo(m.examen.get("id"), 1000000000) or m.examen.id != encuentro.get("id") or encuentro.get("resultado") == "huida": return false
+  if typeof(encuentro.get("luchadores")) != TYPE_ARRAY or encuentro.luchadores.size() != 4: return false
+  var examinadora: Variant = encuentro.luchadores[3]
+  if typeof(examinadora) != TYPE_DICTIONARY or examinadora.get("tpl") != "goblin" or examinadora.get("name") != "Examinadora Brega" or examinadora.get("boss") != true or examinadora.get("level") != RangosAurelion.nivel(int(m.rango)): return false
  if not _entero_no_negativo(m.get("dia"), 1000000000) or m.dia < 1 or not _entero_no_negativo(m.get("rep"), 1000000000) or not _entero_no_negativo(m.get("siguiente"), 1000000000) or m.siguiente < 1: return false
  if typeof(m.get("fama")) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(m.fama)) or floor(float(m.fama)) != m.fama or abs(m.fama) > 1000000: return false
  if typeof(m.get("unidos")) != TYPE_DICTIONARY or not m.unidos.has("aventureros") or typeof(m.get("tablon")) != TYPE_DICTIONARY or typeof(m.get("activa")) != TYPE_DICTIONARY: return false
@@ -168,7 +177,7 @@ func _misiones_validas(id: String, dato: Variant, encuentro: Dictionary) -> bool
   if typeof(q) != TYPE_DICTIONARY or typeof(q.get("id")) != TYPE_STRING or q.id.length() > 30 or ids.has(q.id): return false
   ids[q.id] = true
   if typeof(q.get("guild")) != TYPE_STRING or not m.unidos.has(q.guild) or typeof(q.get("title")) != TYPE_STRING or q.title.length() > 200 or typeof(q.get("desc")) != TYPE_STRING or q.desc.length() > 500 or typeof(q.get("kind")) != TYPE_STRING: return false
-  if q.get("region") != "valtheris" or q.get("tier") != 0 or not _entero_no_negativo(q.get("battles"), 2) or q.battles < 1: return false
+  if q.get("region") != "valtheris" or not _entero_no_negativo(q.get("tier"), 1) or not _entero_no_negativo(q.get("battles"), 2) or q.battles < 1: return false
   for k in ["copper", "rep", "exp", "expires"]:
    if not _entero_no_negativo(q.get(k), 1000000000): return false
   if q.has("effect") and (typeof(q.effect) != TYPE_STRING or not q.effect in ["steal", "knowledge", "rumor"]): return false
@@ -210,7 +219,7 @@ func obtener_tablon(semilla: int = -1) -> Dictionary:
   var rng := RandomNumberGenerator.new()
   if semilla < 0: rng.randomize()
   else: rng.seed = semilla
-  var generado := MisionesAurelia.generar(int(nuevo.dia), gremios, region.settlements, int(nuevo.siguiente), rng.randf)
+  var generado := MisionesAurelia.generar(int(nuevo.dia), gremios, region.settlements, int(nuevo.siguiente), rng.randf, int(nuevo.rango))
   nuevo.siguiente = generado.siguiente
   nuevo.tablon = {"day": generado.day, "quests": generado.quests}
  var combate := _estado_combate().duplicate(true)
@@ -294,7 +303,7 @@ func _encuentro_valido(id: String, e: Dictionary) -> bool:
 
 # Solo confirma la copia en memoria cuando la escritura entera ha terminado.
 func guardar_encuentro(datos: Dictionary) -> bool:
- if encuentro_guardado.is_empty() or datos.get("id") != encuentro_guardado.id or not _encuentro_valido(heroe_id, datos): return false
+ if encuentro_guardado.is_empty() or datos.get("id") != encuentro_guardado.id or (not misiones.examen.is_empty() and datos.get("resultado") == "huida") or not _encuentro_valido(heroe_id, datos): return false
  var combate := _estado_combate().duplicate(true)
  combate.encuentro = datos.duplicate(true)
  if not _combate_valido(heroe_id, combate): return false
@@ -327,10 +336,11 @@ func resolver_encuentro() -> Dictionary:
  var siguiente_batalla: DueloEntrenamiento = null
  var nuevo_contador := contador_encuentros
  var tiene_mision: bool = not nuevas_misiones.activa.is_empty()
+ var es_examen: bool = not nuevas_misiones.examen.is_empty()
  if e.resultado == "victoria":
   var rng := RandomNumberGenerator.new()
   rng.state = int(e.azar)
-  var botin := ProgresionCombate.botin(enemigos, "cazadores" in gremios_iniciales(), false, rng.randf)
+  var botin := ProgresionCombate.botin(enemigos, "cazadores" in gremios_iniciales(), es_examen, rng.randf)
   saldo += int(botin.dinero)
   for material in botin.materiales: nuevos_materiales[material] = int(nuevos_materiales.get(material, 0)) + 1
   var maximos := func(m: Dictionary, nivel: int) -> Dictionary: return atributos_nivel(defs[m.id], nivel)
@@ -340,7 +350,12 @@ func resolver_encuentro() -> Dictionary:
    salud[m.id].hp = int(m.hp)
   mensaje = "Victoria: +%d EXP, +%s%s." % [botin.experiencia, EconomiaAurelion.dinero(botin.dinero), " · " + ", ".join(botin.materiales) if not botin.materiales.is_empty() else ""]
   if not avisos.is_empty(): mensaje += " " + "; ".join(avisos)
-  if tiene_mision:
+  if es_examen:
+   nuevas_misiones.rango += 1
+   nuevas_misiones.rep = 0
+   nuevas_misiones.examen = {}
+   mensaje += " ¡Examen aprobado! Ascenso al rango %s." % RangosAurelion.IDS[int(nuevas_misiones.rango)]
+  elif tiene_mision:
    var activa: Dictionary = nuevas_misiones.activa
    if int(activa.ola) + 1 < activa.oleadas.size():
     activa.ola += 1
@@ -364,14 +379,18 @@ func resolver_encuentro() -> Dictionary:
     if q.get("effect", "") == "rumor": mensaje += " Rumores del mundo aún no disponibles."
     if q.get("effect", "") == "knowledge": mensaje += " Mejora del mapa aún no disponible."
  elif e.resultado == "derrota":
-  var perdida := floori(saldo * .1)
-  saldo -= perdida
   for d in miembros():
    var stats := atributos(d)
    salud[d.id] = {"hp": stats.hp, "mp": stats.mp}
-  nuevas_misiones.dia += 2
-  nuevas_misiones.activa = {}
-  mensaje = "Derrota: pierdes %s y recuperas PS y PM en la posada." % EconomiaAurelion.dinero(perdida)
+  if es_examen:
+   nuevas_misiones.examen = {}
+   mensaje = "Examen no superado. El equipo recupera PS y PM; puedes volver a intentarlo."
+  else:
+   var perdida := floori(saldo * .1)
+   saldo -= perdida
+   nuevas_misiones.dia += 2
+   nuevas_misiones.activa = {}
+   mensaje = "Derrota: pierdes %s y recuperas PS y PM en la posada." % EconomiaAurelion.dinero(perdida)
  else:
   nuevas_misiones.activa = {}
   mensaje = "El grupo ha huido. Se conservan las heridas y los objetos gastados."
@@ -432,7 +451,7 @@ func aceptar_mision(id: String, semilla: int = -1) -> Dictionary:
  for i in range(int(q.battles)):
   var grupo: Array = []
   var cantidad := 3 if i == 0 else 4
-  var base := maxi(1, roundi(1.0 + i * 1.1))
+  var base := maxi(1, roundi(1.0 + int(q.tier) * 5.0 + i * 1.1))
   for n in range(cantidad):
    var monstruo: Dictionary = bosque[mini(bosque.size() - 1, floori(rng.randf() * bosque.size()))]
    var nivel := maxi(1, base + floori(rng.randf() * 2.0 - .5))
@@ -653,13 +672,53 @@ func usar_suministro(id: String, personaje: String) -> Dictionary:
  vitales = nuevos
  return {"ok": true, "mensaje": "Has usado " + objeto.name + "."}
 
-# Encuentro inicial acotado: tres rivales del bosque, como la primera oleada
-# de buildWaves en la web. No es aún el tablón ni una misión completa.
+func requisitos_ascenso() -> Dictionary:
+ var indice := int(misiones.get("rango", 0))
+ if indice >= RangosAurelion.IDS.size() - 1: return {"maximo": true, "puede": false}
+ var nivel := int(progreso.get(heroe_id, {}).get("level", 1))
+ var reputacion := int(misiones.get("rep", 0))
+ return {"maximo": false, "puede": nivel >= RangosAurelion.nivel(indice) and reputacion >= RangosAurelion.reputacion(indice), "nivel": nivel, "nivel_requerido": RangosAurelion.nivel(indice), "rep": reputacion, "rep_requerida": RangosAurelion.reputacion(indice), "actual": RangosAurelion.IDS[indice], "siguiente": RangosAurelion.IDS[indice + 1]}
+
+func iniciar_examen(semilla: int = -1) -> Dictionary:
+ if elegido().is_empty() or not encuentro_guardado.is_empty() or not misiones.activa.is_empty() or not misiones.examen.is_empty(): return {"ok": false, "mensaje": "Hay un encuentro en curso."}
+ if not requisitos_ascenso().puede: return {"ok": false, "mensaje": "Aún no cumples los requisitos del examen."}
+ if contador_encuentros >= 1000000000: return {"ok": false, "mensaje": "Se alcanzó el límite de encuentros."}
+ var vivos := 0
+ for m in miembros():
+  if vitales[m.id].hp > 0: vivos += 1
+ if vivos == 0: return {"ok": false, "mensaje": "No queda ningún aliado en pie."}
+ var plantilla: Dictionary = {}
+ for monstruo in Catalogo.monstruos:
+  if monstruo.id == "goblin": plantilla = monstruo
+ if plantilla.is_empty(): return {"ok": false, "mensaje": "Faltan datos de la examinadora."}
+ var niveles := {}
+ var valores := {}
+ for m in miembros():
+  niveles[m.id] = int(progreso[m.id].level)
+  valores[m.id] = atributos(m)
+ var f := RangosAurelion.examinadora(plantilla, RangosAurelion.nivel(int(misiones.rango)))
+ var b := DueloEntrenamiento.crear()
+ b.iniciar(miembros(), valores, plantilla, semilla, Catalogo.clases, Catalogo.habilidades, Catalogo.objetos, inventario, [], niveles, 1, vitales, patrones_combate, [], f)
+ b.sin_huida = true
+ b.id_encuentro = contador_encuentros + 1
+ b.mensaje = "Examen de ascenso a %s: no se puede huir." % RangosAurelion.IDS[int(misiones.rango) + 1]
+ var combate := _estado_combate().duplicate(true)
+ combate.misiones.examen = {"id": b.id_encuentro}
+ combate.contador = b.id_encuentro
+ combate.encuentro = b.instantanea()
+ if not _combate_valido(heroe_id, combate) or not _guardar_economia(monedas, inventario, mochila_equipo, equipo_personajes, vitales, combate): return {"ok": false, "mensaje": "No se pudo guardar el examen; no ha comenzado."}
+ misiones = combate.misiones
+ encuentro_guardado = combate.encuentro
+ contador_encuentros = b.id_encuentro
+ return {"ok": true, "batalla": b}
+
+# Encuentro repetible de bosque; también reanuda misiones y exámenes.
 func iniciar_encuentro(semilla: int = -1) -> Dictionary:
  if elegido().is_empty(): return {"ok": false, "mensaje": "Elige primero un héroe."}
  if not encuentro_guardado.is_empty():
   var retomada := DueloEntrenamiento.crear()
   retomada.restaurar(encuentro_guardado, Catalogo.clases, Catalogo.habilidades, Catalogo.objetos)
+  retomada.sin_huida = not misiones.examen.is_empty()
   return {"ok": true, "batalla": retomada}
  var vivos := 0
  for m in miembros():
@@ -697,7 +756,7 @@ func iniciar_encuentro(semilla: int = -1) -> Dictionary:
  return {"ok": true, "batalla": b}
 
 # Posada inicial: coste web con el mismo estado económico fijo del mercado.
-# El avance de días y la simulación del mundo aún no están conectados.
+# Avanza el día local, pero no simula el mundo.
 func precio_descanso() -> int:
  var factor := EconomiaAurelion.modificador_precio(70.0, 1.0, 5.0, false, gremios_iniciales())
  return roundi(20.0 * factor * (.5 if "sanadores" in gremios_iniciales() else 1.0))

@@ -9,6 +9,7 @@ var secuencia := 0
 var tiempo := 0.0
 var ajustes := 0
 var ultimo_actor := ""
+var titulo_examen := ""
 @onready var campo: Control = $Campo
 @onready var barra: HBoxContainer = $Barra
 @onready var acciones: PanelContainer = $Acciones
@@ -60,7 +61,12 @@ func activar() -> void:
  ocupado = false
  fallo_guardado = false
  ultimo_actor = ""
+ titulo_examen = ""
+ $Fondo.texture = preload("res://recursos/forest.jpg")
  if encuentro_real:
+  if not Sesion.misiones.examen.is_empty():
+   titulo_examen = RangosAurelion.IDS[int(Sesion.misiones.rango) + 1]
+   $Fondo.texture = preload("res://recursos/guild.jpg")
   $Barra/Volver.text = "Guardar y salir"
   $Barra/Preparar/Reiniciar.visible = false
   var r: Dictionary = Sesion.iniciar_encuentro()
@@ -204,7 +210,9 @@ func _refrescar() -> void:
   figura.get_node("Salud").text = "PS %d/%d   PM %d/%d%s" % [f.hp, f.maxHp, f.mp, f.maxMp, "\n" + ", ".join(efectos) if not efectos.is_empty() else ""]
   figura.get_node("BarraPS").max_value = f.maxHp
   figura.get_node("BarraPS").value = f.hp
- if encuentro_real and not Sesion.misiones.activa.is_empty():
+ if encuentro_real and titulo_examen != "":
+  $Barra/Encabezado.text = "✦  EXAMEN DE ASCENSO A %s  ✦" % titulo_examen
+ elif encuentro_real and not Sesion.misiones.activa.is_empty():
   var a: Dictionary = Sesion.misiones.activa
   $Barra/Encabezado.text = "✦  MISIÓN · OLEADA %d/%d  ✦" % [int(a.ola) + 1, a.oleadas.size()]
  elif encuentro_real: $Barra/Encabezado.text = "✦  ENCUENTRO EN EL BOSQUE  ✦"
@@ -261,7 +269,7 @@ func _refrescar() -> void:
  divina_btn.text = "%s · %d PM" % [divina.name, divina.mp] if not divina.is_empty() else "Sin arma divina"
  divina_btn.tooltip_text = divina.get("desc", "")
  divina_btn.disabled = atacar.disabled or divina.is_empty() or (es_aliado and batalla.luchadores[batalla.turno].mp < divina.get("mp", 0))
- huir_btn.disabled = atacar.disabled
+ huir_btn.disabled = atacar.disabled or batalla.sin_huida
  var seleccionado: String = item_ui.get_item_metadata(item_ui.selected) if item_ui.selected >= 0 and item_ui.get_item_metadata(item_ui.selected) != null else ""
  item_ui.clear()
  for id in batalla.inventario:
@@ -302,7 +310,7 @@ func _accion(accion: String) -> void:
   if item_ui.selected < 0 or item_ui.get_item_metadata(item_ui.selected) == null: return
   if not batalla.usar_objeto(item_ui.get_item_metadata(item_ui.selected), item_objetivo.selected): return
  elif accion == "huir":
-  if not batalla.huir(): return
+  if batalla.sin_huida or not batalla.huir(): return
  elif not batalla.actuar(accion, int(seleccionar_enemigo.get_item_metadata(seleccionar_enemigo.selected))): return
  if encuentro_real and not _persistir_y_resolver():
   _refrescar()

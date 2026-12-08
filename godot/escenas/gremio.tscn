@@ -172,6 +172,10 @@ text = "Sucursales"
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 text = "✦  Ver tablón de misiones  →"
+[node name="Ascenso" type="Button" parent="Contenido/PanelContainer2/VBoxContainer"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "✦  Examen de ascenso  →"
 [node name="Scroll" type="ScrollContainer" parent="Contenido/PanelContainer2/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3

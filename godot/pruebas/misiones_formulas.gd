@@ -13,7 +13,7 @@ func probar() -> void:
   var azar := func() -> float:
    estado.n += 1
    return caso.roll
-  var r := MisionesAurelia.generar(4, gremios, c.regiones[0].settlements, 1, azar)
+  var r := MisionesAurelia.generar(4, gremios, c.regiones[0].settlements, 1, azar, int(caso.rank))
   if r.quests.size() != caso.board.quests.size() or estado.n != caso.consumidas:
    printerr("FALLO tamaño/azar ", caso.heroe, " ", estado.n, " ", caso.consumidas)
    fallos += 1

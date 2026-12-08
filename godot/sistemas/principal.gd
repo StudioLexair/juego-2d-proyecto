@@ -33,6 +33,9 @@ func _ready() -> void:
  $Escuadron.volver.connect(mostrar_ciudad)
  $Gremio.volver.connect(mostrar_ciudad)
  $Gremio.tablon.connect(mostrar_tablon)
+ $Gremio.ascenso.connect(mostrar_ascenso)
+ $Ascenso.volver.connect(mostrar_gremio)
+ $Ascenso.combatir.connect(mostrar_encuentro)
  $Tablon.volver.connect(mostrar_gremio)
  $Tablon.combatir.connect(mostrar_encuentro)
  if not Catalogo.errores.is_empty():
@@ -72,6 +75,8 @@ func mostrar_escuadron() -> void:
  _cambiar($Escuadron)
 func mostrar_gremio() -> void:
  _cambiar($Gremio)
+func mostrar_ascenso() -> void:
+ _cambiar($Ascenso)
 func mostrar_tablon() -> void:
  _cambiar($Tablon)
 func mostrar_mercado() -> void:

@@ -8,7 +8,7 @@ Este encuentro es un **punto de integración provisional**, no una misión auté
 
 ## Guardado, reinicio y compatibilidad
 
-`user://visita_godot.json` utiliza ahora formato **v3 de visita Godot**, distinto del formato de la web. Se leen los guardados Godot v1 y v2 anteriores con sus monedas, inventario, equipo y vitales; se inicializan niveles y experiencia a 1/0, y se escriben como v3 al guardar de nuevo. Las versiones antiguas de Godot pueden rechazar la visita v3; no abras ni inicies una partida nueva con una versión antigua sobre el mismo archivo si quieres conservar este progreso. No hay importación de partidas web.
+`user://visita_godot.json` utiliza ahora formato **v4 de visita Godot**, distinto del formato de la web. Se leen los guardados Godot v1, v2 y v3 anteriores con sus monedas, inventario, equipo y vitales; los v1 sin progreso inicializan niveles y experiencia a 1/0, y conservan el progreso que ya exista; se escriben como v4 al guardar de nuevo. Las versiones antiguas de Godot pueden rechazar la visita v4; no abras ni inicies una partida nueva con una versión antigua sobre el mismo archivo si quieres conservar este progreso. No hay importación de partidas web.
 
 El encuentro guarda una instantánea tras cada acción, con turno, cola, luchadores, estados, inventario, patrones y estado del generador aleatorio. **Guardar y salir** vuelve al menú; Continuar reanuda el encuentro. Si el programa se interrumpe entre acciones se recupera el último turno guardado. Al acabar, resultado, consumibles, vitales, dinero, experiencia, materiales y eliminación del encuentro se escriben juntos; una segunda resolución no vuelve a pagar. Si falla la escritura del turno se restaura la última instantánea y se bloquean las acciones hasta reintentar; si falla la resolución queda pendiente para reintento.
 
@@ -21,3 +21,5 @@ Se usa archivo temporal y reemplazo en la misma carpeta. Si falla el reemplazo n
 - `resultados_encuentro.gd`: migración v1, victoria, derrota, huida, consumo durante el encuentro, posada, recuperación tras fallo simulado de reemplazo y premio único. Para cubrir los resultados se inyectan estados de combate en esta prueba.
 - `encuentro_interfaz.gd`: clics desde Ciudad, combate, pausa, reanudación, resultado, posada y consulta de EXP. Capturas en 1280×720, 1280×920 y 1600×675; el controlador virtual avisa de V-Sync.
 - Siguen vigentes las pruebas de IA, fórmulas de experiencia/botín, habilidades, estados, equipo y regresiones anteriores. Todas las que usan `AURELION_PRUEBA_GUARDADO=1` se ejecutan secuencialmente.
+
+El encuentro se reutiliza también para exámenes de ascenso; ver `ASCENSOS.md`.

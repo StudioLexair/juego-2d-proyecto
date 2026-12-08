@@ -9,6 +9,7 @@ var cola: Array = []
 var turno: int = -1
 var ronda := 0
 var resultado := ""
+var sin_huida := false
 var mensaje := ""
 var azar := RandomNumberGenerator.new()
 var clases: Dictionary = {}
@@ -20,7 +21,7 @@ var patrones := {"heavy": 0.0, "magic": 0.0, "ranged": 0.0, "light": 0.0, "defen
 static func crear() -> DueloEntrenamiento:
  return DueloEntrenamiento.new()
 
-func iniciar(miembros: Array, valores: Dictionary, plantilla: Dictionary, semilla: int = -1, datos_clases: Dictionary = {}, datos_habilidades: Dictionary = {}, datos_objetos: Dictionary = {}, bolsa: Dictionary = {}, enemigos_adicionales: Array = [], niveles: Dictionary = {}, nivel_enemigos: int = 1, salud_inicial: Dictionary = {}, patrones_iniciales: Dictionary = {}, niveles_rivales: Array = []) -> void:
+func iniciar(miembros: Array, valores: Dictionary, plantilla: Dictionary, semilla: int = -1, datos_clases: Dictionary = {}, datos_habilidades: Dictionary = {}, datos_objetos: Dictionary = {}, bolsa: Dictionary = {}, enemigos_adicionales: Array = [], niveles: Dictionary = {}, nivel_enemigos: int = 1, salud_inicial: Dictionary = {}, patrones_iniciales: Dictionary = {}, niveles_rivales: Array = [], enemigo_especial: Dictionary = {}) -> void:
  clases = datos_clases
  habilidades = datos_habilidades
  objetos = datos_objetos
@@ -38,7 +39,7 @@ func iniciar(miembros: Array, valores: Dictionary, plantilla: Dictionary, semill
   if divina != "" and not disponibles.has(divina): disponibles.append(divina)
   var vital: Dictionary = salud_inicial.get(m.id, {"hp": s.hp, "mp": s.mp})
   luchadores.append({"id": m.id, "name": m.name, "team": "ally", "level": nivel, "hp": mini(int(vital.hp), int(s.hp)), "maxHp": int(s.hp), "mp": mini(int(vital.mp), int(s.mp)), "maxMp": int(s.mp), "atk": int(s.atk), "def": int(s.def), "mag": int(s.mag), "spd": int(s.spd), "cls": m.cls, "skills": disponibles, "habilidad": _habilidad_clase(m.cls), "divina": divina, "st": _estado()})
- luchadores.append(Combatientes.monstruo(plantilla, int(niveles_rivales[0]) if niveles_rivales.size() > 0 else nivel_enemigos, 0))
+ luchadores.append(enemigo_especial.duplicate(true) if not enemigo_especial.is_empty() else Combatientes.monstruo(plantilla, int(niveles_rivales[0]) if niveles_rivales.size() > 0 else nivel_enemigos, 0))
  for i in range(enemigos_adicionales.size()):
   luchadores.append(Combatientes.monstruo(enemigos_adicionales[i], int(niveles_rivales[i + 1]) if niveles_rivales.size() > i + 1 else nivel_enemigos, i + 1))
  cola = []
@@ -167,7 +168,7 @@ func usar_objeto(id: String, objetivo_indice: int) -> bool:
  return true
 
 func huir() -> bool:
- if resultado != "" or turno < 0 or luchadores[turno].team != "ally": return false
+ if sin_huida or resultado != "" or turno < 0 or luchadores[turno].team != "ally": return false
  var actor: Dictionary = luchadores[turno]
  var promedio := 0.0
  var cantidad := 0

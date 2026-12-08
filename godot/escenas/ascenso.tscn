@@ -1,0 +1,116 @@
+[gd_scene load_steps=6 format=3]
+[ext_resource type="Theme" path="res://recursos/fonts/tema_interfaz.tres" id="tema"]
+[ext_resource type="Script" path="res://pantallas/ascenso.gd" id="script"]
+[ext_resource type="Texture2D" path="res://recursos/guild.jpg" id="fondo"]
+[ext_resource type="StyleBox" path="res://recursos/interfaz/rediseño/panel_gremio.tres" id="panel"]
+[ext_resource type="Texture2D" path="res://recursos/sprites/npc_skadi_idle.webp" id="examinadora"]
+[node name="Ascenso" type="Control"]
+theme = ExtResource("tema")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("script")
+[node name="Fondo" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("fondo")
+expand_mode = 1
+stretch_mode = 6
+[node name="Velo" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.07, 0.42)
+[node name="Barra" type="HBoxContainer" parent="."]
+layout_mode = 0
+[node name="Volver" type="Button" parent="Barra"]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+text = "← Gremio"
+[node name="Titulo" type="Label" parent="Barra"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.91, 0.7, 1)
+theme_override_font_sizes/font_size = 23
+text = "✦  ASCENSO DE RANGO  ✦"
+horizontal_alignment = 1
+[node name="Margen" type="Control" parent="Barra"]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 0
+theme_override_styles/panel = ExtResource("panel")
+[node name="Cuerpo" type="HBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 28
+[node name="Vitrina" type="VBoxContainer" parent="Panel/Cuerpo"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 1
+[node name="Retrato" type="TextureRect" parent="Panel/Cuerpo/Vitrina"]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("examinadora")
+expand_mode = 1
+stretch_mode = 5
+[node name="Nota" type="Label" parent="Panel/Cuerpo/Vitrina"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.78, 0.85, 1)
+theme_override_font_sizes/font_size = 13
+text = "Representación provisional"
+horizontal_alignment = 1
+[node name="Detalle" type="VBoxContainer" parent="Panel/Cuerpo"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 15
+[node name="Rango" type="Label" parent="Panel/Cuerpo/Detalle"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.7, 1)
+theme_override_font_sizes/font_size = 28
+text = "RANGO G  →  F"
+autowrap_mode = 3
+[node name="Nombre" type="Label" parent="Panel/Cuerpo/Detalle"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "Principiantes absolutos"
+autowrap_mode = 3
+[node name="Requisitos" type="Label" parent="Panel/Cuerpo/Detalle"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "REQUISITOS\nNivel 1 / 4\nReputación 0 / 60"
+autowrap_mode = 3
+[node name="Explicacion" type="Label" parent="Panel/Cuerpo/Detalle"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83, 0.86, 0.91, 1)
+theme_override_font_sizes/font_size = 16
+text = "La examinadora Brega te espera. En el examen no se puede huir. Si pierdes, el equipo se recupera y puedes volver a intentarlo."
+autowrap_mode = 3
+[node name="Espacio" type="Control" parent="Panel/Cuerpo/Detalle"]
+layout_mode = 2
+size_flags_vertical = 3
+[node name="Aviso" type="Label" parent="Panel/Cuerpo/Detalle"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.6, 1)
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+[node name="Iniciar" type="Button" parent="Panel/Cuerpo/Detalle"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "Presentarse al examen"

@@ -32,3 +32,5 @@ Entrenamiento configurable de uno a tres rivales y nivel simulado; IA general co
 Encuentro inicial de bosque: turno reanudable, niveles, experiencia, botín y consumibles persistentes; posada parcial. Guardado Godot v2 lee visitas v1. Las misiones, mazmorras y el mundo siguen pendientes.
 
 Tablón inicial de Aurelia: misiones persistentes de una o dos oleadas, recompensas y reanudación. Guardado Godot v3 lee visitas v1/v2. Día, fama y reputación son locales; mundo dinámico, rumores y mapa aún no están conectados.
+
+Ascensos G–EX: requisitos y exámenes persistentes con examinadora de aspecto provisional. El tablón de Aurelia admite tier 1 tras ascender. Guardado Godot v4 lee v1/v2/v3; sigue siendo parcial.
