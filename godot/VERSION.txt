@@ -17,9 +17,10 @@ Escenas de personajes reutilizables y filtrado individual configurable.
 Mejora de reducción: mipmaps selectivos, brillo de hover corregido y personajes más grandes.
 VFX decorativos de selección: 13 animaciones independientes de PVFX Foundry (CC0), nodos editables y licencia incluida. No son habilidades de combate.
 Selección: un héroe centrado, flechas para cambiarlo, contador y VFX separado del sprite.
-Migración de combate: estimación determinista de daño físico y mágico portada y contrastada con 192 casos web; todavía sin combate jugable.
+Migración de combate: estimación determinista de daño físico y mágico portada y contrastada con 192 casos web; más un entrenamiento acotado; combate completo pendiente.
 Llegada, ciudad y gremio: sprites reducidos con reposo por transformación, formación en profundidad y panel del gremio con consultas de catálogo; misiones y ascensos pendientes.
 
 Mercado de suministros: compra y guardado local con economía fija de prueba.
 Armería: compra, equipar y quitar piezas, mochila y atributos persistentes; arma divina ligada al héroe.
-Mochila: uso parcial de consumibles fuera de combate y PS/PM persistentes; combate y estados alterados pendientes.
+Mochila: uso parcial de consumibles fuera de combate y PS/PM persistentes; combate completo y estados alterados pendientes.
+Entrenamiento aislado por turnos contra un limo, ataque básico y guardia; sin premios ni cambios en la visita.

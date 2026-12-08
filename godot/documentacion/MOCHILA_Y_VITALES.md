@@ -4,7 +4,7 @@ Desde **Escuadrón → Mochila de suministros** se muestra el catálogo y las ca
 
 **Diferencia deliberada respecto a `PartyTab.useItem` de la web:** no se consume un objeto cuando no tendría efecto (incluido el caso de PS o PM actuales iguales o superiores al máximo). En la web algunas acciones pueden consumirlo aun con la barra llena y, si un máximo bajó por cambio de equipo, una ración o poción puede reducir al máximo los PS que lo superen. Aquí no se reduce esa reserva y tampoco se gastan objetos sin recuperación. Los cambios de equipo no fuerzan por sí mismos los valores al máximo, igual que en la web.
 
-No hay combate ni daño jugable, así que el uso observable de pociones se puede probar aumentando el máximo de salud mediante equipo. Antídotos, antorchas y bombas esperan a los sistemas de estados, mazmorras y combate. La visualización de otros objetos no significa que ya se puedan obtener ni utilizar.
+Solo hay entrenamiento aislado, sin daño persistente; el uso observable de pociones se puede probar aumentando el máximo de salud mediante equipo. Antídotos, antorchas y bombas esperan a los sistemas de estados, mazmorras y combate. La visualización de otros objetos no significa que ya se puedan obtener ni utilizar.
 
 ## Guardado
 

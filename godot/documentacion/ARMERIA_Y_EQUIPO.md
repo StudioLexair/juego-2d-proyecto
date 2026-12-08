@@ -2,7 +2,7 @@
 
 Desde Mercado → Armería o Escuadrón → Gestionar equipo se accede a la escena editable `armeria.tscn`. La tienda vende las piezas de madera y hierro disponibles en la región inicial web: armaduras y amuletos, y únicamente los tipos de arma de los dos compañeros. Los precios siguen `priceMod` y la rebaja del gremio de artesanos, con los mismos parámetros económicos **fijos y provisionales** del mercado de suministros (estabilidad 70, índice 1, fama 5 y sin guerra). No se simula un mundo dinámico.
 
-Las compras van a la mochila. En «Equipar escuadrón» se elige personaje y ranura; al equipar o quitar, la pieza anterior vuelve a la mochila. Los compañeros solo admiten armas compatibles con su clase y el arma divina del héroe está ligada a él y no se puede sustituir. Los atributos mostrados en armería y escuadrón se recalculan con la misma fórmula de clase, equipo, arma divina y gremios de la web. El combate no está implementado, así que las estadísticas todavía no se usan en enfrentamientos jugables.
+Las compras van a la mochila. En «Equipar escuadrón» se elige personaje y ranura; al equipar o quitar, la pieza anterior vuelve a la mochila. Los compañeros solo admiten armas compatibles con su clase y el arma divina del héroe está ligada a él y no se puede sustituir. Los atributos mostrados en armería y escuadrón se recalculan con la misma fórmula de clase, equipo, arma divina y gremios de la web. Las estadísticas se usan en el entrenamiento aislado contra un limo, pero el combate completo sigue pendiente.
 
 ## Guardado y compatibilidad
 

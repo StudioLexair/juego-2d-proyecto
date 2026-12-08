@@ -3,6 +3,7 @@ signal salir
 signal equipo
 signal gremio
 signal mercado
+signal entrenamiento
 
 var tiempo_idle := 0.0
 
@@ -16,6 +17,7 @@ func _ready() -> void:
  $PanelDestino/VBox/Gremio.pressed.connect(func(): gremio.emit())
  $PanelDestino/VBox/Equipo.pressed.connect(func(): equipo.emit())
  $PanelDestino/VBox/Mercado.pressed.connect(func(): mercado.emit())
+ $PanelDestino/VBox/Entrenamiento.pressed.connect(func(): entrenamiento.emit())
  resized.connect(_acomodar)
  call_deferred("_acomodar")
 
@@ -28,7 +30,7 @@ func activar() -> void:
   var miembro: Dictionary = miembros[i]
   figura.get_node("Sprite").texture = load("res://recursos/sprites/%s_idle.webp" % miembro.id)
   figura.get_node("Nombre").text = miembro.name.split(" ")[0]
- var aviso := "%s y sus compañeros llegan al Reino Central. Visita de prueba: aún no hay misiones ni combate." % heroe.name
+ var aviso := "%s y sus compañeros llegan al Reino Central. Prueba de entrenamiento disponible; misiones pendientes." % heroe.name
  if not Sesion.error_guardado.is_empty(): aviso += "\n" + Sesion.error_guardado
  $Pie/Texto.text = aviso
  call_deferred("_acomodar")

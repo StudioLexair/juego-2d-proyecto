@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://sistemas/principal.gd" id="1"]
 [ext_resource type="PackedScene" path="res://escenas/menu.tscn" id="2"]
@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://escenas/mercado.tscn" id="mercado"]
 [ext_resource type="PackedScene" path="res://escenas/armeria.tscn" id="armeria"]
 [ext_resource type="PackedScene" path="res://escenas/mochila.tscn" id="mochila"]
+[ext_resource type="PackedScene" path="res://escenas/entrenamiento.tscn" id="entrenamiento"]
 [ext_resource type="Theme" path="res://recursos/fonts/tema_interfaz.tres" id="9"]
 
 [node name="Principal" type="Control"]
@@ -52,6 +53,9 @@ visible = false
 [node name="Mochila" parent="." instance=ExtResource("mochila")]
 visible = false
 
+[node name="Entrenamiento" parent="." instance=ExtResource("entrenamiento")]
+visible = false
+
 [node name="AvisoRecursos" type="Label" parent="."]
 custom_minimum_size = Vector2(1, 0)
 visible = false
@@ -74,3 +78,5 @@ autowrap_mode = 3
 [editable path="Armeria"]
 
 [editable path="Mochila"]
+
+[editable path="Entrenamiento"]
