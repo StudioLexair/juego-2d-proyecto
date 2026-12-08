@@ -1,6 +1,7 @@
 extends Control
 signal volver
 signal gestionar_equipo
+signal abrir_mochila
 
 var actual := 0
 @onready var barra: HBoxContainer = $Barra
@@ -19,6 +20,7 @@ var botones: Array[Button] = []
 func _ready() -> void:
  $Barra/Button.pressed.connect(func(): volver.emit())
  $Contenido/Tarjeta/VBoxContainer/Gestionar.pressed.connect(func(): gestionar_equipo.emit())
+ $Contenido/Tarjeta/VBoxContainer/Mochila.pressed.connect(func(): abrir_mochila.emit())
  for i in range(botonera.get_child_count()):
   var b: Button = botonera.get_child(i)
   var eleccion := i
@@ -54,7 +56,8 @@ func _refrescar() -> void:
  imagen.texture = load("res://recursos/sprites/%s_idle.webp" % miembro.id)
  nombre.text = miembro.name
  subtitulo.text = "%s · Nivel 1\n%s" % [clase.name, miembro.get("roleTitle", h.title if miembro.id == h.id else "")]
- estadisticas.text = "SALUD  %d    MANÁ  %d\n\nATAQUE  %d    DEFENSA  %d\nMAGIA  %d       VELOCIDAD  %d" % [stats.hp, stats.mp, stats.atk, stats.def, stats.mag, stats.spd]
+ var v: Dictionary = Sesion.vitales[miembro.id]
+ estadisticas.text = "SALUD  %d/%d    MANÁ  %d/%d\n\nATAQUE  %d    DEFENSA  %d\nMAGIA  %d       VELOCIDAD  %d" % [v.hp, stats.hp, v.mp, stats.mp, stats.atk, stats.def, stats.mag, stats.spd]
  var piezas: Dictionary = Sesion.equipo_personajes.get(miembro.id, {})
  var nombre_arma: String = h.divineWeapon.name + " (divina)" if miembro.id == h.id else _nombre_pieza(piezas.get("weapon", ""))
  equipo_label.text = "EQUIPO ACTUAL\n%s\n%s · %s" % [nombre_arma, _nombre_pieza(piezas.get("armor", "")), _nombre_pieza(piezas.get("charm", ""))]

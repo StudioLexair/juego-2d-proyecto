@@ -12,4 +12,4 @@ Se añade `equipamiento` al guardado de visita v1, sin sustituir ni borrar moned
 
 `pruebas/armeria.gd` compara los surtidos y 102 precios con el código web para los 13 héroes y 234 valores de atributos de los 39 personajes equipados con piezas de hierro. Comprueba intercambios, compatibilidad, arma divina, fondos insuficientes, fallos de guardado, archivos inválidos y carga de guardados anteriores. `pruebas/armeria_reinicio.gd` comprueba persistencia entre dos procesos, con `AURELION_ARMERIA_FASE=escribir` y `leer`. Se exige `AURELION_PRUEBA_GUARDADO=1` y estas pruebas deben ejecutarse secuencialmente, pues comparten el archivo de pruebas. La interacción con clics y capturas se ha verificado en 1280×720, 1280×920 y 1600×675.
 
-Pendientes: equipo de rangos superiores y otras regiones, venta de equipo o materiales, uso de suministros, mundo dinámico, combate, misiones y guardado completo.
+Pendientes: equipo de rangos superiores y otras regiones, venta de equipo o materiales, uso de antídotos, bombas y antorchas, mundo dinámico, combate, misiones y guardado completo.

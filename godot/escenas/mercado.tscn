@@ -178,5 +178,5 @@ custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.75, 0.81, 0.88, 1)
 theme_override_font_sizes/font_size = 14
-text = "Compras y bolsa guardadas · Precios con economía fija de prueba · Uso de objetos pendiente"
+text = "Compras y bolsa guardadas · Precios con economía fija de prueba · Usa pociones y raciones en la mochila"
 autowrap_mode = 3

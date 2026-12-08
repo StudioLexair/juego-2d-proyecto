@@ -475,10 +475,15 @@ custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 text = "Gestionar equipo →"
 
+[node name="Mochila" type="Button" parent="Contenido/Tarjeta/VBoxContainer"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Mochila de suministros →"
+
 [node name="Label2" type="Label" parent="Contenido/Tarjeta/VBoxContainer" unique_id=1281673940]
 custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.68235296, 0.74509805, 0.8156863, 1)
 theme_override_font_sizes/font_size = 14
-text = "Atributos según la clase, el equipo y el gremio patrocinador. Uso de objetos y combate pendientes."
+text = "Atributos según clase, equipo y gremio. Combate pendiente."
 autowrap_mode = 3

@@ -2,7 +2,7 @@ Aurelion para Godot — v0.4.0 — candidata en desarrollo
 
 Visita de prueba de la ciudad de Aurelia.
 Consulta del escuadrón y visita al Gremio de Aventureros.
-Continuar visita recuerda héroe, monedas, suministros y equipamiento en este dispositivo.
+Continuar visita recuerda héroe, monedas, suministros, equipamiento y PS/PM actuales en este dispositivo.
 Las misiones, el combate y el guardado completo siguen en migración.
 
 Corrección de recortes NPC y jerarquías de escenas editables.
@@ -20,5 +20,6 @@ Selección: un héroe centrado, flechas para cambiarlo, contador y VFX separado 
 Migración de combate: estimación determinista de daño físico y mágico portada y contrastada con 192 casos web; todavía sin combate jugable.
 Llegada, ciudad y gremio: sprites reducidos con reposo por transformación, formación en profundidad y panel del gremio con consultas de catálogo; misiones y ascensos pendientes.
 
-Mercado de suministros: compra y guardado local con economía fija de prueba; uso de objetos pendiente.
+Mercado de suministros: compra y guardado local con economía fija de prueba.
 Armería: compra, equipar y quitar piezas, mochila y atributos persistentes; arma divina ligada al héroe.
+Mochila: uso parcial de consumibles fuera de combate y PS/PM persistentes; combate y estados alterados pendientes.

@@ -49,15 +49,16 @@ La estimación determinista de daño se comparó con 192 casos de la versión we
 - Presentación de los dos compañeros correspondientes al héroe elegido, uno a uno y con datos opcionales.
 - Visita de prueba de la ciudad de Aurelia, consulta de los tres miembros del escuadrón y visita al Gremio de Aventureros.
 - Atributos iniciales de los 39 personajes, calculados a partir de la clase, el arma divina o inicial, la armadura, el amuleto del héroe y los efectos del gremio patrocinador. Se han comparado con el código de la versión web.
-- «Continuar visita» recuerda el héroe, las monedas, los suministros, la mochila de equipo y las piezas equipadas en este dispositivo. No es una partida completa ni importa el guardado del navegador. Elegir otro héroe y entrar en la ciudad reinicia y reemplaza esta visita de prueba.
-- Mercado: ocho suministros iniciales, compra y guardado persistente. La tienda usa las fórmulas web con condiciones económicas fijas de prueba; el uso de objetos aún no funciona. Ver `documentacion/MERCADO_SUMINISTROS.md`.
+- «Continuar visita» recuerda el héroe, las monedas, los suministros, la mochila de equipo, las piezas equipadas y los PS/PM actuales en este dispositivo. No es una partida completa ni importa el guardado del navegador. Elegir otro héroe y entrar en la ciudad reinicia y reemplaza esta visita de prueba.
+- Mercado: ocho suministros iniciales, compra y guardado persistente. La tienda usa las fórmulas web con condiciones económicas fijas de prueba; se pueden usar determinados suministros fuera de combate. Ver `documentacion/MERCADO_SUMINISTROS.md`.
+- Mochila: pociones, éteres y raciones restauran PS/PM fuera de combate; las plumas reviven si se consiguen en el futuro. Los objetos sin efecto no se gastan. No hay encuentros que produzcan daño todavía. Ver `documentacion/MOCHILA_Y_VITALES.md`.
 - Armería: compra de equipo inicial de madera y hierro, y gestión de armas compatibles, armaduras y amuletos para los tres miembros. Se recalculan los atributos y se conserva la mochila. El arma divina permanece ligada al héroe. Ver `documentacion/ARMERIA_Y_EQUIPO.md`.
 
 Los personajes de selección utilizan los sprites originales sin cambiar sus diseños. La interfaz se ha probado en varias proporciones de pantalla. El prólogo no incorpora aún música, efectos ni todas las transiciones originales.
 
 ## Organización
 
-- `escenas/`: escenas de Godot para carga, menú, prólogo, selección, llegada, ciudad, escuadrón, gremio, mercado y armería. Sus controles y jerarquías están serializados en las escenas para editarlos en Godot.
+- `escenas/`: escenas de Godot para carga, menú, prólogo, selección, llegada, ciudad, escuadrón, gremio, mercado, armería y mochila. Sus controles y jerarquías están serializados en las escenas para editarlos en Godot.
 - `pantallas/`: lógica de cada pantalla y referencias a sus nodos serializados.
 - `sistemas/`: navegación, catálogo, sesión de prueba, estilos y reglas portadas.
 - `datos/`: datos extraídos de la versión anterior; son información, no mecánicas de juego ya integradas.
@@ -67,7 +68,7 @@ Los personajes de selección utilizan los sprites originales sin cambiar sus dis
 
 ## Pendiente de migración
 
-Exploración jugable, venta de equipo y materiales y uso de objetos, posada, tablón, misiones y ascensos; guardado completo e importación de partidas web; mundo y economía dinámicos, mazmorras y combate. La forma de maná, las habilidades y sus animaciones siguen pendientes: la presencia de sus datos o recursos no implica mecánicas jugables. La versión web conserva referencias históricas a propuestas de habilidades que después se modificaron; no son la especificación visual definitiva.
+Exploración jugable, venta de equipo y materiales, objetos de combate y mazmorra, estados alterados, posada, tablón, misiones y ascensos; guardado completo e importación de partidas web; mundo y economía dinámicos, mazmorras y combate. La forma de maná, las habilidades y sus animaciones siguen pendientes: la presencia de sus datos o recursos no implica mecánicas jugables. La versión web conserva referencias históricas a propuestas de habilidades que después se modificaron; no son la especificación visual definitiva.
 
 Quedan por reparar y validar los recortes y las poses de maná de Noel, Aria, Yuki y Elena; la carga de Sora y otras; y los efectos móviles de Ren y Aiden. Conservar las versiones de Mei, Dante y Valeria que gustaron; integrar la barrera grande de Liam y el tamaño revisado. Los originales de maná respaldados permanecen en el repositorio principal, en `respaldo/formas-mana-originales/`; no están integrados todavía aquí para no tratar recortes defectuosos como definitivos.
 
@@ -84,4 +85,4 @@ godot --headless --path . --script res://pruebas/transparencia_fiora.gd
 godot --headless --path . --script res://pruebas/carga_real.gd
 ```
 
-Para las pruebas que escriben una elección ficticia, activa la variable `AURELION_PRUEBA_GUARDADO=1`; así se utiliza un archivo de prueba separado. `guardado.gd`, `mercado.gd`, `armeria.gd` y `flujo_y_pantalla.gd` se niegan a ejecutarse sin esa protección. Ejecuta las pruebas que usan ese guardado **secuencialmente**, nunca en paralelo. El flujo visual requiere una sesión gráfica o pantalla virtual. Las pruebas no sustituyen los sistemas pendientes.
+Para las pruebas que escriben una elección ficticia, activa la variable `AURELION_PRUEBA_GUARDADO=1`; así se utiliza un archivo de prueba separado. `guardado.gd`, `mercado.gd`, `armeria.gd`, `mochila.gd` y `flujo_y_pantalla.gd` se niegan a ejecutarse sin esa protección. Ejecuta las pruebas que usan ese guardado **secuencialmente**, nunca en paralelo. El flujo visual requiere una sesión gráfica o pantalla virtual. Las pruebas no sustituyen los sistemas pendientes.

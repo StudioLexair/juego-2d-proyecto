@@ -7,6 +7,7 @@ var monedas := EconomiaAurelion.MONEDAS_INICIALES
 var inventario: Dictionary = EconomiaAurelion.INVENTARIO_INICIAL.duplicate(true)
 var mochila_equipo: Array = []
 var equipo_personajes: Dictionary = {}
+var vitales: Dictionary = {}
 const VERSION := 1
 
 func _ruta() -> String:
@@ -19,20 +20,22 @@ func iniciar(id: String) -> bool:
  inventario = EconomiaAurelion.INVENTARIO_INICIAL.duplicate(true)
  mochila_equipo = []
  equipo_personajes = _equipo_inicial(id)
+ vitales = _vitales_iniciales(id, equipo_personajes)
  if not _guardar_economia(monedas, inventario):
   error_guardado = "No se pudo guardar esta elección en el dispositivo."
  else: error_guardado = ""
  return true # Sigue en memoria si falló el guardado.
 
-func _guardar_economia(saldo: int, bolsa: Dictionary, mochila: Variant = null, equipados: Variant = null) -> bool:
+func _guardar_economia(saldo: int, bolsa: Dictionary, mochila: Variant = null, equipados: Variant = null, nuevos_vitales: Variant = null) -> bool:
  # Se escribe un archivo temporal en la misma carpeta; si no se puede
  # reemplazar, se conserva el anterior y la compra no se confirma.
  if mochila == null: mochila = mochila_equipo
  if equipados == null: equipados = equipo_personajes
+ if nuevos_vitales == null: nuevos_vitales = vitales
  var temporal := _ruta() + ".tmp"
  var archivo := FileAccess.open(temporal, FileAccess.WRITE)
  if archivo == null: return false
- archivo.store_string(JSON.stringify({"version": VERSION, "heroe_id": heroe_id, "economia": {"monedas": saldo, "inventario": bolsa}, "equipamiento": {"mochila": mochila, "personajes": equipados}}))
+ archivo.store_string(JSON.stringify({"version": VERSION, "heroe_id": heroe_id, "economia": {"monedas": saldo, "inventario": bolsa}, "equipamiento": {"mochila": mochila, "personajes": equipados}, "vitales": nuevos_vitales}))
  archivo.flush()
  var error := archivo.get_error()
  archivo.close()
@@ -84,7 +87,12 @@ func cargar() -> bool:
   if not _equipo_valido(datos.heroe_id, eq.personajes): return false
   mochila = eq.mochila.duplicate(true)
   equipados = eq.personajes.duplicate(true)
+ var salud := _vitales_iniciales(datos.heroe_id, equipados)
+ if datos.has("vitales"):
+  if typeof(datos.vitales) != TYPE_DICTIONARY or not _vitales_validos(datos.heroe_id, datos.vitales): return false
+  salud = datos.vitales.duplicate(true)
  heroe_id = datos.heroe_id
+ vitales = salud
  mochila_equipo = mochila
  equipo_personajes = equipados
  monedas = saldo
@@ -142,6 +150,28 @@ func _equipo_inicial(id: String) -> Dictionary:
  for m in heroe.companions:
   resultado[m.id] = {"armor": "a_0", "weapon": "w_%s_0" % Catalogo.clases[m.cls].weapon}
  return resultado
+
+func _vitales_iniciales(id: String, equipados: Dictionary) -> Dictionary:
+ var h := Catalogo.heroe(id)
+ if h.is_empty(): return {}
+ var resultado := {}
+ var grupo: Array = [h]
+ grupo.append_array(h.companions)
+ for m in grupo:
+  var valores := _atributos_con_equipo(h, m, equipados)
+  resultado[m.id] = {"hp": valores.hp, "mp": valores.mp}
+ return resultado
+
+func _vitales_validos(id: String, datos: Dictionary) -> bool:
+ var h := Catalogo.heroe(id)
+ if h.is_empty() or datos.size() != 3: return false
+ var grupo: Array = [h]
+ grupo.append_array(h.companions)
+ for m in grupo:
+  if not datos.has(m.id) or typeof(datos[m.id]) != TYPE_DICTIONARY: return false
+  var v: Dictionary = datos[m.id]
+  if v.size() != 2 or not _entero_no_negativo(v.get("hp"), 1000000) or not _entero_no_negativo(v.get("mp"), 1000000): return false
+ return true
 
 func _equipo_valido(id: String, datos: Dictionary) -> bool:
  var heroe := Catalogo.heroe(id)
@@ -218,10 +248,53 @@ func cambiar_pieza(personaje: String, slot: String, id: String = "") -> Dictiona
 func atributos(miembro: Dictionary) -> Dictionary:
  var h := elegido()
  if h.is_empty(): return {}
+ return _atributos_con_equipo(h, miembro, equipo_personajes)
+
+func _atributos_con_equipo(h: Dictionary, miembro: Dictionary, equipados: Dictionary) -> Dictionary:
  var clase: Dictionary = Catalogo.clases[miembro.cls]
  var arma: Dictionary = h.divineWeapon if miembro.id == h.id else {}
  var piezas := {}
- var ids: Dictionary = equipo_personajes.get(miembro.id, _equipo_inicial(h.id).get(miembro.id, {}))
+ var ids: Dictionary = equipados.get(miembro.id, _equipo_inicial(h.id).get(miembro.id, {}))
  for slot in ids:
   piezas[slot] = Catalogo.equipo[ids[slot]]
- return ReglasAurelion.atributos_inicio(clase, arma, piezas, gremios_iniciales())
+ return ReglasAurelion.atributos_inicio(clase, arma, piezas, ["aventureros", h.sponsorGuild])
+
+# Fuera de combate: reproduce las ramas de PartyTab.useItem. A diferencia
+# de la web, se evita gastar suministros si no tendrían ningún efecto.
+func usar_suministro(id: String, personaje: String) -> Dictionary:
+ if not Catalogo.objetos.has(id) or int(inventario.get(id, 0)) <= 0: return {"ok": false, "mensaje": "No tienes ese suministro."}
+ if not vitales.has(personaje): return {"ok": false, "mensaje": "Personaje no válido."}
+ var objeto: Dictionary = Catalogo.objetos[id]
+ var nuevos := vitales.duplicate(true)
+ var aplicable := false
+ if objeto.get("field", "") == "ration":
+  for m in miembros():
+   var valor: Dictionary = nuevos[m.id]
+   if valor.hp <= 0: continue
+   var maximo: int = atributos(m).hp
+   if valor.hp < maximo:
+    valor.hp = mini(maximo, int(valor.hp) + roundi(maximo * 0.3))
+    aplicable = true
+ else:
+  var m: Dictionary = {}
+  for integrante in miembros():
+   if integrante.id == personaje: m = integrante
+  if m.is_empty(): return {"ok": false, "mensaje": "Personaje no válido."}
+  var v: Dictionary = nuevos[personaje]
+  var stats := atributos(m)
+  if objeto.has("heal") and v.hp > 0 and v.hp < stats.hp:
+   v.hp = mini(stats.hp, int(v.hp) + int(objeto.heal))
+   aplicable = true
+  elif objeto.has("mp") and v.mp < stats.mp:
+   v.mp = mini(stats.mp, int(v.mp) + int(objeto.mp))
+   aplicable = true
+  elif objeto.get("revive", false) and v.hp <= 0:
+   v.hp = roundi(stats.hp / 2.0)
+   aplicable = true
+ if not aplicable: return {"ok": false, "mensaje": "Ahora no tendría efecto o se usa en otro sistema."}
+ var bolsa := inventario.duplicate(true)
+ bolsa[id] = int(bolsa[id]) - 1
+ if not _guardar_economia(monedas, bolsa, mochila_equipo, equipo_personajes, nuevos): return {"ok": false, "mensaje": "No se pudo guardar; el objeto no se consumió."}
+ inventario = bolsa
+ vitales = nuevos
+ return {"ok": true, "mensaje": "Has usado " + objeto.name + "."}

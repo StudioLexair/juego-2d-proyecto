@@ -22,6 +22,8 @@ func _ready() -> void:
  $Mercado.volver.connect(mostrar_ciudad)
  $Mercado.armeria.connect(mostrar_armeria)
  $Escuadron.gestionar_equipo.connect(mostrar_equipo)
+ $Escuadron.abrir_mochila.connect(mostrar_mochila)
+ $Mochila.volver.connect(mostrar_escuadron)
  $Armeria.volver.connect(volver_armeria)
  $Escuadron.volver.connect(mostrar_ciudad)
  $Gremio.volver.connect(mostrar_ciudad)
@@ -62,6 +64,8 @@ func mostrar_gremio() -> void:
  _cambiar($Gremio)
 func mostrar_mercado() -> void:
  _cambiar($Mercado)
+func mostrar_mochila() -> void:
+ _cambiar($Mochila)
 func mostrar_armeria() -> void:
  retorno_armeria = "mercado"
  $Armeria.modo = "comprar"
