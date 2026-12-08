@@ -223,17 +223,41 @@ custom_minimum_size = Vector2(230, 44)
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "Habilidad"
+[node name="Divina" type="Button" parent="Acciones/VBox/Botones"]
+custom_minimum_size = Vector2(245, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Habilidad divina"
 [node name="Objetivo" type="OptionButton" parent="Acciones/VBox/Botones"]
 custom_minimum_size = Vector2(160, 44)
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 fit_to_longest_item = false
-[node name="Nota" type="Label" parent="Acciones/VBox/Botones"]
+[node name="Extra" type="HBoxContainer" parent="Acciones/VBox"]
+layout_mode = 2
+[node name="Objeto" type="OptionButton" parent="Acciones/VBox/Extra"]
+custom_minimum_size = Vector2(230, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+fit_to_longest_item = false
+[node name="Destino" type="OptionButton" parent="Acciones/VBox/Extra"]
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+fit_to_longest_item = false
+[node name="Usar" type="Button" parent="Acciones/VBox/Extra"]
+custom_minimum_size = Vector2(125, 44)
+layout_mode = 2
+text = "Usar objeto"
+[node name="Huir" type="Button" parent="Acciones/VBox/Extra"]
+custom_minimum_size = Vector2(125, 44)
+layout_mode = 2
+text = "Huir"
+[node name="Nota" type="Label" parent="Acciones/VBox/Extra"]
 custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.75, 0.81, 0.88, 1)
 theme_override_font_sizes/font_size = 14
-text = "  Práctica aislada: PS/PM máximos; sin premios ni cambios en la partida.
-  Divinas, objetos, IA y efectos completos: pendientes."
+text = "  Práctica aislada: sin premios ni cambios en tu partida."
 autowrap_mode = 3

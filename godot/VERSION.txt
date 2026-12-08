@@ -24,3 +24,5 @@ Mercado de suministros: compra y guardado local con economía fija de prueba.
 Armería: compra, equipar y quitar piezas, mochila y atributos persistentes; arma divina ligada al héroe.
 Mochila: uso parcial de consumibles fuera de combate y PS/PM persistentes; combate completo y estados alterados pendientes.
 Entrenamiento aislado contra un limo: ataque, guardia y habilidad inicial de cada clase; sin premios ni cambios en la visita.
+
+Práctica ampliada: habilidades divinas, estados, objetos aislados, huida e IA del limo. Motor de acciones contrastado con 66 habilidades; campaña y combate completo pendientes.

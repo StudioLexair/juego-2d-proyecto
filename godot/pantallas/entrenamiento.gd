@@ -9,6 +9,11 @@ var ajustes := 0
 @onready var barra: HBoxContainer = $Barra
 @onready var acciones: PanelContainer = $Acciones
 @onready var atacar: Button = $Acciones/VBox/Botones/Atacar
+@onready var divina_btn: Button = $Acciones/VBox/Botones/Divina
+@onready var item_ui: OptionButton = $Acciones/VBox/Extra/Objeto
+@onready var item_objetivo: OptionButton = $Acciones/VBox/Extra/Destino
+@onready var item_usar: Button = $Acciones/VBox/Extra/Usar
+@onready var huir_btn: Button = $Acciones/VBox/Extra/Huir
 @onready var habilidad_btn: Button = $Acciones/VBox/Botones/Habilidad
 @onready var objetivo: OptionButton = $Acciones/VBox/Botones/Objetivo
 @onready var defender: Button = $Acciones/VBox/Botones/Defender
@@ -20,6 +25,10 @@ func _ready() -> void:
  atacar.pressed.connect(func(): _accion("atacar"))
  defender.pressed.connect(func(): _accion("defender"))
  habilidad_btn.pressed.connect(func(): _accion("habilidad"))
+ divina_btn.pressed.connect(func(): _accion("divina"))
+ item_usar.pressed.connect(func(): _accion("objeto"))
+ huir_btn.pressed.connect(func(): _accion("huir"))
+ item_ui.item_selected.connect(func(_i): _refrescar())
  resized.connect(_programar_ajuste)
 
 func activar() -> void:
@@ -31,9 +40,12 @@ func activar() -> void:
  var limo: Dictionary = {}
  for enemigo in Catalogo.monstruos:
   if enemigo.id == "slime": limo = enemigo
- batalla.iniciar(Sesion.miembros(), atributos, limo, -1, Catalogo.clases, Catalogo.habilidades)
+ batalla.iniciar(Sesion.miembros(), atributos, limo, -1, Catalogo.clases, Catalogo.habilidades, Catalogo.objetos, Sesion.inventario)
  objetivo.clear()
- for m in Sesion.miembros(): objetivo.add_item("Curar: " + m.name.split(" ")[0])
+ item_objetivo.clear()
+ for m in Sesion.miembros():
+  objetivo.add_item("Curar: " + m.name.split(" ")[0])
+  item_objetivo.add_item("Para: " + m.name.split(" ")[0])
  _refrescar()
  _programar_ajuste()
  _avanzar(secuencia)
@@ -49,22 +61,22 @@ func _acomodar() -> void:
  barra.position = Vector2(28, 18)
  barra.size = Vector2(size.x - 56, 45)
  campo.position = Vector2(30, 75)
- campo.size = Vector2(size.x - 60, size.y - 245)
- acciones.position = Vector2(30, size.y - 164)
- acciones.size = Vector2(size.x - 60, 145)
+ campo.size = Vector2(size.x - 60, size.y - 300)
+ acciones.position = Vector2(30, size.y - 219)
+ acciones.size = Vector2(size.x - 60, 200)
  var tam := minf(175.0, campo.size.y * .58)
  var centros := [0.13, 0.28, 0.43, 0.79]
  var profundidades := [0.67, 0.83, 0.61, 0.73]
  for i in range(4):
   var figura: Control = campo.get_child(i)
-  figura.size = Vector2(tam + 30, tam + 72)
-  figura.position = Vector2(campo.size.x * centros[i] - figura.size.x * .5, campo.size.y * profundidades[i] - figura.size.y * .65)
+  figura.size = Vector2(tam + 30, tam + 86)
+  figura.position = Vector2(campo.size.x * centros[i] - figura.size.x * .5, minf(campo.size.y * profundidades[i] - figura.size.y * .65, campo.size.y - figura.size.y - 4.0))
   figura.get_node("Sprite").position = Vector2(15, 26)
   figura.get_node("Sprite").size = Vector2(tam, tam)
   figura.get_node("Nombre").size = Vector2(tam + 30, 25)
   figura.get_node("Salud").position = Vector2(0, tam + 29)
-  figura.get_node("Salud").size = Vector2(tam + 30, 24)
-  figura.get_node("BarraPS").position = Vector2(6, tam + 53)
+  figura.get_node("Salud").size = Vector2(tam + 30, 38)
+  figura.get_node("BarraPS").position = Vector2(6, tam + 67)
   figura.get_node("BarraPS").size = Vector2(tam + 18, 11)
 
 func _refrescar() -> void:
@@ -80,10 +92,20 @@ func _refrescar() -> void:
   else: sprite.visible = true
   if ResourceLoader.exists(ruta): sprite.texture = load(ruta)
   figura.get_node("Nombre").text = f.name.split(" ")[0] + (" ✦" if batalla.turno == i and batalla.resultado == "" else "")
-  figura.get_node("Salud").text = "PS %d/%d   PM %d/%d%s" % [f.hp, f.maxHp, f.mp, f.maxMp, " · GUARDIA" if f.st.guard else ""]
+  var efectos: Array[String] = []
+  if f.st.guard: efectos.append("GUARDIA")
+  if f.st.poison > 0: efectos.append("VENENO")
+  if f.st.stun > 0: efectos.append("ATURDIDO")
+  if f.st.slow > 0: efectos.append("LENTO")
+  if f.st.atkUp > 0: efectos.append("ATAQUE ↑")
+  if f.st.barrier > 0: efectos.append("BARRERA")
+  if f.st.taunt > 0: efectos.append("PROVOCA")
+  if f.st.dodge: efectos.append("EVASIÓN")
+  if f.st.ward > 0: efectos.append("CONTRAMAGIA")
+  figura.get_node("Salud").text = "PS %d/%d   PM %d/%d%s" % [f.hp, f.maxHp, f.mp, f.maxMp, "\n" + ", ".join(efectos) if not efectos.is_empty() else ""]
   figura.get_node("BarraPS").max_value = f.maxHp
   figura.get_node("BarraPS").value = f.hp
- estado.text = "RONDA %d  ·  %s" % [batalla.ronda, ("VICTORIA" if batalla.resultado == "victoria" else "DERROTA") if batalla.resultado != "" else "TURNO DE " + str(batalla.luchadores[batalla.turno].name).to_upper()]
+ estado.text = "RONDA %d  ·  %s" % [batalla.ronda, {"victoria": "VICTORIA", "derrota": "DERROTA", "huida": "HUIDA"}.get(batalla.resultado, "") if batalla.resultado != "" else "TURNO DE " + str(batalla.luchadores[batalla.turno].name).to_upper()]
  mensaje.text = batalla.mensaje
  atacar.disabled = ocupado or batalla.resultado != "" or batalla.turno < 0 or batalla.luchadores[batalla.turno].team != "ally"
  defender.disabled = atacar.disabled
@@ -101,20 +123,57 @@ func _refrescar() -> void:
  objetivo.disabled = habilidad_btn.disabled or datos_habilidad.get("target", "") != "ally"
  objetivo.tooltip_text = "Elige el aliado para la curación"
  habilidad_btn.tooltip_text = datos_habilidad.get("desc", "")
+ var divina: Dictionary = {}
+ if es_aliado: divina = Catalogo.habilidades.get(batalla.luchadores[batalla.turno].divina, {})
+ divina_btn.text = "%s · %d PM" % [divina.name, divina.mp] if not divina.is_empty() else "Sin arma divina"
+ divina_btn.tooltip_text = divina.get("desc", "")
+ divina_btn.disabled = atacar.disabled or divina.is_empty() or (es_aliado and batalla.luchadores[batalla.turno].mp < divina.get("mp", 0))
+ huir_btn.disabled = atacar.disabled
+ var seleccionado: String = item_ui.get_item_metadata(item_ui.selected) if item_ui.selected >= 0 and item_ui.get_item_metadata(item_ui.selected) != null else ""
+ item_ui.clear()
+ for id in batalla.inventario:
+  if int(batalla.inventario[id]) > 0 and Catalogo.objetos.has(id) and not Catalogo.objetos[id].has("field"):
+   item_ui.add_item("%s ×%d" % [Catalogo.objetos[id].name, batalla.inventario[id]])
+   item_ui.set_item_metadata(item_ui.item_count - 1, id)
+   if id == seleccionado: item_ui.select(item_ui.item_count - 1)
+ if item_ui.item_count == 0: item_ui.add_item("Sin objetos de combate")
+ var elegido: String = item_ui.get_item_metadata(item_ui.selected) if item_ui.selected >= 0 and item_ui.get_item_metadata(item_ui.selected) != null else ""
+ var item: Dictionary = Catalogo.objetos.get(elegido, {})
+ var reanimar: bool = item.get("revive", false)
+ var disponible := false
+ for i in range(3):
+  var valido: bool = batalla.luchadores[i].hp <= 0 if reanimar else batalla.luchadores[i].hp > 0
+  item_objetivo.set_item_disabled(i, not valido)
+  if valido: disponible = true
+ if disponible and (item_objetivo.selected < 0 or item_objetivo.is_item_disabled(item_objetivo.selected)):
+  for i in range(3):
+   if not item_objetivo.is_item_disabled(i):
+    item_objetivo.select(i)
+    break
+ item_ui.disabled = atacar.disabled or item.is_empty()
+ item_objetivo.disabled = item_ui.disabled or item.get("bomb", false) or not disponible
+ item_usar.disabled = item_ui.disabled or (not item.get("bomb", false) and not disponible)
 
 func _accion(accion: String) -> void:
  if ocupado or batalla == null or batalla.turno < 0: return
  var indice := batalla.turno
  var id_secuencia := secuencia
  var era_curacion := false
- if accion == "habilidad":
+ if accion in ["habilidad", "divina"]:
   var actor: Dictionary = batalla.luchadores[indice]
-  era_curacion = Catalogo.habilidades[actor.habilidad].kind == "heal"
-  if not batalla.usar_habilidad(objetivo.selected): return
+  var id_habilidad: String = actor.habilidad if accion == "habilidad" else actor.divina
+  era_curacion = Catalogo.habilidades[id_habilidad].kind not in ["phys", "mag"]
+  if accion == "habilidad" and not batalla.usar_habilidad(objetivo.selected): return
+  if accion == "divina" and not batalla.usar_divina(objetivo.selected): return
+ elif accion == "objeto":
+  if item_ui.selected < 0 or item_ui.get_item_metadata(item_ui.selected) == null: return
+  if not batalla.usar_objeto(item_ui.get_item_metadata(item_ui.selected), item_objetivo.selected): return
+ elif accion == "huir":
+  if not batalla.huir(): return
  elif not batalla.actuar(accion): return
  ocupado = true
  _refrescar()
- if accion == "atacar" or (accion == "habilidad" and not era_curacion):
+ if accion == "atacar" or (accion in ["habilidad", "divina"] and not era_curacion):
   var sprite = campo.get_child(indice).get_node("Sprite")
   var id: String = batalla.luchadores[indice].id
   var ataque := "res://recursos/sprites/%s_attack.webp" % id
