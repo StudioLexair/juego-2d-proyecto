@@ -10,7 +10,7 @@ Tras llegar a F, los tablones nuevos de Aurelia pueden contener también encargo
 
 ## Compatibilidad y seguridad
 
-El formato de visita Godot es **v4**. La lectura de v1/v2/v3 inicializa el rango a G y conserva los encuentros y misiones anteriores; se escribe v4 al guardar de nuevo. Las versiones anteriores pueden rechazar v4 y sobrescribir el progreso al iniciar una partida nueva. No hay importación desde la web. El reemplazo por archivo temporal no garantiza durabilidad física ante un apagón ni concurrencia entre dos instancias.
+El formato de visita Godot es **v5**. Los guardados v1/v2/v3 inicializan el rango a G; v4 conserva su rango. Se conservan encuentros y misiones anteriores y se escribe v5 al guardar. El historial de victorias que no se había registrado no se puede recuperar; ver `ARCHIVO_Y_VENTAS.md`. Las versiones anteriores pueden rechazar v5 y sobrescribir el progreso al iniciar una partida nueva. No hay importación desde la web. El reemplazo por archivo temporal no garantiza durabilidad física ante un apagón ni concurrencia entre dos instancias.
 
 ## Pruebas
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://sistemas/principal.gd" id="1"]
 [ext_resource type="PackedScene" path="res://escenas/menu.tscn" id="2"]
@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" path="res://escenas/encuentro.tscn" id="encuentro"]
 [ext_resource type="PackedScene" path="res://escenas/tablon.tscn" id="tablon"]
 [ext_resource type="PackedScene" path="res://escenas/ascenso.tscn" id="ascenso"]
+[ext_resource type="PackedScene" path="res://escenas/archivo.tscn" id="archivo"]
 [ext_resource type="Theme" path="res://recursos/fonts/tema_interfaz.tres" id="9"]
 
 [node name="Principal" type="Control"]
@@ -68,6 +69,9 @@ visible = false
 [node name="Ascenso" parent="." instance=ExtResource("ascenso")]
 visible = false
 
+[node name="Archivo" parent="." instance=ExtResource("archivo")]
+visible = false
+
 [node name="AvisoRecursos" type="Label" parent="."]
 custom_minimum_size = Vector2(1, 0)
 visible = false
@@ -98,3 +102,5 @@ autowrap_mode = 3
 [editable path="Tablon"]
 
 [editable path="Ascenso"]
+
+[editable path="Archivo"]

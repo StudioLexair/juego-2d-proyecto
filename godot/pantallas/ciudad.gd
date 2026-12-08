@@ -5,6 +5,7 @@ signal gremio
 signal mercado
 signal entrenamiento
 signal encuentro
+signal archivo
 
 var tiempo_idle := 0.0
 
@@ -15,6 +16,7 @@ var tiempo_idle := 0.0
 
 func _ready() -> void:
  $Barra/Menu.pressed.connect(func(): salir.emit())
+ $Barra/Archivo.pressed.connect(func(): archivo.emit())
  $PanelDestino/VBox/Gremio.pressed.connect(func(): gremio.emit())
  $PanelDestino/VBox/Equipo.pressed.connect(func(): equipo.emit())
  $PanelDestino/VBox/Mercado.pressed.connect(func(): mercado.emit())
@@ -34,7 +36,7 @@ func activar() -> void:
   figura.get_node("Sprite").texture = load("res://recursos/sprites/%s_idle.webp" % miembro.id)
   figura.get_node("Nombre").text = miembro.name.split(" ")[0]
  $PanelDestino/VBox/Posada.text = "✦  Posada · %s" % EconomiaAurelion.dinero(Sesion.precio_descanso())
- var aviso := "%s y sus compañeros llegan al Reino Central. Encuentro del bosque disponible; misiones pendientes." % heroe.name
+ var aviso := "%s y sus compañeros llegan al Reino Central. Encuentros, misiones y ascensos disponibles." % heroe.name
  if not Sesion.error_guardado.is_empty(): aviso += "\n" + Sesion.error_guardado
  $Pie/Texto.text = aviso
  call_deferred("_acomodar")

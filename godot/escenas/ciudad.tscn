@@ -74,13 +74,13 @@ theme_override_constants/shadow_offset_y = 2
 theme_override_font_sizes/font_size = 25
 text = "✦  AURELIA · REINO CENTRAL"
 autowrap_mode = 3
-[node name="Prueba" type="Label" parent="Barra"]
+[node name="Archivo" type="Button" parent="Barra"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.94, 0.8, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
-text = "VISITA DE PRUEBA"
+text = "✦  Archivo  →"
 
 [node name="Escenario" type="Control" parent="."]
 layout_mode = 0
@@ -225,7 +225,7 @@ custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.76, 0.63, 1)
 theme_override_font_sizes/font_size = 14
-text = "El encuentro guarda sus consecuencias; misiones y exploración pendientes."
+text = "Combate, misiones y ascensos disponibles; exploración pendiente."
 autowrap_mode = 3
 
 [node name="Pie" type="PanelContainer" parent="."]

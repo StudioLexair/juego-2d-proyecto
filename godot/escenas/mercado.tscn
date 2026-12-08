@@ -173,6 +173,18 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.85, 0.65, 1)
 theme_override_font_sizes/font_size = 16
 autowrap_mode = 3
+[node name="Venta" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+[node name="Materiales" type="Label" parent="Panel/VBox/Venta"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "Materiales"
+[node name="Vender" type="Button" parent="Panel/VBox/Venta"]
+custom_minimum_size = Vector2(245, 42)
+layout_mode = 2
+text = "Vender todos los materiales"
 [node name="Pie" type="Label" parent="Panel/VBox"]
 custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
@@ -180,3 +192,8 @@ theme_override_colors/font_color = Color(0.75, 0.81, 0.88, 1)
 theme_override_font_sizes/font_size = 14
 text = "Compras y bolsa guardadas · Precios con economía fija de prueba · Usa pociones y raciones en la mochila"
 autowrap_mode = 3
+
+[node name="ConfirmarVenta" type="ConfirmationDialog" parent="."]
+title = "Vender materiales"
+dialog_text = "¿Vender todos los materiales?"
+ok_button_text = "Vender todo"

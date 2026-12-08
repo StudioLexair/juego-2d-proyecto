@@ -239,6 +239,10 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 15
 text = "Al cambiar una pieza, la anterior vuelve a la mochila. El arma divina no se reemplaza."
 autowrap_mode = 3
+[node name="VenderSobrante" type="Button" parent="Panel/VBox/EquipoVista"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Vender equipo sobrante"
 [node name="Mensaje" type="Label" parent="Panel/VBox"]
 custom_minimum_size = Vector2(1, 22)
 layout_mode = 2
@@ -250,5 +254,10 @@ custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.75, 0.81, 0.88, 1)
 theme_override_font_sizes/font_size = 14
-text = "Precios con economía fija de prueba · Equipo y mochila guardados · Combate pendiente"
+text = "Precios con economía fija de prueba · Solo se vende equipo en la mochila"
 autowrap_mode = 3
+
+[node name="ConfirmarVenta" type="ConfirmationDialog" parent="."]
+title = "Vender equipo"
+dialog_text = "¿Vender todo el equipo de la mochila?"
+ok_button_text = "Vender todo"

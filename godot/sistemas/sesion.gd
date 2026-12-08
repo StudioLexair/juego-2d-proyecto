@@ -14,7 +14,8 @@ var patrones_combate: Dictionary = {}
 var encuentro_guardado: Dictionary = {}
 var contador_encuentros := 0
 var misiones: Dictionary = {}
-const VERSION := 4
+var archivo: Dictionary = {}
+const VERSION := 5
 
 func _ruta() -> String:
  return "user://prueba_visita_test.json" if OS.has_environment("AURELION_PRUEBA_GUARDADO") else "user://visita_godot.json"
@@ -33,6 +34,7 @@ func iniciar(id: String) -> bool:
  encuentro_guardado = {}
  contador_encuentros = 0
  misiones = _misiones_iniciales(id)
+ archivo = ArchivoAurelion.inicial()
  if not _guardar_economia(monedas, inventario):
   error_guardado = "No se pudo guardar esta elección en el dispositivo."
  else: error_guardado = ""
@@ -71,7 +73,7 @@ func cargar() -> bool:
  if resultado != OK: return false
  var datos: Variant = parser.data
  if typeof(datos) != TYPE_DICTIONARY: return false
- if (datos.get("version") != 1 and datos.get("version") != 2 and datos.get("version") != 3 and datos.get("version") != VERSION) or typeof(datos.get("heroe_id")) != TYPE_STRING: return false
+ if (datos.get("version") != 1 and datos.get("version") != 2 and datos.get("version") != 3 and datos.get("version") != 4 and datos.get("version") != VERSION) or typeof(datos.get("heroe_id")) != TYPE_STRING: return false
  if datos.get("version") != 1 and not datos.has("combate"): return false
  if Catalogo.heroe(datos.heroe_id).is_empty(): return false
  # Los guardados v1 anteriores solo contenían heroe_id: se conservan y
@@ -105,7 +107,7 @@ func cargar() -> bool:
  if datos.has("vitales"):
   if typeof(datos.vitales) != TYPE_DICTIONARY or not _vitales_validos(datos.heroe_id, datos.vitales): return false
   salud = datos.vitales.duplicate(true)
- var combate := {"progreso": _progreso_inicial(datos.heroe_id), "materiales": {}, "patrones": _patrones_iniciales(), "encuentro": {}, "contador": 0, "misiones": _misiones_iniciales(datos.heroe_id)}
+ var combate := {"progreso": _progreso_inicial(datos.heroe_id), "materiales": {}, "patrones": _patrones_iniciales(), "encuentro": {}, "contador": 0, "misiones": _misiones_iniciales(datos.heroe_id), "archivo": ArchivoAurelion.inicial()}
  if datos.has("combate"):
   if typeof(datos.combate) != TYPE_DICTIONARY: return false
   var cargado: Dictionary = datos.combate.duplicate(true)
@@ -116,6 +118,9 @@ func cargar() -> bool:
   if datos.version < 4 and typeof(cargado.misiones) == TYPE_DICTIONARY:
    if not cargado.misiones.has("rango"): cargado.misiones.rango = 0
    if not cargado.misiones.has("examen"): cargado.misiones.examen = {}
+  if not cargado.has("archivo"):
+   if datos.version >= 5: return false
+   cargado.archivo = ArchivoAurelion.inicial()
   if not _combate_valido(datos.heroe_id, cargado): return false
   combate = cargado
  heroe_id = datos.heroe_id
@@ -125,6 +130,7 @@ func cargar() -> bool:
  encuentro_guardado = combate.encuentro
  contador_encuentros = int(combate.contador)
  misiones = combate.misiones
+ self.archivo = combate.archivo
  vitales = salud
  mochila_equipo = mochila
  equipo_personajes = equipados
@@ -147,7 +153,7 @@ func _patrones_iniciales() -> Dictionary:
  return {"heavy": 0.0, "magic": 0.0, "ranged": 0.0, "light": 0.0, "defend": 0.0, "item": 0.0, "total": 0.0}
 
 func _estado_combate() -> Dictionary:
- return {"progreso": progreso, "materiales": materiales, "patrones": patrones_combate, "encuentro": encuentro_guardado, "contador": contador_encuentros, "misiones": misiones}
+ return {"progreso": progreso, "materiales": materiales, "patrones": patrones_combate, "encuentro": encuentro_guardado, "contador": contador_encuentros, "misiones": misiones, "archivo": archivo}
 
 func _misiones_iniciales(id: String) -> Dictionary:
  var h := Catalogo.heroe(id)
@@ -234,7 +240,23 @@ func _patrones_validos(p: Variant) -> bool:
   if typeof(p.get(k)) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(p[k])) or p[k] < 0 or p[k] > 1000000000: return false
  return true
 
+func _archivo_valido(dato: Variant) -> bool:
+ if typeof(dato) != TYPE_DICTIONARY or typeof(dato.get("bestiario")) != TYPE_DICTIONARY or typeof(dato.get("stats")) != TYPE_DICTIONARY or typeof(dato.get("reclamados")) != TYPE_ARRAY: return false
+ if dato.bestiario.size() > Catalogo.monstruos.size() or dato.stats.size() != ArchivoAurelion.ESTADISTICAS.size() or dato.reclamados.size() > ArchivoAurelion.LOGROS.size(): return false
+ var ids := {}
+ for monstruo in Catalogo.monstruos: ids[monstruo.id] = true
+ for id in dato.bestiario:
+  if typeof(id) != TYPE_STRING or not ids.has(id) or not _entero_no_negativo(dato.bestiario[id], 1000000000) or dato.bestiario[id] < 1: return false
+ for clave in ArchivoAurelion.ESTADISTICAS:
+  if not _entero_no_negativo(dato.stats.get(clave), 1000000000): return false
+ var vistos := {}
+ for id in dato.reclamados:
+  if typeof(id) != TYPE_STRING or ArchivoAurelion.buscar(id).is_empty() or vistos.has(id): return false
+  vistos[id] = true
+ return true
+
 func _combate_valido(id: String, c: Dictionary) -> bool:
+ if not _archivo_valido(c.get("archivo")): return false
  if typeof(c.get("progreso")) != TYPE_DICTIONARY or typeof(c.get("materiales")) != TYPE_DICTIONARY or not _patrones_validos(c.get("patrones")) or typeof(c.get("encuentro")) != TYPE_DICTIONARY: return false
  if not _entero_no_negativo(c.get("contador"), 1000000000) or not _misiones_validas(id, c.get("misiones"), c.encuentro): return false
  var inicial := _progreso_inicial(id)
@@ -322,6 +344,7 @@ func resolver_encuentro() -> Dictionary:
  var nuevos_materiales := materiales.duplicate(true)
  var nuevos_patrones: Dictionary = e.patrones.duplicate(true)
  var nuevas_misiones := misiones.duplicate(true)
+ var nuevo_archivo := archivo.duplicate(true)
  var saldo := monedas
  var mensaje := ""
  var aliados: Array = []
@@ -338,6 +361,10 @@ func resolver_encuentro() -> Dictionary:
  var tiene_mision: bool = not nuevas_misiones.activa.is_empty()
  var es_examen: bool = not nuevas_misiones.examen.is_empty()
  if e.resultado == "victoria":
+  for enemigo in enemigos:
+   var tpl: String = enemigo.tpl
+   nuevo_archivo.bestiario[tpl] = int(nuevo_archivo.bestiario.get(tpl, 0)) + 1
+   nuevo_archivo.stats.kills += 1
   var rng := RandomNumberGenerator.new()
   rng.state = int(e.azar)
   var botin := ProgresionCombate.botin(enemigos, "cazadores" in gremios_iniciales(), es_examen, rng.randf)
@@ -370,6 +397,7 @@ func resolver_encuentro() -> Dictionary:
     var premio := roundi(int(q.copper) * (1.0 + float(nuevas_misiones.fama) * .002))
     saldo += premio
     nuevas_misiones.rep += int(q.rep)
+    nuevo_archivo.stats.quests += 1
     nuevas_misiones.unidos[q.guild] += int(q.rep)
     nuevas_misiones.fama += -5 if q.get("effect", "") == "steal" else 4
     nuevas_misiones.dia += 1
@@ -395,7 +423,7 @@ func resolver_encuentro() -> Dictionary:
   nuevas_misiones.activa = {}
   mensaje = "El grupo ha huido. Se conservan las heridas y los objetos gastados."
  var siguiente_estado: Dictionary = siguiente_batalla.instantanea() if siguiente_batalla != null else {}
- var combate := {"progreso": nuevo_progreso, "materiales": nuevos_materiales, "patrones": nuevos_patrones, "encuentro": siguiente_estado, "contador": nuevo_contador, "misiones": nuevas_misiones}
+ var combate := {"progreso": nuevo_progreso, "materiales": nuevos_materiales, "patrones": nuevos_patrones, "encuentro": siguiente_estado, "contador": nuevo_contador, "misiones": nuevas_misiones, "archivo": nuevo_archivo}
  if not _combate_valido(heroe_id, combate) or not _guardar_economia(saldo, bolsa, mochila_equipo, equipo_personajes, salud, combate): return {"ok": false, "mensaje": "No se pudo guardar el resultado; vuelve a intentarlo."}
  monedas = saldo
  inventario = bolsa
@@ -406,6 +434,7 @@ func resolver_encuentro() -> Dictionary:
  encuentro_guardado = siguiente_estado
  contador_encuentros = nuevo_contador
  misiones = nuevas_misiones
+ archivo = nuevo_archivo
  if siguiente_batalla != null: return {"ok": true, "continuar": true, "mensaje": mensaje, "batalla": siguiente_batalla}
  return {"ok": true, "continuar": false, "mensaje": mensaje}
 
@@ -474,6 +503,59 @@ func gremios_iniciales() -> Array:
  var h := elegido()
  if h.is_empty(): return []
  return ["aventureros", h.sponsorGuild]
+
+func avance_logro(id: String) -> int:
+ var logro := ArchivoAurelion.buscar(id)
+ if logro.is_empty() or elegido().is_empty(): return 0
+ return ArchivoAurelion.avance(logro, archivo, int(misiones.rango), int(progreso[heroe_id].level), misiones.unidos.size())
+
+func reclamar_logro(id: String) -> Dictionary:
+ if elegido().is_empty() or not encuentro_guardado.is_empty(): return {"ok": false, "mensaje": "No puedes reclamar durante un encuentro."}
+ var logro := ArchivoAurelion.buscar(id)
+ if logro.is_empty() or id in archivo.reclamados or avance_logro(id) < int(logro.meta): return {"ok": false, "mensaje": "El logro no está disponible para reclamar."}
+ var saldo := monedas + int(logro.premio)
+ if saldo > 1000000000: return {"ok": false, "mensaje": "La bolsa ha alcanzado su límite."}
+ var estado := _estado_combate().duplicate(true)
+ estado.archivo.reclamados.append(id)
+ if not _combate_valido(heroe_id, estado) or not _guardar_economia(saldo, inventario, mochila_equipo, equipo_personajes, vitales, estado): return {"ok": false, "mensaje": "No se pudo guardar el logro; no se ha cobrado."}
+ monedas = saldo
+ archivo = estado.archivo
+ return {"ok": true, "mensaje": "Logro «%s»: +%s." % [logro.nombre, EconomiaAurelion.dinero(logro.premio)]}
+
+func valor_venta_materiales() -> int:
+ var valores := {}
+ for monstruo in Catalogo.monstruos: valores[monstruo.drop.name] = int(monstruo.drop.value)
+ var base := 0
+ for nombre in materiales: base += int(valores.get(nombre, 5)) * int(materiales[nombre])
+ var factor := EconomiaAurelion.modificador_precio(70.0, 1.0, 5.0, false, gremios_iniciales(), false)
+ return EconomiaAurelion.precio_venta_materiales(base, factor)
+
+func vender_materiales() -> Dictionary:
+ if elegido().is_empty() or not encuentro_guardado.is_empty(): return {"ok": false, "mensaje": "No puedes vender durante un encuentro."}
+ var total := valor_venta_materiales()
+ if total <= 0: return {"ok": false, "mensaje": "No hay materiales que vender."}
+ if monedas + total > 1000000000: return {"ok": false, "mensaje": "La bolsa ha alcanzado su límite."}
+ var estado := _estado_combate().duplicate(true)
+ estado.materiales = {}
+ if not _combate_valido(heroe_id, estado) or not _guardar_economia(monedas + total, inventario, mochila_equipo, equipo_personajes, vitales, estado): return {"ok": false, "mensaje": "No se pudo guardar la venta; no se ha cobrado."}
+ monedas += total
+ materiales = {}
+ return {"ok": true, "mensaje": "Vendes todos los materiales por %s." % EconomiaAurelion.dinero(total), "precio": total}
+
+func valor_venta_equipo() -> int:
+ var total := 0.0
+ for id in mochila_equipo: total += float(Catalogo.equipo[id].price) * .35
+ return roundi(total)
+
+func vender_equipo() -> Dictionary:
+ if elegido().is_empty() or not encuentro_guardado.is_empty(): return {"ok": false, "mensaje": "No puedes vender durante un encuentro."}
+ if mochila_equipo.is_empty(): return {"ok": false, "mensaje": "No hay equipo sobrante que vender."}
+ var total := valor_venta_equipo()
+ if monedas + total > 1000000000: return {"ok": false, "mensaje": "La bolsa ha alcanzado su límite."}
+ if not _guardar_economia(monedas + total, inventario, [], equipo_personajes, vitales): return {"ok": false, "mensaje": "No se pudo guardar la venta; no se ha cobrado."}
+ monedas += total
+ mochila_equipo = []
+ return {"ok": true, "mensaje": "Vendes el equipo sobrante por %s." % EconomiaAurelion.dinero(total), "precio": total}
 
 func precio_suministro(id: String) -> int:
  if elegido().is_empty() or not Catalogo.objetos.has(id): return -1

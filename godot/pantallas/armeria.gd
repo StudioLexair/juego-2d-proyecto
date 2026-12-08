@@ -37,6 +37,8 @@ func _ready() -> void:
  boton_comprar.pressed.connect(_comprar)
  equipar_btn.pressed.connect(_equipar)
  quitar_btn.pressed.connect(_quitar)
+ $Panel/VBox/EquipoVista/VenderSobrante.pressed.connect(_confirmar_venta)
+ $ConfirmarVenta.confirmed.connect(_vender_equipo)
  resized.connect(_acomodar)
 
 func activar() -> void:
@@ -61,7 +63,7 @@ func _acomodar() -> void:
  barra.position = Vector2(28, 20)
  barra.size = Vector2(size.x - 56, 46)
  var ancho := minf(size.x - 56.0, 1000.0)
- var alto := minf(size.y - 110.0, 500.0)
+ var alto := minf(size.y - 110.0, 550.0)
  panel.position = Vector2((size.x - ancho) * .5, maxf(84.0, (size.y - alto) * .5))
  panel.size = Vector2(ancho, alto)
 
@@ -90,6 +92,8 @@ func _refrescar() -> void:
   bonus.text = _bonus(Catalogo.equipo[pieza]) + "\nEn la mochila: %d" % Sesion.mochila_equipo.count(pieza)
   boton_comprar.text = "Comprar  ·  " + EconomiaAurelion.dinero(Sesion.precio_pieza(pieza))
  else:
+  $Panel/VBox/EquipoVista/VenderSobrante.disabled = Sesion.mochila_equipo.is_empty()
+  $Panel/VBox/EquipoVista/VenderSobrante.text = "Vender equipo sobrante (%d) · %s" % [Sesion.mochila_equipo.size(), EconomiaAurelion.dinero(Sesion.valor_venta_equipo())]
   var m: Dictionary = Sesion.miembros()[miembro]
   for i in range(3):
    var b: Button = miembros_ui.get_child(i)
@@ -135,5 +139,13 @@ func _equipar() -> void:
  _refrescar()
 func _quitar() -> void:
  var resultado := Sesion.cambiar_pieza(Sesion.miembros()[miembro].id, slot)
+ mensaje.text = resultado.mensaje
+ _refrescar()
+
+func _confirmar_venta() -> void:
+ $ConfirmarVenta.dialog_text = "¿Vender las %d piezas de la mochila por %s? No se vende nada equipado." % [Sesion.mochila_equipo.size(), EconomiaAurelion.dinero(Sesion.valor_venta_equipo())]
+ $ConfirmarVenta.popup_centered()
+func _vender_equipo() -> void:
+ var resultado: Dictionary = Sesion.vender_equipo()
  mensaje.text = resultado.mensaje
  _refrescar()

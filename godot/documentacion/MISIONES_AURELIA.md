@@ -8,7 +8,7 @@ Desde rango F, los nuevos tablones también pueden incluir encargos de tier 1. C
 
 La aceptación, cada turno y cada liquidación se guardan antes de confirmar en memoria. La liquidación intermedia guarda en una sola operación las recompensas y la siguiente oleada. «Guardar y salir» vuelve al menú; «Continuar» restaura la misión y el turno. Si falla una escritura no se confirma la operación; el botón de reintento permite resolver de nuevo. Ver limitaciones del archivo temporal en `ENCUENTRO_PERSISTENTE.md`.
 
-El formato de visita Godot es **v4** y lee v1/v2/v3, inicializando la información de misiones que no existía. No importa partidas web. Versiones antiguas pueden rechazar v4 y una partida nueva en ellas puede sobrescribir el guardado; haz copia antes de cambiar de versión.
+El formato de visita Godot es **v5** y lee v1/v2/v3/v4, inicializando la información que no existía. El historial anterior de victorias no se puede reconstruir; ver `ARCHIVO_Y_VENTAS.md`. No importa partidas web. Versiones antiguas pueden rechazar v5 y una partida nueva en ellas puede sobrescribir el guardado; haz copia antes de cambiar de versión.
 
 ## Límites
 

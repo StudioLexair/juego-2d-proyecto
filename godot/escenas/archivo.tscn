@@ -1,0 +1,131 @@
+[gd_scene load_steps=5 format=3]
+[ext_resource type="Theme" path="res://recursos/fonts/tema_interfaz.tres" id="tema"]
+[ext_resource type="Script" path="res://pantallas/archivo.gd" id="script"]
+[ext_resource type="Texture2D" path="res://recursos/guild.jpg" id="fondo"]
+[ext_resource type="StyleBox" path="res://recursos/interfaz/rediseño/panel_gremio.tres" id="panel"]
+[node name="Archivo" type="Control"]
+theme = ExtResource("tema")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("script")
+[node name="Fondo" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("fondo")
+expand_mode = 1
+stretch_mode = 6
+[node name="Velo" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.07, 0.5)
+[node name="Barra" type="HBoxContainer" parent="."]
+layout_mode = 0
+[node name="Volver" type="Button" parent="Barra"]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+text = "← Ciudad"
+[node name="Titulo" type="Label" parent="Barra"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.91, 0.7, 1)
+theme_override_font_sizes/font_size = 23
+text = "✦  ARCHIVO DE AURELION  ✦"
+horizontal_alignment = 1
+[node name="Margen" type="Control" parent="Barra"]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 0
+theme_override_styles/panel = ExtResource("panel")
+[node name="Contenido" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+[node name="Cabecera" type="HBoxContainer" parent="Panel/Contenido"]
+layout_mode = 2
+[node name="Bestiario" type="Button" parent="Panel/Contenido/Cabecera"]
+custom_minimum_size = Vector2(160, 42)
+layout_mode = 2
+text = "Bestiario"
+[node name="Logros" type="Button" parent="Panel/Contenido/Cabecera"]
+custom_minimum_size = Vector2(160, 42)
+layout_mode = 2
+text = "Logros"
+[node name="Estado" type="Label" parent="Panel/Contenido/Cabecera"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.9, 0.7, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 2
+vertical_alignment = 1
+[node name="Cuerpo" type="HBoxContainer" parent="Panel/Contenido"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+[node name="Columna" type="VBoxContainer" parent="Panel/Contenido/Cuerpo"]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+size_flags_horizontal = 1
+size_flags_vertical = 3
+[node name="Filtro" type="OptionButton" parent="Panel/Contenido/Cuerpo/Columna"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+fit_to_longest_item = false
+[node name="Lista" type="ItemList" parent="Panel/Contenido/Cuerpo/Columna"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 16
+allow_reselect = true
+[node name="Detalle" type="VBoxContainer" parent="Panel/Contenido/Cuerpo"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+[node name="Nombre" type="Label" parent="Panel/Contenido/Cuerpo/Detalle"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.75, 1)
+theme_override_font_sizes/font_size = 22
+autowrap_mode = 3
+[node name="Imagen" type="TextureRect" parent="Panel/Contenido/Cuerpo/Detalle"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_vertical = 3
+expand_mode = 1
+stretch_mode = 5
+[node name="Texto" type="Label" parent="Panel/Contenido/Cuerpo/Detalle"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+[node name="Estado" type="Label" parent="Panel/Contenido/Cuerpo/Detalle"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.82, 0.65, 1)
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+[node name="Reclamar" type="Button" parent="Panel/Contenido/Cuerpo/Detalle"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Reclamar recompensa"
+[node name="Pie" type="Label" parent="Panel/Contenido"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.81, 0.88, 1)
+theme_override_font_sizes/font_size = 14
+text = "El historial anterior a esta versión no se puede recuperar · Jefes y mazmorras pendientes."
+autowrap_mode = 3
